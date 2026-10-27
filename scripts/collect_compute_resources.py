@@ -194,7 +194,8 @@ def _tree_fits(scan: pd.DataFrame, study: str, source: str) -> pd.DataFrame:
     return df[["model", "key", "rel_path", "time_train_s", "time_infer_s", "cluster", "study"]]
 
 
-def _study5(scans: dict[str, pd.DataFrame], jobspec: Path, counted: set[str]) -> pd.DataFrame:
+def _study5(scans: dict[str, pd.DataFrame], jobspec: Path, counted: set[str]) -> tuple[pd.DataFrame, int]:
+    """Study 5's own fits, and the number of its jobspec fits already counted under Studies 1/2."""
     js = pd.read_csv(jobspec, sep=r"\s+", header=None,
                      names=["recipe_config", "dataset", "target_idx", "model", "repeat", "fold"])
     js["framework"] = js["model"].map(MODEL_TO_FRAMEWORK)
@@ -205,12 +206,13 @@ def _study5(scans: dict[str, pd.DataFrame], jobspec: Path, counted: set[str]) ->
     js["rf"] = js["repeat"].astype(str) + "_" + js["fold"].astype(str)
     scoped = scans["kfold_v1"].merge(js[["framework", "recipe", "key", "rf"]].drop_duplicates(),
                                      on=["framework", "recipe", "key", "rf"], how="inner")
+    n_shared = int(scoped["rel_path"].isin(counted).sum())
     print(f"Study 5: {len(scoped):,} of {len(js):,} jobspec fits found in kfold/v1; "
-          f"{int(scoped['rel_path'].isin(counted).sum()):,} already counted under Studies 1/2")
+          f"{n_shared:,} already counted under Studies 1/2")
     scoped = scoped[~scoped["rel_path"].isin(counted)]
     refit = scans["kfold_study5_bag3"].assign(rel_path=lambda d: "study5_bag3/" + d["rel_path"])
     return pd.concat([_tree_fits(scoped, "Study 5", "Study 5 (kfold/v1)"),
-                      _tree_fits(refit, "Study 5", "Study 5 (bag-3 refit)")], ignore_index=True)
+                      _tree_fits(refit, "Study 5", "Study 5 (bag-3 refit)")], ignore_index=True), n_shared
 
 
 def _flat_stats(results_root: Path, pattern: str) -> pd.DataFrame:
@@ -254,7 +256,7 @@ def _summarize(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def _write_latex_table(by_study: pd.DataFrame, by_model: pd.DataFrame, superseded: dict,
                        pending: list[str], out_path: Path,
-                       display_names: dict[str, str] | None = None) -> None:
+                       display_names: dict[str, str] | None = None, study5_shared: int = 0) -> None:
     """LaTeX tables for the paper. Model keys are printed via `display_names`
     (configs/model_display_names.json, the paper's spellings, e.g. RIDGE -> Ridge, KNN -> $k$NN);
     an unmapped key fails loudly rather than leaking a raw key into the paper."""
@@ -274,7 +276,9 @@ def _write_latex_table(by_study: pd.DataFrame, by_model: pd.DataFrame, supersede
         r"Only the first repeat of each $k$-fold study is analysed, but every fit that was run is counted, "
         r"including the second and third repeats of Study~2's first seven parameter groups and Study~9's later repeats.",
         r"Study 5 includes Studies 3b, 4b and 4c, which were fitted on its grid; Studies 3a and 8 reuse the fits of Studies 1 and 2 and add no compute. "
-        r"A fit shared by two studies is counted once, under the lower-numbered study, so Study~5's row omits its fits on targets and recipes it shares with Studies~1 and~2.",
+        r"A fit shared by two studies is counted once, under the lower-numbered study, so Study~5's row omits the "
+        + f"{study5_shared:,d}".replace(",", "{,}")
+        + r" fits it shares with Studies~1 and~2.",
         r"Hours are sums of each fit's measured wall-clock time for training (including all bag folds) and for predicting its test fold; "
         r"queueing, data loading, retries, idle allocation and fits overwritten by later reruns are excluded, so totals are lower bounds."
         + pending_note,
@@ -369,7 +373,7 @@ def main() -> None:
     # One target in two input representations (global / fingerprint): count it once.
     s4a["key"] = s4a["key"].str.replace(r"_(global|fingerprint)_", "_", regex=True)
     s4a["key"] = s4a["key"].str.replace(r"_(\d+)$", r"__\1", regex=True)  # k-fold key form
-    s5 = _study5(scans, Path(args.study5_jobspec), set(s1["rel_path"]) | set(s2["rel_path"]))
+    s5, s5_shared = _study5(scans, Path(args.study5_jobspec), set(s1["rel_path"]) | set(s2["rel_path"]))
     s3ci = pd.concat([
         _tree_fits(scans[t].assign(rel_path=lambda d, t=t: f"{t}/" + d["rel_path"]), "Study 3c-i", t)
         for t in ("replicate_averaging_raw", "replicate_averaging_averaged_fullmatrix")], ignore_index=True)
@@ -406,7 +410,8 @@ def main() -> None:
     out_table.parent.mkdir(parents=True, exist_ok=True)
     display_names = {k: v for k, v in json.loads(Path(args.display_names).read_text()).items()
                      if not k.startswith("_")}
-    _write_latex_table(by_study, by_model, superseded_summary, pending, out_table, display_names)
+    _write_latex_table(by_study, by_model, superseded_summary, pending, out_table, display_names,
+                       study5_shared=s5_shared)
     print(by_study.to_string(index=False))
     print(by_model.to_string(index=False))
     print(f"Wrote {out_dir / 'compute_resources.csv'}, {out_dir / 'compute_resources_by_model.csv'} "
