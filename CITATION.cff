@@ -3,6 +3,7 @@ message: "If you use this code or these results, please cite the accompanying pa
 title: "RamanPreprocessing: code and results for 'Rigorous Preprocessing Evaluation in Raman Spectroscopy'"
 type: software
 license: MIT
+version: "1.0.0"
 repository-code: "https://github.com/ml-lab-htw/RamanPreprocessing"
 authors:
   - family-names: Koddenbrock

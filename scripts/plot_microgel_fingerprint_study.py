@@ -1,5 +1,3 @@
-from typing import Dict, List, Tuple, Optional
-
 #!/usr/bin/env python3
 """Plot the microgel fingerprint-region study results (RamanBench-style normalised scores).
 

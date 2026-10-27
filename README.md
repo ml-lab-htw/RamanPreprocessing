@@ -61,9 +61,15 @@ docs/         study designs and reproduction guide
 
 [`docs/reproduction.md`](docs/reproduction.md) gives the commands for all three levels.
 
+### Tests
+
 ```bash
-pip install -e ".[dev]" && pytest
+pip install -e ".[dev]"
+pytest              # about 30 s
+pytest --run-slow   # also re-runs Study 9's analysis and executes every notebook (about 7 min)
 ```
+
+The tests check the normalised score and rank statistics, the configs and jobspecs against the published grid, the paper's headline numbers in `results/`, that every notebook reference resolves, that every script answers `--help` without writing files, and that re-running the analyses of Studies 3c, 4a, 5 (and, with `--run-slow`, 9) on the shipped per-fold scores reproduces the published outputs.
 
 ## Data
 

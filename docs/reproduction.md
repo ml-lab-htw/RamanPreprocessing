@@ -49,7 +49,7 @@ pip install -e "./RamanBench[full]"
 pip install -e "./RamanPreprocessing[experiments,dev]"
 ```
 
-The sbatch workers expect the two checkouts side by side (`RamanPreprocessing/../RamanBench`) and a conda env named `prep_effects`; they run RamanBench's `scripts/run_experiment.py` for every jobspec line.
+The sbatch workers expect the two checkouts side by side (`RamanPreprocessing/../RamanBench`) and a conda env named `prep_effects`; they run `RamanBench/scripts/run_experiment.py` for every jobspec line.
 Datasets are downloaded by `raman-data` on first use; set `RAMAN_BENCH_CACHE` to a shared directory (default `~/.cache/raman_bench`) so that concurrent jobs reuse one cache.
 Model tokens (for example `TABPFN_TOKEN`) can be placed in a `.env` file at the repository root, which the workers source; never commit it.
 

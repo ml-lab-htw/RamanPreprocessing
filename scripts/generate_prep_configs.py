@@ -1,5 +1,3 @@
-from typing import Dict, List, Tuple, Optional
-
 #!/usr/bin/env python3
 """Generate preprocessing-ablation config JSONs.
 
@@ -30,6 +28,7 @@ pre-excluding at generation time -- costs more compute, buys an honest, data-dri
 record instead of an inherited one.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -224,6 +223,8 @@ def _generate(pilot, out_dir, subsample_keys):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__,
+                            formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     subsample_keys = _derive_subsample_keys()
     print(f"{len(subsample_keys)} (dataset, target) keys exceed the compute-guard caps "
           f"(>{SUBSAMPLE_MAX_SAMPLES} samples or >{SUBSAMPLE_MAX_FEATURES} features) -- "

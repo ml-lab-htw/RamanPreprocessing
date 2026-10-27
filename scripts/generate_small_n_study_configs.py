@@ -35,6 +35,7 @@ Usage
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -196,6 +197,8 @@ def generate() -> dict:
 
 
 def main() -> None:
+    argparse.ArgumentParser(description=__doc__,
+                            formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     manifest = generate()
     print(
         f"wrote manifest for {manifest['n_datasets']} datasets / {manifest['n_targets']} targets, "

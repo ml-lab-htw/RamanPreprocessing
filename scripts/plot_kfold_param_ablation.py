@@ -470,7 +470,7 @@ def main() -> None:
     ap.add_argument("--verdict-csv", default=str(REPO_ROOT / "results/analysis/kfold_param_ablation/kfold_param_ablation_verdict.csv"))
     ap.add_argument("--out-dir", default=str(REPO_ROOT / "results/analysis/kfold_param_ablation/figures"))
     ap.add_argument("--no-preliminary-mark", action="store_true",
-                     help="Skip the PRELIMINARY watermark (only once the k-fold run is 100% complete).")
+                     help="Skip the PRELIMINARY watermark (only once the k-fold run is 100%% complete).")
     args = ap.parse_args()
 
     plot_style.apply()
