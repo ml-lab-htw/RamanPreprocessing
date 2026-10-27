@@ -1,0 +1,16 @@
+[
+  "microgel_size_raw_global",
+  "microgel_size_raw_fingerprint",
+  "microgel_size_rb_global",
+  "microgel_size_rb_fingerprint",
+  "microgel_size_lf_global",
+  "microgel_size_lf_fingerprint",
+  "microgel_size_mm_lf_global",
+  "microgel_size_mm_lf_fingerprint",
+  "microgel_size_mm_rb_global",
+  "microgel_size_mm_rb_fingerprint",
+  "microgel_size_snv_lf_global",
+  "microgel_size_snv_lf_fingerprint",
+  "microgel_size_snv_rb_global",
+  "microgel_size_snv_rb_fingerprint"
+]

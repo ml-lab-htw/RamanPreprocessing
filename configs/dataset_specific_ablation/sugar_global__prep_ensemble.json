@@ -1,0 +1,77 @@
+{
+    "datasets_regression": "../datasets/dataset_specific_ablation_regression.json",
+    "datasets_classification": "../datasets/dataset_specific_ablation_classification.json",
+    "test_size": 0.2,
+    "n_repetitions": 3,
+    "cache_dir": ".cache/raman_preprocessing",
+    "models": "../models/cpu_only.json",
+    "autogluon_time_limit": 3600,
+    "autogluon_presets": "extreme_quality",
+    "optimize": false,
+    "ensemble": false,
+    "min_samples_per_class": 9,
+    "group_regression_splits": true,
+    "use_mirror": true,
+    "mirror_repo": "HTW-KI-Werkstatt/RamanBench",
+    "output_dir": "results/dsregion_sugar_global__prep_ensemble",
+    "preprocessing": {
+        "augmentation": true
+    },
+    "preprocessing_params": {
+        "prep_ensemble_enabled": true,
+        "prep_ensemble_blocks": [
+            {
+                "snv": true
+            },
+            {
+                "emsc": true
+            },
+            {
+                "airpls": true,
+                "snv": true
+            },
+            {
+                "snv": false
+            }
+        ]
+    },
+    "subsample": {
+        "max_samples": 10000,
+        "max_features": 2000,
+        "combinations": {
+            "*": [
+                "acetic_acid_species_0",
+                "acetic_acid_species_1",
+                "bioprocess_analytes_kaiser_0",
+                "bioprocess_analytes_kaiser_1",
+                "bioprocess_analytes_kaiser_2",
+                "bioprocess_analytes_mettler_toledo_0",
+                "bioprocess_analytes_mettler_toledo_1",
+                "bioprocess_analytes_mettler_toledo_2",
+                "bioprocess_analytes_tec5_0",
+                "bioprocess_analytes_tec5_1",
+                "bioprocess_analytes_tec5_2",
+                "bioprocess_analytes_tornado_0",
+                "bioprocess_analytes_tornado_1",
+                "bioprocess_analytes_tornado_2",
+                "cancer_cell_(cooh)2_0",
+                "cancer_cell_cooh_0",
+                "cancer_cell_nh2_0",
+                "citric_acid_species_0",
+                "citric_acid_species_1",
+                "formic_acid_species_0",
+                "formic_acid_species_1",
+                "formic_acid_species_2",
+                "itaconic_acid_species_0",
+                "itaconic_acid_species_1",
+                "itaconic_acid_species_2",
+                "levulinic_acid_species_0",
+                "levulinic_acid_species_1",
+                "mlrod_0",
+                "serum_prostate_cancer_0",
+                "succinic_acid_species_0",
+                "succinic_acid_species_1"
+            ]
+        }
+    }
+}

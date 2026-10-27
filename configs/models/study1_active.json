@@ -1,0 +1,17 @@
+[
+    "PLS",
+    "PCR",
+    "RIDGE",
+    "KNN",
+    "PCALDA",
+    "SVM",
+    "RF",
+    "GBM",
+    "XGB",
+    "DEEPCNN",
+    "REZERONET",
+    "TABPFN-V3.5",
+    "KUMO-TABULAR",
+    "TABICLV2",
+    "RAMANPFN"
+]

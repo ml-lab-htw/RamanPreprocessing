@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the accompanying paper."
+title: "RamanPreprocessing: code and results for 'Rigorous Preprocessing Evaluation in Raman Spectroscopy'"
+type: software
+license: MIT
+repository-code: "https://github.com/ml-lab-htw/RamanPreprocessing"
+authors:
+  - family-names: Koddenbrock
+    given-names: Mario
+    affiliation: "HTW Berlin, University of Applied Sciences"
+preferred-citation:
+  type: article
+  title: "Rigorous Preprocessing Evaluation in Raman Spectroscopy: Separating Universal Rules from Data- and Model-Dependent Effects"
+  authors:
+    - family-names: Koddenbrock
+      given-names: Mario
+    - family-names: Lange
+      given-names: Christoph
+    - family-names: Cruz Bournazou
+      given-names: Mariano Nicolás
+    - family-names: Neubauer
+      given-names: Peter
+    - family-names: Rodner
+      given-names: Erik
+  year: 2026

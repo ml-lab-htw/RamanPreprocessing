@@ -1,0 +1,18 @@
+{
+    "_comment": "Model key -> label used in paper figures. Spellings match the paper's tables/oracle_vs_used_*.tex (matplotlib mathtext renders $k$NN like the LaTeX tables).",
+    "PLS": "PLS",
+    "PCR": "PCR",
+    "RIDGE": "Ridge",
+    "KNN": "$k$NN",
+    "PCALDA": "PCA-LDA",
+    "SVM": "SVM",
+    "RF": "RF",
+    "GBM": "GBM",
+    "XGB": "XGB",
+    "DEEPCNN": "DeepCNN",
+    "REZERONET": "ReZeroNet",
+    "TABPFN-V3.5": "TabPFN-3.5",
+    "KUMO-TABULAR": "Kumo",
+    "TABICLV2": "TabICLv2",
+    "RAMANPFN": "RamanPFN"
+}

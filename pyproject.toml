@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raman_preprocessing_paper"
+version = "1.0.0"
+description = "Code, configurations and analysis outputs for a large-scale study of Raman preprocessing effects across model families"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mario Koddenbrock" }]
+requires-python = ">=3.11"
+# The base install is enough to run the notebooks and every analysis/plotting script on the
+# published result CSVs under results/.
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "joblib>=1.3",
+    "adjustText>=1.2",
+]
+
+[project.optional-dependencies]
+# Re-running the experiments (fits) needs RamanBench and its model stack. The k-fold studies
+# were fitted with RamanBench 1.3.0 (plus the kNN fix of RamanBench pull request 152); its
+# scripts/run_experiment.py is used from a git checkout of the same tag (see docs/reproduction.md).
+experiments = [
+    "raman-bench[full]==1.3.0",
+    "raman-data==1.6.2",
+]
+notebooks = ["jupyter>=1.0", "nbconvert>=7.0"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Repository = "https://github.com/ml-lab-htw/RamanPreprocessing"
+RamanBench = "https://github.com/ml-lab-htw/RamanBench"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts"]

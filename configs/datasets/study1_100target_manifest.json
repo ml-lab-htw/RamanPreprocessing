@@ -1,0 +1,126 @@
+{
+  "_comment": "Study 1's active scope, redefined 2026-09-25 (100-target subset), min-samples cutoff aligned 30->50 to match raman_bench_paper's TINY_THRESHOLD 2026-09-25 (per co-author feedback). Datasets that dropped below 50 route to Study 9 same as the original n<30 cutoff. Budget rebalanced to land on exactly 100 by dropping one near-duplicate microgel_size_mm_rb_global variant (7 other microgel_size_* preprocessing variants of the same physical dataset remain) rather than an arbitrary stratum cut.",
+  "_resolution_2026_10_09": "synthetic_organic_pigments_raw moved from the 'MaterialScience/Regression' stratum (1 dataset/1 target) into 'MaterialScience/Classification' (now 3 datasets/3 targets; the stratum is removed since it is now empty). At the time of this manifest's 2026-09-25 selection, configs/dataset_metadata.json still carried the dataset's pre-fix task_type=Regression (RamanBench upstream bug, corrected in this repo's own metadata copy on 2026-09-30, commit 8ca359c1 -- target_names are the 5 pigment classes PR/PY/PO/PV/PB, n_classes=5). This was a stratification-time data error, not a new scope decision; total_targets stays 100 (Biological/Classification 3 + Biological/Regression 43 + Chemical/Regression 43 + MaterialScience/Classification 3 + Medical/Classification 8 = 100). See docs/studies.md finding #8's 2026-10-09 resolution for the full investigation (manifest fix + regression_all.json/regression_study1_active.json/regression_study1_100target.json corrected to match, classification_all.json/classification_study1_active.json/classification_study1_100target.json gained the dataset) and the blast-radius of already-completed Study 1 results run under the wrong regression protocol.",
+  "total_targets": 100,
+  "min_samples_cutoff": 50,
+  "selection_method": "Stratify by (domain, task_type). Strata with <=10 eligible targets keep every dataset. Remaining budget split proportionally (largest-remainder) between the two large strata (Chemical/Regression, Biological/Regression); datasets within each selected via evenly-spaced n_samples sampling, always including smallest and largest. One near-duplicate 1-target dataset (microgel_size_mm_rb_global, a preprocessing variant of an already-included physical dataset) dropped to land on exactly 100.",
+  "excluded_targets_source": "RamanBench PR #56 (ml-lab-htw/RamanBench, quality_exclusions.json) -- 25 trivial/not-learnable (dataset, target_idx) keys, not yet merged to main at time of this selection.",
+  "strata": {
+    "Biological/Classification": {
+      "n_datasets": 3,
+      "n_targets": 3,
+      "datasets": [
+        "cancer_cell_nh2",
+        "cancer_cell_cooh",
+        "wheat_lines"
+      ]
+    },
+    "Biological/Regression": {
+      "n_datasets": 11,
+      "n_targets": 43,
+      "datasets": [
+        "yeast_fermentation",
+        "ralstonia_fermentations",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_mettler_toledo",
+        "ht_raman_bio_catalysis_axp",
+        "bioprocess_analytes_tornado",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_substrates"
+      ]
+    },
+    "Chemical/Regression": {
+      "n_datasets": 17,
+      "n_targets": 43,
+      "datasets": [
+        "succinic_acid_species",
+        "flow_microgel_synthesis",
+        "amino_acids_glycine",
+        "amino_acids_tryptophan",
+        "fuel_benchtop",
+        "fuel_handheld",
+        "adenine_colloidal_gold",
+        "microgel_size_lf_fingerprint",
+        "microgel_size_lf_global",
+        "microgel_size_mm_lf_fingerprint",
+        "microgel_size_mm_lf_global",
+        "microgel_size_mm_rb_fingerprint",
+        "microgel_size_rb_fingerprint",
+        "microgel_size_snv_lf_global",
+        "adenine_colloidal_silver",
+        "adenine_solid_silver",
+        "sugar_mixtures_low_snr"
+      ]
+    },
+    "MaterialScience/Classification": {
+      "n_datasets": 3,
+      "n_targets": 3,
+      "datasets": [
+        "rruff_mineral_raw",
+        "mlrod",
+        "synthetic_organic_pigments_raw"
+      ]
+    },
+    "Medical/Classification": {
+      "n_datasets": 8,
+      "n_targets": 8,
+      "datasets": [
+        "head_neck_cancer",
+        "alzheimer",
+        "parkinson",
+        "covid19_salvia",
+        "serum_alzheimer_disease",
+        "comfile_stroke",
+        "serum_prostate_cancer",
+        "bacteria_identification"
+      ]
+    }
+  },
+  "datasets_completely_removed_by_pr56": [
+    {
+      "dataset": "cancer_cell_(cooh)2",
+      "domain": "Biological",
+      "task_type": "Classification",
+      "n_samples": 627,
+      "reason": "every target trivial/not-learnable (RamanBench PR #56)"
+    },
+    {
+      "dataset": "hair_dyes_sers",
+      "domain": "Chemical",
+      "task_type": "Classification",
+      "n_samples": 1713,
+      "reason": "every target trivial/not-learnable (RamanBench PR #56)"
+    },
+    {
+      "dataset": "microplastics_weathered",
+      "domain": "MaterialScience",
+      "task_type": "Classification",
+      "n_samples": 77,
+      "reason": "every target trivial/not-learnable (RamanBench PR #56)"
+    },
+    {
+      "dataset": "pharmaceutical_ingredients",
+      "domain": "Medical",
+      "task_type": "Classification",
+      "n_samples": 3510,
+      "reason": "every target trivial/not-learnable (RamanBench PR #56)"
+    },
+    {
+      "dataset": "amino_acids_leucine",
+      "domain": "Chemical",
+      "task_type": "Regression",
+      "n_samples": 90,
+      "reason": "every target trivial/not-learnable (RamanBench PR #56)"
+    },
+    {
+      "dataset": "amino_acids_phenylalanine",
+      "domain": "Chemical",
+      "task_type": "Regression",
+      "n_samples": 90,
+      "reason": "every target trivial/not-learnable (RamanBench PR #56)"
+    }
+  ]
+}

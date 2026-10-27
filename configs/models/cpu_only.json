@@ -1,0 +1,11 @@
+[
+    "PLS",
+    "PCR",
+    "RIDGE",
+    "KNN",
+    "PCALDA",
+    "SVM",
+    "RF",
+    "GBM",
+    "XGB"
+]

@@ -1,0 +1,26 @@
+{
+ "complete": {
+  "status": "pass",
+  "valid_cells": 3312,
+  "expected_cells": 3312,
+  "cells_with_errors": 0,
+  "error_examples": []
+ },
+ "arm_row_counts": {
+  "status": "pass",
+  "bad_cells": 0
+ },
+ "same_folds_within_tier": {
+  "status": "pass",
+  "distinct_fold_maps": {
+   "target_0_core": 1,
+   "target_0_pair": 1,
+   "target_1_core": 1,
+   "target_1_pair": 1,
+   "target_2_core": 1,
+   "target_2_pair": 1
+  }
+ },
+ "constant_prediction_cells": 253,
+ "collapsed_model_recipe_targets": 92
+}

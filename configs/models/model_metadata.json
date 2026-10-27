@@ -1,0 +1,23 @@
+{
+  "PLS": {"family": "Chemometric"},
+  "PCR": {"family": "Chemometric"},
+  "RIDGE": {"family": "Chemometric"},
+  "KNN": {"family": "Chemometric"},
+  "PCALDA": {"family": "Chemometric"},
+  "SVM": {"family": "Kernel methods"},
+  "RF": {"family": "Tree ensembles"},
+  "GBM": {"family": "Tree ensembles"},
+  "XGB": {"family": "Tree ensembles"},
+  "DEEPCNN": {"family": "Deep learning"},
+  "RAMANNET": {"family": "Deep learning"},
+  "SANET": {"family": "Deep learning"},
+  "RAMANFORMER": {"family": "Deep learning"},
+  "REZERONET": {"family": "Deep learning"},
+  "FCRESNEXT": {"family": "Deep learning"},
+  "COATNET": {"family": "Deep learning"},
+  "TABPFN-V3.5": {"family": "Tabular foundation"},
+  "KUMO-TABULAR": {"family": "Tabular foundation"},
+  "TABICLV2": {"family": "Tabular foundation"},
+  "TABFM": {"family": "Tabular foundation"},
+  "RAMANPFN": {"family": "Tabular foundation"}
+}

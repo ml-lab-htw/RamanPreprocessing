@@ -1,0 +1,319 @@
+{
+    "status": "completed: fitted with ten repeats of three folds; repeat 0 is analysed",
+    "scientific_question": "Does preprocessing behave consistently once held-out folds are genuinely tiny (n_samples 12-24), and does the Study 8 over-tuning/variance signature persist under repeated k-fold rather than a single holdout split?",
+    "pipeline": "B",
+    "n_splits": 3,
+    "n_repeats": 10,
+    "n_fits_per_cell": 30,
+    "analysis_repeats": [
+        0
+    ],
+    "analysis_repeats_note": "Fitted with n_repeats=10, but analysed on repeat 0 only (one 3-fold CV run, like every other study; user decision 2026-10-21). Any Study 9 reader must default to these repeats (--repeats, default [0]) and filter fold results to them before aggregating; repeats 1-9 are kept on disk for an explicit sensitivity analysis only.",
+    "recipe_dir": "configs/preprocessing_ablation_dl",
+    "models_file": "configs/models/cpu_only.json",
+    "n_primary_recipes": 23,
+    "n_datasets": 16,
+    "n_targets": 41,
+    "n_datasets_shared_with_study5": 6,
+    "n_targets_shared_with_study5": 22,
+    "metric_policy": {
+        "binary_classification": {
+            "condition": "n_classes == 2",
+            "metric": "roc_auc",
+            "higher_is_better": true
+        },
+        "multiclass_classification": {
+            "condition": "n_classes > 2",
+            "metric": "log_loss",
+            "higher_is_better": false
+        },
+        "regression": {
+            "condition": "task_type == Regression",
+            "metric": "rmse",
+            "higher_is_better": false
+        },
+        "subtype_source": "configs/dataset_metadata.json:n_classes",
+        "pool_metric_strata": false
+    },
+    "selection_table": [
+        {
+            "dataset_id": "acetic_acid_species",
+            "n_samples": 42,
+            "n_features": 11084,
+            "n_targets": 2,
+            "task_type": "Regression",
+            "domain": "Chemical",
+            "n_classes": null,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "citric_acid_species",
+            "n_samples": 45,
+            "n_features": 11084,
+            "n_targets": 2,
+            "task_type": "Regression",
+            "domain": "Chemical",
+            "n_classes": null,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "levulinic_acid_species",
+            "n_samples": 36,
+            "n_features": 11084,
+            "n_targets": 2,
+            "task_type": "Regression",
+            "domain": "Chemical",
+            "n_classes": null,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "tg_ecoli_fermentation",
+            "n_samples": 12,
+            "n_features": 114,
+            "n_targets": 4,
+            "task_type": "Regression",
+            "domain": "Biological",
+            "n_classes": null,
+            "shared_with_study5": true
+        },
+        {
+            "dataset_id": "tg_ecoli_fermentation_supernatant",
+            "n_samples": 13,
+            "n_features": 114,
+            "n_targets": 4,
+            "task_type": "Regression",
+            "domain": "Biological",
+            "n_classes": null,
+            "shared_with_study5": true
+        },
+        {
+            "dataset_id": "kaiser_ecoli_fermentation",
+            "n_samples": 14,
+            "n_features": 1699,
+            "n_targets": 4,
+            "task_type": "Regression",
+            "domain": "Biological",
+            "n_classes": null,
+            "shared_with_study5": true
+        },
+        {
+            "dataset_id": "kaiser_ecoli_fermentation_supernatant",
+            "n_samples": 14,
+            "n_features": 1699,
+            "n_targets": 4,
+            "task_type": "Regression",
+            "domain": "Biological",
+            "n_classes": null,
+            "shared_with_study5": true
+        },
+        {
+            "dataset_id": "microgel_synthesis",
+            "n_samples": 14,
+            "n_features": 11084,
+            "n_targets": 1,
+            "task_type": "Regression",
+            "domain": "Chemical",
+            "n_classes": null,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "streptococcus_thermophilus_fermentation_kaiser",
+            "n_samples": 14,
+            "n_features": 1501,
+            "n_targets": 4,
+            "task_type": "Regression",
+            "domain": "Biological",
+            "n_classes": null,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "streptococcus_thermophilus_fermentation_timegate",
+            "n_samples": 14,
+            "n_features": 117,
+            "n_targets": 4,
+            "task_type": "Regression",
+            "domain": "Biological",
+            "n_classes": null,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "diabetes_skin_ear_lobe",
+            "n_samples": 20,
+            "n_features": 3160,
+            "n_targets": 1,
+            "task_type": "Classification",
+            "domain": "Medical",
+            "n_classes": 2,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "diabetes_skin_inner_arm",
+            "n_samples": 20,
+            "n_features": 3160,
+            "n_targets": 1,
+            "task_type": "Classification",
+            "domain": "Medical",
+            "n_classes": 2,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "diabetes_skin_thumbnail",
+            "n_samples": 20,
+            "n_features": 3160,
+            "n_targets": 1,
+            "task_type": "Classification",
+            "domain": "Medical",
+            "n_classes": 2,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "diabetes_skin_vein",
+            "n_samples": 20,
+            "n_features": 3160,
+            "n_targets": 1,
+            "task_type": "Classification",
+            "domain": "Medical",
+            "n_classes": 2,
+            "shared_with_study5": false
+        },
+        {
+            "dataset_id": "itaconic_acid_species",
+            "n_samples": 21,
+            "n_features": 11689,
+            "n_targets": 3,
+            "task_type": "Regression",
+            "domain": "Chemical",
+            "n_classes": null,
+            "shared_with_study5": true
+        },
+        {
+            "dataset_id": "formic_acid_species",
+            "n_samples": 24,
+            "n_features": 11084,
+            "n_targets": 3,
+            "task_type": "Regression",
+            "domain": "Chemical",
+            "n_classes": null,
+            "shared_with_study5": true
+        }
+    ],
+    "variants": [
+        {
+            "name": "none",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "sg",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "bc",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "msc",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "stdscale",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "bc_sg",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "bc_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "bc_sg_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "bc_sg_msc",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "all",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "airpls_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "arpls_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "emsc",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "sg_rubberband_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "wavelet_bc_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "sg_d1_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "sg_d2_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "gcu_lvse",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "crr_snv",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "gcu",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "lvse",
+            "phase": 1,
+            "group": "primary"
+        },
+        {
+            "name": "prep_ensemble",
+            "phase": 1,
+            "group": "primary"
+        }
+    ],
+    "study5_overlap_note": "6 of 13 datasets are also in configs/dataset_specific_ablation/manifest.json's scope (families acid_titrations, kaiser_time_gated_ecoli). Do not resubmit repeats 0-2 for those 6 once Study 5's Pipeline B coverage (docs/studies.md) reaches them for a given (recipe, model, target) -- only repeats 3-9 are net-new. PCA-LDA never applies to these 6 (all regression), so no model-scope conflict.",
+    "diabetes_within_dataset_safety_note": "diabetes_skin_* datasets are blocked from Study 5's cross-site family comparison (configs/dataset_specific_ablation/manifest.json BLOCKED_CANDIDATES -- 'diabetes_anatomical_sites', reason: no participant IDs, cross-site pooling would leak subjects). That blocker is about pooling/comparing across the 4 site datasets. Each individual diabetes_skin_<site> dataset already has n_samples == n_participants (20; scans averaged per person per site, per docs/studies.md, Study 5), so an ordinary within-dataset split does not leak subjects. Study 9 runs each site dataset independently (same treatment Study 1's full corpus already gives them) and does not perform any cross-site comparison, so this blocker does not apply here."
+}

@@ -1,0 +1,103 @@
+{
+  "_comment": "Datasets excluded from Study 1 (main preprocessing benchmark) via the n_samples cutoff, originally < 30 (2026-09-22 design decision), raised to < 50 on 2026-09-25 to match raman_bench_paper's TINY_THRESHOLD (co-author feedback -- the two papers' small-dataset thresholds should be consistent). Routed to a dedicated small-N study, not dropped from the project. See docs/studies.md.",
+  "cutoff": "n_samples < 50",
+  "n_excluded": 16,
+  "datasets": [
+    {
+      "dataset_id": "acetic_acid_species",
+      "n_samples": 42,
+      "task_type": "Regression",
+      "domain": "Chemical"
+    },
+    {
+      "dataset_id": "citric_acid_species",
+      "n_samples": 45,
+      "task_type": "Regression",
+      "domain": "Chemical"
+    },
+    {
+      "dataset_id": "levulinic_acid_species",
+      "n_samples": 36,
+      "task_type": "Regression",
+      "domain": "Chemical"
+    },
+    {
+      "dataset_id": "tg_ecoli_fermentation",
+      "n_samples": 12,
+      "task_type": "Regression",
+      "domain": "Biological"
+    },
+    {
+      "dataset_id": "tg_ecoli_fermentation_supernatant",
+      "n_samples": 13,
+      "task_type": "Regression",
+      "domain": "Biological"
+    },
+    {
+      "dataset_id": "kaiser_ecoli_fermentation",
+      "n_samples": 14,
+      "task_type": "Regression",
+      "domain": "Biological"
+    },
+    {
+      "dataset_id": "kaiser_ecoli_fermentation_supernatant",
+      "n_samples": 14,
+      "task_type": "Regression",
+      "domain": "Biological"
+    },
+    {
+      "dataset_id": "microgel_synthesis",
+      "n_samples": 14,
+      "task_type": "Regression",
+      "domain": "Chemical"
+    },
+    {
+      "dataset_id": "streptococcus_thermophilus_fermentation_kaiser",
+      "n_samples": 14,
+      "task_type": "Regression",
+      "domain": "Biological"
+    },
+    {
+      "dataset_id": "streptococcus_thermophilus_fermentation_timegate",
+      "n_samples": 14,
+      "task_type": "Regression",
+      "domain": "Biological"
+    },
+    {
+      "dataset_id": "diabetes_skin_ear_lobe",
+      "n_samples": 20,
+      "task_type": "Classification",
+      "domain": "Medical"
+    },
+    {
+      "dataset_id": "diabetes_skin_inner_arm",
+      "n_samples": 20,
+      "task_type": "Classification",
+      "domain": "Medical"
+    },
+    {
+      "dataset_id": "diabetes_skin_thumbnail",
+      "n_samples": 20,
+      "task_type": "Classification",
+      "domain": "Medical"
+    },
+    {
+      "dataset_id": "diabetes_skin_vein",
+      "n_samples": 20,
+      "task_type": "Classification",
+      "domain": "Medical"
+    },
+    {
+      "dataset_id": "itaconic_acid_species",
+      "n_samples": 21,
+      "task_type": "Regression",
+      "domain": "Chemical"
+    },
+    {
+      "dataset_id": "formic_acid_species",
+      "n_samples": 24,
+      "task_type": "Regression",
+      "domain": "Chemical"
+    }
+  ]
+}

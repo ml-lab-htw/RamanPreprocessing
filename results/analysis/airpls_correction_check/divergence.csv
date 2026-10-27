@@ -1,0 +1,45 @@
+dataset,n,p,relL1_baseline_corrected,relL1_after_snv,skipped
+adenine_colloidal_gold,225.0,534.0,0.36576492577145625,0.4152396363756465,
+adenine_colloidal_silver,,,,,"ValueError: Input X contains NaN.
+PLSRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+adenine_solid_silver,,,,,"ValueError: Input X contains NaN.
+PLSRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+amino_acids_glycine,90.0,1024.0,0.16351401475097524,0.2582141848641821,
+amino_acids_tryptophan,90.0,1024.0,0.19290280629024195,0.3964444700062357,
+bioprocess_analytes_anton_532,270.0,1601.0,0.07533705236362757,0.14483126580745556,
+bioprocess_analytes_anton_785,270.0,1001.0,0.027536807166783778,0.046899851361830794,
+bioprocess_analytes_kaiser,134.0,5472.0,0.0042739393731430755,0.004916052430804454,
+bioprocess_analytes_metrohm,399.0,1875.0,0.037871702532315685,0.04756046763288489,
+bioprocess_analytes_mettler_toledo,275.0,2901.0,0.015534306306245875,0.021526920276886335,
+bioprocess_analytes_timegate,133.0,486.0,0.29880599210837844,0.2988361103413847,
+bioprocess_analytes_tornado,385.0,3001.0,0.03557189571416906,0.042929850574346166,
+bioprocess_substrates,,,,,n=6960
+flow_microgel_synthesis,86.0,11084.0,0.10243286750289182,0.08804412304763846,
+fuel_benchtop,179.0,961.0,6.583023855891719,1.828288561132295,
+fuel_handheld,179.0,1901.0,0.003981955150530422,0.004162060384236572,
+ht_raman_bio_catalysis_axp,344.0,2048.0,0.09237815825905783,0.059114941995727054,
+microgel_size_lf_fingerprint,235.0,3500.0,0.035441597868758334,0.041290205949193956,
+microgel_size_lf_global,235.0,11084.0,0.10755688878713451,0.08613885692363583,
+microgel_size_mm_lf_fingerprint,235.0,3166.0,0.15389142030842365,0.08406353264018111,
+microgel_size_mm_lf_global,235.0,11084.0,0.10713090427868915,0.08641736669561896,
+microgel_size_mm_rb_fingerprint,235.0,3500.0,0.02191179875063176,0.01662085390031569,
+microgel_size_rb_fingerprint,235.0,3500.0,0.02496891379008622,0.015816756450427648,
+microgel_size_snv_lf_global,235.0,11084.0,0.10430163839560012,0.08522813003866818,
+ralstonia_fermentations,82.0,2776.0,0.03682585401088095,0.03947171177339351,
+succinic_acid_species,70.0,11567.0,0.05596246214051789,0.03451799873100607,
+sugar_mixtures_low_snr,,,,,n=7840
+yeast_fermentation,58.0,1900.0,0.042863856654295165,0.052521138514140676,
+alzheimer,1151.0,885.0,0.050963815362933734,0.044431162303618536,
+bacteria_identification,,,,,n=78500
+cancer_cell_cooh,633.0,2090.0,0.17589277370291181,0.19435650815174538,
+cancer_cell_nh2,632.0,2090.0,0.18617720994299167,0.22621859727103197,
+comfile_stroke,,,,,n=4020
+covid19_salvia,2501.0,885.0,0.02244219130824019,0.023968784173076213,
+head_neck_cancer,111.0,1004.0,10.49854142083823,2.285491378951139,
+mlrod,,,,,n=130061
+parkinson,1476.0,885.0,0.04340736317520768,0.039537960698773425,
+rruff_mineral_raw,,,,,n=5244
+serum_alzheimer_disease,,,,,n=3417
+serum_prostate_cancer,,,,,n=12601
+synthetic_organic_pigments_raw,325.0,561.0,0.04494167895349279,0.05132507457005195,
+wheat_lines,,,,,n=53134

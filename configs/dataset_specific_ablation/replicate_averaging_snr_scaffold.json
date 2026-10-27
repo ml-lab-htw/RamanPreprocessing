@@ -1,0 +1,51 @@
+{
+    "status": "design_only_not_generated",
+    "study": "3c",
+    "note": "Deliberately NOT merged into configs/dataset_specific_ablation/manifest.json. That file was concurrently owned by a parallel agent's Study 5/9 work during this design pass (2026-09-22); this scaffold documents 3c's scope without touching it. A future implementation pass should decide whether 3c's cells belong inside that manifest (as a new top-level key, mirroring 'verified_regions') or stay a separate manifest -- not decided here.",
+    "purpose": "replicate_averaging_snr_manipulation",
+    "scientific_question": "Does averaging spectra sharing a real physical replicate group (via raman_bench.splitting.infer_group_ids_from_targets) improve prediction relative to the raw ungrouped spectra, and does the effect track what Study 3a's label-free quality proxy predicts on the same datasets?",
+    "group_detection_method": "raman_bench.splitting.infer_group_ids_from_targets applied to each dataset's full target matrix (not just the target under test); exact-match key excludes zero and NaN entries per that function's documented convention",
+    "measured_2026_09_22": {
+        "bioprocess_substrates": {"n_spectra": 6960, "n_groups": 3433, "group_size_distribution": {"2": 3409, "4": 1, "6": 23}, "mean_group_size": 2.03, "tier": "primary"},
+        "ecoli_fermentation": {"n_spectra": 379, "n_groups": 191, "group_size_distribution": {"1": 3, "2": 188}, "mean_group_size": 1.98, "tier": "primary"},
+        "bioprocess_analytes_anton_532": {"n_spectra": 270, "n_groups": 62, "group_size_distribution": {"1": 10, "5": 52}, "mean_group_size": 4.35, "tier": "primary"},
+        "bioprocess_analytes_anton_785": {"n_spectra": 270, "n_groups": 62, "group_size_distribution": {"1": 10, "5": 52}, "mean_group_size": 4.35, "tier": "primary"},
+        "bioprocess_analytes_metrohm": {"n_spectra": 399, "n_groups": 88, "group_size_distribution": {"1": 10, "4": 1, "5": 77}, "mean_group_size": 4.53, "tier": "primary"},
+        "bioprocess_analytes_mettler_toledo": {"n_spectra": 275, "n_groups": 62, "group_size_distribution": {"1": 10, "5": 51, "10": 1}, "mean_group_size": 4.44, "tier": "primary"},
+        "bioprocess_analytes_tec5": {"n_spectra": 395, "n_groups": 83, "group_size_distribution": {"1": 5, "5": 78}, "mean_group_size": 4.76, "tier": "primary"},
+        "bioprocess_analytes_tornado": {"n_spectra": 385, "n_groups": 77, "group_size_distribution": {"1": 5, "5": 68, "10": 4}, "mean_group_size": 5.00, "tier": "primary"},
+        "ecoli_metabolites_dig4bio": {"n_spectra": 384, "n_groups": 192, "group_size_distribution": {"2": 192}, "mean_group_size": 2.00, "tier": "primary"},
+        "ecoli_metabolites": {"n_spectra": 1920, "n_groups": 384, "group_size_distribution": {"5": 384}, "mean_group_size": 5.00, "tier": "primary"},
+        "ht_raman_bio_catalysis_axp": {"n_spectra": 344, "n_groups": 296, "group_size_distribution": {"1": 248, "2": 48}, "mean_group_size": 1.16, "tier": "marginal", "caveat": "84% of groups are singletons (248/296); 72% of spectra sit in a singleton group and only 96 of 344 spectra (28%) sit in a real pair. Report separately from the 10 primary-tier datasets, do not pool."},
+        "fuel_benchtop": {"n_spectra": 179, "n_groups": 178, "group_size_distribution": {"1": 177, "2": 1}, "mean_group_size": 1.01, "tier": "excluded", "reason": "degenerate: one coincidental pairing out of 178 groups is not evidence of systematic replicate structure, despite is_grouped=True metadata flag"},
+        "fuel_handheld": {"n_spectra": 179, "n_groups": 178, "group_size_distribution": {"1": 177, "2": 1}, "mean_group_size": 1.01, "tier": "excluded", "reason": "degenerate: one coincidental pairing out of 178 groups is not evidence of systematic replicate structure, despite is_grouped=True metadata flag"}
+    },
+    "primary_tier_datasets": [
+        "bioprocess_substrates",
+        "ecoli_fermentation",
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado",
+        "ecoli_metabolites_dig4bio",
+        "ecoli_metabolites"
+    ],
+    "marginal_tier_datasets": ["ht_raman_bio_catalysis_axp"],
+    "excluded_datasets": ["fuel_benchtop", "fuel_handheld"],
+    "planned_design": {
+        "arms": ["raw_ungrouped_spectra", "group_averaged_spectra"],
+        "recipes": "23 primary recipes (scripts/generate_prep_configs.py::PRIMARY_ANALYSIS_RECIPES)",
+        "models_file": "configs/models/cpu_only.json",
+        "pca_lda_scope": "classification targets only",
+        "seeds": "match the rest of this dataset-specific suite (3 seeds) pending final decision",
+        "open_implementation_decision": "averaging fold-safety semantics not yet decided: (a) average within each fold separately (train fold averaged, test fold also averaged -- changes the prediction target from a single acquisition to a group mean, a distinct scientific claim that must be stated explicitly), vs (b) average only training-fold spectra and evaluate per-spectrum on the untouched test fold. Must be resolved and documented before any config generation."
+    },
+    "not_yet_done": [
+        "averaging fold-safety decision",
+        "config generation script",
+        "manifest integration (into this file's parent manifest.json or elsewhere -- undecided)",
+        "cluster submission of any kind"
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "datasets_regression": "../datasets/microgel_fp_regression.json",
+    "datasets_classification": "../datasets/microgel_fp_classification.json",
+    "test_size": 0.2,
+    "n_repetitions": 5,
+    "cache_dir": ".cache/raman_preprocessing",
+    "models": "../models/curated_all.json",
+    "autogluon_time_limit": 3600,
+    "autogluon_presets": "extreme_quality",
+    "optimize": false,
+    "ensemble": false,
+    "min_samples_per_class": 9,
+    "group_regression_splits": true,
+    "use_mirror": true,
+    "mirror_repo": "HTW-KI-Werkstatt/RamanBench",
+    "output_dir": "results/microgel_fp_sg_rubberband_snv",
+    "preprocessing": {
+        "augmentation": true,
+        "denoising": true,
+        "rubberband": true,
+        "snv": true
+    }
+}

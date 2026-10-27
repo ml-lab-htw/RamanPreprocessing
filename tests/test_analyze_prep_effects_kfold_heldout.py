@@ -1,0 +1,81 @@
+"""Held-out fixed-best check of ``scripts/analyze_prep_effects_kfold.py`` when a dataset half has
+no `none` cell for a model (as under ``--exclude-collapsed``; crashed with ``KeyError: 'none'``
+before the 2026-10-21 fix)."""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import analyze_prep_effects_kfold as apk  # noqa: E402
+
+GAIN_COLS = ["heldout_gain_within_norm", "heldout_gain_global_norm",
+             "insample_sel_half_gain_within_norm", "insample_sel_half_gain_global_norm",
+             "insample_eval_half_gain_within_norm", "insample_eval_half_gain_global_norm"]
+
+
+def _long() -> pd.DataFrame:
+    """Four one-target datasets, recipes none/a/b. Model FULL has every cell; model GAPPY has no
+    `none` cell on D0 and D1, so any half equal to {D0, D1} has no `none` for it."""
+    rng = np.random.default_rng(0)
+    rows = []
+    for model in ["FULL", "GAPPY"]:
+        for d in range(4):
+            for recipe in ["none", "a", "b"]:
+                if model == "GAPPY" and recipe == "none" and d < 2:
+                    continue
+                rows.append({"model": model, "recipe": recipe, "dataset": f"D{d}",
+                             "key": f"D{d}__t", "within_norm_score": rng.uniform(-1, 1),
+                             "within_rank": rng.uniform(1, 3),
+                             "global_norm_score": rng.uniform(-1, 1)})
+    return pd.DataFrame(rows)
+
+
+def test_gain_is_nan_without_none_cell() -> None:
+    sums = (_long().groupby(["model", "recipe", "dataset"])
+            .agg(n=("key", "size"), within_norm=("within_norm_score", "sum"),
+                 within_rank=("within_rank", "sum"), global_norm=("global_norm_score", "sum"))
+            .reset_index())
+    gappy = sums[sums["model"] == "GAPPY"]
+    assert all(np.isnan(apk._gain(gappy, {"D0", "D1"}, "a")))
+    assert not any(np.isnan(apk._gain(gappy, {"D0", "D2"}, "a")))
+
+
+def test_heldout_skips_splits_without_none() -> None:
+    n_splits = 60
+    summary, splits = apk._heldout_fixed_best(_long(), n_splits, seed=1)
+
+    gappy = splits[splits["model"] == "GAPPY"]
+    full = splits[splits["model"] == "FULL"]
+    assert not full[GAIN_COLS].isna().any().any()
+    # The {D0, D1} half must actually occur on both sides, or the test checks nothing.
+    assert gappy["insample_sel_half_gain_within_norm"].isna().any()
+    assert gappy["heldout_gain_within_norm"].isna().any()
+    # Within and global gains go missing together, and only for the half lacking `none`.
+    for half in ["heldout", "insample_sel_half", "insample_eval_half"]:
+        assert (gappy[f"{half}_gain_within_norm"].isna()
+                == gappy[f"{half}_gain_global_norm"].isna()).all()
+    assert (gappy["heldout_gain_within_norm"].isna()
+            == gappy["insample_eval_half_gain_within_norm"].isna()).all()
+
+    rec = summary.set_index("model")
+    assert (rec.loc["FULL", ["n_splits_used", "n_splits_used_insample_sel_half",
+                             "n_splits_used_insample_eval_half"]] == n_splits).all()
+    g = rec.loc["GAPPY"]
+    held = gappy["heldout_gain_within_norm"].dropna()
+    assert g["n_splits_used"] == len(held) < n_splits
+    assert g["n_splits_used_insample_sel_half"] == \
+        gappy["insample_sel_half_gain_within_norm"].notna().sum() < n_splits
+    assert np.isclose(g["heldout_gain_within_norm_mean"], held.mean())
+    assert np.isclose(g["heldout_gain_within_norm_p2.5"], held.quantile(0.025))
+    # Positive fraction over the defined splits only, not counting NaN splits as non-positive.
+    assert np.isclose(g["frac_heldout_gain_within_positive"], (held > 0).mean())
+    for col in GAIN_COLS:
+        assert np.isfinite(g[f"{col}_mean"])
+
+    pooled = rec.loc["__mean_over_models__"]
+    assert pooled["n_splits_used"] == n_splits  # FULL is defined on every split
+    assert np.isfinite(pooled["heldout_gain_within_norm_mean"])

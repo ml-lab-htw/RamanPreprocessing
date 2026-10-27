@@ -1,0 +1,743 @@
+{
+    "selection_rule": "smallest, median (upper middle), and largest non-excluded dataset per (domain, task_type); all targets",
+    "excluded_datasets": [
+        "diabetes_skin_ear_lobe",
+        "diabetes_skin_inner_arm",
+        "diabetes_skin_thumbnail",
+        "diabetes_skin_vein",
+        "microplastics_weathered"
+    ],
+    "metric_policy": {
+        "binary_classification": {
+            "condition": "n_classes == 2",
+            "metric": "roc_auc",
+            "higher_is_better": true
+        },
+        "multiclass_classification": {
+            "condition": "n_classes > 2",
+            "metric": "log_loss",
+            "higher_is_better": false
+        },
+        "regression": {
+            "condition": "task_type == Regression",
+            "metric": "rmse",
+            "higher_is_better": false
+        },
+        "subtype_source": "configs/dataset_metadata.json:n_classes",
+        "pool_metric_strata": false
+    },
+    "classification_subtype_counts": {
+        "binary_targets": 0,
+        "multiclass_targets": 10
+    },
+    "selection_table": [
+        {
+            "domain": "Biological",
+            "task_type": "Classification",
+            "stratum": "smallest",
+            "dataset_id": "cancer_cell_(cooh)2",
+            "n_samples": 627,
+            "n_features": 2090,
+            "n_targets": 1
+        },
+        {
+            "domain": "Biological",
+            "task_type": "Classification",
+            "stratum": "median",
+            "dataset_id": "cancer_cell_cooh",
+            "n_samples": 633,
+            "n_features": 2090,
+            "n_targets": 1
+        },
+        {
+            "domain": "Biological",
+            "task_type": "Classification",
+            "stratum": "largest",
+            "dataset_id": "wheat_lines",
+            "n_samples": 53134,
+            "n_features": 1748,
+            "n_targets": 1
+        },
+        {
+            "domain": "Biological",
+            "task_type": "Regression",
+            "stratum": "smallest",
+            "dataset_id": "tg_ecoli_fermentation",
+            "n_samples": 12,
+            "n_features": 114,
+            "n_targets": 4
+        },
+        {
+            "domain": "Biological",
+            "task_type": "Regression",
+            "stratum": "median",
+            "dataset_id": "bioprocess_analytes_anton_532",
+            "n_samples": 270,
+            "n_features": 1601,
+            "n_targets": 3
+        },
+        {
+            "domain": "Biological",
+            "task_type": "Regression",
+            "stratum": "largest",
+            "dataset_id": "bioprocess_substrates",
+            "n_samples": 6960,
+            "n_features": 1870,
+            "n_targets": 8
+        },
+        {
+            "domain": "Chemical",
+            "task_type": "Classification",
+            "stratum": "smallest",
+            "dataset_id": "hair_dyes_sers",
+            "n_samples": 1713,
+            "n_features": 1340,
+            "n_targets": 1
+        },
+        {
+            "domain": "Chemical",
+            "task_type": "Regression",
+            "stratum": "smallest",
+            "dataset_id": "microgel_synthesis",
+            "n_samples": 14,
+            "n_features": 11084,
+            "n_targets": 1
+        },
+        {
+            "domain": "Chemical",
+            "task_type": "Regression",
+            "stratum": "median",
+            "dataset_id": "microgel_size_mm_lf_fingerprint",
+            "n_samples": 235,
+            "n_features": 3166,
+            "n_targets": 1
+        },
+        {
+            "domain": "Chemical",
+            "task_type": "Regression",
+            "stratum": "largest",
+            "dataset_id": "sugar_mixtures_low_snr",
+            "n_samples": 7840,
+            "n_features": 2000,
+            "n_targets": 4
+        },
+        {
+            "domain": "MaterialScience",
+            "task_type": "Classification",
+            "stratum": "smallest",
+            "dataset_id": "synthetic_organic_pigments_raw",
+            "n_samples": 325,
+            "n_features": 561,
+            "n_targets": 1
+        },
+        {
+            "domain": "MaterialScience",
+            "task_type": "Classification",
+            "stratum": "median",
+            "dataset_id": "rruff_mineral_raw",
+            "n_samples": 1162,
+            "n_features": 1142,
+            "n_targets": 1
+        },
+        {
+            "domain": "MaterialScience",
+            "task_type": "Classification",
+            "stratum": "largest",
+            "dataset_id": "mlrod",
+            "n_samples": 130061,
+            "n_features": 1836,
+            "n_targets": 1
+        },
+        {
+            "domain": "Medical",
+            "task_type": "Classification",
+            "stratum": "smallest",
+            "dataset_id": "head_neck_cancer",
+            "n_samples": 111,
+            "n_features": 1004,
+            "n_targets": 1
+        },
+        {
+            "domain": "Medical",
+            "task_type": "Classification",
+            "stratum": "median",
+            "dataset_id": "serum_alzheimer_disease",
+            "n_samples": 3417,
+            "n_features": 724,
+            "n_targets": 1
+        },
+        {
+            "domain": "Medical",
+            "task_type": "Classification",
+            "stratum": "largest",
+            "dataset_id": "bacteria_identification",
+            "n_samples": 78500,
+            "n_features": 1000,
+            "n_targets": 1
+        }
+    ],
+    "n_datasets": 16,
+    "n_targets": 31,
+    "variants": [
+        {
+            "name": "none",
+            "group": "reference",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl05_po2",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl05_po3",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl05_po4",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl07_po2",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl07_po3",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl07_po4",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl09_po2",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl09_po3",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl09_po4",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl11_po2",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl11_po3",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl11_po4",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl15_po2",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl15_po3",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl15_po4",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl21_po2",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl21_po3",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl21_po4",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl25_po2",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl25_po3",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "sg_wl25_po4",
+            "group": "sg",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam03_p001",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam03_p005",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam03_p010",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam03_p050",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam04_p001",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam04_p005",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam04_p010",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam04_p050",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam05_p001",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam05_p005",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam05_p010",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam05_p050",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam06_p001",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam06_p005",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam06_p010",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam06_p050",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam07_p001",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam07_p005",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam07_p010",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam07_p050",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam08_p001",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam08_p005",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam08_p010",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "asls_lam08_p050",
+            "group": "asls",
+            "phase": 1
+        },
+        {
+            "name": "deriv_o1_wl09_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o1_wl09_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o1_wl11_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o1_wl11_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o1_wl15_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o1_wl15_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o1_wl21_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o1_wl21_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl09_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl09_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl11_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl11_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl15_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl15_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl21_po2",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "deriv_o2_wl21_po3",
+            "group": "derivative",
+            "phase": 3
+        },
+        {
+            "name": "airpls_lam02",
+            "group": "airpls",
+            "phase": 3
+        },
+        {
+            "name": "airpls_lam03",
+            "group": "airpls",
+            "phase": 3
+        },
+        {
+            "name": "airpls_lam04",
+            "group": "airpls",
+            "phase": 3
+        },
+        {
+            "name": "airpls_lam05",
+            "group": "airpls",
+            "phase": 3
+        },
+        {
+            "name": "airpls_lam06",
+            "group": "airpls",
+            "phase": 3
+        },
+        {
+            "name": "arpls_lam02",
+            "group": "arpls",
+            "phase": 3
+        },
+        {
+            "name": "arpls_lam03",
+            "group": "arpls",
+            "phase": 3
+        },
+        {
+            "name": "arpls_lam04",
+            "group": "arpls",
+            "phase": 3
+        },
+        {
+            "name": "arpls_lam05",
+            "group": "arpls",
+            "phase": 3
+        },
+        {
+            "name": "arpls_lam06",
+            "group": "arpls",
+            "phase": 3
+        },
+        {
+            "name": "arpls_lam07",
+            "group": "arpls",
+            "phase": 3
+        },
+        {
+            "name": "arpls_lam08",
+            "group": "arpls",
+            "phase": 3
+        },
+        {
+            "name": "emsc_po2",
+            "group": "emsc",
+            "phase": 3
+        },
+        {
+            "name": "emsc_po4",
+            "group": "emsc",
+            "phase": 3
+        },
+        {
+            "name": "emsc_po6",
+            "group": "emsc",
+            "phase": 3
+        },
+        {
+            "name": "wavelet_lvl3",
+            "group": "wavelet",
+            "phase": 3
+        },
+        {
+            "name": "wavelet_lvl4",
+            "group": "wavelet",
+            "phase": 3
+        },
+        {
+            "name": "wavelet_lvl5",
+            "group": "wavelet",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh04_k2",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh04_k3",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh04_k5",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh06_k2",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh06_k3",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh06_k5",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh08_k2",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh08_k3",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh08_k5",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh10_k2",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh10_k3",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "crr_thresh10_k5",
+            "group": "crr",
+            "phase": 3
+        },
+        {
+            "name": "gcu_rho08",
+            "group": "gcu",
+            "phase": 3
+        },
+        {
+            "name": "gcu_rho16",
+            "group": "gcu",
+            "phase": 3
+        },
+        {
+            "name": "gcu_rho32",
+            "group": "gcu",
+            "phase": 3
+        },
+        {
+            "name": "gcu_rho64",
+            "group": "gcu",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n08_k2",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n08_k4",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n08_k6",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n08_k8",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n16_k2",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n16_k4",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n16_k6",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n16_k8",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n24_k2",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n24_k4",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n24_k6",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n24_k8",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n32_k2",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n32_k4",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n32_k6",
+            "group": "lvse",
+            "phase": 3
+        },
+        {
+            "name": "lvse_n32_k8",
+            "group": "lvse",
+            "phase": 3
+        }
+    ]
+}

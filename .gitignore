@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+.cache/
+AutogluonModels/
+# raw fit outputs (results.pkl trees, logs) are not part of the repository
+results/kfold/v1/data/
+results/**/data/
+*.pkl
+*.log

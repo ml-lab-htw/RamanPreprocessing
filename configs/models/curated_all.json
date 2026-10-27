@@ -1,0 +1,23 @@
+[
+    "PLS",
+    "PCR",
+    "RIDGE",
+    "KNN",
+    "PCALDA",
+    "SVM",
+    "RF",
+    "GBM",
+    "XGB",
+    "DEEPCNN",
+    "RAMANNET",
+    "SANET",
+    "RAMANFORMER",
+    "REZERONET",
+    "FCRESNEXT",
+    "COATNET",
+    "TABPFN-V3.5",
+    "KUMO-TABULAR",
+    "TABICLV2",
+    "TABFM",
+    "RAMANPFN"
+]

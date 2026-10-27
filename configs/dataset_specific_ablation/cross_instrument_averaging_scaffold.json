@@ -1,0 +1,2265 @@
+{
+  "status": "design_only_not_generated",
+  "study": "3c-ii",
+  "parent_study": "3c (Quality Dependency Study, replicate-averaging as an SNR-boosting mechanism)",
+  "sibling": "3c-i (within-dataset replicate averaging; see replicate_averaging_snr_scaffold.json)",
+  "note": "Deliberately NOT merged into configs/dataset_specific_ablation/manifest.json, same rationale as 3c-i's scaffold: that manifest was concurrently owned by a parallel agent's Study 5/9 work. This scaffold documents 3c-ii's scope without touching it.",
+  "citation": "Lange, N., Borisyak, M., Kogler, F., Born, S., Ziehe, A., Neubauer, P., Bournazou, M.N.C. (2025). Comparing machine learning methods on Raman spectra from eight different spectrometers. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, DOI: 10.1016/j.saa.2025.125861.",
+  "scientific_question": "Does averaging Raman spectra of the SAME physical sample acquired on DIFFERENT spectrometers improve prediction, and does the benefit scale with the number of instruments averaged? This is mechanistically distinct from 3c-i's within-dataset replicate averaging: 3c-i can only cancel acquisition (shot/detector) noise from repeated measurements on one instrument, whereas cross-instrument averaging could additionally cancel systematic instrument-specific artifacts (calibration offset, laser wavelength response, detector spectral response) that are constant across repeats on a single instrument and therefore invisible to 3c-i.",
+  "datasets": [
+    "bioprocess_analytes_anton_532",
+    "bioprocess_analytes_anton_785",
+    "bioprocess_analytes_metrohm",
+    "bioprocess_analytes_mettler_toledo",
+    "bioprocess_analytes_tec5",
+    "bioprocess_analytes_tornado",
+    "bioprocess_analytes_kaiser",
+    "bioprocess_analytes_timegate"
+  ],
+  "dataset_note": "All 8 datasets measure the same 3 physical mixture analytes (Glucose, Acetate, MagnesiumSulfate concentrations) on 8 different spectrometers. bioprocess_analytes_kaiser and bioprocess_analytes_timegate are flagged is_grouped=False in raman_data's HuggingFaceLoader metadata (no WITHIN-dataset replicate structure), which is irrelevant here: that flag concerns 3c-i's mechanism, not this cross-dataset one, and both datasets participate fully in the cross-instrument pairing below.",
+  "n_spectra_per_dataset_2026_09_23": {
+    "bioprocess_analytes_anton_532": 270,
+    "bioprocess_analytes_anton_785": 270,
+    "bioprocess_analytes_metrohm": 399,
+    "bioprocess_analytes_mettler_toledo": 275,
+    "bioprocess_analytes_tec5": 395,
+    "bioprocess_analytes_tornado": 385,
+    "bioprocess_analytes_kaiser": 134,
+    "bioprocess_analytes_timegate": 133
+  },
+  "sample_key_method": "Same method as raman_bench.splitting.infer_group_ids_from_targets: for each spectrum, a key is the tuple of its non-zero, non-NaN target values across all 3 targets (Glucose, Acetate, MagnesiumSulfate). Two spectra (within or across datasets) sharing an identical key are treated as measurements of the same physical mixture sample. Re-verified 2026-09-23 by independently reloading all 8 datasets via raman_data.raman_data(<name>) and rebuilding key -> set-of-datasets, using raw target values (float32-precision nominal mixture-design concentrations, e.g. 4.73406982, 0.673099995, 0.00349700009 -- confirmed these are exact by-design nominal concentrations, not coincidental floating-point matches, by inspecting raw target rows directly).",
+  "reverified_overlap_numbers_2026_09_23": {
+    "total_distinct_target_keys": 157,
+    "orphan_keys_unique_to_1_dataset": 0,
+    "overlap_size_distribution": {
+      "shared_by_8_datasets": 44,
+      "shared_by_7_datasets": 6,
+      "shared_by_6_datasets": 2,
+      "shared_by_3_datasets": 27,
+      "shared_by_2_datasets": 78
+    },
+    "sum_check": "44 + 6 + 2 + 27 + 78 = 157, matches total_distinct_target_keys",
+    "match_to_prior_session_numbers": "Exact match to the numbers reported earlier this session (157 total, 44/6/2/27/78 tiers, zero orphans). Independently re-derived via a fresh script run (fresh raman_data.raman_data() calls, no shared cache/state with the original derivation) -- confirmed reproducible, not a fluke of caching or randomization.",
+    "orphan_check_note": "Zero orphan keys is not a filtering artifact: the key construction only drops all-zero/all-NaN rows (rows with no measured analyte at all, which infer_group_ids_from_targets also treats as ungroupable). No dataset-specific or n_instruments-specific filtering was applied beyond that. Every non-degenerate row's key happens to also appear in >=1 other dataset, which is unsurprising given the paper's shared factorial mixture-design origin across 8 instruments."
+  },
+  "nway_design": {
+    "clean_core": {
+      "n_samples": 44,
+      "description": "The 44 target keys measured on all 8 instruments -- the fully-crossed subset with no missing instrument arms. This is the primary dose-response ladder.",
+      "instrument_partition_method": "Fixed canonical dyadic (binary merge-tree) partition, NOT all-pairwise combinations and NOT a random per-sample subset. A single alphabetical canonical instrument order is fixed once: [anton_532, anton_785, kaiser, metrohm, mettler_toledo, tec5, timegate, tornado]. N=2 groups are 4 disjoint adjacent pairs from this order; N=4 groups are 2 disjoint quads formed by merging adjacent N=2 pairs; N=8 is the single octet merging both quads. Every N=2 pair nests exactly inside one N=4 quad, and both N=4 quads nest inside the N=8 octet -- a strict hierarchical bracket, not an arbitrary grouping.",
+      "why_not_all_pairwise": "C(8,2)=28 possible pairs and C(8,4)=70 possible quads per sample would (a) massively inflate the apparent per-sample row count with highly correlated/non-independent derived rows sharing overlapping instrument membership, complicating both compute budgeting and any variance estimate that assumes roughly-independent rows, and (b) implicitly favor no principled subset over another -- there is no reason to prefer one 2-of-8 combination to another absent additional information. A disjoint partition avoids both problems: every raw spectrum contributes to exactly one derived row at each N level, so the total amount of raw data 'used' at each dose level is identical (all 8 instruments' worth), and the row count grows in a controlled, interpretable way (4 pairs, 2 quads, 1 octet) rather than combinatorially.",
+      "why_not_random_subset": "A random per-sample subset would be irreproducible without pinning and reporting a seed, and a single random draw would not obviously be more informative than the fixed canonical partition for a design-only artifact -- it would need repeated resampling (e.g. bootstrap over subset choice) to get a defensible variance estimate, which adds substantial compute for a benefit not needed to show the N=1/2/4/8 dose-response trend. The fixed partition is deterministic, reproducible without a seed, and already gives 4 independent N=2 estimates and 2 independent N=4 estimates per sample for a within-sample variance check, which a single random draw would not.",
+      "why_alphabetical_not_paper_order_or_snr_order": "The canonical order is alphabetical by dataset config name specifically to avoid any appearance of the partition being chosen post-hoc to produce a particular result (e.g. grouping known-similar or known-dissimilar instruments together by SNR, wavelength, or vendor). It is an arbitrary-but-fixed convention, not a physically motivated pairing; this is stated explicitly here so it is never mistaken for a physically justified instrument grouping (e.g. by excitation wavelength or vendor).",
+      "n1_arm": {
+        "n_instruments": 1,
+        "derived_rows_per_sample": 8,
+        "description": "No averaging: each of the 8 individual per-instrument spectra for a sample, used both as the N=1 baseline and to give a natural 8-way variance estimate for 'no averaging' performance on the same 44 samples.",
+        "total_derived_rows": 352
+      },
+      "n2_arm": {
+        "n_instruments": 2,
+        "instrument_groups": [
+          [
+            "bioprocess_analytes_anton_532",
+            "bioprocess_analytes_anton_785"
+          ],
+          [
+            "bioprocess_analytes_kaiser",
+            "bioprocess_analytes_metrohm"
+          ],
+          [
+            "bioprocess_analytes_mettler_toledo",
+            "bioprocess_analytes_tec5"
+          ],
+          [
+            "bioprocess_analytes_timegate",
+            "bioprocess_analytes_tornado"
+          ]
+        ],
+        "derived_rows_per_sample": 4,
+        "description": "Mean of each fixed canonical adjacent pair's spectra.",
+        "total_derived_rows": 176
+      },
+      "n4_arm": {
+        "n_instruments": 4,
+        "instrument_groups": [
+          [
+            "bioprocess_analytes_anton_532",
+            "bioprocess_analytes_anton_785",
+            "bioprocess_analytes_kaiser",
+            "bioprocess_analytes_metrohm"
+          ],
+          [
+            "bioprocess_analytes_mettler_toledo",
+            "bioprocess_analytes_tec5",
+            "bioprocess_analytes_timegate",
+            "bioprocess_analytes_tornado"
+          ]
+        ],
+        "derived_rows_per_sample": 2,
+        "description": "Mean of each fixed canonical quad's spectra (each quad is the union of 2 adjacent N=2 pairs).",
+        "total_derived_rows": 88
+      },
+      "n8_arm": {
+        "n_instruments": 8,
+        "instrument_groups": [
+          [
+            "bioprocess_analytes_anton_532",
+            "bioprocess_analytes_anton_785",
+            "bioprocess_analytes_kaiser",
+            "bioprocess_analytes_metrohm",
+            "bioprocess_analytes_mettler_toledo",
+            "bioprocess_analytes_tec5",
+            "bioprocess_analytes_timegate",
+            "bioprocess_analytes_tornado"
+          ]
+        ],
+        "derived_rows_per_sample": 1,
+        "description": "Mean of all 8 instruments' spectra for the sample.",
+        "total_derived_rows": 44
+      },
+      "dose_response_ladder": "N=1 (352 rows, 8 independent single-instrument estimates/sample) -> N=2 (176 rows, 4 independent pair-mean estimates/sample) -> N=4 (88 rows, 2 independent quad-mean estimates/sample) -> N=8 (44 rows, 1 octet-mean estimate/sample). Compare model performance across these 4 arms, holding the sample set (the same 44 physical mixtures) and the recipe/model grid fixed, to see whether/how error decreases as more instruments are averaged."
+    },
+    "partial_overlap_tiers": {
+      "policy": "Use the 78-sample n=2-exact tier as a secondary, larger-N confirmation arm for the N=1-vs-N=2 comparison specifically. Do NOT build a primary dose-response arm from the 27/6/2 tiers -- document them here (so the data is not silently discarded) but treat them as supplementary/exploratory only, not part of the headline result.",
+      "tier_78_shared_by_2": {
+        "n_samples": 78,
+        "role": "secondary_n1_vs_n2_confirmation",
+        "rationale_for_inclusion": "This tier is 78 samples, nearly double the clean-44 core, and directly supports the single most basic comparison (1 instrument vs. 2) with much larger N -- worth using rather than discarding. It is reported as a SEPARATE arm from the clean-44's N=2 tier, not pooled with it.",
+        "rationale_for_separation_from_clean_core": "Unlike the clean-44 core's N=2 tier (always the same fixed canonical pair from the full 8-instrument set), which two instruments measured a given sample in this tier varies unpredictably sample-to-sample (heterogeneous instrument-pair composition -- e.g. one sample might be {tec5, kaiser}, another {anton_532, tornado}). Pooling a heterogeneous-composition N=2 estimate with a fixed-pair N=2 estimate would conflate 'averaging effect' with 'which instruments happened to be averaged,' so they must stay separate arms with separate reporting, per this project's standing rule against pooling non-comparable strata.",
+        "n1_baseline_for_this_tier": "For each of the 78 samples, the >=2 single-instrument spectra that participated in that sample's pairing are also usable as N=1 baseline rows for this tier specifically (up to 2 rows/sample -- exactly 2, since n_instruments==2 by construction of this tier)."
+      },
+      "tier_27_shared_by_3": {
+        "n_samples": 27,
+        "role": "exploratory_only_not_in_primary_analysis",
+        "rationale": "Only 27 samples with heterogeneous, non-fixed 3-instrument composition per sample. Too small and too compositionally heterogeneous to support a controlled N=3 rung of the primary ladder without a confusing patchwork of instrument identities across samples. Recorded here (dataset composition below) so the data is not discarded, but excluded from the primary/secondary arms above."
+      },
+      "tier_6_shared_by_7": {
+        "n_samples": 6,
+        "role": "exploratory_only_not_in_primary_analysis",
+        "rationale": "Only 6 samples, each missing a DIFFERENT single instrument (heterogeneous 7-of-8 composition, not a fixed subset), so it cannot be pooled into a single 'N=7' comparison without conflating instrument identity effects. Too small on its own to analyze separately. Recorded here, excluded from primary/secondary arms."
+      },
+      "tier_2_shared_by_6": {
+        "n_samples": 2,
+        "role": "exploratory_only_not_in_primary_analysis",
+        "rationale": "Only 2 samples; far too small for any standalone comparison. Recorded here, excluded from primary/secondary arms."
+      }
+    }
+  },
+  "recipe_and_model_scope": {
+    "recipes": "23 primary recipes (scripts/generate_prep_configs.py::PRIMARY_ANALYSIS_RECIPES), same set as 3c-i, Study 1, and Study 5, for direct comparability",
+    "models_file": "configs/models/cpu_only.json (PLS, PCR, RIDGE, KNN, PCALDA, SVM, RF, GBM, XGB)",
+    "pca_lda_scope": "Not applicable here -- all 3 targets (Glucose, Acetate, MagnesiumSulfate) are regression targets, so PCA-LDA (classification-only) does not apply to this sub-study, matching how it is excluded from the Microgel (4a) regression-only design",
+    "seeds": "match the rest of this dataset-specific suite (3 seeds) pending final decision, same open item as 3c-i",
+    "reused_from": "Deliberately reuses Study 5/2's CPU model roster and Study 1/5's recipe grid rather than inventing a separate roster, per this design task's explicit instruction."
+  },
+  "open_implementation_decisions": [
+    "Averaging fold-safety semantics: same open question as 3c-i (train-fold-only averaging vs. average-then-split) -- not resolved here, must be decided identically to 3c-i before either becomes runnable, since both mechanisms share the same underlying causal-claim issue (does the model predict a single acquisition's target, or a group/cross-instrument mean's target).",
+    "For the 78-sample and clean-44 tiers together, whether to report per-dataset (per-tier) results only or attempt a joint dose-response model across both -- deferred; the current design keeps them as clearly separate arms per the rationale above, not merged.",
+    "Whether/how to fold this into configs/dataset_specific_ablation/manifest.json is undecided, identical open question as 3c-i's scaffold."
+  ],
+  "not_yet_done": [
+    "averaging fold-safety decision (shared with 3c-i)",
+    "config generation script",
+    "manifest integration (into this file's parent manifest.json, alongside 3c-i, or elsewhere -- undecided)",
+    "cluster submission of any kind"
+  ],
+  "clean_core_44_target_keys": [
+    {
+      "target_key": [
+        0.01612,
+        0.005016
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.24955,
+        0.08245,
+        3.45439
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.25636,
+        0.67294,
+        0.005511
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.25649,
+        0.74089,
+        3.34556
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.25787
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.26229,
+        0.03709,
+        1.4946
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.26335,
+        1.4357,
+        1.44101
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.2771,
+        0.69733,
+        1.44118
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.28256,
+        1.33788,
+        0.035751
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.29784,
+        1.56128,
+        3.34859
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.49945,
+        1.33009,
+        0.003688
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.51645,
+        1.02701,
+        1.32862
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.52096,
+        0.015037
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.52616,
+        1.39656
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.53269,
+        0.68172,
+        0.056479
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.56078,
+        1.07925,
+        3.13989
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.65286,
+        0.046091
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.71544,
+        1.56745
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.76773,
+        3.94541
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.79631,
+        1.06674,
+        3.09057
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.02342,
+        0.71756,
+        1.55745
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.18537,
+        2.94857
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.29106
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.37442,
+        1.3558
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.3975,
+        3.3089
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.48375
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        3.49022
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        4.62097,
+        0.97254,
+        0.01421
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        4.73407,
+        0.6731,
+        0.003497
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        4.77883,
+        0.023272
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        4.78962,
+        1.03913,
+        1.49753
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        4.87666,
+        0.72635,
+        3.07387
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        4.91288,
+        1.03532,
+        3.30204
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        5.12832,
+        0.0243,
+        1.71507
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        5.24672,
+        0.0244,
+        3.36127
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.1612,
+        1.47784
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.2812,
+        0.66554
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.3539
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.3964,
+        0.68902,
+        1.60252
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.5931,
+        1.11418,
+        3.48413
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.6522,
+        2.62021
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.6605,
+        1.13599,
+        1.62469
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.7108,
+        0.74408,
+        3.48079
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        10.7448,
+        1.05836,
+        0.005669
+      ],
+      "n_instruments": 8,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate",
+        "bioprocess_analytes_tornado"
+      ]
+    }
+  ],
+  "tier_78_shared_by_2_target_keys": [
+    {
+      "target_key": [
+        0.0124
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.051855
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.063565
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.08014
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.25495,
+        1.94955
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.26193,
+        1.00501
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.27074,
+        1.0455
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.27087,
+        2.09813
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.27157
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.28695,
+        1.1116
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.28991
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.33514,
+        2.30221
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.34602
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.52754,
+        1.98168,
+        0.089233
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.528
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.53291,
+        2.00962
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.53869,
+        1.00088
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.54452,
+        2.002,
+        0.043235
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.55446
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.57249,
+        1.07797
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.574024,
+        0.210141
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.61271
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.65252,
+        1.14691
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.01731
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.07927,
+        1.00572,
+        0.089813
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.08204,
+        0.9978
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.08356,
+        0.99725,
+        0.043291
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.08379,
+        1.98667
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.08733
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.10487,
+        0.049927
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.10846
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.19228
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.21312,
+        2.11435,
+        0.04835
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.24038,
+        2.20094,
+        0.100671
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.25426,
+        0.10805
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        1.694924,
+        0.162208
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.02757
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.0786
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.10678,
+        2.01158,
+        0.089166
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.13204
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.13283,
+        0.99767
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.16026,
+        0.048615
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.16693,
+        0.095507
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.22752,
+        2.11215,
+        0.045119
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.25471
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.37199,
+        1.07195,
+        0.1012
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.39786,
+        2.08523
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        2.47352,
+        1.09935,
+        0.05154
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.31951
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.39556,
+        2.04118
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.60652,
+        2.08997,
+        0.050072
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.62346,
+        1.12296
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.63341,
+        1.10897,
+        0.051811
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.82439,
+        1.10915,
+        0.105468
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.93803,
+        3.05065,
+        0.114881
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        3.94848,
+        0.066514
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        4.48871,
+        0.163107
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        4.546031,
+        0.110076
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.365028,
+        0.068311
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.6646,
+        1.96492,
+        0.046348
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.66984,
+        2.02827
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.67722,
+        2.00909,
+        0.095703
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.93715,
+        0.105604
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.93855,
+        1.05923
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.94006
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        5.95923,
+        0.0527
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        6.459916,
+        0.109961
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        6.61632,
+        1.16053,
+        0.112172
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        11.0408
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        11.2499,
+        0.98456,
+        0.045302
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        11.3455,
+        0.051686
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        11.4417,
+        1.05861
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        11.6972,
+        2.13713
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        11.7275,
+        1.07376,
+        0.051841
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        11.8614,
+        1.08647,
+        0.105271
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        12.3103,
+        2.21397,
+        0.052208
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        12.4705,
+        0.10894
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        14.8634,
+        2.66073,
+        0.111246
+      ],
+      "n_instruments": 2,
+      "datasets": [
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_timegate"
+      ]
+    }
+  ],
+  "tier_27_shared_by_3_target_keys": [
+    {
+      "target_key": [
+        0.86245
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.96615,
+        1.3934
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.97576,
+        0.73799,
+        0.004316
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.97714,
+        1.45679,
+        0.004257
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.98218,
+        1.47044,
+        0.008806
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.99779,
+        0.00977
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        0.9984,
+        0.73839
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.00081,
+        0.00461
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.04985,
+        0.75302,
+        0.009082
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.93507,
+        1.46523
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.94498
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.96857,
+        0.73647
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.98235,
+        0.73691,
+        0.004251
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        1.99447,
+        0.74124,
+        0.008824
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.01263,
+        0.004711
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.02937,
+        0.010588
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.03291,
+        1.50492,
+        0.009459
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.04661,
+        1.43119,
+        0.004305
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.9269
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.93703,
+        1.43376
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.95207,
+        0.005354
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.97623,
+        0.74388,
+        0.004232
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.97716,
+        0.009593
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.98518,
+        1.45425,
+        0.004248
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        2.99443,
+        0.74913
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        3.02024,
+        1.45784,
+        0.009254
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        3.06904,
+        0.76406,
+        0.009389
+      ],
+      "n_instruments": 3,
+      "datasets": [
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    }
+  ],
+  "tier_6_shared_by_7_target_keys": [
+    {
+      "target_key": [
+        0.022899
+      ],
+      "n_instruments": 7,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.75931,
+        0.017697
+      ],
+      "n_instruments": 7,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        4.56573,
+        0.69828,
+        1.54152
+      ],
+      "n_instruments": 7,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_tornado"
+      ]
+    },
+    {
+      "target_key": [
+        4.63261,
+        0.69969,
+        0.022235
+      ],
+      "n_instruments": 7,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        6.39311,
+        0.024451
+      ],
+      "n_instruments": 7,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        16.7344,
+        0.022216
+      ],
+      "n_instruments": 7,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate"
+      ]
+    }
+  ],
+  "tier_2_shared_by_6_target_keys": [
+    {
+      "target_key": [
+        0.25369,
+        0.022609
+      ],
+      "n_instruments": 6,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_metrohm",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_timegate"
+      ]
+    },
+    {
+      "target_key": [
+        0.38593,
+        0.023827
+      ],
+      "n_instruments": 6,
+      "datasets": [
+        "bioprocess_analytes_anton_532",
+        "bioprocess_analytes_anton_785",
+        "bioprocess_analytes_kaiser",
+        "bioprocess_analytes_mettler_toledo",
+        "bioprocess_analytes_tec5",
+        "bioprocess_analytes_timegate"
+      ]
+    }
+  ]
+}
