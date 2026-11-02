@@ -106,10 +106,18 @@ Analysis-only reuse of the sweep's folds: for each parameter group, model and ta
 * **Verdicts:** a recipe is consistently helpful or harmful in a family when its dataset-clustered interval excludes zero; verdicts only for families with at least three datasets. Ranking agreement by Kendall's W with a permutation p against random sets of datasets of the same stratum and size.
 * **Notebook:** `notebooks/05_dataset_families.ipynb`.
 
+## Descriptor selector (exploratory)
+
+* **Question:** can a recipe be chosen for a new dataset from properties of the dataset, without fitting the grid on it? Reported in the ESI as "Choosing a recipe from dataset descriptors".
+* **Descriptors:** `scripts/compute_meta_features.py` (v3 set, 141 features) and `scripts/compute_meta_features_v4.py` (spectral axis and data state, spectroscopy descriptors, catch22, pymfe groups on a PCA-20 representation, probe-model scores under eight transforms; 386 features in all) → `results/descriptor_selector/meta_features_{v3,v4}.csv`. Computing them needs RamanBench (the `experiments` extra) and the `selector` extra.
+* **Selectors:** `scripts/select_recipe_from_descriptors.py` → `results/descriptor_selector/v4/` (scikit-learn and LightGBM); `--preset fm` (needs a CUDA GPU) → `v4_fm/`; `--raw-only` drops the twelve targets whose provider had already preprocessed the spectra → `v4_raw/`, `v4fm_raw/`. Leave-one-family-out within each task group; the selector variant is chosen by an inner leave-one-family-out (`auto_*` rows); a chosen recipe is scored on the within-model normalised score of the twelve models other than ridge, PLS and kNN, on an outer fold the selector did not use; family-clustered bootstrap intervals.
+* **Input:** `results/descriptor_selector/main_grid_cell_scores_before_refit.csv.gz`, the main grid's per-fold scores before the subsample refit of `mlrod`, `wheat_lines` and `bacteria_identification`, which is the version the analysis was run on.
+* **Result:** in regression the nested a-priori selector (`auto_apriori`) scores 0.27 against 0.32 for the best fixed recipe of the training families; the classification gain of the probe features disappears without the three provider-preprocessed datasets. The landmark rows (`lm_*`, `auto_landmark`) are in the outputs but not discussed in the paper.
+
 ## Compute
 
 `scripts/extract_fit_times.py` collects per-fit training and inference times on the cluster, and `scripts/collect_compute_resources.py` aggregates them into `results/compute/compute_resources*.csv` and the paper's compute table.
 
 ## Script names
 
-Several scripts and configs keep the working names used while the experiments ran (`study1` = main grid, `study2`/`param_ablation` = parameter sweep, `param_hpo_generalization` = parameter-selection check, `study5`/`dataset_specific_ablation` = region and family checks, `study9`/`small_n_study` = tiny-dataset study, `microgel_fp` = Microgel region check); the results folders and notebooks use the paper's names.
+Several scripts and configs keep the working names used while the experiments ran (`study1` = main grid, `study2`/`param_ablation` = parameter sweep, `param_hpo_generalization` = parameter-selection check, `study5`/`dataset_specific_ablation` = region and family checks, `study9`/`small_n_study` = tiny-dataset study, `microgel_fp` = Microgel region check, `meta_features`/`recipe_selector` = descriptor selector); the results folders and notebooks use the paper's names.

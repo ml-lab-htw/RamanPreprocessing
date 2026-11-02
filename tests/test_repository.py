@@ -73,14 +73,6 @@ def test_no_private_information_in_tracked_files(pattern, label):
     assert not hits, f"{label} in {hits[:5]}"
 
 
-def test_study10_is_not_part_of_the_public_repository():
-    assert not list(ROOT.rglob("*study10*"))
-    hits = [str(p.relative_to(ROOT)) for p in TEXT_FILES
-            if p.name != Path(__file__).name and re.search(r"(?i)study[ _]?10\b", p.read_text(errors="ignore"))
-            and "not part of the paper" not in p.read_text(errors="ignore")]
-    assert not hits, hits
-
-
 _DOC_PATH = re.compile(r"`((?:scripts|configs|cluster|results|notebooks|docs|src)/[\w./\-]+?)`")
 
 

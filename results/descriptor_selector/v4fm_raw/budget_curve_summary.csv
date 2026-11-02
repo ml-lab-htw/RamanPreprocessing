@@ -1,0 +1,15 @@
+group,method,features,1,2,3,5,8,12,23
+classification,auto_landmark,-,0.4,0.425,0.41,0.431,0.434,0.452,0.432
+classification,auto_landmark_fm,-,0.388,0.406,0.411,0.437,0.453,0.463,0.432
+classification,fixed_best,-,0.278,0.373,0.442,0.44,0.448,0.457,0.432
+classification,lm_long_kumo_meta,spectro,0.382,0.406,0.421,0.442,0.451,0.464,0.432
+classification,lm_long_tabicl_meta,spectro,0.425,0.402,0.43,0.455,0.462,0.463,0.432
+classification,lm_long_tabpfn_meta,spectro,0.395,0.416,0.409,0.449,0.469,0.458,0.432
+classification,random,-,0.208,0.331,0.35,0.4,0.426,0.432,0.432
+regression,auto_landmark,-,0.388,0.405,0.417,0.432,0.441,0.461,0.462
+regression,auto_landmark_fm,-,0.394,0.41,0.42,0.432,0.441,0.446,0.462
+regression,fixed_best,-,0.239,0.273,0.348,0.411,0.422,0.447,0.462
+regression,lm_long_kumo_meta,spectro,0.395,0.414,0.431,0.439,0.433,0.447,0.462
+regression,lm_long_tabicl_meta,spectro,0.397,0.411,0.422,0.432,0.448,0.454,0.462
+regression,lm_long_tabpfn_meta,spectro,0.395,0.41,0.427,0.438,0.437,0.446,0.462
+regression,random,-,0.242,0.298,0.313,0.359,0.384,0.413,0.462

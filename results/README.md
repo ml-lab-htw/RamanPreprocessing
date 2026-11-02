@@ -19,6 +19,7 @@ Every analysis uses the first repeat of three-fold cross-validation.
 | `tiny_datasets/` | Recipe selection on tiny datasets; ESI, tiny-dataset study | repeat 0 (`fold_scores.csv.gz`) and repeats 1–9, `analysis/`, `repeat_variance/` |
 | `spectral_quality/` | Preprocessing benefit and spectral quality; ESI, spectral-quality checks | `replicate_averaging/`, `cross_instrument_averaging/` (scores and analysis); the label-free proxy is in `main_grid/analysis/spectral_quality_*.csv`, the Sugar SNR contrast in `region_and_family_checks/analysis/sugar_snr_contrast.csv` |
 | `region_and_family_checks/` | Spectral regions and related datasets; ESI, region checks and dataset-family study | Sugar region, MSC fitting region and dataset families (`fold_scores.csv.gz` plus the three refits the analysis swaps in), `microgel_region/` |
+| `descriptor_selector/` | ESI, choosing a recipe from dataset descriptors (exploratory) | dataset descriptors, the main-grid scores the selectors were run on, and the selector results (`v4/`, `v4_fm/`, `v4_raw/`, `v4fm_raw/`) |
 | `compute/` | ESI, compute resources | fits and training hours per part and model |
 
 ## Fold-score files

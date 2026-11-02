@@ -24,7 +24,8 @@ touching the test fold).
 ``--prediction-metrics`` adds metrics recomputed from the stored predictions: n_test and n_val
 (test-fold and out-of-fold rows; the cheap check of which cells were fitted on a subsample), and
 for classification balanced_accuracy, brier (multiclass Brier score), ece (top-label expected
-calibration error, 15 equal-width bins), temperature (one softmax temperature fitted on the
+calibration error, 15 equal-width bins), log_loss / val_log_loss (raw log loss of the test / out-of-fold
+probabilities, for binary as well as multiclass tasks), temperature (one softmax temperature fitted on the
 out-of-fold training predictions by log loss) and log_loss_ts / val_log_loss_ts (log loss after
 applying that temperature to the test / out-of-fold probabilities).
 
@@ -61,8 +62,8 @@ _RUN_DIR_RE = re.compile(r"^(?P<framework>.+)_(?P<config>[cr]\d+)_BAG_L\d+__reci
 COLUMNS = ["rel_path", "mtime", "framework", "recipe", "key", "repeat", "fold", "problem_type",
            "metric", "metric_error", "score", "n_bag_folds", "time_limit", "time_train_s",
            "num_samples", "constant_prediction", "err", "config", "val_score"]
-PRED_COLUMNS = ["n_test", "n_val", "balanced_accuracy", "brier", "ece", "temperature", "log_loss_ts",
-                "val_log_loss_ts"]
+PRED_COLUMNS = ["n_test", "n_val", "balanced_accuracy", "brier", "ece", "log_loss", "val_log_loss",
+                "temperature", "log_loss_ts", "val_log_loss_ts"]
 
 
 def _get(d, *path):
@@ -156,9 +157,11 @@ def _prediction_metrics(result: dict) -> dict:
               for b in range(15) if np.any(bins == b))
     out.update({"balanced_accuracy": float(balanced_accuracy_score(y, pred)),
                 "brier": float(np.mean(((p / p.sum(axis=1, keepdims=True)) - onehot) ** 2) * p.shape[1]),
-                "ece": float(ece)})
+                "ece": float(ece),
+                "log_loss": _nll(p / p.sum(axis=1, keepdims=True), y)})
     if val is not None and y_val is not None:
         pv, yv = _as_proba(val), np.asarray(y_val).astype(int)
+        out["val_log_loss"] = _nll(pv / pv.sum(axis=1, keepdims=True), yv)
         res = minimize_scalar(lambda lt: _nll(_scaled(pv, np.exp(lt)), yv), bounds=(-3.0, 3.0),
                               method="bounded")
         t = float(np.exp(res.x))
