@@ -5,7 +5,7 @@ Reads ``<analysis-dir>/native/*.csv`` and the normalised-score outputs of the sa
 (``heldout_fixed_best.csv``) and writes PDF (and PNG with ``--png``) into ``--out-dir``:
 
   effect_map.pdf               recipe x model family change against none, regression and
-                               multiclass, dataset-weighted, with all-model intervals and cost
+                               multiclass, mean over targets, with all-model intervals and cost
   model_vs_recipe.pdf          error above each task's best configuration per model; variance
                                shares of model, recipe and their interaction
   evidence_ladder.pdf          regression effect by unit of analysis; recipes ranked above none
@@ -119,7 +119,7 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
         ax.set_yticks(np.arange(-0.5, len(order)), minor=True)
         ax.grid(which="minor", color="white", lw=0.8)
         ax.tick_params(which="minor", length=0)
-        # all-model dataset-weighted change with dataset-bootstrap interval
+        # all-model mean change over targets with dataset-bootstrap interval
         a = allm[allm.task_type == task].set_index("recipe")
         ax2 = fig.add_axes([x_wh, y0, 0.10, h])
         for i, r in enumerate(order):
@@ -355,7 +355,7 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
         ax.tick_params(labelsize=6.5)
         ax.grid(axis="y", visible=False)
     axes[0].axvline(0, color="#444444", lw=0.6)
-    axes[0].set_xlabel("change in RMSE against none (%)\n● dataset-weighted mean (95% interval), × median pair", fontsize=6.3)
+    axes[0].set_xlabel("change in RMSE against none (%)\n● mean over targets (95% interval), × median pair", fontsize=6.3)
     axes[0].set_title("(a) Gain of each selection rule", fontsize=7.5, loc="left")
     fig.legend(*axes[0].get_legend_handles_labels(), fontsize=6, loc="upper center", ncol=2, frameon=False,
                bbox_to_anchor=(0.5, 1.0))

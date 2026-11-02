@@ -1310,7 +1310,7 @@ def main() -> None:
             f"cells identical (rtol 1e-6) {agree_cells['identical'].mean():.1%}; mean |delta| on Study 1 "
             f"within scale {agree_cells['abs_diff_s1_within'].mean():.4f} (see default_vs_study1.csv).")
     lines.append("")
-    head = best[(best["aggregation_level"].isin(["overall", "family"])) & (best["aggregation_unit"] == "dataset")]
+    head = best[(best["aggregation_level"].isin(["overall", "family"])) & (best["aggregation_unit"] == "target")]
     for r in head.sort_values(["task_type", "knob_group", "aggregation_level"]).itertuples():
         lines.append(
             f"[{r.task_type}] {r.knob_group} ({r.aggregation_level}={r.model_family_or_model}): "

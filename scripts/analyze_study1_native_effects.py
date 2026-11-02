@@ -11,8 +11,11 @@ log log-loss ratio; ``exp(.) - 1`` is the relative change (negative = better). B
 targets) is reported only as a ROC-AUC difference in ``recipe_effects.csv``. Summaries:
 
   median     median over (model, target) pairs
-  dsw        dataset-weighted mean: targets -> dataset mean -> mean over datasets, with a
-             dataset-cluster bootstrap 95% interval (``--n-bootstrap`` resamples)
+  dsw        weighted mean with a dataset-cluster bootstrap 95% interval (``--n-bootstrap``
+             resamples). ``--weighting target`` (default, the paper's unit): pairs -> target
+             mean -> mean over targets; the bootstrap resamples datasets with all their targets.
+             ``--weighting dataset``: target means -> dataset mean -> mean over datasets.
+             The recipe a transferred or fixed in-sample rule picks follows the same weighting.
 
 Outputs (``--out-dir``, default ``results/main_grid/native_effects``):
 
@@ -86,17 +89,37 @@ def pct(v):
     return 100.0 * (np.exp(v) - 1.0)
 
 
+WEIGHTING = "target"  # set from --weighting in main()
+
+
+def _target_means(df, col: str) -> pd.Series:
+    """Mean of ``col`` per (dataset, key): one value per target."""
+    return df.groupby(["dataset", "key"])[col].mean().dropna()
+
+
+def unit_mean(E: pd.DataFrame) -> pd.Series:
+    """Per-recipe mean of an effect matrix indexed by (..., dataset, key), under ``WEIGHTING``."""
+    T = E.groupby(level=["dataset", "key"]).mean()
+    return T.mean() if WEIGHTING == "target" else T.groupby(level="dataset").mean().mean()
+
+
 class Boot:
     def __init__(self, n: int, seed: int):
         self.n, self.rng = n, np.random.default_rng(seed)
 
     def dsw(self, df: pd.DataFrame, col: str) -> tuple[float, float, float, int]:
-        """Dataset-weighted mean of ``col`` with a dataset-cluster bootstrap 95% interval."""
-        v = df.groupby("dataset")[col].mean().dropna().to_numpy()
-        if len(v) == 0:
+        """Weighted mean of ``col`` (targets or datasets weighted equally, ``WEIGHTING``) with a
+        dataset-cluster bootstrap 95% interval; returns (mean, lo, hi, n_datasets)."""
+        tm = _target_means(df, col)
+        if len(tm) == 0:
             return np.nan, np.nan, np.nan, 0
-        bs = self.rng.choice(v, size=(self.n, len(v)), replace=True).mean(axis=1)
-        return float(v.mean()), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5)), len(v)
+        g = tm.groupby(level="dataset")
+        s, c = g.sum().to_numpy(), g.size().to_numpy().astype(float)
+        if WEIGHTING == "dataset":
+            s, c = s / c, np.ones_like(c)
+        idx = self.rng.integers(0, len(s), size=(self.n, len(s)))
+        bs = s[idx].sum(axis=1) / c[idx].sum(axis=1)
+        return float(s.sum() / c.sum()), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5)), len(s)
 
 
 def _row(boot: Boot, df: pd.DataFrame, col: str, prefix: str = "") -> dict:
@@ -163,20 +186,19 @@ def crossfit_selection(cells: pd.DataFrame, task: str) -> pd.DataFrame:
 
 
 def transferred(E: pd.DataFrame, related: dict | None = None) -> pd.Series:
-    """Recipe with the best dataset-weighted mean effect for the model on all other datasets
+    """Recipe with the best mean effect (``WEIGHTING``) for the model on all other datasets
     (optionally holding out datasets of the same related group), scored on the held-out one."""
     out = pd.Series(index=E.index, dtype=float)
     for m in E.index.get_level_values("model").unique():
         Em = E.xs(m, level="model", drop_level=False)
         datasets = Em.index.get_level_values("dataset")
-        ds_means = Em.groupby(level="dataset").mean()
         for ds in datasets.unique():
             if related is not None:
                 grp = related.get(ds, ds)
-                keep = [x for x in ds_means.index if related.get(x, x) != grp]
+                keep = [x for x in datasets.unique() if related.get(x, x) != grp]
             else:
-                keep = [x for x in ds_means.index if x != ds]
-            pick = ds_means.loc[keep].mean().idxmin()
+                keep = [x for x in datasets.unique() if x != ds]
+            pick = unit_mean(Em[datasets.isin(keep)]).idxmin()
             idx = Em.index[datasets == ds]
             out.loc[idx] = E.loc[idx, pick].to_numpy()
     return out
@@ -233,10 +255,10 @@ def rules_and_model_gains(cells, cfg, info, boot, out_dir):
         P["snv"] = E["snv"]
         fb = [info["fixed_best"][(task, i[0])] for i in E.index]
         P["fixed_best"] = [0.0 if r == "none" else E.loc[i, r] for i, r in zip(E.index, fb)]
-        # In-sample counterpart of ``transferred``: the model's recipe with the best dataset-
-        # weighted mean effect on all datasets, scored on the same datasets.
-        ds_means = E.groupby(level=["model", "dataset"]).mean()
-        best_native = ds_means.groupby(level="model").mean().idxmin(axis=1)
+        # In-sample counterpart of ``transferred``: the model's recipe with the best mean effect
+        # (``WEIGHTING``) on all datasets, scored on the same datasets.
+        best_native = pd.Series({m: unit_mean(E.xs(m, level="model", drop_level=False)).idxmin()
+                                 for m in E.index.get_level_values("model").unique()})
         P["fixed_native_insample"] = [E.loc[i, best_native[i[0]]] for i in E.index]
         P["transferred"] = transferred(E)
         P["transferred_related_out"] = transferred(E, info["related"])
@@ -601,10 +623,14 @@ def main() -> None:
                     help="Per-fold scores of the analysis run (default: <analysis-dir>/cell_scores.csv)")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results/main_grid/native_effects")
     ap.add_argument("--n-bootstrap", type=int, default=2000)
+    ap.add_argument("--weighting", choices=["target", "dataset"], default="target",
+                    help="Unit weighted equally in the means (the bootstrap always resamples datasets)")
     ap.add_argument("--seed", type=int, default=20261101)
     args = ap.parse_args()
     out = args.out_dir or args.analysis_dir / "native"
     out.mkdir(parents=True, exist_ok=True)
+    global WEIGHTING
+    WEIGHTING = args.weighting
     boot = Boot(args.n_bootstrap, args.seed)
 
     cells, cfg, info = load(args.analysis_dir, args.cells)

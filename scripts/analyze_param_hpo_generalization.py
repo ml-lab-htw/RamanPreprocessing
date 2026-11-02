@@ -285,6 +285,8 @@ def main() -> None:
                         help="Study 1 k-fold analysis output; within_cell_ranks.csv defines the Study 1 scale.")
     parser.add_argument("--out-dir", default=None)
     parser.add_argument("--bootstrap", type=int, default=1000)
+    parser.add_argument("--aggregation-unit", choices=["target", "dataset", "domain"], default="target",
+                        help="Unit weighted equally in the aggregates (the bootstrap always resamples datasets)")
     parser.add_argument("--repeats", nargs="+", type=int, default=list(DEFAULT_REPEATS),
                         help="Outer CV repeats used for the nested selection (default: %(default)s, "
                              "repeat 0 only -- one 3-fold CV per cell, matching Study 1; user decision "
@@ -369,7 +371,8 @@ def main() -> None:
 
     cells.to_csv(out_dir / "param_hpo_generalization_cells.csv", index=False)
 
-    # Overall + per-knob-group aggregate (dataset-clustered bootstrap CI), matching Study 2's
+    # Overall + per-knob-group aggregate (mean over --aggregation-unit, targets by default, with a
+    # dataset-clustered bootstrap CI), matching Study 2's
     # own CI methodology so the two studies' numbers are directly comparable in the paper.
     def s1_cols(frame: pd.DataFrame, seed_key: str) -> dict:
         out = {}
@@ -378,7 +381,7 @@ def main() -> None:
             if sub.empty:
                 out.update({f"mean_{col}": np.nan, f"{col}_ci_lo": np.nan, f"{col}_ci_hi": np.nan})
                 continue
-            p_, l_, h_ = _bootstrap_ci(sub, "dataset", args.bootstrap, seed_key + "|" + col)
+            p_, l_, h_ = _bootstrap_ci(sub, args.aggregation_unit, args.bootstrap, seed_key + "|" + col)
             out.update({f"mean_{col}": p_, f"{col}_ci_lo": l_, f"{col}_ci_hi": h_})
         out["n_cells_s1"] = int(frame["delta_s1_within"].notna().sum())
         out["frac_hpo_worse_s1_within"] = (float((frame["delta_s1_within"].dropna() < 0).mean())
@@ -390,7 +393,7 @@ def main() -> None:
     scopes = [("overall", "ALL", cells)] + [("knob_group", g, sub) for g, sub in cells.groupby("knob_group")]
     for level, label, scoped in scopes:
         for task_type, tt_sub in scoped.groupby("classification_subtype"):
-            point, lo, hi = _bootstrap_ci(tt_sub, "dataset", args.bootstrap, f"{level}|{label}|{task_type}|overall")
+            point, lo, hi = _bootstrap_ci(tt_sub, args.aggregation_unit, args.bootstrap, f"{level}|{label}|{task_type}|overall")
             agg_rows.append({
                 "scope": level, "knob_group": label if level == "knob_group" else "ALL",
                 "task_type": task_type, "size_bucket": "ALL",
@@ -403,7 +406,7 @@ def main() -> None:
             # small datasets? Same bootstrap CI methodology, sliced by size_bucket.
             for bucket, bucket_sub in tt_sub[tt_sub["size_bucket"] != "unknown"].groupby("size_bucket"):
                 bpoint, blo, bhi = _bootstrap_ci(
-                    bucket_sub, "dataset", args.bootstrap, f"{level}|{label}|{task_type}|{bucket}")
+                    bucket_sub, args.aggregation_unit, args.bootstrap, f"{level}|{label}|{task_type}|{bucket}")
                 agg_rows.append({
                     "scope": level, "knob_group": label if level == "knob_group" else "ALL",
                     "task_type": task_type, "size_bucket": bucket,

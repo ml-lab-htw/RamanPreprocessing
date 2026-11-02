@@ -1,6 +1,6 @@
 knob_group,task_type,selection,model,model_family,study1_recipe,tuned_variant,default_variant,tuned_is_default,n_targets,position_s1,position_default_swap,position_tuned,position_change_tuned_vs_default,norm_s1,norm_default_swap,norm_tuned,fixed_best_s1,fixed_best_default_swap,fixed_best_tuned,fixed_best_changed_by_tuning,fixed_best_becomes_tuned_recipe,spearman_order_tuned_vs_default,spearman_order_tuned_vs_s1
 airpls,multiclass,family,GBM,Tree ensembles,airpls_snv,airpls_lam06,airpls_lam05,False,8,21,7,1,6,0.17017864248142403,0.284111290696296,0.48935626803902976,gcu_lvse,gcu_lvse,airpls_snv,True,True,0.9377470355731227,0.7262845849802372
-airpls,multiclass,family,KNN,Chemometric,airpls_snv,airpls_lam06,airpls_lam05,False,8,7,7,14,-7,0.3054201839996391,0.3054201839996391,0.237806153205323,gcu,gcu,gcu,False,False,0.9673913043478262,0.9673913043478262
+airpls,multiclass,family,KNN,Chemometric,airpls_snv,airpls_lam06,airpls_lam05,False,8,7,7,13,-6,0.3054201839996391,0.3054201839996391,0.237806153205323,gcu,gcu,gcu,False,False,0.9693675889328063,0.9693675889328063
 airpls,multiclass,family,PCALDA,Chemometric,airpls_snv,airpls_lam06,airpls_lam05,False,8,7,10,3,7,0.29283895492441364,0.2781267720614921,0.5335765300088159,snv,snv,snv,False,False,0.9713438735177865,0.9891304347826088
 airpls,multiclass,family,PCR,Chemometric,airpls_snv,airpls_lam06,airpls_lam05,False,8,8,7,3,4,0.3930092405351366,0.41862944984743905,0.6944925443465115,snv,snv,snv,False,False,0.9901185770750988,0.9851778656126482
 airpls,multiclass,family,PLS,Chemometric,airpls_snv,airpls_lam06,airpls_lam05,False,8,9,9,9,0,0.26796027795082783,0.2588875528061843,0.36780121896443263,crr_snv,crr_snv,crr_snv,False,False,0.9920948616600791,0.9940711462450593
@@ -34,7 +34,7 @@ airpls,regression,model,RIDGE,Chemometric,airpls_snv,airpls_lam06,airpls_lam05,F
 airpls,regression,model,SVM,Kernel methods,airpls_snv,airpls_lam04,airpls_lam05,False,16,8,5,5,0,0.32300048603667125,0.4042578209051902,0.42014103934170394,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,1.0,0.9940711462450593
 airpls,regression,model,XGB,Tree ensembles,airpls_snv,airpls_lam05,airpls_lam05,True,16,17,18,18,0,0.10655840020932991,0.08688822788644919,0.08688822788644919,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,0.9990118577075099
 arpls,multiclass,family,GBM,Tree ensembles,arpls_snv,arpls_lam07,arpls_lam05,False,8,20,11,2,9,0.174065377147924,0.2406683128833273,0.48238390159867306,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9011857707509882,0.7766798418972332
-arpls,multiclass,family,KNN,Chemometric,arpls_snv,arpls_lam07,arpls_lam05,False,8,11,11,13,-2,0.25224232386091955,0.25224232386091955,0.23174905648771293,gcu,gcu,gcu,False,False,0.9960474308300397,0.9960474308300397
+arpls,multiclass,family,KNN,Chemometric,arpls_snv,arpls_lam07,arpls_lam05,False,8,11,11,13,-2,0.25224232386091955,0.25224232386091955,0.23174905648771293,gcu,gcu,gcu,False,False,0.9950592885375494,0.9950592885375494
 arpls,multiclass,family,PCALDA,Chemometric,arpls_snv,arpls_lam07,arpls_lam05,False,8,17,17,12,5,0.13909452713783504,0.12636018167531454,0.26285987580082376,snv,snv,snv,False,False,0.9812252964426879,0.9812252964426879
 arpls,multiclass,family,PCR,Chemometric,arpls_snv,arpls_lam07,arpls_lam05,False,8,7,7,4,3,0.4056184755242362,0.4122327750041074,0.5851876460298281,snv,snv,snv,False,False,0.9930830039525691,0.9930830039525691
 arpls,multiclass,family,PLS,Chemometric,arpls_snv,arpls_lam07,arpls_lam05,False,8,4,4,3,1,0.4836656618399304,0.4751355565811162,0.4986839464675361,crr_snv,crr_snv,crr_snv,False,False,0.9940711462450593,0.9920948616600791
@@ -68,7 +68,7 @@ arpls,regression,model,RIDGE,Chemometric,arpls_snv,arpls_lam07,arpls_lam05,False
 arpls,regression,model,SVM,Kernel methods,arpls_snv,arpls_lam05,arpls_lam05,True,16,6,5,5,0,0.35293527249951573,0.4334848361335534,0.4334848361335534,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,1.0,0.9980237154150198
 arpls,regression,model,XGB,Tree ensembles,arpls_snv,arpls_lam06,arpls_lam05,False,16,22,22,10,12,0.042567235162200956,0.03800227314681948,0.18951891553384942,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.91600790513834,0.9179841897233202
 asls,multiclass,family,GBM,Tree ensembles,bc,asls_lam07_p005,asls_lam05_p010,False,8,10,20,5,15,0.2403799891041071,0.1715771051927215,0.3836081260746837,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.774703557312253,0.8814229249011858
-asls,multiclass,family,KNN,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,20,3,0.038001127209625764,0.05374895659219206,0.14115389497954411,gcu,gcu,gcu,False,False,0.9940711462450593,0.9940711462450593
+asls,multiclass,family,KNN,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,20,3,0.07116822546099433,0.05405453862214189,0.13986867947291237,gcu,gcu,gcu,False,False,0.9930830039525691,0.9930830039525691
 asls,multiclass,family,PCALDA,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,5,18,0.0,0.0,0.3694166625966656,snv,snv,snv,False,False,0.8211462450592886,0.8231225296442688
 asls,multiclass,family,PCR,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,12,11,0.0,0.0,0.23426945040841438,snv,snv,snv,False,False,0.933794466403162,0.933794466403162
 asls,multiclass,family,PLS,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,13,10,0.006864133892778649,0.00896194625548911,0.19399693826550174,crr_snv,crr_snv,crr_snv,False,False,0.9387351778656127,0.9387351778656127
@@ -77,7 +77,7 @@ asls,multiclass,family,RIDGE,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,Fals
 asls,multiclass,family,SVM,Kernel methods,bc,asls_lam07_p005,asls_lam05_p010,False,8,22,22,16,6,0.002654521843421836,0.005960631027654625,0.121470762535914,all,all,all,False,False,0.9792490118577075,0.9782608695652174
 asls,multiclass,family,XGB,Tree ensembles,bc,asls_lam07_p005,asls_lam05_p010,False,8,9,6,5,1,0.27494602563653614,0.32137742485612825,0.4092582254541285,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9318181818181819,0.9328063241106721
 asls,multiclass,model,GBM,Tree ensembles,bc,asls_lam07_p005,asls_lam05_p010,False,8,10,20,5,15,0.2403799891041071,0.1715771051927215,0.3836081260746837,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.774703557312253,0.8814229249011858
-asls,multiclass,model,KNN,Chemometric,bc,asls_lam07_p005,asls_lam05_p010,False,8,23,23,18,5,0.038001127209625764,0.05374895659219206,0.1675307974502587,gcu,gcu,gcu,False,False,0.9851778656126482,0.9851778656126482
+asls,multiclass,model,KNN,Chemometric,bc,asls_lam07_p005,asls_lam05_p010,False,8,23,23,18,5,0.07116822546099433,0.05405453862214189,0.16633845820559998,gcu,gcu,gcu,False,False,0.9851778656126482,0.9851778656126482
 asls,multiclass,model,PCALDA,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,5,18,0.0,0.0,0.3694166625966656,snv,snv,snv,False,False,0.8211462450592886,0.8231225296442688
 asls,multiclass,model,PCR,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,12,11,0.0,0.0,0.23426945040841438,snv,snv,snv,False,False,0.933794466403162,0.933794466403162
 asls,multiclass,model,PLS,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False,8,23,23,13,10,0.006864133892778649,0.00896194625548911,0.19399693826550174,crr_snv,crr_snv,crr_snv,False,False,0.9387351778656127,0.9387351778656127
@@ -102,7 +102,7 @@ asls,regression,model,RIDGE,Chemometric,bc,asls_lam07_p010,asls_lam05_p010,False
 asls,regression,model,SVM,Kernel methods,bc,asls_lam04_p010,asls_lam05_p010,False,16,15,10,10,0,0.1712012459717864,0.24658487610426696,0.27897153411049375,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,1.0,0.9851778656126482
 asls,regression,model,XGB,Tree ensembles,bc,asls_lam04_p010,asls_lam05_p010,False,16,23,19,16,3,0.03796294053203251,0.08619486918305308,0.11924517379727777,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9930830039525691,0.9693675889328063
 crr,multiclass,family,GBM,Tree ensembles,crr_snv,crr_thresh06_k3,crr_thresh06_k3,True,8,11,11,11,0,0.23556078091434451,0.23508913628765798,0.23508913628765798,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,1.0
-crr,multiclass,family,KNN,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,6,6,6,0,0.326938379071848,0.32693837907184803,0.3146210862401525,gcu,gcu,gcu,False,False,1.0,1.0
+crr,multiclass,family,KNN,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,6,6,6,0,0.3271420083564002,0.3271420083564002,0.3149029240674662,gcu,gcu,gcu,False,False,0.9990118577075099,0.9990118577075099
 crr,multiclass,family,PCALDA,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,2,2,2,0,0.5925535758657671,0.5724882341722921,0.5930725968022005,snv,snv,snv,False,False,1.0,1.0
 crr,multiclass,family,PCR,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,2,2,2,0,0.7500130589618341,0.7572097195381802,0.7504497333273074,snv,snv,snv,False,False,1.0,1.0
 crr,multiclass,family,PLS,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,1,1,1,0,0.613046293628751,0.613046293628751,0.6252530345404345,crr_snv,crr_snv,crr_snv,False,False,1.0,1.0
@@ -111,7 +111,7 @@ crr,multiclass,family,RIDGE,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,
 crr,multiclass,family,SVM,Kernel methods,crr_snv,crr_thresh06_k3,crr_thresh06_k3,True,8,3,3,3,0,0.4609065913108519,0.4609065913108519,0.4609065913108519,all,all,all,False,False,1.0,1.0
 crr,multiclass,family,XGB,Tree ensembles,crr_snv,crr_thresh06_k3,crr_thresh06_k3,True,8,7,7,7,0,0.31565807295565584,0.3156580729556559,0.3156580729556559,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,1.0
 crr,multiclass,model,GBM,Tree ensembles,crr_snv,crr_thresh06_k3,crr_thresh06_k3,True,8,11,11,11,0,0.23556078091434451,0.23508913628765798,0.23508913628765798,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,1.0
-crr,multiclass,model,KNN,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,6,6,6,0,0.326938379071848,0.32693837907184803,0.3146210862401525,gcu,gcu,gcu,False,False,1.0,1.0
+crr,multiclass,model,KNN,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,6,6,6,0,0.3271420083564002,0.3271420083564002,0.3149029240674662,gcu,gcu,gcu,False,False,0.9990118577075099,0.9990118577075099
 crr,multiclass,model,PCALDA,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,2,2,2,0,0.5925535758657671,0.5724882341722921,0.5930725968022005,snv,snv,snv,False,False,1.0,1.0
 crr,multiclass,model,PCR,Chemometric,crr_snv,crr_thresh10_k5,crr_thresh06_k3,False,8,2,2,1,1,0.7500130589618341,0.7572097195381802,0.8262527211266226,snv,snv,crr_snv,True,True,0.9980237154150198,0.9980237154150198
 crr,multiclass,model,PLS,Chemometric,crr_snv,crr_thresh06_k5,crr_thresh06_k3,False,8,1,1,1,0,0.613046293628751,0.613046293628751,0.6252530345404345,crr_snv,crr_snv,crr_snv,False,False,1.0,1.0
@@ -136,7 +136,7 @@ crr,regression,model,RIDGE,Chemometric,crr_snv,crr_thresh08_k5,crr_thresh06_k3,F
 crr,regression,model,SVM,Kernel methods,crr_snv,crr_thresh04_k5,crr_thresh06_k3,False,16,11,11,10,1,0.21968003704863648,0.21988440332933604,0.24267953569051454,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,0.9990118577075099,0.9990118577075099
 crr,regression,model,XGB,Tree ensembles,crr_snv,crr_thresh10_k5,crr_thresh06_k3,False,16,14,11,8,3,0.16333797772902114,0.1904320172000678,0.22244212474750183,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9920948616600791,0.9772727272727272
 derivative,multiclass,family,GBM,Tree ensembles,sg_d1_snv,deriv_o1_wl21_po2,deriv_o1_wl11_po2,False,8,15,5,4,1,0.2125528516046144,0.371320756697401,0.4535546943449611,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9930830039525691,0.9179841897233202
-derivative,multiclass,family,KNN,Chemometric,sg_d1_snv,deriv_o1_wl21_po3,deriv_o1_wl11_po2,False,8,12,12,11,1,0.25,0.25,0.25,gcu,gcu,gcu,False,False,0.9970355731225298,0.9970355731225298
+derivative,multiclass,family,KNN,Chemometric,sg_d1_snv,deriv_o1_wl21_po3,deriv_o1_wl11_po2,False,8,12,12,11,1,0.25,0.25,0.25,gcu,gcu,gcu,False,False,0.9940711462450593,0.9940711462450593
 derivative,multiclass,family,PCALDA,Chemometric,sg_d1_snv,deriv_o1_wl21_po3,deriv_o1_wl11_po2,False,8,5,4,4,0,0.3519639531533014,0.4065858938602994,0.4127714604265748,snv,snv,snv,False,False,0.9990118577075099,0.9920948616600791
 derivative,multiclass,family,PCR,Chemometric,sg_d1_snv,deriv_o1_wl21_po3,deriv_o1_wl11_po2,False,8,4,6,6,0,0.5144006215922398,0.44750537987600314,0.4640169107151548,snv,snv,snv,False,False,0.9990118577075099,0.9970355731225298
 derivative,multiclass,family,PLS,Chemometric,sg_d1_snv,deriv_o1_wl21_po3,deriv_o1_wl11_po2,False,8,6,5,5,0,0.45344133439216366,0.45774988861094806,0.45661354678802574,crr_snv,crr_snv,crr_snv,False,False,1.0,0.9990118577075099
@@ -204,7 +204,7 @@ emsc,regression,model,RIDGE,Chemometric,emsc,emsc_po2,emsc_po4,False,16,13,13,12
 emsc,regression,model,SVM,Kernel methods,emsc,emsc_po2,emsc_po4,False,16,20,16,16,0,0.1049303213633511,0.1500458717254883,0.15080982698766773,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,1.0,0.9901185770750988
 emsc,regression,model,XGB,Tree ensembles,emsc,emsc_po2,emsc_po4,False,16,13,12,9,3,0.1693169848986924,0.1767438042239927,0.21117952399557693,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9920948616600791,0.9891304347826088
 gcu,multiclass,family,GBM,Tree ensembles,gcu,gcu_rho32,gcu_rho16,False,8,13,13,7,6,0.2211450645128444,0.22048637265425303,0.2952866003903188,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9713438735177865,0.9713438735177865
-gcu,multiclass,family,KNN,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,1,1,1,0,0.5457794241270144,0.5453826227980003,0.417405336882424,gcu,gcu,gcu,False,False,0.9693675889328063,0.9693675889328063
+gcu,multiclass,family,KNN,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,1,1,1,0,0.5457787881605362,0.5453818904526565,0.4176438845474336,gcu,gcu,gcu,False,False,0.9614624505928853,0.9614624505928853
 gcu,multiclass,family,PCALDA,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,19,19,13,6,0.11833332902049253,0.11843587968308851,0.1884051881442247,snv,snv,snv,False,False,0.9752964426877472,0.9752964426877472
 gcu,multiclass,family,PCR,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,19,19,17,2,0.0737227191586499,0.07486443868138472,0.11099678152131655,snv,snv,snv,False,False,0.9960474308300397,0.9960474308300397
 gcu,multiclass,family,PLS,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,20,20,16,4,0.05878743116612099,0.05967152388150635,0.14118880823864577,crr_snv,crr_snv,crr_snv,False,False,0.9871541501976285,0.9871541501976285
@@ -213,7 +213,7 @@ gcu,multiclass,family,RIDGE,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,19,19,23
 gcu,multiclass,family,SVM,Kernel methods,gcu,gcu_rho64,gcu_rho16,False,8,14,14,11,3,0.23555917787192338,0.23452715163941315,0.33516728429825304,all,all,all,False,False,0.9901185770750988,0.9891304347826088
 gcu,multiclass,family,XGB,Tree ensembles,gcu,gcu_rho32,gcu_rho16,False,8,11,11,5,6,0.2211528257033988,0.21339253394359609,0.4131792822574729,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9644268774703558,0.9644268774703558
 gcu,multiclass,model,GBM,Tree ensembles,gcu,gcu_rho64,gcu_rho16,False,8,13,13,4,9,0.2211450645128444,0.22048637265425303,0.4061285346906273,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9476284584980237,0.9476284584980237
-gcu,multiclass,model,KNN,Chemometric,gcu,gcu_rho16,gcu_rho16,True,8,1,1,1,0,0.5457794241270144,0.5453826227980003,0.5453826227980003,gcu,gcu,gcu,False,False,1.0,1.0
+gcu,multiclass,model,KNN,Chemometric,gcu,gcu_rho16,gcu_rho16,True,8,1,1,1,0,0.5457787881605362,0.5453818904526565,0.5453818904526565,gcu,gcu,gcu,False,False,1.0,1.0
 gcu,multiclass,model,PCALDA,Chemometric,gcu,gcu_rho08,gcu_rho16,False,8,19,19,7,12,0.11833332902049253,0.11843587968308851,0.3174907340885258,snv,snv,snv,False,False,0.9229249011857708,0.9229249011857708
 gcu,multiclass,model,PCR,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,19,19,17,2,0.0737227191586499,0.07486443868138472,0.11099678152131655,snv,snv,snv,False,False,0.9960474308300397,0.9960474308300397
 gcu,multiclass,model,PLS,Chemometric,gcu,gcu_rho64,gcu_rho16,False,8,20,20,16,4,0.05878743116612099,0.05967152388150635,0.14118880823864577,crr_snv,crr_snv,crr_snv,False,False,0.9871541501976285,0.9871541501976285
@@ -238,7 +238,7 @@ gcu,regression,model,RIDGE,Chemometric,gcu,gcu_rho64,gcu_rho16,False,16,6,6,1,5,
 gcu,regression,model,SVM,Kernel methods,gcu,gcu_rho32,gcu_rho16,False,16,21,19,10,9,0.10432272812918977,0.11707369791488645,0.2628208154516559,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,0.9535573122529646,0.9328063241106721
 gcu,regression,model,XGB,Tree ensembles,gcu,gcu_rho32,gcu_rho16,False,16,2,2,1,1,0.5418830974607223,0.6538567264820667,0.7971675924040205,gcu_lvse,gcu_lvse,gcu,True,True,0.9802371541501977,0.983201581027668
 lvse,multiclass,family,GBM,Tree ensembles,lvse,lvse_n16_k6,lvse_n16_k4,False,8,4,4,4,0,0.44334285667365625,0.4433428566736558,0.4182855740728743,gcu_lvse,gcu_lvse,sg_rubberband_snv,True,False,0.9841897233201581,0.9841897233201581
-lvse,multiclass,family,KNN,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,8,4,4,6,-2,0.3796427538943179,0.3796427538943178,0.32000362699644724,gcu,gcu,gcu,False,False,0.9940711462450593,0.9940711462450593
+lvse,multiclass,family,KNN,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,8,4,4,6,-2,0.3800203041661859,0.3800203041661857,0.320452402725242,gcu,gcu,gcu,False,False,0.9930830039525691,0.9930830039525691
 lvse,multiclass,family,PCALDA,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,8,8,8,7,1,0.29239638392537304,0.29239638392537304,0.313203895553091,snv,snv,snv,False,False,0.9990118577075099,0.9990118577075099
 lvse,multiclass,family,PCR,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,8,16,16,13,3,0.13479252635406175,0.1347925263540633,0.21724859986268855,snv,snv,snv,False,False,0.9940711462450593,0.9940711462450593
 lvse,multiclass,family,PLS,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,8,21,21,14,7,0.03675636837271321,0.03675636837271321,0.1760835734800788,crr_snv,crr_snv,crr_snv,False,False,0.9703557312252965,0.9703557312252965
@@ -247,7 +247,7 @@ lvse,multiclass,family,RIDGE,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,8,21
 lvse,multiclass,family,SVM,Kernel methods,lvse,lvse_n24_k4,lvse_n16_k4,False,8,13,13,13,0,0.2400552675719329,0.2400552675719329,0.24588142724476525,all,all,all,False,False,1.0,1.0
 lvse,multiclass,family,XGB,Tree ensembles,lvse,lvse_n16_k6,lvse_n16_k4,False,8,4,4,1,3,0.4693438803381287,0.4693438803381284,0.5416344897934304,gcu_lvse,gcu_lvse,lvse,True,True,0.991106719367589,0.991106719367589
 lvse,multiclass,model,GBM,Tree ensembles,lvse,lvse_n24_k6,lvse_n16_k4,False,8,4,4,4,0,0.44334285667365625,0.4433428566736558,0.4328575430911307,gcu_lvse,gcu_lvse,sg_rubberband_snv,True,False,0.9782608695652174,0.9782608695652174
-lvse,multiclass,model,KNN,Chemometric,lvse,lvse_n08_k2,lvse_n16_k4,False,8,4,4,3,1,0.3796427538943179,0.3796427538943178,0.4414651590584976,gcu,gcu,gcu,False,False,0.9990118577075099,0.9990118577075099
+lvse,multiclass,model,KNN,Chemometric,lvse,lvse_n08_k2,lvse_n16_k4,False,8,4,4,3,1,0.3800203041661859,0.3800203041661857,0.4421157094781548,gcu,gcu,gcu,False,False,0.9990118577075099,0.9990118577075099
 lvse,multiclass,model,PCALDA,Chemometric,lvse,lvse_n08_k6,lvse_n16_k4,False,8,8,8,6,2,0.29239638392537304,0.29239638392537304,0.32627284102753223,snv,snv,snv,False,False,0.9861660079051384,0.9861660079051384
 lvse,multiclass,model,PCR,Chemometric,lvse,lvse_n24_k8,lvse_n16_k4,False,8,16,16,12,4,0.13479252635406175,0.1347925263540633,0.23262302395274154,snv,snv,snv,False,False,0.9901185770750988,0.9901185770750988
 lvse,multiclass,model,PLS,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,8,21,21,14,7,0.03675636837271321,0.03675636837271321,0.1760835734800788,crr_snv,crr_snv,crr_snv,False,False,0.9703557312252965,0.9703557312252965
@@ -272,7 +272,7 @@ lvse,regression,model,RIDGE,Chemometric,lvse,lvse_n32_k8,lvse_n16_k4,False,16,10
 lvse,regression,model,SVM,Kernel methods,lvse,lvse_n08_k2,lvse_n16_k4,False,16,17,17,17,0,0.12462743881576449,0.1246745418452967,0.12498706084100107,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,1.0,1.0
 lvse,regression,model,XGB,Tree ensembles,lvse,lvse_n16_k8,lvse_n16_k4,False,16,9,8,5,3,0.19999115487488242,0.21621400618608108,0.311199911518869,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9891304347826088,0.9851778656126482
 sg,multiclass,family,GBM,Tree ensembles,sg,sg_wl15_po3,sg_wl09_po3,False,8,8,5,5,0,0.2533002465596829,0.3869055465289115,0.3479352418528405,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9990118577075099,0.9525691699604744
-sg,multiclass,family,KNN,Chemometric,sg,sg_wl07_po3,sg_wl09_po3,False,8,10,10,10,0,0.2753386389629151,0.2746118591702999,0.2597669157990008,gcu,gcu,gcu,False,False,1.0,1.0
+sg,multiclass,family,KNN,Chemometric,sg,sg_wl07_po3,sg_wl09_po3,False,8,10,10,10,0,0.2637621621903635,0.27474547194723903,0.2599277913177617,gcu,gcu,gcu,False,False,1.0,1.0
 sg,multiclass,family,PCALDA,Chemometric,sg,sg_wl07_po3,sg_wl09_po3,False,8,9,6,6,0,0.2863445587834701,0.33237636303807494,0.3311106360844364,snv,snv,snv,False,False,1.0,0.9891304347826088
 sg,multiclass,family,PCR,Chemometric,sg,sg_wl07_po3,sg_wl09_po3,False,8,13,13,13,0,0.1919991728370062,0.18955021534441435,0.18966857012948932,snv,snv,snv,False,False,1.0,1.0
 sg,multiclass,family,PLS,Chemometric,sg,sg_wl07_po3,sg_wl09_po3,False,8,13,13,13,0,0.21149228307830026,0.20575328538989976,0.20626776151058668,crr_snv,crr_snv,crr_snv,False,False,1.0,1.0
@@ -281,7 +281,7 @@ sg,multiclass,family,RIDGE,Chemometric,sg,sg_wl07_po3,sg_wl09_po3,False,8,15,17,
 sg,multiclass,family,SVM,Kernel methods,sg,sg_wl15_po2,sg_wl09_po3,False,8,16,16,16,0,0.1172271129831842,0.11937143157622714,0.12479136988930037,all,all,all,False,False,1.0,1.0
 sg,multiclass,family,XGB,Tree ensembles,sg,sg_wl15_po3,sg_wl09_po3,False,8,6,5,5,0,0.3167299351655047,0.385428490644916,0.4022499711965713,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9802371541501977,0.9614624505928853
 sg,multiclass,model,GBM,Tree ensembles,sg,sg_wl09_po3,sg_wl09_po3,True,8,8,5,5,0,0.2533002465596829,0.3869055465289115,0.3869055465289115,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,0.9476284584980237
-sg,multiclass,model,KNN,Chemometric,sg,sg_wl21_po3,sg_wl09_po3,False,8,10,10,7,3,0.2753386389629151,0.2746118591702999,0.32085540475447394,gcu,gcu,gcu,False,False,0.9940711462450593,0.9940711462450593
+sg,multiclass,model,KNN,Chemometric,sg,sg_wl21_po3,sg_wl09_po3,False,8,10,10,7,3,0.2637621621903635,0.27474547194723903,0.32085540475447394,gcu,gcu,gcu,False,False,0.9940711462450593,0.9940711462450593
 sg,multiclass,model,PCALDA,Chemometric,sg,sg_wl15_po3,sg_wl09_po3,False,8,9,6,5,1,0.2863445587834701,0.33237636303807494,0.33977523832739615,snv,snv,snv,False,False,0.9990118577075099,0.9851778656126482
 sg,multiclass,model,PCR,Chemometric,sg,sg_wl07_po2,sg_wl09_po3,False,8,13,13,13,0,0.1919991728370062,0.18955021534441435,0.1901307932017136,snv,snv,snv,False,False,1.0,1.0
 sg,multiclass,model,PLS,Chemometric,sg,sg_wl21_po3,sg_wl09_po3,False,8,13,13,12,1,0.21149228307830026,0.20575328538989976,0.22421040929068367,crr_snv,crr_snv,crr_snv,False,False,0.9990118577075099,0.9990118577075099
@@ -306,7 +306,7 @@ sg,regression,model,RIDGE,Chemometric,sg,sg_wl11_po3,sg_wl09_po3,False,16,9,9,8,
 sg,regression,model,SVM,Kernel methods,sg,sg_wl11_po2,sg_wl09_po3,False,16,16,16,16,0,0.13697172296956112,0.16159846288507393,0.16407692514072422,bc_sg_snv,bc_sg_snv,bc_sg_snv,False,False,1.0,0.9990118577075099
 sg,regression,model,XGB,Tree ensembles,sg,sg_wl17_po2,sg_wl09_po3,False,16,19,19,19,0,0.0807696698362001,0.08375357823690933,0.09724549309571216,gcu_lvse,gcu_lvse,gcu_lvse,False,False,0.9980237154150198,0.9980237154150198
 wavelet,multiclass,family,GBM,Tree ensembles,wavelet_bc_snv,wavelet_lvl4,wavelet_lvl4,True,8,6,5,5,0,0.30529583964184837,0.3959926632032284,0.3959926632032284,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,0.9990118577075099
-wavelet,multiclass,family,KNN,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_lvl4,False,8,5,5,6,-1,0.34454908631136605,0.34751343249281236,0.3103722368800834,gcu,gcu,gcu,False,False,0.9990118577075099,0.9990118577075099
+wavelet,multiclass,family,KNN,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_lvl4,False,8,5,5,6,-1,0.34452424423273414,0.34749257517975884,0.3103150239472099,gcu,gcu,gcu,False,False,0.9990118577075099,0.9990118577075099
 wavelet,multiclass,family,PCALDA,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_lvl4,False,8,16,17,17,0,0.14118177027557394,0.1361083946864817,0.13547848884189623,snv,snv,snv,False,False,1.0,0.9990118577075099
 wavelet,multiclass,family,PCR,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_lvl4,False,8,10,10,8,2,0.331507131424526,0.361049648940136,0.40229738287186934,snv,snv,snv,False,False,0.9970355731225298,0.9970355731225298
 wavelet,multiclass,family,PLS,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_lvl4,False,8,5,6,6,0,0.4544411770592619,0.4248880280339301,0.4431655717079202,crr_snv,crr_snv,crr_snv,False,False,0.9990118577075099,0.9980237154150198
@@ -315,7 +315,7 @@ wavelet,multiclass,family,RIDGE,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_
 wavelet,multiclass,family,SVM,Kernel methods,wavelet_bc_snv,wavelet_lvl4,wavelet_lvl4,True,8,4,3,3,0,0.399199118217612,0.46347319543321863,0.46347319543321863,all,all,all,False,False,1.0,0.9980237154150198
 wavelet,multiclass,family,XGB,Tree ensembles,wavelet_bc_snv,wavelet_lvl4,wavelet_lvl4,True,8,13,8,8,0,0.20247267747616102,0.3072496691108641,0.3072496691108641,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,0.9851778656126482
 wavelet,multiclass,model,GBM,Tree ensembles,wavelet_bc_snv,wavelet_lvl4,wavelet_lvl4,True,8,6,5,5,0,0.30529583964184837,0.3959926632032284,0.3959926632032284,gcu_lvse,gcu_lvse,gcu_lvse,False,False,1.0,0.9990118577075099
-wavelet,multiclass,model,KNN,Chemometric,wavelet_bc_snv,wavelet_lvl5,wavelet_lvl4,False,8,5,5,5,0,0.34454908631136605,0.34751343249281236,0.3551813196359678,gcu,gcu,gcu,False,False,1.0,1.0
+wavelet,multiclass,model,KNN,Chemometric,wavelet_bc_snv,wavelet_lvl5,wavelet_lvl4,False,8,5,5,5,0,0.34452424423273414,0.34749257517975884,0.3551695464194893,gcu,gcu,gcu,False,False,1.0,1.0
 wavelet,multiclass,model,PCALDA,Chemometric,wavelet_bc_snv,wavelet_lvl4,wavelet_lvl4,True,8,16,17,17,0,0.14118177027557394,0.1361083946864817,0.1361083946864817,snv,snv,snv,False,False,1.0,0.9990118577075099
 wavelet,multiclass,model,PCR,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_lvl4,False,8,10,10,8,2,0.331507131424526,0.361049648940136,0.40229738287186934,snv,snv,snv,False,False,0.9970355731225298,0.9970355731225298
 wavelet,multiclass,model,PLS,Chemometric,wavelet_bc_snv,wavelet_lvl3,wavelet_lvl4,False,8,5,6,6,0,0.4544411770592619,0.4248880280339301,0.4431655717079202,crr_snv,crr_snv,crr_snv,False,False,0.9990118577075099,0.9980237154150198

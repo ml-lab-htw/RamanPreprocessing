@@ -125,7 +125,7 @@ def _verdict_text(verdict_df: pd.DataFrame, knob_group: str, task_type: str) -> 
     rows = verdict_df[
         (verdict_df["knob_group"] == knob_group)
         & (verdict_df["task_type"] == task_type)
-        & (verdict_df["aggregation_unit"] == "dataset")
+        & (verdict_df["aggregation_unit"] == "target")
         & (verdict_df["aggregation_level"] == "overall")
     ]
     if rows.empty:
@@ -142,7 +142,7 @@ def plot_sensitivity(agg: pd.DataFrame, verdict_df: pd.DataFrame, knob_group: st
     df_knob = agg[
         (agg["knob_group"] == knob_group)
         & (agg["aggregation_level"] == "overall")
-        & (agg["aggregation_unit"] == "dataset")
+        & (agg["aggregation_unit"] == "target")
     ]
     present_task_types = [t for t in TASK_TYPE_ORDER if t in df_knob["task_type"].unique()]
     if not present_task_types:
@@ -211,7 +211,7 @@ def plot_by_family(agg: pd.DataFrame, knob_group: str, spec: dict, out_dir: Path
     df_knob = agg[
         (agg["knob_group"] == knob_group)
         & (agg["aggregation_level"] == "family")
-        & (agg["aggregation_unit"] == "dataset")
+        & (agg["aggregation_unit"] == "target")
     ]
     present_task_types = [t for t in TASK_TYPE_ORDER if t in df_knob["task_type"].unique()]
     if not present_task_types:
