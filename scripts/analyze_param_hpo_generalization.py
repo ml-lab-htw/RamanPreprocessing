@@ -71,11 +71,11 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from analyze_kfold_param_ablation import (  # noqa: E402
-    DEFAULT_REPEATS, STUDY1_DIR, _check_n_classes, _default_fold_scores, _filter_repeats,
+    CANONICAL_FOLD_SCORES, DEFAULT_REPEATS, STUDY1_DIR, _check_n_classes, _filter_repeats,
     _iter_result_files, _load_fold_table, _load_one, _metric_policy_from_result, _native_score,
     _place_on_study1,
 )
-from analyze_param_ablation import _default_mask, _point, _variants  # noqa: E402
+from analyze_param_ablation import _default_mask, _no_unique_default, _point, _variants  # noqa: E402
 from analyze_prep_effects import _dataset_cluster_resample  # noqa: E402
 
 N_EXPECTED_FOLDS = 3  # fallback only: repeat 0 x 3 splits (default --repeats [0]); 9 = 3x3 with all repeats
@@ -138,7 +138,7 @@ def _simulate_selection(per_fold: pd.DataFrame, variants: pd.DataFrame) -> pd.Da
         n_expected = int(group_all["repeat_fold"].nunique()) if not group_all.empty else N_EXPECTED_FOLDS
         mask = _default_mask(group_variants, knob_group)
         if mask.sum() != 1:
-            print(f"[{knob_group}] skipped: could not identify exactly one default variant")
+            _no_unique_default(knob_group, group_variants, mask)
             continue
         default_variant = group_variants.loc[mask, "variant"].iloc[0]
         group = per_fold[per_fold["knob_group"] == knob_group]
@@ -276,7 +276,9 @@ def main() -> None:
     parser.add_argument("--config-dir", default=str(REPO_ROOT / "configs" / "param_ablation"))
     parser.add_argument("--variant-prefix", default="paramabl_")
     parser.add_argument("--dataset-metadata", default=str(REPO_ROOT / "configs" / "dataset_metadata.json"))
-    parser.add_argument("--fold-scores", nargs="*", default=_default_fold_scores(),
+    # The swept variants only (not the method-alone groups), as for the published outputs.
+    parser.add_argument("--fold-scores", nargs="*",
+                        default=[str(CANONICAL_FOLD_SCORES)] if CANONICAL_FOLD_SCORES.is_file() else [],
                         help="Per-fold score CSV(s) from scripts/extract_kfold_fold_scores.py, used "
                              "instead of parsing local pickles (the complete tree is HTW-only).")
     parser.add_argument("--study1-dir", default=str(STUDY1_DIR),
@@ -296,7 +298,7 @@ def main() -> None:
 
     results_root = Path(args.results_root)
     data_root = Path(args.data_root) if args.data_root else results_root / "kfold" / "v1" / "data"
-    out_dir = Path(args.out_dir) if args.out_dir else results_root / "analysis" / "param_hpo_generalization"
+    out_dir = Path(args.out_dir) if args.out_dir else results_root / "parameter_selection" / "analysis"
     out_dir.mkdir(parents=True, exist_ok=True)
     if not args.fold_scores and not data_root.is_dir():
         raise SystemExit(f"No such k-fold data root: {data_root}")

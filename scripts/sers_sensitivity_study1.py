@@ -6,9 +6,9 @@ within-model score per recipe and stratum for all datasets, non-SERS datasets an
 plus the Spearman correlation of the orderings and the place of ``none``.
 
     python scripts/sers_sensitivity_study1.py \
-        --cells results/kfold/v1/analysis/study1/within_cell_ranks.csv \
+        --cells results/main_grid/analysis/within_cell_ranks.csv \
         --sers configs/datasets/sers_study1.json \
-        --out-dir results/kfold/v1/analysis/study1_sers_sensitivity
+        --out-dir results/main_grid/sers_sensitivity
 """
 import argparse
 import json

@@ -1,0 +1,4 @@
+task_type,n_datasets_all,n_datasets_non_sers,n_datasets_sers,spearman_all_vs_non_sers,none_place_all,top_recipe_all,none_place_non_sers,top_recipe_non_sers,none_place_sers,top_recipe_sers
+binary,3,2,1,0.8458498023715416,20,sg_d1_snv,14,all,20,sg_d1_snv
+multiclass,11,7,4,0.884387351778656,15,sg_rubberband_snv,15,sg_rubberband_snv,12,sg_d1_snv
+regression,28,25,3,0.9891304347826088,20,emsc,20,emsc,18,snv

@@ -24,11 +24,10 @@ fold is flagged when its test predictions are constant (one predicted class, or 
 regression); a (model, recipe, target) cell is flagged when any fold is. Flagged cells are written
 to ``collapse_flags.csv`` and kept by default (``--exclude-collapsed`` drops them).
 
-Bag folds: cells reused from earlier runs were fitted with more bag folds (up to 8) than Study 1's
-own runs (3); the per-cell number of fitted bag folds (``n_bag_folds``) is recorded in
-``cell_scores.csv`` and summarized in ``protocol_summary.csv`` so the mix is visible.
+Bag folds: the per-cell number of fitted bag folds (``n_bag_folds``; 3 for every model, 1 for
+kNN) is recorded in ``cell_scores.csv`` and summarized in ``protocol_summary.csv``.
 
-Outputs (``--out-dir``, default ``results/kfold/v1/analysis/study1``): the same files as
+Outputs (``--out-dir``, default ``results/main_grid/analysis``): the same files as
 ``analyze_prep_effects.py`` (within_model_summary, recipe_summary, global_summary, oracle_vs_used,
 within_cell_ranks, spectral_quality_*), plus cell_scores.csv (one row per fold), coverage.csv,
 collapse_flags.csv, and protocol_summary.csv.
@@ -309,7 +308,8 @@ def _friedman_nemenyi(ranks: pd.DataFrame, alpha: float) -> tuple[dict, pd.Serie
     from scipy.stats import f as f_dist, friedmanchisquare
 
     n, k = ranks.shape
-    avg = ranks.mean(axis=0).sort_values()
+    # Stable sort after sorting by name, so recipes with equal mean rank keep a fixed order.
+    avg = ranks.mean(axis=0).sort_index().sort_values(kind="stable")
     if n >= 2:
         chi2, p = friedmanchisquare(*[ranks[c].to_numpy() for c in ranks.columns])
         denom = n * (k - 1) - chi2
@@ -663,13 +663,21 @@ def main() -> None:
     ap.add_argument("--allow-incomplete", action="store_true",
                     help="Run even if expected cells are missing (otherwise abort).")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
-    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study1"))
-    ap.add_argument("--cell-cache", default=str(REPO_ROOT / "results" / "kfold" / "v1" / "analysis"
-                                                / "study1" / "cell_scores.csv"),
-                    help="Parsed per-fold score cache, shared between runs with different --out-dir.")
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "main_grid" / "analysis"))
+    ap.add_argument("--cell-cache", default=None,
+                    help="Parsed per-fold score cache of the local results.pkl files (default: "
+                         "<out-dir>/cell_scores.csv). It is rewritten on every run, so it must not "
+                         "be one of the --extra-cell-scores files.")
     ap.add_argument("--extra-cell-scores", nargs="*", default=[],
                     help="Per-fold score CSVs (cell_scores.csv columns) extracted on another "
                          "machine, used for expected cells whose results.pkl is not on local disk.")
+    ap.add_argument("--series-map", default=None,
+                    help="JSON with a 'series' object {series: [datasets]}. "
+                         "Datasets of one sample series then "
+                         "form one unit in the dataset-level aggregates, the clustered bootstrap, "
+                         "the Friedman/Nemenyi and Bradley-Terry blockings and the held-out split; "
+                         "unlisted datasets are their own series. The spectral-quality analysis "
+                         "and within_cell_ranks.csv keep the original datasets.")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -682,10 +690,19 @@ def main() -> None:
     dataset_metadata = json.loads(Path(args.dataset_metadata).read_text())
     dataset_meta = ape._load_dataset_meta(Path(args.dataset_metadata))
     model_families = _model_families(Path(args.model_metadata), models)
+    series_of = {}
+    if args.series_map:
+        for series, members in json.loads(Path(args.series_map).read_text())["series"].items():
+            for dataset in members:
+                series_of[dataset] = series
 
     expected = _expected_cells(models, dataset_metadata, args.dataset_lists, args.repeats)
     print(f"Outer CV repeats analysed (--repeats): {sorted(set(args.repeats))}")
-    cache_path = Path(args.cell_cache)
+    cache_path = Path(args.cell_cache) if args.cell_cache else out_dir / "cell_scores.csv"
+    if any(cache_path.resolve() == Path(p).resolve() for p in args.extra_cell_scores):
+        raise SystemExit(f"--cell-cache {cache_path} is also passed as --extra-cell-scores; the cache "
+                         "is rewritten from the local results.pkl files and would overwrite it. "
+                         "Use a new --out-dir or pass a different --cell-cache.")
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cells = _load_cell_scores(expected, Path(args.results_root), cache_path, args.workers,
                               [Path(p) for p in args.extra_cell_scores])
@@ -767,6 +784,10 @@ def main() -> None:
                   "within_norm_score", "global_rank", "global_norm_score", "beats_used"]]
             .assign(task_type=task_name, metric=metric, higher_better=higher_better,
                     model_family=long["model"].map(model_families)))
+        if series_of:
+            # From here on "dataset" is the independence unit: a sample series.
+            long["dataset"] = long["dataset"].map(lambda d: series_of.get(d, d))
+            print(f"[{task_name}] {long['dataset'].nunique()} sample series")
 
         boot_base = 20261019 + 1000 * task_idx
         for i, level in enumerate(ape.AGG_LEVELS):

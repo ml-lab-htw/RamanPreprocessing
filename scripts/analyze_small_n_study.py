@@ -15,7 +15,7 @@ Study 9 was fitted with 10 repeats, repeats 1-9 are never read). ``--repeats`` o
 
 Input: per-fold rows from ``scripts/extract_kfold_fold_scores.py`` run on HTW against
 ``results/kfold/study9/data`` (``--fold-scores``; default: the newest
-``results/kfold/study9/analysis/study9_fold_scores_htw_*.csv``). If ``--results-root`` exists
+``results/tiny_datasets/fold_scores.csv.gz``). If ``--results-root`` exists
 locally, cells not in the CSVs are parsed from the pickles there instead.
 
 Metric policy and strata: RMSE (regression) and ROC AUC (binary), analysed separately, never pooled.
@@ -30,7 +30,7 @@ predicts the training mean on every target under every recipe. Such pools are li
 ``degenerate_pools.csv`` and dropped from the recipe analysis (``--keep-degenerate-pools`` keeps them).
 Constant-prediction folds are flagged per cell exactly as in Study 1 (``collapse_flags.csv``, kept).
 
-Outputs (``--out-dir``, default ``results/kfold/study9/analysis``):
+Outputs (``--out-dir``, default ``results/tiny_datasets/analysis``):
   Same names and columns as Study 1 (so ``plot_prep_effects_kfold.py``'s renderers apply):
     coverage.csv, cell_scores.csv, collapse_flags.csv, within_cell_ranks.csv, recipe_summary.csv,
     within_model_summary.csv, global_summary.csv, oracle_vs_used.csv, cd_friedman_nemenyi.csv,
@@ -82,8 +82,9 @@ from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
 STRATA = [("binary", "roc_auc", True), ("regression", "rmse", False)]
 NO_BOOTSTRAP_STRATA = {"binary"}  # 4 targets / 4 datasets: point estimates only
 USED = ape.USED_RECIPE
-DEFAULT_STUDY1_DIR = REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study1"
-DEFAULT_OUT = REPO_ROOT / "results" / "kfold" / "study9" / "analysis"
+# The published comparison with the main grid was computed against the per-spectrum split.
+DEFAULT_STUDY1_DIR = REPO_ROOT / "results" / "design_checks" / "per_spectrum_split" / "analysis"
+DEFAULT_OUT = REPO_ROOT / "results" / "tiny_datasets" / "analysis"
 POOLED = "__mean_over_models__"
 
 
@@ -416,8 +417,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest.json"))
     ap.add_argument("--fold-scores", nargs="*", default=None,
-                    help="extract_kfold_fold_scores.py CSV(s). Default: newest "
-                         "<out-dir>/study9_fold_scores_htw_*.csv.")
+                    help="extract_kfold_fold_scores.py CSV(s). Default: "
+                         "results/tiny_datasets/fold_scores.csv.gz.")
     ap.add_argument("--results-root", default=str(REPO_ROOT / "results" / "kfold" / "study9" / "data"),
                     help="Local Study 9 pickle tree, used for cells missing from --fold-scores "
                          "if it exists.")
@@ -461,8 +462,8 @@ def main() -> None:
     expected = _expected_cells(manifest, models, dataset_metadata, repeats)
     fold_scores = args.fold_scores
     if fold_scores is None:
-        found = sorted(out_dir.glob("study9_fold_scores_htw_*.csv"))
-        fold_scores = [str(found[-1])] if found else []
+        default = REPO_ROOT / "results" / "tiny_datasets" / "fold_scores.csv.gz"
+        fold_scores = [str(default)] if default.is_file() else []
     cells = (_load_extracted(expected, [Path(p) for p in fold_scores]) if fold_scores
              else expected.iloc[:0].assign(score=np.nan))
     data_root = Path(args.results_root)

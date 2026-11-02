@@ -39,7 +39,7 @@ Outputs in ``--out-dir``: cells.csv, summary.csv, by_dataset.csv, by_model_famil
 quality_link.csv, checks.json.
 
     python scripts/analyze_replicate_averaging.py \\
-        --scores results/replicate_averaging/study3c_i_scores_htw_20261025.csv
+        --scores results/spectral_quality/replicate_averaging/scores.csv.gz
 """
 
 from __future__ import annotations
@@ -180,7 +180,7 @@ def main() -> None:
     ap.add_argument("--bootstrap", type=int, default=2000)
     ap.add_argument("--allow-incomplete", action="store_true",
                     help="analyse even if cells are missing or failed (otherwise abort)")
-    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "replicate_averaging" / "analysis"))
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "spectral_quality" / "replicate_averaging" / "analysis"))
     args = ap.parse_args()
 
     scaffold = json.loads(Path(args.scaffold).read_text())

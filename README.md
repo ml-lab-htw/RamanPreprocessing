@@ -2,10 +2,10 @@
 
 Code, configurations and analysis outputs for the paper
 
-> **Rigorous Preprocessing Evaluation in Raman Spectroscopy: Separating Universal Rules from Data- and Model-Dependent Effects**
+> **Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models**
 > Mario Koddenbrock, Christoph Lange, Mariano N. Cruz Bournazou, Peter Neubauer, Erik Rodner
 
-The study crosses 23 preprocessing recipes with 15 models from five families (chemometric, kernel, tree ensembles, deep learning, tabular foundation models) on 100 Raman prediction targets from 42 public datasets, and checks the result with auxiliary studies on parameter tuning, spectral quality, spectral regions, related-dataset families and tiny datasets.
+The study crosses 23 preprocessing recipes with 15 models from five families (chemometric, kernel, tree ensembles, deep learning, tabular foundation models) on 100 Raman prediction targets from 42 public datasets, and checks the result against the design of the main grid (subject-grouped folds, tuned models, physical-unit parameters), parameter tuning, tiny datasets, spectral quality, spectral regions and families of related datasets.
 It is built on [RamanBench](https://github.com/ml-lab-htw/RamanBench), which provides the datasets, models, preprocessing methods and the cross-validation runner.
 
 ## Quick start
@@ -17,36 +17,39 @@ pip install -e ".[notebooks]"
 jupyter lab notebooks/
 ```
 
-The base install needs only the scientific Python stack. The notebooks read the published analysis outputs under `results/`, so no data download and no model fitting are needed to reproduce the paper's tables and figures.
+The base install needs only the scientific Python stack. `requirements-lock.txt` pins the environment the tests and notebooks were last run with. The notebooks read the published analysis outputs under `results/`, so no data download and no model fitting are needed to reproduce the paper's tables and figures.
 
-## Studies and notebooks
+## Notebooks
 
-| Notebook | Study | Question |
+One notebook per part of the paper; folder and notebook names follow the paper's sections.
+
+| Notebook | Part of the paper | Question |
 |---|---|---|
-| [`00_overview`](notebooks/00_overview.ipynb) | – | Datasets, models, recipes and compute |
-| [`01_study1_main_benchmark`](notebooks/01_study1_main_benchmark.ipynb) | 1 | Which recipe helps which model, per task type? Rank tests, recipe-selection tiers, held-out check |
-| [`02_study2_8_parameter_sensitivity`](notebooks/02_study2_8_parameter_sensitivity.ipynb) | 2, 8 | Would tuning the preprocessing parameters change the conclusions? Does per-dataset selection pay off? airPLS check |
-| [`03_study3_spectral_quality`](notebooks/03_study3_spectral_quality.ipynb) | 3a–3c | Does recipe benefit depend on spectral quality? Does averaging spectra help? |
-| [`04_study4_spectral_regions`](notebooks/04_study4_spectral_regions.ipynb) | 4a–4c | Do source-defined spectral regions help? |
-| [`05_study5_dataset_families`](notebooks/05_study5_dataset_families.ipynb) | 5 | Are recipe effects consistent across instruments and substrates? |
-| [`09_study9_tiny_datasets`](notebooks/09_study9_tiny_datasets.ipynb) | 9 | Does per-target recipe selection still work below 50 spectra? |
+| [`00_overview`](notebooks/00_overview.ipynb) | Methods | Datasets, models, recipes and compute |
+| [`01_main_grid`](notebooks/01_main_grid.ipynb) | Results: main grid | Which recipe helps which model, per task type? Rank tests, recipe-selection tiers, held-out check |
+| [`02_parameter_sweep_and_selection`](notebooks/02_parameter_sweep_and_selection.ipynb) | Robustness to preprocessing parameters | Would tuning the preprocessing parameters change the conclusions? Does per-dataset selection pay off? airPLS check |
+| [`03_spectral_quality`](notebooks/03_spectral_quality.ipynb) | Preprocessing benefit and spectral quality | Does recipe benefit depend on spectral quality? Does averaging spectra help? |
+| [`04_region_checks`](notebooks/04_region_checks.ipynb) | Spectral regions | Do source-defined spectral regions help? |
+| [`05_dataset_families`](notebooks/05_dataset_families.ipynb) | Related datasets | Are recipe effects consistent across instruments and substrates? |
+| [`06_tiny_datasets`](notebooks/06_tiny_datasets.ipynb) | Recipe selection on tiny datasets | Does per-target recipe selection still work below 50 spectra? |
 
-Study numbers follow the paper; there are no Studies 6 and 7.
-[`docs/studies.md`](docs/studies.md) describes each study's design and the shared analysis conventions, and lists the script and output folder behind every result.
+[`docs/studies.md`](docs/studies.md) describes the design of each part and the shared analysis conventions, and lists the script and output folder behind every result; [`results/README.md`](results/README.md) maps every results folder to the paper.
 
 ## Repository layout
 
 ```
 configs/      dataset lists, model rosters, dataset metadata and one JSON per preprocessing recipe/variant
-  preprocessing_ablation_dl/   the 23 Study 1 recipes
-  param_ablation/              Study 2 parameter variants and manifest
-  dataset_specific_ablation/   Study 5 (and 3b, 4b, 4c) variants and manifest
-  microgel_fp_study/           Study 4a recipes
-  small_n_study/               Study 9 manifest
+  preprocessing_ablation_dl/   the 23 recipes of the main grid
+  param_ablation/              parameter-sweep variants and manifest
+  dataset_specific_ablation/   region and family checks (Sugar SNR and region, MSC fitting region, dataset families)
+  microgel_fp_study/           Microgel region check
+  small_n_study/               tiny-dataset study
 scripts/      standalone config generators, jobspec builders, runners, analyses and plots (each has --help)
 cluster/      SLURM workers and submission scripts
-results/      published analysis outputs (CSV) and per-fold scores of every fit
-notebooks/    one notebook per study
+results/      per-fold scores of every fit and the analysis outputs, one folder per part of the paper
+  main_grid/  design_checks/  parameter_sweep/  parameter_selection/  tiny_datasets/
+  spectral_quality/  region_and_family_checks/  compute/
+notebooks/    one notebook per part of the paper
 src/raman_preprocessing_paper/   result loaders for the notebooks and the figure pipeline
 tests/        unit tests for generators and analyses
 docs/         study designs and reproduction guide
@@ -66,7 +69,7 @@ docs/         study designs and reproduction guide
 ```bash
 pip install -e ".[dev]"
 pytest              # about 30 s
-pytest --run-slow   # also re-runs Study 9's analysis and executes every notebook (about 7 min)
+pytest --run-slow   # also re-runs the tiny-dataset analysis and executes every notebook (about 7 min)
 ```
 
 The tests check the normalised score and rank statistics, the configs and jobspecs against the published grid, the paper's headline numbers in `results/`, that every notebook reference resolves, that every script answers `--help` without writing files, and that re-running the analyses of Studies 3c, 4a, 5 (and, with `--run-slow`, 9) on the shipped per-fold scores reproduces the published outputs.
@@ -74,7 +77,8 @@ The tests check the normalised score and rank statistics, the configs and jobspe
 ## Data
 
 All datasets are public and are loaded through RamanBench's dataset collection ([`raman-data`](https://github.com/ml-lab-htw/raman_data)); `configs/dataset_metadata.json` lists their task type, size, domain and spectral-quality proxy.
-The raw fit outputs (one `results.pkl` per fit, about 55 GB) are not part of this repository; the per-fold scores extracted from them are.
+[`docs/datasets.md`](docs/datasets.md) lists each dataset's licence, source and original publication, and which results folders use it.
+The raw fit outputs (one `results.pkl` per fit, about 55 GB) are not part of this repository; the per-fold scores extracted from them are, and they are enough to rerun every analysis.
 
 ## Citation
 

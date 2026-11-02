@@ -43,7 +43,7 @@ def test_model_names_render_without_mathtext():
 
 def test_strata_are_never_pooled():
     assert R.STRATA == ["regression", "multiclass", "binary"]
-    rs = R.load("study1", "recipe_summary")
+    rs = R.load("main_grid", "recipe_summary")
     assert set(rs["task_type"]) == set(R.STRATA)
     assert rs.groupby(["task_type", "agg_level"])["metric"].nunique().max() == 1
 
@@ -88,22 +88,22 @@ def test_readme_lists_every_notebook():
 # --- Study 1 headline numbers -------------------------------------------------------------------
 
 def test_study1_coverage_is_complete():
-    cov = R.load("study1", "coverage")
+    cov = R.load("main_grid", "coverage")
     assert cov["n_folds_expected"].sum() == cov["n_folds_present"].sum() == 97566
     assert cov["n_missing"].sum() == 0
-    cells = R.load("study1", "within_cell_ranks", usecols=["key", "task_type"])
+    cells = R.load("main_grid", "within_cell_ranks", usecols=["key", "task_type"])
     assert len(cells) == 32522
     assert cells.groupby("task_type")["key"].nunique().to_dict() == {"binary": 3, "multiclass": 11, "regression": 86}
 
 
 def test_study1_constant_prediction_flags():
-    flags = R.load("study1", "collapse_flags")
-    assert len(flags) == 483
+    flags = R.load("main_grid", "collapse_flags")
+    assert len(flags) == 488
     assert (flags["model"] == "GBM").sum() == 367
 
 
 def _recipe_order(task: str) -> list[str]:
-    rs = R.load("study1", "recipe_summary")
+    rs = R.load("main_grid", "recipe_summary")
     t = rs[(rs.task_type == task) & (rs.agg_level == "target")]
     return t.sort_values("within_norm_score", ascending=False)["recipe"].tolist()
 
@@ -112,29 +112,29 @@ def test_study1_recipe_orderings():
     regression = _recipe_order("regression")
     assert regression[:2] == ["emsc", "snv"] and regression.index("none") + 1 == 20
     multiclass = _recipe_order("multiclass")
-    assert multiclass[0] == "sg_rubberband_snv" and multiclass.index("none") + 1 == 17
+    assert multiclass[0] == "sg_rubberband_snv" and multiclass.index("none") + 1 == 15
 
 
 def test_study1_bradley_terry_ratings():
-    elo = R.load("study1", "recipe_elo")
+    elo = R.load("main_grid", "recipe_elo")
     elo = elo[(elo.blocking == "model_target") & (elo.task_type == "multiclass")].set_index("recipe")
     assert elo.loc["none", "elo"] == pytest.approx(1000.0)
     top = elo.loc["sg_rubberband_snv"]
-    assert (round(top.elo), round(top.elo_ci_low), round(top.elo_ci_high)) == (1184, 1109, 1280)
-    assert round(elo.loc["bc_sg_snv", "elo_ci_low"], 1) == 1000.2
-    assert elo.loc["none", "position"] == 17
+    assert (round(top.elo), round(top.elo_ci_low), round(top.elo_ci_high)) == (1126, 1024, 1251)
+    assert min(elo.loc[["snv", "crr_snv", "gcu_lvse"], "elo_ci_low"]) > 1000
+    assert elo.loc["none", "position"] == 15
 
 
 def test_study1_sers_sensitivity():
-    s = R.load("study1_sers", "sers_sensitivity_summary").set_index("task_type")
+    s = R.load("sers_sensitivity", "sers_sensitivity_summary").set_index("task_type")
     assert round(s.loc["regression", "spearman_all_vs_non_sers"], 2) == 0.99
-    assert round(s.loc["multiclass", "spearman_all_vs_non_sers"], 2) == 0.77
-    assert (s.loc["multiclass", "none_place_all"], s.loc["multiclass", "none_place_non_sers"]) == (17, 12)
+    assert round(s.loc["multiclass", "spearman_all_vs_non_sers"], 2) == 0.88
+    assert (s.loc["multiclass", "none_place_all"], s.loc["multiclass", "none_place_non_sers"]) == (15, 15)
 
 
 def test_study1_heldout_check_is_out_of_sample():
-    held = R.load("study1", "heldout_fixed_best")
-    splits = R.load("study1", "heldout_fixed_best_splits")
+    held = R.load("main_grid", "heldout_fixed_best")
+    splits = R.load("main_grid", "heldout_fixed_best_splits")
     assert held["heldout_gain_global_norm_mean"].notna().any()
     assert splits.groupby("task_type").size().min() > 0
 
@@ -142,15 +142,15 @@ def test_study1_heldout_check_is_out_of_sample():
 # --- auxiliary studies --------------------------------------------------------------------------
 
 def test_study5_checks_pass():
-    checks = json.loads((R.ANALYSIS_DIRS["study5"] / "checks.json").read_text())
+    checks = json.loads((R.ANALYSIS_DIRS["region_and_family_checks"] / "checks.json").read_text())
     assert all(v["status"] == "pass" for v in checks.values() if "status" in v)
-    assert checks["1_coverage"]["cells"] == 17984 == len(R.load("study5", "cell_scores"))
+    assert checks["1_coverage"]["cells"] == 17984
     assert checks["3_study1_agreement"]["n_compared"] == 6762
     assert checks["3_study1_agreement"]["n_mismatch"] == 0
 
 
 def test_study5_verdicts_use_known_labels():
-    fam = R.load("study5", "family_consistency")
+    fam = R.load("region_and_family_checks", "family_consistency")
     assert set(fam["verdict"].dropna()) <= {
         "consistent-helps", "consistent-hurts", "inconsistent",
         "descriptive (2 datasets)", "not-applicable (single dataset)"}
@@ -169,9 +169,9 @@ def test_compute_totals():
 
 
 def test_study9_repeat_variance_uses_ten_repeats():
-    summary = R.load("study9_repeats", "repeat_summary")
+    summary = R.load("tiny_datasets_repeats", "repeat_summary")
     assert len(summary) > 0
-    means = R.load("study9_repeats", "recipe_means_by_repeat")
+    means = R.load("tiny_datasets_repeats", "recipe_means_by_repeat")
     repeat_col = next(c for c in means.columns if "repeat" in c)
     assert means[repeat_col].nunique() == 10
 

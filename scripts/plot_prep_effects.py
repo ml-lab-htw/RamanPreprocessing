@@ -322,42 +322,54 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str, path: Path,
     right = [nm for nm in names if avg[nm] > half]
     n_rows = max(len(left), len(right))
 
-    fig, ax = plt.subplots(figsize=(10, 0.36 * n_rows + 2.0))
+    # The y axis is in inches, so the label rows and the header above the rank axis keep their
+    # printed size whatever the number of recipes and cliques. The axis is ~2.6 in wide; the
+    # recipe labels extend outside it and bbox_inches="tight" keeps them, so the saved figure is
+    # ~5 in wide and is included at its natural size (7 pt text).
+    pt = 1 / 72
+    row_h = 0.19
+    cliques = _cd_cliques(avg, cd)
+    y_clique0 = 14 * pt  # above the rank numbers
+    y_cd = y_clique0 + len(cliques) * 5 * pt + 6 * pt
+    y_top = y_cd + 12 * pt
+    y_bot = -(n_rows + 0.6) * row_h
+    fig = plt.figure(figsize=(plot_style.COLUMN_WIDTH, y_top - y_bot))
+    ax = fig.add_axes((0.12, 0.0, 0.76, 1.0))
     ax.set_xlim(lo, hi)
-    ax.set_ylim(-(n_rows + 1.5), 2.2)
+    ax.set_ylim(y_bot, y_top)
     ax.axis("off")
-    ax.plot([lo, hi], [0, 0], color="black", lw=1.2)
+    ax.plot([lo, hi], [0, 0], color="black", lw=1.0)
     for x in range(int(lo), int(hi) + 1):
-        ax.plot([x, x], [0, 0.12], color="black", lw=1.0)
-        ax.text(x, 0.3, str(x), ha="center", va="bottom", fontsize=8)
+        ax.plot([x, x], [0, 3 * pt], color="black", lw=0.8)
+        ax.text(x, 4 * pt, str(x), ha="center", va="bottom", fontsize=7)
 
     def _limb(name, row, side):
         r = avg[name]
-        y = -(row + 1.0)
+        y = -(row + 1.0) * row_h
         anchor = lo if side == "L" else hi
-        ax.plot([r, r], [0, y], color="0.45", lw=0.8)
-        ax.plot([r, anchor], [y, y], color="0.45", lw=0.8)
+        ax.plot([r, r], [0, y], color="0.45", lw=0.7)
+        ax.plot([r, anchor], [y, y], color="0.45", lw=0.7)
         ax.text(anchor + (-0.06 if side == "L" else 0.06) * (hi - lo), y,
                 f"{labels.get(name, name)}  ({r:.2f})",
-                ha="right" if side == "L" else "left", va="center", fontsize=8)
+                ha="right" if side == "L" else "left", va="center", fontsize=7)
     for row, name in enumerate(left):
         _limb(name, row, "L")
     for row, name in enumerate(right):
         _limb(name, row, "R")
 
-    for depth, (i, j) in enumerate(_cd_cliques(avg, cd)):
-        yb = 0.55 + depth * 0.32
+    for depth, (i, j) in enumerate(cliques):
+        yb = y_clique0 + depth * 5 * pt
         ax.plot([avg.iloc[i] - 0.04 * (hi - lo) / k, avg.iloc[j] + 0.04 * (hi - lo) / k],
-                [yb, yb], color=plot_style.OKABE_ITO[5], lw=3.4,
+                [yb, yb], color=plot_style.OKABE_ITO[5], lw=2.0,
                 solid_capstyle="round")
 
     cd_draw = min(cd, hi - lo - 0.6)  # a CD wider than the axis is drawn clipped, labelled exact
-    ax.plot([lo + 0.3, lo + 0.3 + cd_draw], [1.7, 1.7], color="black", lw=2.0)
-    ax.plot([lo + 0.3, lo + 0.3], [1.6, 1.8], color="black", lw=1.0)
-    ax.plot([lo + 0.3 + cd_draw, lo + 0.3 + cd_draw], [1.6, 1.8], color="black", lw=1.0)
-    ax.text(lo + 0.3 + cd_draw / 2, 1.95, f"CD = {cd:.2f}", ha="center", va="bottom",
-            fontsize=8)
-    ax.set_title(title, fontsize=10)
+    ax.plot([lo + 0.3, lo + 0.3 + cd_draw], [y_cd, y_cd], color="black", lw=1.5)
+    for xe in (lo + 0.3, lo + 0.3 + cd_draw):
+        ax.plot([xe, xe], [y_cd - 2 * pt, y_cd + 2 * pt], color="black", lw=0.8)
+    ax.text(lo + 0.3 + cd_draw + 0.1, y_cd, f"CD = {cd:.2f}", ha="left", va="center",
+            fontsize=7)
+    ax.set_title(title, fontsize=7.5)
     _save(fig, path, bbox_inches="tight")
 
 

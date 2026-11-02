@@ -25,7 +25,7 @@ def metadata() -> dict:
 
 @pytest.fixture(scope="module")
 def study1_cells():
-    return R.load("study1", "within_cell_ranks", usecols=["model", "recipe", "key", "dataset", "task_type"])
+    return R.load("main_grid", "within_cell_ranks", usecols=["model", "recipe", "key", "dataset", "task_type"])
 
 
 # --- recipes ------------------------------------------------------------------------------------

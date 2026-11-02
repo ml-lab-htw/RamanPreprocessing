@@ -4,31 +4,31 @@ r"""Study 1 (Pipeline B, k-fold) significance figures: critical-difference diagr
 Reads the CSVs written by ``scripts/analyze_prep_effects_kfold.py`` (run that first) and renders,
 under ``<analysis-dir>/figures/``:
 
-  cd_diagram_{regression,multiclass,binary}.png
+  cd_diagram_{regression,multiclass,binary}.pdf
         Demsar critical-difference diagram per stratum, primary blocking (one block per
         (model, target)); drawn with ``plot_prep_effects.draw_cd_diagram`` so Pipeline A and B
         share one renderer, and the CD comes from ``cd_friedman_nemenyi.csv`` (the same
         ``analyze_prep_effects._nemenyi_cd`` that the tables use). The paper's
         ``fig:cd_classification`` is the multiclass diagram.
-  cd_diagram_{stratum}_{model_dataset,dataset}.png
+  cd_diagram_{stratum}_{model_dataset,dataset}.pdf
         Same for the two robustness blockings (fewer, less dependent blocks -> wider CD).
-  recipe_elo.png
+  recipe_elo.pdf
         Bradley-Terry Elo per recipe, one panel per stratum, `none` = 1000, dataset-clustered
         bootstrap 95% CI whiskers (``recipe_elo.csv``, primary blocking).
-  win_rate_by_recipe.png
+  win_rate_by_recipe.pdf
         Win rate vs `none` per recipe, target level pooled over models, one panel per stratum,
         dataset-clustered bootstrap 95% CIs (``recipe_summary.csv``).
-  aggregation_robustness.png
+  aggregation_robustness.pdf
         Mean within-model normalised score per recipe at target / dataset / domain level, one
         panel per stratum, CIs (``recipe_summary.csv``).
-  within_norm_heatmap_{regression,multiclass,binary}.png
+  within_norm_heatmap_{regression,multiclass,binary}.pdf
         Model x recipe mean within-model normalised score (``within_model_summary.csv``). The
         paper includes the regression and multiclass files as
-        ``within_rank_heatmap_{regression,classification}.png`` (legacy file names).
-  oracle_vs_used.png
+        ``within_rank_heatmap_{regression,classification}.pdf`` (legacy file names).
+  oracle_vs_used.pdf
         Global normalised score of the used (none) / fixed-best / oracle tiers per model, one
         panel per stratum, CIs (``oracle_vs_used.csv``).
-  speed_vs_score.png (+ speed_vs_score_points.csv)
+  speed_vs_score.pdf (+ speed_vs_score_points.csv)
         Median ``time_train_s`` per fit (``cell_scores.csv``) vs mean global normalised score,
         one point per (model, stratum).
 
@@ -41,7 +41,7 @@ CD-diagram titles say "5% level", not "alpha = 0.05" (alpha is the AsLS asymmetr
 Usage
 -----
     python scripts/plot_prep_effects_kfold.py
-    python scripts/plot_prep_effects_kfold.py --analysis-dir results/kfold/v1/analysis/study1
+    python scripts/plot_prep_effects_kfold.py --analysis-dir results/main_grid/analysis
 """
 
 from __future__ import annotations
@@ -104,10 +104,10 @@ def plot_cd_diagrams(summary: pd.DataFrame, ranks: pd.DataFrame, out_dir: Path) 
         # alpha: the paper reserves alpha for the AsLS asymmetry parameter.
         level = f"{100 * float(row['alpha']):g}% level"
         title = (f"{row['n_blocks']} blocks; lower rank = better; Friedman p "
-                 f"{'< 0.001' if p < 1e-3 else f'= {p:.3f}'}; heavy bar = not significantly "
+                 f"{'< 0.001' if p < 1e-3 else f'= {p:.3f}'};\nheavy bar = not significantly "
                  f"different (Nemenyi, {level})")
         suffix = "" if blocking == PRIMARY_BLOCKING else f"_{blocking}"
-        ppe.draw_cd_diagram(avg, float(row["cd"]), title, out_dir / f"cd_diagram_{task}{suffix}.png")
+        ppe.draw_cd_diagram(avg, float(row["cd"]), title, out_dir / f"cd_diagram_{task}{suffix}.pdf")
 
 
 def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
@@ -116,7 +116,8 @@ def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
     ci = elo[~elo["task_type"].isin(NO_CI_STRATA)]
     lo = min(ci["elo_ci_low"].fillna(ci["elo"]).min(), elo["elo"].min()) - 30
     hi = max(ci["elo_ci_high"].fillna(ci["elo"]).max(), elo["elo"].max()) + 30
-    fig, axes = plt.subplots(1, len(tasks), figsize=(5.2 * len(tasks), 7), layout="constrained")
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 3.7),
+                             layout="constrained")
     for ax, task in zip(np.atleast_1d(axes), tasks):
         sub = elo[elo["task_type"] == task].sort_values("elo", ascending=True)
         xerr = (None if task in NO_CI_STRATA
@@ -127,12 +128,11 @@ def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
                 ecolor="0.35", capsize=2)
         ax.axvline(1000, color="black", linestyle="--", linewidth=1)
         n_ds = int(sub["n_datasets"].iloc[0])
-        ax.set_title(f"{STRATUM_LABEL[task]}\n{n_ds} datasets"
-                     + (" (low power)" if n_ds < 5 else ""), fontsize=10)
-        ax.set_xlabel("Elo (Bradley-Terry, none = 1000)")
+        ax.set_title(f"{PANEL_LABEL[task]}\n({n_ds} datasets"
+                     + (", low power" if n_ds < 5 else "") + ")")
+        ax.set_xlabel("Elo (Bradley-Terry,\nnone = 1000)")
         ax.set_xlim(lo, hi)
-        ax.tick_params(axis="y", labelsize=8)
-    ppe._save(fig, out_dir / "recipe_elo.png")
+    ppe._save(fig, out_dir / "recipe_elo.pdf")
 
 
 # --- Study 1 headline figures on the normalised score (added 2026-10-21) --------------------
@@ -175,7 +175,8 @@ def plot_win_rate(recipes: pd.DataFrame, out_dir: Path, strata: list[str]) -> No
     dataset-clustered bootstrap 95% CI whiskers from recipe_summary.csv."""
     df = recipes[(recipes["agg_level"] == "target") & (recipes["recipe"] != "none")]
     tasks = _tasks(df, strata)
-    fig, axes = plt.subplots(1, len(tasks), figsize=(4.6 * len(tasks), 6.6), layout="constrained")
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 3.6),
+                             layout="constrained")
     for ax, task in zip(np.atleast_1d(axes), tasks):
         sub = df[df["task_type"] == task].sort_values("win_rate", ascending=True)
         ax.barh(sub["recipe"], sub["win_rate"], xerr=_err(sub, "win_rate", task),
@@ -183,37 +184,41 @@ def plot_win_rate(recipes: pd.DataFrame, out_dir: Path, strata: list[str]) -> No
         ax.axvline(0.5, color="black", linestyle="--", linewidth=1)
         ax.set_xlim(0, 1)
         n_t = int(sub["n_units"].iloc[0])
-        ax.set_title(f"{PANEL_LABEL[task]} ({n_t} targets)", fontsize=10)
+        ax.set_title(f"{PANEL_LABEL[task]}\n({n_t} targets)")
         ax.set_xlabel("Win rate vs none")
-        ax.tick_params(axis="y", labelsize=8)
-    _save(fig, out_dir / "win_rate_by_recipe.png")
+    _save(fig, out_dir / "win_rate_by_recipe.pdf")
 
 
 def plot_aggregation_robustness(recipes: pd.DataFrame, out_dir: Path, strata: list[str]) -> None:
     """Mean within-model normalised score per recipe at target / dataset / domain aggregation,
     one panel per stratum (recipes ordered by the target-level score), CI whiskers."""
     tasks = _tasks(recipes, strata)
-    fig, axes = plt.subplots(1, len(tasks), figsize=(4.8 * len(tasks), 7.2), layout="constrained")
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 4.1),
+                             layout="constrained")
     offsets = {"target": -0.25, "dataset": 0.0, "domain": 0.25}
     for ax, task in zip(np.atleast_1d(axes), tasks):
         sub = recipes[recipes["task_type"] == task]
         order = (sub[sub["agg_level"] == "target"].sort_values("within_norm_score")["recipe"].tolist())
         ypos = {r: i for i, r in enumerate(order)}
+        n_units = []
         for level in AGG_LEVELS:
             lv = sub[sub["agg_level"] == level].set_index("recipe").reindex(order).reset_index()
             if lv["within_norm_score"].isna().all():
                 continue
             n_u = int(lv["n_units"].dropna().iloc[0])
+            n_units.append(str(n_u))
             ax.errorbar(lv["within_norm_score"], [ypos[r] + offsets[level] for r in lv["recipe"]],
-                        xerr=_err(lv, "within_norm_score", task), fmt="o", ms=3.5, lw=0.9, capsize=1.5,
-                        color=AGG_COLORS[level], label=f"{level} (n = {n_u})")
-        ax.set_yticks(range(len(order)), order, fontsize=8)
+                        xerr=_err(lv, "within_norm_score", task), fmt="o", ms=2.8, lw=0.8, capsize=1.2,
+                        color=AGG_COLORS[level], label=level)
+        ax.set_yticks(range(len(order)), order)
         ax.set_ylim(-0.6, len(order) - 0.4)
         ax.set_xlim(left=0)
-        ax.set_title(PANEL_LABEL[task], fontsize=10)
-        ax.set_xlabel("Mean within-model normalised score")
-        ax.legend(title="Aggregation level", fontsize=7, title_fontsize=7, loc="lower right")
-    _save(fig, out_dir / "aggregation_robustness.png")
+        ax.set_title(f"{PANEL_LABEL[task]}\n(n = {' / '.join(n_units)})")
+        ax.set_xlabel("Mean within-model\nnormalised score")
+    handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
+    fig.legend(handles, labels, title="Aggregation level (n = targets / datasets / domains)",
+               loc="outside lower center", ncols=3)
+    _save(fig, out_dir / "aggregation_robustness.pdf")
 
 
 def plot_within_norm_heatmaps(within: pd.DataFrame, families: pd.Series, out_dir: Path,
@@ -227,9 +232,9 @@ def plot_within_norm_heatmaps(within: pd.DataFrame, families: pd.Series, out_dir
                                                   values="within_norm_score")
         pivot = pivot[pivot.mean().sort_values(ascending=False).index]
         pivot = pivot.loc[_model_order(families.reindex(pivot.index))]
-        fig, ax = plt.subplots(figsize=(0.5 * pivot.shape[1] + 2.4, 0.36 * pivot.shape[0] + 2.0),
+        fig, ax = plt.subplots(figsize=(plot_style.TEXT_WIDTH, 0.19 * pivot.shape[0] + 1.1),
                                layout="constrained")
-        sns.heatmap(pivot, annot=True, fmt=".2f", annot_kws={"fontsize": 6}, cmap=cmap,
+        sns.heatmap(pivot, annot=True, fmt=".2f", annot_kws={"fontsize": 5.5}, cmap=cmap,
                     vmin=0, vmax=1, linewidths=0.3, linecolor="0.9", ax=ax,
                     cbar_kws={"label": "Mean within-model normalised score", "shrink": 0.8})
         ax.set_yticks(np.arange(len(pivot.index)) + 0.5, [_mname(m) for m in pivot.index],
@@ -238,8 +243,7 @@ def plot_within_norm_heatmaps(within: pd.DataFrame, families: pd.Series, out_dir
             lbl.set_color(plot_style.FAMILY_COLORS.get(families.get(model), "black"))
         ax.set_xlabel("Recipe")
         ax.set_ylabel("Model")
-        ax.tick_params(axis="x", labelsize=8)
-        _save(fig, out_dir / f"within_norm_heatmap_{task}.png")
+        _save(fig, out_dir / f"within_norm_heatmap_{task}.pdf")
 
 
 def plot_oracle_vs_used(tiers: pd.DataFrame, families: pd.Series, out_dir: Path,
@@ -247,7 +251,7 @@ def plot_oracle_vs_used(tiers: pd.DataFrame, families: pd.Series, out_dir: Path,
     """Global normalised score of the used (none), fixed-best and oracle tiers per model, one
     panel per stratum, dataset-clustered bootstrap 95% CI whiskers (oracle_vs_used.csv)."""
     tasks = _tasks(tiers, strata)
-    fig, axes = plt.subplots(1, len(tasks), figsize=(4.4 * len(tasks), 5.6), sharex=True,
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 3.6), sharex=True,
                              layout="constrained")
     offsets = {"used": 0.22, "fixed_best": 0.0, "oracle": -0.22}
     for ax, task in zip(np.atleast_1d(axes), tasks):
@@ -258,16 +262,17 @@ def plot_oracle_vs_used(tiers: pd.DataFrame, families: pd.Series, out_dir: Path,
         ax.hlines(y, sub["used_global_norm"], sub["oracle_global_norm"], color="0.8", lw=1, zorder=1)
         for tier, (label, color, marker) in TIER_STYLE.items():
             col = f"{tier}_global_norm"
-            ax.errorbar(sub[col], y + offsets[tier], xerr=_err(sub, col, task), fmt=marker, ms=4,
+            ax.errorbar(sub[col], y + offsets[tier], xerr=_err(sub, col, task), fmt=marker, ms=3,
                         color=color, ecolor=color, elinewidth=0.8, capsize=1.5, label=label, zorder=2)
-        ax.set_yticks(y, [_mname(m) for m in sub["model"]], fontsize=8)
+        ax.set_yticks(y, [_mname(m) for m in sub["model"]])
         for lbl, model in zip(ax.get_yticklabels(), sub["model"]):
             lbl.set_color(plot_style.FAMILY_COLORS.get(families.get(model), "black"))
         ax.set_xlim(-0.02, 1.03)
-        ax.set_title(f"{PANEL_LABEL[task]} ({int(sub['n_targets'].max())} targets)", fontsize=10)
+        ax.set_title(f"{PANEL_LABEL[task]}\n({int(sub['n_targets'].max())} targets)")
         ax.set_xlabel("Global normalised score")
-    np.atleast_1d(axes)[0].legend(loc="lower left", fontsize=7)
-    _save(fig, out_dir / "oracle_vs_used.png")
+    handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=3)
+    _save(fig, out_dir / "oracle_vs_used.pdf")
 
 
 def _with_extra_cells(cells: pd.DataFrame, extra_paths: list[Path]) -> pd.DataFrame:
@@ -305,7 +310,7 @@ def plot_speed_vs_score(cells: pd.DataFrame, global_summary: pd.DataFrame, famil
     from adjustText import adjust_text
     from matplotlib.lines import Line2D
     tasks = [t for t in strata if t in set(df["task_type"])]
-    fig, axes = plt.subplots(1, len(tasks), figsize=(4.6 * len(tasks), 5.2), sharex=True,
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.ESI_WIDTH, 3.3), sharex=True,
                              sharey=True, layout="constrained")
     for ax, task in zip(np.atleast_1d(axes), tasks):
         ax.set_xscale("log")
@@ -314,10 +319,10 @@ def plot_speed_vs_score(cells: pd.DataFrame, global_summary: pd.DataFrame, famil
             color = plot_style.FAMILY_COLORS.get(families.get(r["model"]), "0.3")
             ax.errorbar(r["median"], r["score"],
                         xerr=[[r["median"] - r["p25"]], [r["p75"] - r["median"]]],
-                        fmt="o", ms=5, color=color, ecolor=color, elinewidth=0.8, alpha=0.9,
+                        fmt="o", ms=3.5, color=color, ecolor=color, elinewidth=0.7, alpha=0.9,
                         capsize=2)
-            texts.append(ax.text(r["median"], r["score"], _mname(r["model"]), fontsize=6.5, color=color))
-        ax.set_title(PANEL_LABEL[task], fontsize=10)
+            texts.append(ax.text(r["median"], r["score"], _mname(r["model"]), fontsize=5.5, color=color))
+        ax.set_title(PANEL_LABEL[task])
         ax.set_xlabel("Median training time per fit (s)")
         ax.set_xlim(0.5 * df["p25"].min(), 2 * df["p75"].max())
         ax.set_ylim(-0.03, 1.0)
@@ -326,23 +331,22 @@ def plot_speed_vs_score(cells: pd.DataFrame, global_summary: pd.DataFrame, famil
     np.atleast_1d(axes)[0].set_ylabel("Mean global normalised score")
     fam_handles = [Line2D([], [], color=c, marker="o", ls="", label=f)
                    for f, c in plot_style.FAMILY_COLORS.items() if f in set(families.reindex(df["model"]))]
-    np.atleast_1d(axes)[-1].legend(handles=fam_handles, title="Model family", fontsize=7,
-                                   title_fontsize=7, loc="upper left")
-    _save(fig, out_dir / "speed_vs_score.png")
+    fig.legend(handles=fam_handles, loc="outside lower center", ncols=len(fam_handles))
+    _save(fig, out_dir / "speed_vs_score.pdf")
     df.to_csv(out_dir / "speed_vs_score_points.csv", index=False)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--analysis-dir",
-                    default=str(REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study1"))
+                    default=str(REPO_ROOT / "results" / "main_grid" / "analysis"))
     ap.add_argument("--out-dir", default=None, help="Default: <analysis-dir>/figures")
     ap.add_argument("--extra-cell-scores", nargs="*", default=[str(
         REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study1_extra"
         / "bht_foundation_model_cell_scores.csv")],
                     help="Per-fold CSVs for cells not in the local cell_scores.csv cache (the same "
                          "files passed to analyze_prep_effects_kfold.py --extra-cell-scores); "
-                         "used for training times in speed_vs_score.png. Missing files are skipped.")
+                         "used for training times in speed_vs_score.pdf. Missing files are skipped.")
     ap.add_argument("--mark-preliminary", action="store_true",
                     help="Stamp a diagonal watermark on every figure.")
     args = ap.parse_args()

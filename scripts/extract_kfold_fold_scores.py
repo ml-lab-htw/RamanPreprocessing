@@ -16,7 +16,17 @@ variant (``configs/param_ablation`` via ``analyze_param_ablation._variants``) pl
 Columns: rel_path, mtime, framework, recipe, key, repeat, fold, problem_type, metric,
 metric_error, score (native metric: ROC AUC / log loss / RMSE), n_bag_folds (fitted bag
 children, counted exactly as analyze_prep_effects_kfold._load_cell does), time_limit,
-time_train_s, num_samples (training rows), constant_prediction, err.
+time_train_s, num_samples (training rows), constant_prediction, err, config (``c1`` for the
+default, ``r<i>`` for a random-search config) and val_score (the native metric of the bagged
+out-of-fold predictions on the training fold, used to select a random-search config without
+touching the test fold).
+
+``--prediction-metrics`` adds metrics recomputed from the stored predictions: n_test and n_val
+(test-fold and out-of-fold rows; the cheap check of which cells were fitted on a subsample), and
+for classification balanced_accuracy, brier (multiclass Brier score), ece (top-label expected
+calibration error, 15 equal-width bins), temperature (one softmax temperature fitted on the
+out-of-fold training predictions by log loss) and log_loss_ts / val_log_loss_ts (log loss after
+applying that temperature to the test / out-of-fold probabilities).
 
 ``--recipes`` replaces that default scope with an explicit recipe list (then the Study 2 config
 dir is never read, so the script also runs from a bare copy), and ``--repeats`` keeps only the
@@ -47,10 +57,12 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-_RUN_DIR_RE = re.compile(r"^(?P<framework>.+)_c\d+_BAG_L\d+__recipe_(?P<recipe>.+)$")
+_RUN_DIR_RE = re.compile(r"^(?P<framework>.+)_(?P<config>[cr]\d+)_BAG_L\d+__recipe_(?P<recipe>.+)$")
 COLUMNS = ["rel_path", "mtime", "framework", "recipe", "key", "repeat", "fold", "problem_type",
            "metric", "metric_error", "score", "n_bag_folds", "time_limit", "time_train_s",
-           "num_samples", "constant_prediction", "err"]
+           "num_samples", "constant_prediction", "err", "config", "val_score"]
+PRED_COLUMNS = ["n_test", "n_val", "balanced_accuracy", "brier", "ece", "temperature", "log_loss_ts",
+                "val_log_loss_ts"]
 
 
 def _get(d, *path):
@@ -76,6 +88,85 @@ def _constant_prediction(result: dict) -> bool:
     return np.unique(labels).size == 1
 
 
+def _native_score(metric: str, y, pred) -> float | None:
+    """ROC AUC / log loss / RMSE of stored predictions (labels as stored, i.e. 0..k-1)."""
+    from sklearn.metrics import log_loss, roc_auc_score
+
+    y = np.asarray(y)
+    pred = np.asarray(pred, dtype=float)
+    if y.size == 0 or pred.size == 0:
+        return None
+    if metric == "rmse":
+        return float(np.sqrt(np.mean((pred.ravel() - y.astype(float).ravel()) ** 2)))
+    if metric == "roc_auc":
+        return float(roc_auc_score(y, pred if pred.ndim == 1 else pred[:, 1]))
+    if metric == "log_loss":
+        return float(log_loss(y, pred, labels=np.arange(pred.shape[1])))
+    return None
+
+
+def _val_score(result: dict) -> float | None:
+    """tabarena's own ``metric_error_val`` (ROC AUC flipped back), else recomputed from the stored
+    out-of-fold predictions."""
+    if result.get("metric_error_val") is not None:
+        err = float(result["metric_error_val"])
+        return 1.0 - err if result["metric"] == "roc_auc" else err
+    sa = result.get("simulation_artifacts") or {}
+    preds = sa.get("pred_proba_dict_val") or {}
+    if not preds or sa.get("y_val") is None:
+        return None
+    return _native_score(result["metric"], sa["y_val"], next(iter(preds.values())))
+
+
+def _as_proba(pred) -> np.ndarray:
+    p = np.asarray(pred, dtype=float)
+    if p.ndim == 1:  # binary: probability of class 1
+        p = np.column_stack([1.0 - p, p])
+    return np.clip(p, 1e-15, 1.0)
+
+
+def _scaled(p: np.ndarray, t: float) -> np.ndarray:
+    z = np.log(p) / t
+    z -= z.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=1, keepdims=True)
+
+
+def _nll(p: np.ndarray, y: np.ndarray) -> float:
+    return float(-np.mean(np.log(np.clip(p[np.arange(len(y)), y], 1e-15, 1.0))))
+
+
+def _prediction_metrics(result: dict) -> dict:
+    from scipy.optimize import minimize_scalar
+    from sklearn.metrics import balanced_accuracy_score
+
+    sa = result.get("simulation_artifacts") or {}
+    test = next(iter((sa.get("pred_proba_dict_test") or {}).values()), None)
+    val = next(iter((sa.get("pred_proba_dict_val") or {}).values()), None)
+    y_test, y_val = sa.get("y_test"), sa.get("y_val")
+    out = {"n_test": None if y_test is None else len(y_test),
+           "n_val": None if y_val is None else len(y_val)}
+    if result["problem_type"] == "regression" or test is None or y_test is None:
+        return out
+    p, y = _as_proba(test), np.asarray(y_test).astype(int)
+    onehot = np.eye(p.shape[1])[y]
+    conf, pred = p.max(axis=1), p.argmax(axis=1)
+    bins = np.minimum((conf * 15).astype(int), 14)
+    ece = sum(abs(np.mean(pred[bins == b] == y[bins == b]) - conf[bins == b].mean()) * np.mean(bins == b)
+              for b in range(15) if np.any(bins == b))
+    out.update({"balanced_accuracy": float(balanced_accuracy_score(y, pred)),
+                "brier": float(np.mean(((p / p.sum(axis=1, keepdims=True)) - onehot) ** 2) * p.shape[1]),
+                "ece": float(ece)})
+    if val is not None and y_val is not None:
+        pv, yv = _as_proba(val), np.asarray(y_val).astype(int)
+        res = minimize_scalar(lambda lt: _nll(_scaled(pv, np.exp(lt)), yv), bounds=(-3.0, 3.0),
+                              method="bounded")
+        t = float(np.exp(res.x))
+        out.update({"temperature": t, "log_loss_ts": _nll(_scaled(p, t), y),
+                    "val_log_loss_ts": _nll(_scaled(pv, t), yv)})
+    return out
+
+
 def _time_limit(mm: dict):
     for path in (("info", "ag_args_fit", "max_time_limit"),
                  ("hyperparameters", "ag_args_ensemble", "ag_args_fit", "max_time_limit"),
@@ -86,15 +177,16 @@ def _time_limit(mm: dict):
     return None
 
 
-def extract_one(args: tuple[str, str]) -> dict:
-    data_root, rel_path = args
+def extract_one(args: tuple) -> dict:
+    data_root, rel_path, *rest = args
+    with_pred = bool(rest and rest[0])
     run, key, repeat_fold, _ = rel_path.split("/")
     m = _RUN_DIR_RE.match(run)
     repeat, fold = (int(x) for x in repeat_fold.split("_"))
     abs_path = os.path.join(data_root, rel_path)
     row = {"rel_path": rel_path, "mtime": os.path.getmtime(abs_path),
            "framework": m.group("framework"), "recipe": m.group("recipe"), "key": key,
-           "repeat": repeat, "fold": fold}
+           "repeat": repeat, "fold": fold, "config": m.group("config")}
     try:
         with gzip.open(abs_path, "rb") as f:
             r = pickle.load(f)
@@ -116,7 +208,13 @@ def extract_one(args: tuple[str, str]) -> dict:
         # cheap split-identity check (a changed split or subsampling shows up here).
         "num_samples": _get(mm, "info", "num_samples"),
         "constant_prediction": _constant_prediction(r),
+        "val_score": _val_score(r),
     })
+    if with_pred:
+        try:
+            row.update(_prediction_metrics(r))
+        except Exception as exc:  # noqa: BLE001
+            row["err"] = (row.get("err") or "") + f" pred-metrics: {exc!r}"[:120]
     return row
 
 
@@ -151,6 +249,11 @@ def main() -> None:
                     help="Keep only these outer CV repeats (default: all on disk).")
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--prediction-metrics", action="store_true",
+                    help="Also recompute n_test/n_val, balanced accuracy, Brier, ECE and "
+                         "temperature-scaled log loss from the stored predictions.")
+    ap.add_argument("--keys", nargs="+", default=None,
+                    help="Keep only these task keys (e.g. mlrod__0).")
     args = ap.parse_args()
 
     data_root = Path(args.data_root)
@@ -162,14 +265,17 @@ def main() -> None:
                    | set(args.extra_recipes))
     repeats = set(args.repeats) if args.repeats is not None else None
     files = list_result_files(data_root, recipes, repeats)
+    if args.keys:
+        keys = set(args.keys)
+        files = [f for f in files if f.split("/")[1] in keys]
     print(f"{len(files)} result files across {len(recipes)} recipes, repeats "
           f"{sorted(repeats) if repeats is not None else 'all'}", flush=True)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     tmp = args.out + ".partial"
     with Pool(args.workers) as pool, open(tmp, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w = csv.DictWriter(f, fieldnames=COLUMNS + (PRED_COLUMNS if args.prediction_metrics else []))
         w.writeheader()
-        for i, row in enumerate(pool.imap(extract_one, [(str(data_root), p) for p in files],
+        for i, row in enumerate(pool.imap(extract_one, [(str(data_root), p, args.prediction_metrics) for p in files],
                                           chunksize=100)):
             w.writerow(row)
             if i % 10000 == 0:

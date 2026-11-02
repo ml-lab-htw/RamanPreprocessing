@@ -11,9 +11,9 @@ Within-model scores use analyze_prep_effects._rank_and_norm (best = 1, median = 
 Pools in which every recipe has the identical score are dropped, as in Study 9's recipe analysis.
 
     python scripts/study9_repeat_variance.py \
-        --fold-scores results/kfold/study9/analysis/study9_fold_scores_htw_20261021.csv \
-                      results/kfold/study9/analysis/study9_fold_scores_rep1to9_20261026.csv \
-        --out-dir results/kfold/study9/analysis_repeat_variance
+        --fold-scores results/tiny_datasets/fold_scores.csv.gz \
+                      results/tiny_datasets/fold_scores_repeats_1_to_9.csv.gz \
+        --out-dir results/tiny_datasets/repeat_variance
 """
 import argparse
 import sys

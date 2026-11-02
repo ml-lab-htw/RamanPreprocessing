@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Journal-quality figures for Study 2's parameter-sensitivity results (real cross-model k-fold
 data, ``scripts/analyze_kfold_param_ablation.py``'s output under
-``results/analysis/kfold_param_ablation/``).
+``results/parameter_sweep/analysis/``).
 
 Standalone script: run directly, no orchestrator needed --
     python scripts/plot_kfold_param_ablation.py
@@ -465,10 +465,10 @@ def plot_by_model(effects: pd.DataFrame, knob_group: str, spec: dict, out_dir: P
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--effects-csv", default=str(REPO_ROOT / "results/analysis/kfold_param_ablation/kfold_param_ablation_effects.csv"))
-    ap.add_argument("--aggregates-csv", default=str(REPO_ROOT / "results/analysis/kfold_param_ablation/kfold_param_ablation_aggregates.csv"))
-    ap.add_argument("--verdict-csv", default=str(REPO_ROOT / "results/analysis/kfold_param_ablation/kfold_param_ablation_verdict.csv"))
-    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results/analysis/kfold_param_ablation/figures"))
+    ap.add_argument("--effects-csv", default=str(REPO_ROOT / "results/parameter_sweep/analysis/kfold_param_ablation_effects.csv"))
+    ap.add_argument("--aggregates-csv", default=str(REPO_ROOT / "results/parameter_sweep/analysis/kfold_param_ablation_aggregates.csv"))
+    ap.add_argument("--verdict-csv", default=str(REPO_ROOT / "results/parameter_sweep/analysis/kfold_param_ablation_verdict.csv"))
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results/parameter_sweep/analysis/figures"))
     ap.add_argument("--no-preliminary-mark", action="store_true",
                      help="Skip the PRELIMINARY watermark (only once the k-fold run is 100%% complete).")
     args = ap.parse_args()

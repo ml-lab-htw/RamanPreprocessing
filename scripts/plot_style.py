@@ -55,16 +55,27 @@ FAMILY_ORDER = ["Chemometric", "Kernel methods", "Tree ensembles",
 
 DPI = 150
 
+# Print widths (inches) of the paper's figure slots. Figures are drawn at the width they are
+# printed at, so the font sizes below are the printed sizes (the paper body text is 9 pt).
+TEXT_WIDTH = 7.0    # main text, two-column figure* (18 cm text block)
+COLUMN_WIDTH = 3.4  # main text, one column
+ESI_WIDTH = 6.7     # ESI, single column (17 cm text block)
+
 
 def apply() -> None:
     """Call once, before creating any figure."""
     sns.set_theme(style="whitegrid", context="paper")
     plt.rcParams["axes.prop_cycle"] = plt.cycler(color=OKABE_ITO)
-    plt.rcParams["font.size"] = 10
-    plt.rcParams["axes.titlesize"] = 12
-    plt.rcParams["axes.labelsize"] = 10
+    plt.rcParams["font.size"] = 8
+    plt.rcParams["axes.titlesize"] = 8.5
+    plt.rcParams["axes.labelsize"] = 8
+    plt.rcParams["xtick.labelsize"] = 7
+    plt.rcParams["ytick.labelsize"] = 7
+    plt.rcParams["legend.fontsize"] = 7
+    plt.rcParams["legend.title_fontsize"] = 7
     plt.rcParams["figure.dpi"] = DPI
     plt.rcParams["savefig.dpi"] = DPI
+    plt.rcParams["pdf.fonttype"] = 42  # embed TrueType fonts, as journals ask
 
 
 def placeholder_watermark(fig, text: str = "PRELIMINARY — PILOT DATA, NOT FINAL") -> None:

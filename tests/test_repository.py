@@ -67,7 +67,9 @@ def test_package_imports_without_the_experiment_stack():
 ])
 def test_no_private_information_in_tracked_files(pattern, label):
     rx = re.compile(pattern)
-    hits = [str(p.relative_to(ROOT)) for p in TEXT_FILES if rx.search(p.read_text(errors="ignore"))]
+    # This file holds the patterns themselves, so it is skipped.
+    hits = [str(p.relative_to(ROOT)) for p in TEXT_FILES
+            if p.name != Path(__file__).name and rx.search(p.read_text(errors="ignore"))]
     assert not hits, f"{label} in {hits[:5]}"
 
 

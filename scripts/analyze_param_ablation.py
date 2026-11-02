@@ -80,8 +80,18 @@ def _variants(config_dir: Path, prefix: str) -> pd.DataFrame:
             continue
         keys = set(params)
         group = declared_groups.get(path.stem)
+        # The method-alone configs (<group>_..._only.json) carry the same parameter keys as
+        # their primary group, so they must be matched to the *_isolated groups only.
+        # Otherwise each primary group gets two default variants and is skipped.
+        isolated = path.stem.endswith("_only")
         group = group or next((name for name, (need, _) in KNOWN_GROUPS.items()
-                      if need <= keys), None)
+                               if need <= keys and name.endswith("_isolated") == isolated), None)
+        if isolated and group in KNOWN_GROUPS and any(
+                not np.isclose(float(params.get(k, np.nan)), v) for k, v in KNOWN_GROUPS[group][1].items()):
+            # Only the default method-alone variant was fitted for Study 2 (array 231314). The
+            # non-default *_only fits in the tree are leftovers of earlier runs with incomplete
+            # coverage and are not analysed (docs/studies.md, parameter sweep).
+            continue
         if group is None:
             # Phase 3 variants are generated as <group>_<parameter encoding>.  Keeping
             # every prep_* field makes this cleanly extensible to multi-knob groups.
@@ -108,6 +118,15 @@ def _default_mask(group: pd.DataFrame, knob_group: str) -> pd.Series:
     if "is_default" in group and group["is_default"].fillna(False).sum() == 1:
         return group["is_default"].fillna(False).astype(bool)
     return pd.Series(False, index=group.index)
+
+
+def _no_unique_default(knob_group: str, group: pd.DataFrame, mask: pd.Series) -> None:
+    """Abort for a protocol group (KNOWN_GROUPS) without exactly one default; skip others."""
+    message = "[%s] could not identify exactly one default variant (found %d: %s)" % (
+        knob_group, int(mask.sum()), ", ".join(group.loc[mask, "variant"]) or "none")
+    if knob_group in KNOWN_GROUPS:
+        raise SystemExit(message)
+    print(message + "; skipped")
 
 
 def _metric_policy(dataset: str, task: str, dataset_metadata: dict) -> tuple[str, str, float]:
@@ -198,7 +217,7 @@ def _effects(scores: pd.DataFrame, variants: pd.DataFrame) -> tuple[pd.DataFrame
     for group_name, group_variants in variants.groupby("knob_group"):
         mask = _default_mask(group_variants, group_name)
         if mask.sum() != 1:
-            print("[%s] skipped: could not identify exactly one default variant" % group_name)
+            _no_unique_default(group_name, group_variants, mask)
             continue
         default_variant = group_variants.loc[mask, "variant"].iloc[0]
         group = scores[scores["knob_group"] == group_name].copy()

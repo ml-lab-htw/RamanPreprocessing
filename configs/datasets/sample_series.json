@@ -1,0 +1,61 @@
+{
+    "_description": "Sample series: datasets that share samples, measurements or a measurement campaign. The paper's unit is the target; these groups are used only for the related-datasets robustness checks (transferred recipe with related datasets held out) and, via --series-map, as an optional blocking unit. Datasets not listed are their own series.",
+    "series": {
+        "fuel": [
+            "fuel_benchtop",
+            "fuel_handheld"
+        ],
+        "bioprocess": [
+            "bioprocess_analytes_anton_532",
+            "bioprocess_analytes_anton_785",
+            "bioprocess_analytes_kaiser",
+            "bioprocess_analytes_metrohm",
+            "bioprocess_analytes_mettler_toledo",
+            "bioprocess_analytes_timegate",
+            "bioprocess_analytes_tornado",
+            "bioprocess_substrates"
+        ],
+        "microgel_size": [
+            "microgel_size_lf_fingerprint",
+            "microgel_size_lf_global",
+            "microgel_size_mm_lf_fingerprint",
+            "microgel_size_mm_lf_global",
+            "microgel_size_mm_rb_fingerprint",
+            "microgel_size_rb_fingerprint",
+            "microgel_size_snv_lf_global"
+        ],
+        "adenine": [
+            "adenine_colloidal_gold",
+            "adenine_colloidal_silver",
+            "adenine_solid_silver"
+        ],
+        "amino_acids": [
+            "amino_acids_glycine",
+            "amino_acids_tryptophan"
+        ],
+        "cancer_cell": [
+            "cancer_cell_cooh",
+            "cancer_cell_nh2"
+        ],
+        "pd_ad_saliva": [
+            "alzheimer",
+            "parkinson"
+        ]
+    },
+    "_pd_ad_saliva_note": "alzheimer and parkinson both come from pd_ad_dataset and share the same 876 control spectra (RamanBench issue #7).",
+    "_source_processed_description": "Study 1 datasets the provider already preprocessed (baseline correction, smoothing, cropping or normalisation; paper Section 'Datasets', docs/dataset_provenance_audit.md). On these, `none` is not raw.",
+    "source_processed": [
+        "microgel_size_lf_fingerprint",
+        "microgel_size_lf_global",
+        "microgel_size_mm_lf_fingerprint",
+        "microgel_size_mm_lf_global",
+        "microgel_size_mm_rb_fingerprint",
+        "microgel_size_rb_fingerprint",
+        "microgel_size_snv_lf_global",
+        "amino_acids_glycine",
+        "amino_acids_tryptophan",
+        "cancer_cell_cooh",
+        "cancer_cell_nh2",
+        "bacteria_identification"
+    ]
+}

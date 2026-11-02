@@ -53,17 +53,17 @@ def test_pipeline_steps_point_to_existing_scripts(monkeypatch):
     assert len(names) == len(set(names))
     for name in names:
         assert (pipeline_module.SCRIPTS_DIR / name).exists(), name
-    study_methods = {m for m in dir(PlotPipeline) if m.startswith("study") and m.endswith("_figures")}
+    study_methods = {m for m in dir(PlotPipeline) if m.endswith("_figures")}
     assert len(calls) == len(study_methods)
 
 
 def test_pipeline_passes_resolved_directories(monkeypatch, tmp_path):
     calls = []
     monkeypatch.setattr(PlotPipeline, "_run", lambda self, name, *args: calls.append(args))
-    PlotPipeline().study1_figures(tmp_path)
+    PlotPipeline().main_grid_figures(tmp_path)
     assert calls == [("--analysis-dir", str(tmp_path.resolve()))]
     calls.clear()
-    PlotPipeline().study1_figures()
+    PlotPipeline().main_grid_figures()
     assert calls == [()]
 
 

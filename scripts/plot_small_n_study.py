@@ -7,24 +7,24 @@ stratum without whiskers) for the files whose CSVs share Study 1's schema, and a
 Study-9-specific figures. Written to ``<analysis-dir>/figures/``:
 
   Shared with Study 1 (see plot_prep_effects_kfold.py for details):
-    aggregation_robustness.png     normalised-score recipe ranking per stratum (target / dataset /
+    aggregation_robustness.pdf     normalised-score recipe ranking per stratum (target / dataset /
                                    domain aggregation, dataset-bootstrap CIs for regression)
-    within_norm_heatmap_{regression,binary}.png, oracle_vs_used.png, win_rate_by_recipe.png,
-    recipe_elo.png, cd_diagram_{stratum}[_{blocking}].png
+    within_norm_heatmap_{regression,binary}.pdf, oracle_vs_used.pdf, win_rate_by_recipe.pdf,
+    recipe_elo.pdf, cd_diagram_{stratum}[_{blocking}].pdf
   Study 9 only:
-    heldout_fixed_best.png         per model: gain over `none` of the fixed-best recipe selected on
+    heldout_fixed_best.pdf         per model: gain over `none` of the fixed-best recipe selected on
                                    a random half of the datasets and scored on the other half
                                    (mean, 2.5-97.5% over splits), next to the in-sample gain on the
                                    same evaluation half.
-    per_dataset_selection.png      per model: mean within-model normalised score of the recipe
+    per_dataset_selection.pdf      per model: mean within-model normalised score of the recipe
                                    picked per target on two folds and scored on the third, of the
                                    model's Study 1 fixed-best recipe and of `none`; right margin =
                                    % of targets where the per-target pick is worse than the Study 1
                                    fixed-best.
-    selection_reliability_s1_vs_s9.png  per model: gain over `none` of that per-target pick in
+    selection_reliability_s1_vs_s9.pdf  per model: gain over `none` of that per-target pick in
                                    Study 9 vs the same procedure on Study 1 (n >= 50); right margin
                                    = % of targets where the pick is worse than `none` (S9 / S1).
-    study1_vs_study9.png           left: per-recipe mean within-model normalised score, Study 1 vs
+    study1_vs_study9.pdf           left: per-recipe mean within-model normalised score, Study 1 vs
                                    Study 9 (pooled over the models in both), one panel per stratum;
                                    right: per-model Spearman rho with dataset-bootstrap CI.
 
@@ -69,7 +69,7 @@ def _model_rows(df: pd.DataFrame, families: pd.Series) -> list[str]:
 
 
 def _style_yticks(ax, rows: list[str], families: pd.Series) -> None:
-    ax.set_yticks(range(len(rows)), [_label(m) for m in rows], fontsize=8)
+    ax.set_yticks(range(len(rows)), [_label(m) for m in rows])
     for lbl, model in zip(ax.get_yticklabels(), rows):
         lbl.set_color(plot_style.FAMILY_COLORS.get(families.get(model), "black"))
         if model == POOLED:
@@ -77,13 +77,13 @@ def _style_yticks(ax, rows: list[str], families: pd.Series) -> None:
 
 
 def _panel_title(task: str, n_targets: int, n_datasets: int) -> str:
-    extra = " -- anecdotal" if task in ppk.NO_CI_STRATA else ""
+    extra = " (anecdotal)" if task in ppk.NO_CI_STRATA else ""
     return f"{ppk.PANEL_LABEL[task]} ({n_targets} targets, {n_datasets} datasets){extra}"
 
 
 def plot_heldout(heldout: pd.DataFrame, families: pd.Series, n_by_task: dict, out_dir: Path) -> None:
     tasks = ppk._tasks(heldout, STRATA)
-    fig, axes = plt.subplots(1, len(tasks), figsize=(4.8 * len(tasks), 4.6), sharex=True,
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 3.6), sharex=True,
                              layout="constrained")
     for ax, task in zip(np.atleast_1d(axes), tasks):
         sub = heldout[heldout["task_type"] == task].set_index("model")
@@ -101,11 +101,11 @@ def plot_heldout(heldout: pd.DataFrame, families: pd.Series, n_by_task: dict, ou
                 color=plot_style.OKABE_ITO[5], label="In sample (select on same half)")
         ax.axvline(0, color="black", lw=0.8, ls="--")
         _style_yticks(ax, rows, families)
-        ax.set_title(_panel_title(task, *n_by_task[task]), fontsize=9)
+        ax.set_title(_panel_title(task, *n_by_task[task]))
         ax.set_xlabel("Fixed-best gain over none\n(within-model normalised score)")
     handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncols=2, fontsize=7)
-    ppk._save(fig, out_dir / "heldout_fixed_best.png")
+    fig.legend(handles, labels, loc="outside lower center", ncols=2)
+    ppk._save(fig, out_dir / "heldout_fixed_best.pdf")
 
 
 ARMS = {  # column -> (label, colour, marker, y offset)
@@ -117,7 +117,7 @@ ARMS = {  # column -> (label, colour, marker, y offset)
 
 def plot_selection(summary: pd.DataFrame, families: pd.Series, n_by_task: dict, out_dir: Path) -> None:
     tasks = ppk._tasks(summary, STRATA)
-    fig, axes = plt.subplots(1, len(tasks), figsize=(5.0 * len(tasks), 4.8), sharex=True,
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 3.8), sharex=True,
                              layout="constrained")
     for ax, task in zip(np.atleast_1d(axes), tasks):
         sub = summary[summary["task_type"] == task].set_index("model")
@@ -131,13 +131,13 @@ def plot_selection(summary: pd.DataFrame, families: pd.Series, n_by_task: dict, 
         _style_yticks(ax, rows, families)
         ax.set_xlim(-0.02, 1.0)
         right = ax.secondary_yaxis("right")
-        right.set_yticks(y, [f"{v:.0f}%" for v in sub["pct_worse_vs_default"]], fontsize=7)
-        right.set_ylabel("% targets: pick worse than S1 fixed-best", fontsize=7)
-        ax.set_title(_panel_title(task, *n_by_task[task]), fontsize=9)
+        right.set_yticks(y, [f"{v:.0f}%" for v in sub["pct_worse_vs_default"]], fontsize=6.5)
+        right.set_ylabel("% targets: pick worse than S1 fixed-best", fontsize=6.5)
+        ax.set_title(_panel_title(task, *n_by_task[task]))
         ax.set_xlabel("Mean within-model normalised score (held-out folds)")
     handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncols=3, fontsize=7)
-    ppk._save(fig, out_dir / "per_dataset_selection.png")
+    fig.legend(handles, labels, loc="outside lower center", ncols=3)
+    ppk._save(fig, out_dir / "per_dataset_selection.pdf")
 
 
 def plot_selection_reliability(s9: pd.DataFrame, s1: pd.DataFrame, families: pd.Series,
@@ -146,38 +146,37 @@ def plot_selection_reliability(s9: pd.DataFrame, s1: pd.DataFrame, families: pd.
     procedure on Study 1 (n >= 50); right margin = % of targets where the pick is worse than
     `none`, Study 9 / Study 1."""
     tasks = [t for t in ppk._tasks(s9, STRATA) if t in set(s1["task_type"])]
-    fig, axes = plt.subplots(1, len(tasks), figsize=(5.0 * len(tasks), 4.8), sharex=True,
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 3.2), sharex=True,
                              layout="constrained")
-    styles = {"Study 9 (n < 50)": (s9, plot_style.OKABE_ITO[2], "D", -0.15),
-              "Study 1 (n >= 50)": (s1, plot_style.OKABE_ITO[0], "o", 0.15)}
+    styles = {"Tiny datasets (n < 50)": (s9, plot_style.OKABE_ITO[2], "D", -0.15),
+              "Main grid (n >= 50)": (s1, plot_style.OKABE_ITO[0], "o", 0.15)}
     for ax, task in zip(np.atleast_1d(axes), tasks):
         rows = _model_rows(s9[s9["task_type"] == task], families)
         y = np.arange(len(rows))
         for label, (df, color, marker, off) in styles.items():
             sub = df[df["task_type"] == task].set_index("model").reindex(rows)
             err = None if task in ppk.NO_CI_STRATA else ppk._err(sub, "gain_vs_none", task)
-            ax.errorbar(sub["gain_vs_none"], y + off, xerr=err, fmt=marker, ms=4, color=color,
+            ax.errorbar(sub["gain_vs_none"], y + off, xerr=err, fmt=marker, ms=3, color=color,
                         ecolor=color, elinewidth=0.8, capsize=1.5, label=label)
         ax.axvline(0, color="black", lw=0.8, ls="--")
         _style_yticks(ax, rows, families)
         a = s9[s9["task_type"] == task].set_index("model").reindex(rows)["pct_worse_vs_none"]
         b = s1[s1["task_type"] == task].set_index("model").reindex(rows)["pct_worse_vs_none"]
         right = ax.secondary_yaxis("right")
-        right.set_yticks(y, [f"{u:.0f}% / {v:.0f}%" for u, v in zip(a, b)], fontsize=7)
-        right.set_ylabel("% targets: pick worse than none (S9 / S1)", fontsize=7)
-        ax.set_title(ppk.PANEL_LABEL[task] + (" -- anecdotal" if task in ppk.NO_CI_STRATA else ""),
-                     fontsize=9)
-        ax.set_xlabel("Per-target pick: gain over none\n(within-model normalised score, held-out folds)")
+        right.set_yticks(y, [f"{u:.0f}% / {v:.0f}%" for u, v in zip(a, b)], fontsize=6.5)
+        right.set_ylabel("% targets: pick worse than none (tiny / main)", fontsize=6.5)
+        ax.set_title(ppk.PANEL_LABEL[task] + (" (anecdotal)" if task in ppk.NO_CI_STRATA else ""))
+        ax.set_xlabel("Gain of the per-target pick over none\n(within-model normalised score,\nheld-out folds)")
     handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncols=2, fontsize=7)
-    ppk._save(fig, out_dir / "selection_reliability_s1_vs_s9.png")
+    fig.legend(handles, labels, loc="outside lower center", ncols=2)
+    ppk._save(fig, out_dir / "selection_reliability_s1_vs_s9.pdf")
 
 
 def plot_study1_vs_study9(recipes: pd.DataFrame, agree: pd.DataFrame, families: pd.Series,
                           out_dir: Path) -> None:
     from adjustText import adjust_text
     tasks = ppk._tasks(agree, STRATA)
-    fig, axes = plt.subplots(2, len(tasks), figsize=(5.0 * len(tasks), 9.4), layout="constrained",
+    fig, axes = plt.subplots(2, len(tasks), figsize=(plot_style.TEXT_WIDTH, 6.6), layout="constrained",
                              squeeze=False)
     for j, task in enumerate(tasks):
         ax = axes[0, j]
@@ -193,7 +192,7 @@ def plot_study1_vs_study9(recipes: pd.DataFrame, agree: pd.DataFrame, families: 
         adjust_text(texts, ax=ax, arrowprops=dict(arrowstyle="-", color="0.6", lw=0.4))
         rho = agree[(agree["task_type"] == task) & (agree["model"] == POOLED)]["spearman"].iloc[0]
         ax.set_title(f"{ppk.PANEL_LABEL[task]}: pooled over models, Spearman {rho:+.2f}"
-                     + (" (anecdotal)" if task in ppk.NO_CI_STRATA else ""), fontsize=9)
+                     + (" (anecdotal)" if task in ppk.NO_CI_STRATA else ""))
         ax.set_xlabel("Study 1: mean within-model normalised score")
         ax.set_ylabel("Study 9: mean within-model normalised score")
 
@@ -209,7 +208,7 @@ def plot_study1_vs_study9(recipes: pd.DataFrame, agree: pd.DataFrame, families: 
         ax.set_xlim(-1, 1)
         _style_yticks(ax, rows, families)
         ax.set_xlabel("Spearman rho, Study 1 vs Study 9 recipe ordering")
-    ppk._save(fig, out_dir / "study1_vs_study9.png")
+    ppk._save(fig, out_dir / "study1_vs_study9.pdf")
 
 
 def main() -> None:
@@ -218,7 +217,7 @@ def main() -> None:
                     help="Study 9 manifest (accepted for the --config convention; the figures only "
                          "read --analysis-dir).")
     ap.add_argument("--analysis-dir",
-                    default=str(REPO_ROOT / "results" / "kfold" / "study9" / "analysis"))
+                    default=str(REPO_ROOT / "results" / "tiny_datasets" / "analysis"))
     ap.add_argument("--out-dir", default=None, help="Default: <analysis-dir>/figures")
     ap.add_argument("--mark-preliminary", action="store_true")
     args = ap.parse_args()

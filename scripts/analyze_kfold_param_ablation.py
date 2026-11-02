@@ -319,16 +319,16 @@ STUDY1_RECIPE_BY_GROUP = {
     "arpls": "arpls_snv", "emsc": "emsc", "wavelet": "wavelet_bc_snv", "crr": "crr_snv",
     "gcu": "gcu", "lvse": "lvse",
 }
-STUDY1_DIR = REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study1"
-# Canonical per-fold scores of the COMPLETE Study 2 tree (extracted on HTW 2026-10-21; the local
-# pickle tree is partial). Used by default when present so a bare run cannot silently analyse a
-# partial local sync; pass --fold-scores with no value to parse local pickles instead.
-CANONICAL_FOLD_SCORES = (REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study2"
-                         / "study2_fold_scores_htw_20261021.csv")
+STUDY1_DIR = REPO_ROOT / "results" / "main_grid" / "analysis"
+# Published per-fold scores of the complete parameter sweep (swept variants and the method-alone
+# groups, the subject-structured dataset on subject-grouped folds). Used by default when present;
+# pass --fold-scores with no value to parse local pickles instead.
+CANONICAL_FOLD_SCORES = REPO_ROOT / "results" / "parameter_sweep" / "fold_scores.csv.gz"
+METHOD_ALONE_FOLD_SCORES = REPO_ROOT / "results" / "parameter_sweep" / "method_alone_fold_scores.csv.gz"
 
 
 def _default_fold_scores() -> list[str]:
-    return [str(CANONICAL_FOLD_SCORES)] if CANONICAL_FOLD_SCORES.is_file() else []
+    return [str(p) for p in (CANONICAL_FOLD_SCORES, METHOD_ALONE_FOLD_SCORES) if p.is_file()]
 S1_TIE_RTOL = 1e-6  # analyze_prep_effects_kfold.py --tie-rtol default
 
 
@@ -1111,8 +1111,9 @@ def main() -> None:
         REPO_ROOT / "results" / "kfold" / "v1" / "bagfold_old_backup_20261019"),
                         help="Read-only: pre-2026-10-19 none copies for the bag-fold shift check "
                              "(skipped if missing).")
-    parser.add_argument("--train-sizes", nargs="*", default=[str(
-        REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study2" / "train_sizes_htw_scan_20261020.csv")],
+    parser.add_argument("--train-sizes", nargs="*", default=[
+        str(REPO_ROOT / "results" / "parameter_sweep" / "train_sizes.csv.gz"),
+        str(REPO_ROOT / "results" / "parameter_sweep" / "train_sizes_subject_grouped.csv")],
                         help="CSV(s) with rel_path,num_samples (training rows per fold result) used as "
                              "the split-identity fingerprint where --fold-scores lacks num_samples.")
     parser.add_argument("--skip-audit", action="store_true",
@@ -1140,7 +1141,7 @@ def main() -> None:
 
     results_root = Path(args.results_root)
     data_root = Path(args.data_root) if args.data_root else results_root / "kfold" / "v1" / "data"
-    out_dir = Path(args.out_dir) if args.out_dir else results_root / "analysis" / "kfold_param_ablation"
+    out_dir = Path(args.out_dir) if args.out_dir else results_root / "parameter_sweep" / "analysis"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     if not args.fold_scores and not data_root.is_dir():
@@ -1272,7 +1273,12 @@ def main() -> None:
     agree.to_csv(out_dir / "kfold_param_ablation_default_vs_study1.csv", index=False)
     backup = Path(args.bagfold_backup_root)
     shift = _none_bagfold_shift(backup, s1, s1_cells, dataset_metadata) if backup.is_dir() else pd.DataFrame()
-    shift.to_csv(out_dir / "kfold_param_ablation_none_bagfold_shift.csv", index=False)
+    if shift.empty:
+        # The old 8-bag-fold results.pkl files are only on the cluster; without them the published
+        # kfold_param_ablation_none_bagfold_shift.csv is kept rather than replaced by an empty file.
+        print(f"Bag-fold shift skipped: no old none results under {backup}")
+    else:
+        shift.to_csv(out_dir / "kfold_param_ablation_none_bagfold_shift.csv", index=False)
 
     # ---- summary text ----
     lines = [

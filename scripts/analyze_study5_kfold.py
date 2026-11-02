@@ -67,10 +67,9 @@ from analyze_kfold_param_ablation import _s1_norm, _snap_to_pool  # noqa: E402
 from analyze_prep_effects_kfold import _snap_near_ties  # noqa: E402
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
 
-DEFAULT_FOLD_SCORES = (REPO_ROOT / "results" / "kfold" / "study5" / "analysis"
-                       / "study5_fold_scores_htw_20261024.csv")
+DEFAULT_FOLD_SCORES = REPO_ROOT / "results" / "region_and_family_checks" / "fold_scores.csv.gz"
 DEFAULT_JOBSPEC = REPO_ROOT / "cluster" / "jobspecs" / "study5_v2" / "study5_v2_rep0_full_scope.txt"
-DEFAULT_STUDY1_CELLS = REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study1" / "cell_scores.csv"
+DEFAULT_STUDY1_CELLS = REPO_ROOT / "results" / "main_grid" / "fold_scores.csv.gz"
 
 # Jobspec model key -> AutoGluon framework prefix (same contract as check_jobspec_outputs.py).
 MODEL_TO_FRAMEWORK = {
@@ -530,7 +529,7 @@ def main() -> None:
     ap.add_argument("--dataset-metadata", default=str(REPO_ROOT / "configs" / "dataset_metadata.json"))
     ap.add_argument("--model-metadata", default=str(REPO_ROOT / "configs" / "models" / "model_metadata.json"))
     ap.add_argument("--bootstrap", type=int, default=1000)
-    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "kfold" / "study5" / "analysis" / "main"))
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "region_and_family_checks" / "analysis"))
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.config).read_text())

@@ -212,7 +212,7 @@ def main():
             df_interact = pd.DataFrame(interaction_rows)
             df_interact.to_csv(out_dir / "microgel_fp_interaction.csv", index=False)
             print(f"wrote {out_dir / 'microgel_fp_interaction.csv'} ({len(df_interact)} rows)")
-            # Per-recipe interaction averaged over models (what microgel_fp_interaction_by_recipe.png
+            # Per-recipe interaction averaged over models (what microgel_fp_interaction_by_recipe.pdf
             # plots), with a seed-bootstrap interval from the same draws as the per-cell CIs: in
             # every draw, mean over models of [benefit(recipe, model) - benefit(none, model)].
             rec_rows = []

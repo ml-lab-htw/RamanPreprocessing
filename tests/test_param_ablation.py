@@ -62,3 +62,29 @@ def test_jobspec_omits_pcalda_regression(tmp_path: Path) -> None:
         if model == "PCALDA":
             dataset = key.rsplit("_", 1)[0]
             assert metadata[dataset]["task_type"] == "Classification"
+
+
+def test_every_parameter_group_has_exactly_one_default() -> None:
+    # The method-alone configs (*_only.json) belong to the *_isolated groups. Assigned to the
+    # primary groups, they gave airPLS, arPLS, the derivative and the wavelet two defaults each,
+    # and those four groups were dropped from Studies 2 and 8.
+    import analyze_param_ablation as apa
+
+    variants = apa._variants(REPO_ROOT / "configs" / "param_ablation", "paramabl_")
+    assert set(variants["knob_group"]) == set(apa.KNOWN_GROUPS)
+    for group, members in variants.groupby("knob_group"):
+        assert apa._default_mask(members, group).sum() == 1, group
+        assert members["variant"].str.endswith("_only").all() == group.endswith("_isolated"), group
+        if group.endswith("_isolated"):  # only the default method-alone variant was fitted
+            assert len(members) == 1, group
+
+
+def test_a_protocol_group_without_a_unique_default_aborts() -> None:
+    import pandas as pd
+    import pytest
+
+    import analyze_param_ablation as apa
+
+    group = pd.DataFrame({"variant": ["a", "b"], "prep_emsc_poly_order": [4, 4]})
+    with pytest.raises(SystemExit, match="emsc"):
+        apa._no_unique_default("emsc", group, apa._default_mask(group, "emsc"))

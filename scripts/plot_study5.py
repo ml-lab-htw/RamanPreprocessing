@@ -198,7 +198,7 @@ def plot_lange(cells: pd.DataFrame, names: list[str], out_dir: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "dataset_specific_ablation" / "manifest.json"))
-    ap.add_argument("--analysis-dir", default=str(REPO_ROOT / "results" / "kfold" / "study5" / "analysis" / "main"))
+    ap.add_argument("--analysis-dir", default=str(REPO_ROOT / "results" / "region_and_family_checks" / "analysis"))
     args = ap.parse_args()
     plot_style.apply()
     analysis_dir = Path(args.analysis_dir)

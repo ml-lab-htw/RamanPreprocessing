@@ -9,9 +9,9 @@ isolated default with the paired group's default and with Study 1's ``none``, an
 mean over cells with a dataset-clustered bootstrap interval, per task stratum.
 
     python scripts/study2_isolated_vs_snv.py \
-        --cells results/analysis/kfold_param_ablation_isolated31/kfold_param_ablation_study1_scale_cells.csv \
-        --study1-cells results/kfold/v1/analysis/study1/within_cell_ranks.csv \
-        --out results/analysis/kfold_param_ablation_isolated31/isolated_vs_snv.csv
+        --cells results/parameter_sweep/analysis/kfold_param_ablation_study1_scale_cells.csv \
+        --study1-cells results/main_grid/analysis/within_cell_ranks.csv \
+        --out results/parameter_sweep/analysis/isolated_vs_snv.csv
 """
 import argparse
 

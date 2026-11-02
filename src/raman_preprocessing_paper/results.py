@@ -1,7 +1,7 @@
 """Paths, loaders and formatting helpers for the published analysis outputs.
 
 The notebooks in ``notebooks/`` read every number and figure from the CSVs listed in
-``ANALYSIS_DIRS``; nothing is refitted.
+``ANALYSIS_DIRS`` and ``FOLD_SCORES``, named after the paper's sections; nothing is refitted.
 """
 
 from __future__ import annotations
@@ -15,35 +15,63 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 RESULTS = REPO_ROOT / "results"
 CONFIGS = REPO_ROOT / "configs"
 
+# Folder names follow the paper (Methods, Results and the ESI); every folder holds the per-fold
+# scores it was computed from (``fold_scores.csv.gz``) and its analysis outputs.
 ANALYSIS_DIRS = {
-    "study1": RESULTS / "kfold" / "v1" / "analysis" / "study1",
-    "study1_exclude_collapsed": RESULTS / "kfold" / "v1" / "analysis" / "study1_exclude_collapsed",
-    "study1_sers": RESULTS / "kfold" / "v1" / "analysis" / "study1_sers_sensitivity",
-    "study2": RESULTS / "analysis" / "kfold_param_ablation",
-    "study2_split_matched": RESULTS / "analysis" / "kfold_param_ablation_split_matched",
-    "study2_isolated": RESULTS / "analysis" / "kfold_param_ablation_isolated31",
-    "study8": RESULTS / "analysis" / "param_hpo_generalization",
-    "airpls_check": RESULTS / "analysis" / "airpls_correction_check",
-    "study3c_i": RESULTS / "replicate_averaging" / "analysis_fullmatrix",
-    "study3c_ii": RESULTS / "cross_instrument_averaging" / "analysis",
-    "study4a": RESULTS / "analysis" / "microgel_fp",
-    "study5": RESULTS / "kfold" / "study5" / "analysis" / "main",
-    "study9": RESULTS / "kfold" / "study9" / "analysis",
-    "study9_repeats": RESULTS / "kfold" / "study9" / "analysis_repeat_variance",
-    "compute": RESULTS / "analysis",
+    # Main grid: subject-grouped folds (the paper's primary results)
+    "main_grid": RESULTS / "main_grid" / "analysis",
+    "main_grid_exclude_collapsed": RESULTS / "main_grid" / "analysis_exclude_collapsed",
+    "native_effects": RESULTS / "main_grid" / "native_effects",
+    "sers_sensitivity": RESULTS / "main_grid" / "sers_sensitivity",
+    # Design checks of the main grid (ESI)
+    "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "analysis",
+    "tuned_models": RESULTS / "design_checks" / "tuned_models" / "analysis",
+    "physical_units": RESULTS / "design_checks" / "physical_units" / "analysis",
+    # Robustness checks
+    "parameter_sweep": RESULTS / "parameter_sweep" / "analysis",
+    "parameter_sweep_split_matched": RESULTS / "parameter_sweep" / "split_matched",
+    "airpls_check": RESULTS / "parameter_sweep" / "airpls_check",
+    "parameter_selection": RESULTS / "parameter_selection" / "analysis",
+    "tiny_datasets": RESULTS / "tiny_datasets" / "analysis",
+    "tiny_datasets_repeats": RESULTS / "tiny_datasets" / "repeat_variance",
+    "replicate_averaging": RESULTS / "spectral_quality" / "replicate_averaging" / "analysis",
+    "cross_instrument_averaging": RESULTS / "spectral_quality" / "cross_instrument_averaging" / "analysis",
+    "region_and_family_checks": RESULTS / "region_and_family_checks" / "analysis",
+    "microgel_region": RESULTS / "region_and_family_checks" / "microgel_region" / "analysis",
+    "compute": RESULTS / "compute",
+}
+
+# Per-fold scores behind each part of the paper (one row per outer test fold of every fit).
+FOLD_SCORES = {
+    "main_grid": RESULTS / "main_grid" / "fold_scores.csv.gz",
+    "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "fold_scores.csv.gz",
+    "tuned_models": RESULTS / "design_checks" / "tuned_models" / "arm_fold_scores.csv.gz",
+    "physical_units": RESULTS / "design_checks" / "physical_units" / "arm_fold_scores.csv.gz",
+    "parameter_sweep": RESULTS / "parameter_sweep" / "fold_scores.csv.gz",
+    "parameter_sweep_method_alone": RESULTS / "parameter_sweep" / "method_alone_fold_scores.csv.gz",
+    "tiny_datasets": RESULTS / "tiny_datasets" / "fold_scores.csv.gz",
+    "tiny_datasets_repeats_1_to_9": RESULTS / "tiny_datasets" / "fold_scores_repeats_1_to_9.csv.gz",
+    "replicate_averaging": RESULTS / "spectral_quality" / "replicate_averaging" / "scores.csv.gz",
+    "cross_instrument_averaging": RESULTS / "spectral_quality" / "cross_instrument_averaging" / "scores.csv.gz",
+    "region_and_family_checks": RESULTS / "region_and_family_checks" / "fold_scores.csv.gz",
 }
 
 STRATA = ["regression", "multiclass", "binary"]
 
 
-def load(study: str, name: str, **kwargs) -> pd.DataFrame:
-    """Read ``<analysis dir of study>/<name>.csv``."""
-    return pd.read_csv(ANALYSIS_DIRS[study] / f"{name}.csv", **kwargs)
+def load(part: str, name: str, **kwargs) -> pd.DataFrame:
+    """Read ``<analysis dir of part>/<name>.csv``."""
+    return pd.read_csv(ANALYSIS_DIRS[part] / f"{name}.csv", **kwargs)
 
 
-def figure(study: str, name: str) -> Path:
-    """Path of a figure written by the study's plot script."""
-    return ANALYSIS_DIRS[study] / "figures" / f"{name}.png"
+def fold_scores(part: str, **kwargs) -> pd.DataFrame:
+    """Per-fold scores of every fit behind ``part`` (see ``FOLD_SCORES``)."""
+    return pd.read_csv(FOLD_SCORES[part], low_memory=False, **kwargs)
+
+
+def figure(part: str, name: str) -> Path:
+    """Path of a figure written by the part's plot script."""
+    return ANALYSIS_DIRS[part] / "figures" / f"{name}.png"
 
 
 def model_names() -> dict[str, str]:

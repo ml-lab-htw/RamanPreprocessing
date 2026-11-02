@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Plot the microgel fingerprint-region study results (RamanBench-style normalised scores).
 
-Outputs: microgel_fp_delta_by_recipe.png, microgel_fp_delta_by_model.png, microgel_fp_scatter.png
+Outputs (PDF, drawn at the ESI's print width): microgel_fp_delta_by_recipe.pdf,
+microgel_fp_interaction_by_recipe.pdf, microgel_fp_delta_by_model.pdf, microgel_fp_scatter.pdf
 
 Standalone:
-    python scripts/plot_microgel_fingerprint_study.py --results-dir results/analysis/microgel_fp/
+    python scripts/plot_microgel_fingerprint_study.py --results-dir results/region_and_family_checks/microgel_region/analysis/
 """
 
 import argparse
@@ -18,7 +19,8 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from plot_style import FAMILY_COLORS, FAMILY_ORDER, DPI, apply, placeholder_watermark
+from plot_style import (COLUMN_WIDTH, DPI, ESI_WIDTH, FAMILY_COLORS, FAMILY_ORDER, apply,
+                        placeholder_watermark)
 
 apply()
 
@@ -39,7 +41,7 @@ def _family_legend(fig, families) -> None:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results-dir", default=str(REPO_ROOT / "results" / "analysis" / "microgel_fp"))
+    ap.add_argument("--results-dir", default=str(REPO_ROOT / "results" / "region_and_family_checks" / "microgel_region" / "analysis"))
     ap.add_argument("--out-dir", default=None)
     args = ap.parse_args()
 
@@ -57,7 +59,7 @@ def main():
     preliminary = df["model"].nunique() < 8
 
     # Plot 1: delta by recipe, coloured by family
-    fig, ax = plt.subplots(figsize=(12, 5))
+    fig, ax = plt.subplots(figsize=(ESI_WIDTH, 3.2))
     recipe_order = df.groupby("recipe")["delta_norm"].mean().sort_values(ascending=False).index
     for recipe in recipe_order:
         recipe_data = df[df["recipe"] == recipe]
@@ -66,7 +68,7 @@ def main():
             x = list(recipe_order).index(recipe)
             ax.errorbar(x, row["delta_norm"],
                        yerr=[[row["delta_norm"] - row["delta_norm_ci_lo"]], [row["delta_norm_ci_hi"] - row["delta_norm"]]],
-                       fmt="o", color=color, alpha=0.6, markersize=4)
+                       fmt="o", color=color, alpha=0.6, markersize=3, elinewidth=0.7)
     ax.axhline(0, color="black", linestyle="--", linewidth=0.8, alpha=0.5)
     ax.set_xticks(range(len(recipe_order)))
     ax.set_xticklabels(recipe_order, rotation=45, ha="right")
@@ -75,9 +77,9 @@ def main():
     _family_legend(fig, df["family"])
     if preliminary:
         placeholder_watermark(fig, "PRELIMINARY — PLS ONLY")
-    plt.tight_layout(rect=(0, 0.05, 1, 1))
-    plt.savefig(out_dir / "microgel_fp_delta_by_recipe.png", dpi=DPI)
-    print(f"wrote {out_dir / 'microgel_fp_delta_by_recipe.png'}")
+    plt.tight_layout(rect=(0, 0.035, 1, 1))
+    plt.savefig(out_dir / "microgel_fp_delta_by_recipe.pdf", dpi=DPI)
+    print(f"wrote {out_dir / 'microgel_fp_delta_by_recipe.pdf'}")
     plt.close()
 
     # Plot 2: preprocessing × fingerprint interaction.  Positive values mean
@@ -94,7 +96,7 @@ def main():
             ci = pd.read_csv(ci_file).set_index("recipe").reindex(interaction_order.index)
             yerr = [(interaction_order - ci["interaction_norm_ci_lo"]).clip(lower=0).to_numpy(),
                     (ci["interaction_norm_ci_hi"] - interaction_order).clip(lower=0).to_numpy()]
-        fig, ax = plt.subplots(figsize=(12, 5))
+        fig, ax = plt.subplots(figsize=(ESI_WIDTH, 2.8))
         ax.bar(range(len(interaction_order)), interaction_order.values, color="#0072B2",
                yerr=yerr, ecolor="0.35", capsize=2)
         ax.axhline(0, color="black", linestyle="--", linewidth=0.8, alpha=0.6)
@@ -104,44 +106,49 @@ def main():
         if preliminary:
             placeholder_watermark(fig, "PRELIMINARY — PLS ONLY")
         plt.tight_layout()
-        plt.savefig(out_dir / "microgel_fp_interaction_by_recipe.png", dpi=DPI)
-        print(f"wrote {out_dir / 'microgel_fp_interaction_by_recipe.png'}")
+        plt.savefig(out_dir / "microgel_fp_interaction_by_recipe.pdf", dpi=DPI)
+        print(f"wrote {out_dir / 'microgel_fp_interaction_by_recipe.pdf'}")
         plt.close()
 
     # Plot 3: delta by model (subset of recipes for clarity)
     key_recipes = ["none", "sg", "bc", "bc_sg_snv", "all", "prep_ensemble"]
     key_recipes = [r for r in key_recipes if r in df["recipe"].unique()]
-    fig, axes = plt.subplots(1, len(key_recipes), figsize=(15, 4), sharey=True)
-    if len(key_recipes) == 1:
-        axes = [axes]
+    ncols = min(3, len(key_recipes))
+    nrows = -(-len(key_recipes) // ncols)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(ESI_WIDTH, 2.6 * nrows + 0.3), sharey=True,
+                             squeeze=False)
+    axes = axes.ravel()
+    for ax in axes[len(key_recipes):]:
+        ax.set_visible(False)
     for ax, recipe in zip(axes, key_recipes):
         recipe_data = df[df["recipe"] == recipe].sort_values("delta_norm", ascending=False)
         for i, (_, row) in enumerate(recipe_data.iterrows()):
             color = FAMILY_COLORS.get(row["family"], "#cccccc")
             ax.errorbar(i, row["delta_norm"],
                        yerr=[[row["delta_norm"] - row["delta_norm_ci_lo"]], [row["delta_norm_ci_hi"] - row["delta_norm"]]],
-                       fmt="o", color=color, markersize=6)
+                       fmt="o", color=color, markersize=3.5, elinewidth=0.7)
         ax.axhline(0, color="black", linestyle="--", linewidth=0.8, alpha=0.5)
         ax.set_xticks(range(len(recipe_data)))
-        ax.set_xticklabels([MODEL_NAMES.get(m, m) for m in recipe_data["model"]], rotation=45, ha="right", fontsize=8)
+        ax.set_xticklabels([MODEL_NAMES.get(m, m) for m in recipe_data["model"]], rotation=45, ha="right", fontsize=6.5)
         ax.set_title(recipe)
         ax.grid(True, alpha=0.3)
-    axes[0].set_ylabel("Fingerprint benefit\n(normalised score, fingerprint − global)")
+    for ax in axes[::ncols]:
+        ax.set_ylabel("Fingerprint benefit\n(normalised score, fingerprint − global)")
     _family_legend(fig, df["family"])
     if preliminary:
         placeholder_watermark(fig, "PRELIMINARY — PLS ONLY")
-    plt.tight_layout(rect=(0, 0.06, 1, 1))
-    plt.savefig(out_dir / "microgel_fp_delta_by_model.png", dpi=DPI)
-    print(f"wrote {out_dir / 'microgel_fp_delta_by_model.png'}")
+    plt.tight_layout(rect=(0, 0.04, 1, 1))
+    plt.savefig(out_dir / "microgel_fp_delta_by_model.pdf", dpi=DPI)
+    print(f"wrote {out_dir / 'microgel_fp_delta_by_model.pdf'}")
     plt.close()
 
     # Plot 4: scatter RMSE global vs fingerprint
-    fig, ax = plt.subplots(figsize=(8, 8))
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, COLUMN_WIDTH))
     for family in FAMILY_ORDER:
         family_data = df[df["family"] == family]
         color = FAMILY_COLORS.get(family, "#cccccc")
         ax.scatter(family_data["norm_global"], family_data["norm_fingerprint"],
-                  color=color, label=family, alpha=0.6, s=50)
+                  color=color, label=family, alpha=0.6, s=12)
     # y=x diagonal
     lims = [ax.get_xlim(), ax.get_ylim()]
     lo = min(lims[0][0], lims[1][0])
@@ -151,14 +158,14 @@ def main():
     ax.set_ylim(lo, hi)
     ax.set_xlabel("Normalised score (global spectrum)")
     ax.set_ylabel("Normalised score (fingerprint region)")
-    ax.legend(loc="upper left", fontsize=9)
+    ax.legend(loc="upper left", fontsize=6)
     ax.grid(True, alpha=0.3)
     plt.gca().set_aspect("equal")
     if preliminary:
         placeholder_watermark(fig, "PRELIMINARY — PLS ONLY")
     plt.tight_layout()
-    plt.savefig(out_dir / "microgel_fp_scatter.png", dpi=DPI)
-    print(f"wrote {out_dir / 'microgel_fp_scatter.png'}")
+    plt.savefig(out_dir / "microgel_fp_scatter.pdf", dpi=DPI)
+    print(f"wrote {out_dir / 'microgel_fp_scatter.pdf'}")
     plt.close()
 
 

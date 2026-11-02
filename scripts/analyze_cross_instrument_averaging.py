@@ -34,7 +34,7 @@ Outputs in ``--out-dir``: cells.csv, summary.csv, by_target.csv, by_model_family
 by_recipe.csv, checks.json.
 
     python scripts/analyze_cross_instrument_averaging.py \\
-        --scores results/cross_instrument_averaging/study3c_ii_scores_htw_<date>.csv
+        --scores results/spectral_quality/cross_instrument_averaging/scores.csv.gz
 """
 
 from __future__ import annotations
@@ -170,7 +170,7 @@ def main() -> None:
     ap.add_argument("--model-metadata", default=str(REPO_ROOT / "configs" / "models" / "model_metadata.json"))
     ap.add_argument("--allow-incomplete", action="store_true",
                     help="analyse even if cells are missing or failed (otherwise abort)")
-    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "cross_instrument_averaging" / "analysis"))
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "spectral_quality" / "cross_instrument_averaging" / "analysis"))
     args = ap.parse_args()
 
     model_meta = json.loads(Path(args.model_metadata).read_text())

@@ -14,7 +14,7 @@ Runs where raman_data and raman_bench are installed (the cluster env):
     python scripts/airpls_correction_check.py \
         --dataset-lists configs/datasets/regression_study1_100target.json \
                         configs/datasets/classification_study1_100target.json \
-        --max-spectra 3000 --out results/analysis/airpls_correction_check
+        --max-spectra 3000 --out results/parameter_sweep/airpls_check
 """
 import argparse
 import json
