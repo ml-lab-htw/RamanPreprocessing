@@ -42,7 +42,7 @@ def test_model_names_render_without_mathtext():
 
 
 def test_strata_are_never_pooled():
-    assert R.STRATA == ["regression", "multiclass", "binary"]
+    assert R.STRATA == ["regression", "classification"]
     rs = R.load("main_grid", "recipe_summary")
     assert set(rs["task_type"]) == set(R.STRATA)
     assert rs.groupby(["task_type", "agg_level"])["metric"].nunique().max() == 1
@@ -93,7 +93,7 @@ def test_study1_coverage_is_complete():
     assert cov["n_missing"].sum() == 0
     cells = R.load("main_grid", "within_cell_ranks", usecols=["key", "task_type"])
     assert len(cells) == 32522
-    assert cells.groupby("task_type")["key"].nunique().to_dict() == {"binary": 3, "multiclass": 11, "regression": 86}
+    assert cells.groupby("task_type")["key"].nunique().to_dict() == {"classification": 14, "regression": 86}
 
 
 def test_study1_constant_prediction_flags():
@@ -111,25 +111,25 @@ def _recipe_order(task: str) -> list[str]:
 def test_study1_recipe_orderings():
     regression = _recipe_order("regression")
     assert regression[:2] == ["emsc", "snv"] and regression.index("none") + 1 == 20
-    multiclass = _recipe_order("multiclass")
-    assert multiclass[0] == "sg_rubberband_snv" and multiclass.index("none") + 1 == 15
+    classification = _recipe_order("classification")
+    assert classification[0] == "sg_rubberband_snv" and classification.index("none") + 1 == 15
 
 
 def test_study1_bradley_terry_ratings():
     elo = R.load("main_grid", "recipe_elo")
-    elo = elo[(elo.blocking == "model_target") & (elo.task_type == "multiclass")].set_index("recipe")
+    elo = elo[(elo.blocking == "model_target") & (elo.task_type == "classification")].set_index("recipe")
     assert elo.loc["none", "elo"] == pytest.approx(1000.0)
     top = elo.loc["sg_rubberband_snv"]
-    assert (round(top.elo), round(top.elo_ci_low), round(top.elo_ci_high)) == (1126, 1024, 1251)
+    assert (round(top.elo), round(top.elo_ci_low), round(top.elo_ci_high)) == (1164, 1082, 1255)
     assert min(elo.loc[["snv", "crr_snv", "gcu_lvse"], "elo_ci_low"]) > 1000
-    assert elo.loc["none", "position"] == 15
+    assert elo.loc["none", "position"] == 20
 
 
 def test_study1_sers_sensitivity():
     s = R.load("sers_sensitivity", "sers_sensitivity_summary").set_index("task_type")
     assert round(s.loc["regression", "spearman_all_vs_non_sers"], 2) == 0.99
-    assert round(s.loc["multiclass", "spearman_all_vs_non_sers"], 2) == 0.88
-    assert (s.loc["multiclass", "none_place_all"], s.loc["multiclass", "none_place_non_sers"]) == (15, 15)
+    assert round(s.loc["classification", "spearman_all_vs_non_sers"], 2) == 0.89
+    assert (s.loc["classification", "none_place_all"], s.loc["classification", "none_place_non_sers"]) == (15, 16)
 
 
 def test_study1_heldout_check_is_out_of_sample():
@@ -154,8 +154,8 @@ def test_study5_verdicts_use_known_labels():
     assert set(fam["verdict"].dropna()) <= {
         "consistent-helps", "consistent-hurts", "inconsistent",
         "descriptive (2 datasets)", "not-applicable (single dataset)"}
-    assert (fam["verdict"] == "consistent-helps").sum() == 70
-    assert (fam["verdict"] == "consistent-hurts").sum() == 5
+    assert (fam["verdict"] == "consistent-helps").sum() == 72
+    assert (fam["verdict"] == "consistent-hurts").sum() == 1
 
 
 def test_compute_totals():

@@ -7,8 +7,9 @@ four sub-studies were fitted on one grid (``cluster/jobspecs/study5_v2/study5_v2
 the pickles.
 
 Scores are the RamanBench normalised score (best = 1, median = 0, clipped to [0, 1], degenerate
-pool = 0), within model and target. Regression RMSE and multiclass log loss are separate strata and
-never pooled; Study 5 has no binary-classification targets. Pools:
+pool = 0), within model and target. Regression RMSE and classification balanced accuracy (since
+2026-11-02; fold scores rewritten by swap_classification_metric.py) are separate strata and never
+pooled; Study 5 has no binary-classification targets. Pools:
 
   Study 5 / 3b   the 23 primary recipes of that (model, target), i.e. Study 1's within-model pool.
   4b             all 46 Sugar region variants (23 recipes x global / 400-1800) of that
@@ -76,7 +77,7 @@ MODEL_TO_FRAMEWORK = {
     "PLS": "PLS", "PCR": "PCR", "RIDGE": "Ridge", "KNN": "KNeighbors", "SVM": "SVM",
     "PCALDA": "PCA-LDA", "RF": "RandomForest", "XGB": "XGBoost", "GBM": "LightGBM",
 }
-HIGHER_BETTER = {"roc_auc": True, "log_loss": False, "rmse": False}
+HIGHER_BETTER = {"roc_auc": True, "log_loss": False, "rmse": False, "balanced_accuracy": True}
 N_FOLDS = 3
 TIE_RTOL = 1e-6
 MIN_DATASETS_FOR_VERDICT = 3  # D2

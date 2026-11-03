@@ -24,7 +24,8 @@ touching the test fold).
 ``--prediction-metrics`` adds metrics recomputed from the stored predictions: n_test and n_val
 (test-fold and out-of-fold rows; the cheap check of which cells were fitted on a subsample), and
 for classification balanced_accuracy, brier (multiclass Brier score), ece (top-label expected
-calibration error, 15 equal-width bins), log_loss / val_log_loss (raw log loss of the test / out-of-fold
+calibration error, 15 equal-width bins), val_balanced_accuracy (balanced accuracy of the out-of-fold
+predictions on the training fold, for selection rules), log_loss / val_log_loss (raw log loss of the test / out-of-fold
 probabilities, for binary as well as multiclass tasks), temperature (one softmax temperature fitted on the
 out-of-fold training predictions by log loss) and log_loss_ts / val_log_loss_ts (log loss after
 applying that temperature to the test / out-of-fold probabilities).
@@ -62,7 +63,7 @@ _RUN_DIR_RE = re.compile(r"^(?P<framework>.+)_(?P<config>[cr]\d+)_BAG_L\d+__reci
 COLUMNS = ["rel_path", "mtime", "framework", "recipe", "key", "repeat", "fold", "problem_type",
            "metric", "metric_error", "score", "n_bag_folds", "time_limit", "time_train_s",
            "num_samples", "constant_prediction", "err", "config", "val_score"]
-PRED_COLUMNS = ["n_test", "n_val", "balanced_accuracy", "brier", "ece", "log_loss", "val_log_loss",
+PRED_COLUMNS = ["n_test", "n_val", "balanced_accuracy", "val_balanced_accuracy", "brier", "ece", "log_loss", "val_log_loss",
                 "temperature", "log_loss_ts", "val_log_loss_ts"]
 
 
@@ -162,6 +163,7 @@ def _prediction_metrics(result: dict) -> dict:
     if val is not None and y_val is not None:
         pv, yv = _as_proba(val), np.asarray(y_val).astype(int)
         out["val_log_loss"] = _nll(pv / pv.sum(axis=1, keepdims=True), yv)
+        out["val_balanced_accuracy"] = float(balanced_accuracy_score(yv, pv.argmax(axis=1)))
         res = minimize_scalar(lambda lt: _nll(_scaled(pv, np.exp(lt)), yv), bounds=(-3.0, 3.0),
                               method="bounded")
         t = float(np.exp(res.x))
@@ -226,7 +228,7 @@ def list_result_files(data_root: Path, recipes: set[str], repeats: set[int] | No
     rel = []
     for run_dir in sorted(os.listdir(data_root)):
         m = _RUN_DIR_RE.match(run_dir)
-        if not m or m.group("recipe") not in recipes:
+        if not m or (recipes is not None and m.group("recipe") not in recipes):
             continue
         for key in sorted(os.listdir(data_root / run_dir)):
             key_dir = data_root / run_dir / key
@@ -247,7 +249,7 @@ def main() -> None:
     ap.add_argument("--variant-prefix", default="paramabl_")
     ap.add_argument("--extra-recipes", nargs="*", default=["none"])
     ap.add_argument("--recipes", nargs="+", default=None,
-                    help="Explicit recipe list; replaces the Study 2 variants + --extra-recipes scope.")
+                    help="Explicit recipe list ('all': every recipe directory); replaces the Study 2 variants + --extra-recipes scope.")
     ap.add_argument("--repeats", nargs="+", type=int, default=None,
                     help="Keep only these outer CV repeats (default: all on disk).")
     ap.add_argument("--out", required=True)
@@ -255,12 +257,16 @@ def main() -> None:
     ap.add_argument("--prediction-metrics", action="store_true",
                     help="Also recompute n_test/n_val, balanced accuracy, Brier, ECE and "
                          "temperature-scaled log loss from the stored predictions.")
+    ap.add_argument("--classification-only", action="store_true",
+                    help="Keep only task keys of classification datasets (configs/dataset_metadata.json).")
     ap.add_argument("--keys", nargs="+", default=None,
                     help="Keep only these task keys (e.g. mlrod__0).")
     args = ap.parse_args()
 
     data_root = Path(args.data_root)
-    if args.recipes:
+    if args.recipes == ["all"]:
+        recipes = None
+    elif args.recipes:
         recipes = set(args.recipes)
     else:
         from analyze_param_ablation import _variants
@@ -271,7 +277,12 @@ def main() -> None:
     if args.keys:
         keys = set(args.keys)
         files = [f for f in files if f.split("/")[1] in keys]
-    print(f"{len(files)} result files across {len(recipes)} recipes, repeats "
+    if args.classification_only:
+        import json
+        meta = json.loads((REPO_ROOT / "configs" / "dataset_metadata.json").read_text())
+        cls = {d for d, m in meta.items() if m.get("task_type") == "Classification"}
+        files = [f for f in files if f.split("/")[1].rsplit("__", 1)[0] in cls]
+    print(f"{len(files)} result files across {'all' if recipes is None else len(recipes)} recipes, repeats "
           f"{sorted(repeats) if repeats is not None else 'all'}", flush=True)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     tmp = args.out + ".partial"

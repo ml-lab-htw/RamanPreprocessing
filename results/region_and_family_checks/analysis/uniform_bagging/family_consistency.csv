@@ -65,28 +65,28 @@ bioprocess_instruments,sg_rubberband_snv,rmse,0.2977218442468895,0.1200588901083
 bioprocess_instruments,snv,rmse,0.19892498772475922,0.05337067014373635,0.32448577314371646,0.4375,8,24,192,0.0,consistent-helps
 bioprocess_instruments,stdscale,rmse,0.017593344834048633,0.0037427824227462296,0.037095434675843426,0.125,8,24,192,0.0,consistent-helps
 bioprocess_instruments,wavelet_bc_snv,rmse,0.2645823801384005,0.14251060423391276,0.37372397152659614,0.6927083333333334,8,24,192,0.0,consistent-helps
-cancer_cell_functionalizations,airpls_snv,log_loss,-0.023097433318102736,-0.09889350669918966,0.048394791158528884,0.25925925925925924,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,all,log_loss,0.4058959355517131,0.3379645103739115,0.4541013383841744,0.8148148148148148,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,arpls_snv,log_loss,-0.009347210771382189,-0.11033736435334746,0.04663128827421543,0.2962962962962963,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,bc,log_loss,-0.014631787125381816,-0.03130553850759673,-0.005623212467835432,0.0,3,3,27,0.0,consistent-hurts
-cancer_cell_functionalizations,bc_sg,log_loss,-0.044363060727889515,-0.12514490317619595,0.061971931954091564,0.037037037037037035,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,bc_sg_msc,log_loss,0.36200771408400073,0.28564140633129065,0.42770184349209894,0.8888888888888888,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,bc_sg_snv,log_loss,0.3555109091828901,0.2974105594597007,0.4016582922227474,0.8888888888888888,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,bc_snv,log_loss,0.25533322336053343,0.21182989297444546,0.3212705858649472,0.6666666666666666,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,crr_snv,log_loss,0.1279478371782927,0.09996489027645356,0.16264291042732137,0.5925925925925926,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,emsc,log_loss,0.0415419117063553,0.030582653698918858,0.04822840662247094,0.5555555555555556,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,gcu,log_loss,-0.03582138742444429,-0.07065757868788368,-0.008594318509896547,0.1111111111111111,3,3,27,0.0,consistent-hurts
-cancer_cell_functionalizations,gcu_lvse,log_loss,-0.0029365764193666627,-0.10060864007924275,0.056036995723843595,0.18518518518518517,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,lvse,log_loss,-0.07879230301263797,-0.1111111111111111,-0.056877637925324166,0.07407407407407407,3,3,27,0.0,consistent-hurts
-cancer_cell_functionalizations,msc,log_loss,0.14191851281796955,0.11673690169647966,0.17839987795115966,0.7777777777777778,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,prep_ensemble,log_loss,0.07077320139451987,-0.05503207929578594,0.18561031937148334,0.25925925925925924,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,sg,log_loss,-0.036739305401298585,-0.1382858796427284,0.09273966948238886,0.07407407407407407,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,sg_d1_snv,log_loss,0.5984293650598977,0.523430138303477,0.6453640323728397,0.7777777777777778,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,sg_d2_snv,log_loss,0.2550436706157267,0.16797538086207622,0.36246732893096234,0.5185185185185185,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,sg_rubberband_snv,log_loss,0.25535946722931074,0.2150032262523963,0.30468784361791657,0.6666666666666666,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,snv,log_loss,0.1386348897943315,0.11670572516049466,0.1541701668657038,0.7777777777777778,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,stdscale,log_loss,-0.1111111111111111,-0.1111111111111111,-0.1111111111111111,0.0,3,3,27,0.0,consistent-hurts
-cancer_cell_functionalizations,wavelet_bc_snv,log_loss,-0.008416868459002939,-0.07020836918998268,0.05351565393556392,0.4074074074074074,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,airpls_snv,balanced_accuracy,0.22034702783702675,0.1734476326876467,0.29128456591420643,0.6666666666666666,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,all,balanced_accuracy,0.29680188073574454,0.22506526944054894,0.35215164868430787,0.8148148148148148,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,arpls_snv,balanced_accuracy,0.12568733275021798,-0.0017435870881586256,0.2537670081531722,0.37037037037037035,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,bc,balanced_accuracy,0.008270805498186781,-0.0352094421562419,0.06002185865080225,0.037037037037037035,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,bc_sg,balanced_accuracy,0.005476496419235738,-0.03643189618697465,0.052861385444681865,0.037037037037037035,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,bc_sg_msc,balanced_accuracy,0.45516410851543726,0.35029509485884064,0.6428457987549182,0.9629629629629629,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,bc_sg_snv,balanced_accuracy,0.3954120521272702,0.3022976800881714,0.5320416866381747,0.8888888888888888,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,bc_snv,balanced_accuracy,0.39091054309830753,0.2549602702929073,0.5671106060588421,0.7407407407407407,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,crr_snv,balanced_accuracy,0.3494475775419343,0.1970276725800527,0.4331794024032976,0.9259259259259259,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,emsc,balanced_accuracy,0.30989091986432804,0.287043545192944,0.32845862176349466,0.7037037037037037,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,gcu,balanced_accuracy,-0.012143965395658216,-0.03643189618697465,0.0,0.0,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,gcu_lvse,balanced_accuracy,-0.012143965395658216,-0.03643189618697465,0.0,0.0,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,lvse,balanced_accuracy,-0.012143965395658216,-0.03643189618697465,0.0,0.0,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,msc,balanced_accuracy,0.4317540934342972,0.3592932513714298,0.5073864676530437,0.8148148148148148,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,prep_ensemble,balanced_accuracy,0.131924439926611,0.06996538947474862,0.21452124728542002,0.2962962962962963,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,sg,balanced_accuracy,0.024893071641378817,-0.03643189618697465,0.1111111111111111,0.037037037037037035,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,sg_d1_snv,balanced_accuracy,0.7138332459728854,0.589012450552882,0.8256162274302729,0.9629629629629629,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,sg_d2_snv,balanced_accuracy,0.47288888569998305,0.3233344580528177,0.5850252188085592,0.7777777777777778,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,sg_rubberband_snv,balanced_accuracy,0.3094155574360958,0.21754518585464153,0.36070944556051704,0.7777777777777778,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,snv,balanced_accuracy,0.2879322207093919,0.21625070048356007,0.36024170292791263,0.8148148148148148,3,3,27,0.0,consistent-helps
+cancer_cell_functionalizations,stdscale,balanced_accuracy,0.0,0.0,0.0,0.0,3,3,27,0.0,inconsistent
+cancer_cell_functionalizations,wavelet_bc_snv,balanced_accuracy,0.010874947899433385,-0.021801095117059178,0.036709999313536995,0.14814814814814814,3,3,27,0.0,inconsistent
 ecoli_instrument_matrix,airpls_snv,rmse,0.2130054312155281,0.10300208931915744,0.3448265241459566,0.5390625,4,16,128,0.1796875,consistent-helps
 ecoli_instrument_matrix,all,rmse,0.13863636004904276,0.020870198847803258,0.24787466990026014,0.46875,4,16,128,0.1640625,consistent-helps
 ecoli_instrument_matrix,arpls_snv,rmse,0.12067488873575154,0.08144659065767232,0.14895753502364706,0.4765625,4,16,128,0.2109375,consistent-helps
@@ -131,94 +131,94 @@ ecoli_metabolite_variants,sg_rubberband_snv,rmse,0.20840208634840146,,,0.7,2,5,4
 ecoli_metabolite_variants,snv,rmse,0.1824983703674721,,,0.55,2,5,40,0.0,descriptive (2 datasets)
 ecoli_metabolite_variants,stdscale,rmse,-0.0063667712927567505,,,0.0,2,5,40,0.0,descriptive (2 datasets)
 ecoli_metabolite_variants,wavelet_bc_snv,rmse,0.4768662457457564,,,0.875,2,5,40,0.0,descriptive (2 datasets)
-hair_dyes_source_pipeline,airpls_snv,log_loss,0.26616101558678046,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,all,log_loss,0.4765089460922669,,,0.7777777777777778,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,arpls_snv,log_loss,0.3603216058738607,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,bc,log_loss,0.025869009437859268,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,bc_sg,log_loss,0.0,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,bc_sg_msc,log_loss,0.16112172776392444,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,bc_sg_snv,log_loss,0.5286356480566285,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,bc_snv,log_loss,0.3938182376483137,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,crr_snv,log_loss,0.10524073505677728,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,emsc,log_loss,0.3525195918188772,,,0.7777777777777778,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,gcu,log_loss,0.03262175173331062,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,gcu_lvse,log_loss,0.20084117036555224,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,lvse,log_loss,0.15973931762959012,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,msc,log_loss,0.13658955760794758,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,prep_ensemble,log_loss,0.38727856769031294,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,sg,log_loss,0.0,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,sg_d1_snv,log_loss,0.49957626361400526,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,sg_d2_snv,log_loss,0.4487148501601151,,,0.7777777777777778,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,sg_rubberband_snv,log_loss,0.5576144113774855,,,1.0,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,snv,log_loss,0.02759509666246602,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,stdscale,log_loss,0.0,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-hair_dyes_source_pipeline,wavelet_bc_snv,log_loss,0.590354686775594,,,1.0,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,airpls_snv,log_loss,0.07250414667286981,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,all,log_loss,0.47321449825710293,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,arpls_snv,log_loss,0.19956202690686095,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc,log_loss,0.17573514714092112,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_sg,log_loss,0.13999211234468723,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_sg_msc,log_loss,0.10997307010730754,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_sg_snv,log_loss,0.10238902240488297,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_snv,log_loss,0.14757350102457706,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,crr_snv,log_loss,0.13397130693094905,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,emsc,log_loss,0.4099986206536983,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,gcu,log_loss,0.07583248934877901,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,gcu_lvse,log_loss,0.14955599907479197,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,lvse,log_loss,0.29013424245087055,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,msc,log_loss,0.18263331397148141,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,prep_ensemble,log_loss,0.07027468383307267,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,sg,log_loss,0.02832802796248495,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,sg_d1_snv,log_loss,0.09308778185865128,,,0.3333333333333333,1,1,9,0.1111111111111111,not-applicable (single dataset)
-head_neck_multiview,sg_d2_snv,log_loss,0.2435478688097757,,,0.5555555555555556,1,1,9,0.1111111111111111,not-applicable (single dataset)
-head_neck_multiview,sg_rubberband_snv,log_loss,0.5517495957040582,,,1.0,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,snv,log_loss,0.29356847681441,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,stdscale,log_loss,-0.004321551438239402,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,wavelet_bc_snv,log_loss,0.0869446354695014,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-medical_sers_serum,airpls_snv,log_loss,0.020640495325154717,,,0.3888888888888889,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,all,log_loss,0.1035536919176136,,,0.4444444444444444,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,arpls_snv,log_loss,-0.1146000768769716,,,0.2777777777777778,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,bc,log_loss,0.08461103554288078,,,0.3888888888888889,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,bc_sg,log_loss,0.039174309978885775,,,0.3333333333333333,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,bc_sg_msc,log_loss,-0.204114863084963,,,0.16666666666666666,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,bc_sg_snv,log_loss,-0.035228525885260376,,,0.3888888888888889,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,bc_snv,log_loss,-0.03745294769467683,,,0.5,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,crr_snv,log_loss,-0.08653443206304867,,,0.2777777777777778,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,emsc,log_loss,-0.19986942142105954,,,0.1111111111111111,2,2,18,0.05555555555555555,descriptive (2 datasets)
-medical_sers_serum,gcu,log_loss,0.17583986406121022,,,0.4444444444444444,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,gcu_lvse,log_loss,0.17462066387709305,,,0.6111111111111112,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,lvse,log_loss,0.12606032170274867,,,0.6111111111111112,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,msc,log_loss,-0.1780867791572611,,,0.1111111111111111,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,prep_ensemble,log_loss,-0.15031358926892913,,,0.16666666666666666,2,2,18,0.05555555555555555,descriptive (2 datasets)
-medical_sers_serum,sg,log_loss,0.005048783421267091,,,0.2222222222222222,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,sg_d1_snv,log_loss,-0.05087242545858857,,,0.3888888888888889,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,sg_d2_snv,log_loss,0.03473912542493109,,,0.5,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,sg_rubberband_snv,log_loss,-0.11410989431086585,,,0.2777777777777778,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,snv,log_loss,-0.06701914992344793,,,0.3333333333333333,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,stdscale,log_loss,0.2839117784761083,,,0.5555555555555556,2,2,18,0.0,descriptive (2 datasets)
-medical_sers_serum,wavelet_bc_snv,log_loss,-0.009311914900627712,,,0.3333333333333333,2,2,18,0.0,descriptive (2 datasets)
-mlrod_field_conditions,airpls_snv,log_loss,0.223062989326723,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,all,log_loss,0.4160291357508871,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,arpls_snv,log_loss,0.22142338535596598,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,bc,log_loss,0.16776936120990213,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,bc_sg,log_loss,0.07867635448709481,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,bc_sg_msc,log_loss,-0.10264886146673663,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,bc_sg_snv,log_loss,0.23880496857560754,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,bc_snv,log_loss,0.28449005453043896,,,0.7777777777777778,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,crr_snv,log_loss,0.5522848217117605,,,1.0,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,emsc,log_loss,-0.10264886146673663,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,gcu,log_loss,0.048046218737265584,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,gcu_lvse,log_loss,0.34245784605391333,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,lvse,log_loss,0.2995526638940586,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,msc,log_loss,-0.06089899197788097,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,prep_ensemble,log_loss,0.2018912261098681,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,sg,log_loss,-0.005795801283245607,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,sg_d1_snv,log_loss,0.12495719689587162,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,sg_d2_snv,log_loss,0.008745334260462857,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,sg_rubberband_snv,log_loss,0.23455131070843147,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,snv,log_loss,0.32008363012444374,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,stdscale,log_loss,-0.00048023462084406047,,,0.0,1,1,9,0.0,not-applicable (single dataset)
-mlrod_field_conditions,wavelet_bc_snv,log_loss,0.28793573480722157,,,0.7777777777777778,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,airpls_snv,balanced_accuracy,0.1737878787955268,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,all,balanced_accuracy,0.2653154256901693,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,arpls_snv,balanced_accuracy,0.24085023461307248,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,bc,balanced_accuracy,0.00012111023246127757,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,bc_sg,balanced_accuracy,0.03205325687242159,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,bc_sg_msc,balanced_accuracy,0.14882933202865054,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,bc_sg_snv,balanced_accuracy,0.312231715897757,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,bc_snv,balanced_accuracy,0.15790906047856035,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,crr_snv,balanced_accuracy,0.23339061782800716,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,emsc,balanced_accuracy,0.1839454483933491,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,gcu,balanced_accuracy,0.06699530266036843,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,gcu_lvse,balanced_accuracy,0.32491566893494306,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,lvse,balanced_accuracy,0.17868577370106323,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,msc,balanced_accuracy,0.0979190937377886,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,prep_ensemble,balanced_accuracy,0.22930696652320254,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,sg,balanced_accuracy,0.0,,,0.0,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,sg_d1_snv,balanced_accuracy,0.5336092386909829,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,sg_d2_snv,balanced_accuracy,0.5594296890782731,,,0.7777777777777778,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,0.6389186950472641,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,snv,balanced_accuracy,0.2708923025604296,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,stdscale,balanced_accuracy,0.017401875024097225,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
+hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,0.5030384764026261,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,airpls_snv,balanced_accuracy,0.10262239361795639,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,all,balanced_accuracy,0.4700524329603961,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,arpls_snv,balanced_accuracy,0.23457280599212227,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,bc,balanced_accuracy,0.152871770061413,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,bc_sg,balanced_accuracy,0.062267453730030176,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,bc_sg_msc,balanced_accuracy,0.1005175031534093,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,bc_sg_snv,balanced_accuracy,0.11695398127567531,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,bc_snv,balanced_accuracy,0.07126028662485474,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,crr_snv,balanced_accuracy,-0.007794257007459344,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,emsc,balanced_accuracy,0.30416226420564185,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,gcu,balanced_accuracy,0.19058858000292805,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,gcu_lvse,balanced_accuracy,0.26276805250182833,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,lvse,balanced_accuracy,0.19496070499951113,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,msc,balanced_accuracy,0.28770963749623824,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,prep_ensemble,balanced_accuracy,0.07807095876586144,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,sg,balanced_accuracy,0.18005438038619295,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,sg_d1_snv,balanced_accuracy,0.15562489040916982,,,0.4444444444444444,1,1,9,0.1111111111111111,not-applicable (single dataset)
+head_neck_multiview,sg_d2_snv,balanced_accuracy,0.15982615875982237,,,0.2222222222222222,1,1,9,0.1111111111111111,not-applicable (single dataset)
+head_neck_multiview,sg_rubberband_snv,balanced_accuracy,0.2611590600220175,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,snv,balanced_accuracy,0.20556573649030815,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,stdscale,balanced_accuracy,-0.02937015812644607,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
+head_neck_multiview,wavelet_bc_snv,balanced_accuracy,0.05339473362082861,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
+medical_sers_serum,airpls_snv,balanced_accuracy,0.11494740034548624,,,0.5555555555555556,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,all,balanced_accuracy,0.2613738004226069,,,0.6666666666666666,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,arpls_snv,balanced_accuracy,-0.03307258143089663,,,0.4444444444444444,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,bc,balanced_accuracy,0.012396368325941633,,,0.2222222222222222,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,bc_sg,balanced_accuracy,-0.007281211275877043,,,0.2222222222222222,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,bc_sg_msc,balanced_accuracy,0.037244664891180085,,,0.3333333333333333,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,bc_sg_snv,balanced_accuracy,0.16776918030637095,,,0.5555555555555556,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,bc_snv,balanced_accuracy,0.13476843235362745,,,0.7222222222222222,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,crr_snv,balanced_accuracy,0.02455281223856609,,,0.6666666666666666,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,emsc,balanced_accuracy,0.039794255467630435,,,0.2777777777777778,2,2,18,0.05555555555555555,descriptive (2 datasets)
+medical_sers_serum,gcu,balanced_accuracy,-0.07511977603068641,,,0.16666666666666666,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,gcu_lvse,balanced_accuracy,-0.02953085124822173,,,0.2777777777777778,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,lvse,balanced_accuracy,-0.0713481372587106,,,0.2777777777777778,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,msc,balanced_accuracy,0.002280726222035845,,,0.2777777777777778,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,prep_ensemble,balanced_accuracy,-0.11074402523769142,,,0.05555555555555555,2,2,18,0.05555555555555555,descriptive (2 datasets)
+medical_sers_serum,sg,balanced_accuracy,0.03420607647376639,,,0.2777777777777778,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,sg_d1_snv,balanced_accuracy,0.20296596361906993,,,0.5,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,sg_d2_snv,balanced_accuracy,0.06312640464739837,,,0.3888888888888889,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,sg_rubberband_snv,balanced_accuracy,0.12288930094838868,,,0.6111111111111112,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,snv,balanced_accuracy,0.024295414785279384,,,0.6666666666666666,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,stdscale,balanced_accuracy,0.1505001021505304,,,0.2222222222222222,2,2,18,0.0,descriptive (2 datasets)
+medical_sers_serum,wavelet_bc_snv,balanced_accuracy,-0.03832528186008624,,,0.2222222222222222,2,2,18,0.0,descriptive (2 datasets)
+mlrod_field_conditions,airpls_snv,balanced_accuracy,0.3177634491132595,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,all,balanced_accuracy,0.4522184546471191,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,arpls_snv,balanced_accuracy,0.2635002369044887,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,bc,balanced_accuracy,0.18760607427006615,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,bc_sg,balanced_accuracy,0.11129304452308814,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,bc_sg_msc,balanced_accuracy,-0.07858505406225623,,,0.0,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,bc_sg_snv,balanced_accuracy,0.19256099145837494,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,bc_snv,balanced_accuracy,0.2941561042553277,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,crr_snv,balanced_accuracy,0.6378903825281534,,,1.0,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,emsc,balanced_accuracy,-0.07858505406225623,,,0.0,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,gcu,balanced_accuracy,0.03338370618351498,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,gcu_lvse,balanced_accuracy,0.3571275235039677,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,lvse,balanced_accuracy,0.3044186192001259,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,msc,balanced_accuracy,-0.039263479649974675,,,0.0,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,prep_ensemble,balanced_accuracy,0.2112936552258221,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,sg,balanced_accuracy,0.0004127030916360895,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,sg_d1_snv,balanced_accuracy,0.12003296127949674,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,sg_d2_snv,balanced_accuracy,-0.015521497011278827,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,sg_rubberband_snv,balanced_accuracy,0.27447166557984054,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,snv,balanced_accuracy,0.34368652849734455,,,0.7777777777777778,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,stdscale,balanced_accuracy,0.0027855998444309047,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
+mlrod_field_conditions,wavelet_bc_snv,balanced_accuracy,0.305039495166297,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
 sugar_snr,airpls_snv,rmse,-0.1497602524449794,,,0.203125,2,8,64,0.0,descriptive (2 datasets)
 sugar_snr,all,rmse,-0.13262541347775186,,,0.34375,2,8,64,0.0,descriptive (2 datasets)
 sugar_snr,arpls_snv,rmse,-0.17077033600552727,,,0.34375,2,8,64,0.0,descriptive (2 datasets)

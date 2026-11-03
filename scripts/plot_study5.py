@@ -46,7 +46,8 @@ REPO_ROOT = SCRIPTS_DIR.parent
 RECIPE_NAMES = json.loads((REPO_ROOT / "configs" / "preprocessing_display_names.json").read_text())
 MODEL_NAMES = {k: v for k, v in json.loads(
     (REPO_ROOT / "configs" / "model_display_names.json").read_text()).items() if not k.startswith("_")}
-METRIC_LABEL = {"rmse": "Regression (RMSE)", "log_loss": "Multiclass classification (log loss)"}
+METRIC_LABEL = {"rmse": "Regression (RMSE)", "log_loss": "Multiclass classification (log loss)",
+                "balanced_accuracy": "Classification (balanced accuracy)"}
 VERDICT_MARK = {"consistent-helps": "+", "consistent-hurts": "−", "inconsistent": ""}
 DIVERGING = LinearSegmentedColormap.from_list(
     "okabe_ito_div", [plot_style.OKABE_ITO[5], "#FFFFFF", plot_style.OKABE_ITO[4]])

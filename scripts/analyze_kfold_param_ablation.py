@@ -14,9 +14,11 @@ one pre-aggregated ``metrics.csv`` per recipe run.
 Binding rules (docs/studies.md), carried over from the flat-layout
 script:
   - classification and regression are never pooled;
-  - ROC AUC (binary), log loss (multiclass), and raw RMSE (regression) are the only headline
-    metrics -- read here directly from each result's own ``problem_type``/``metric`` fields
-    (cross-checked, not re-derived, against ``configs/dataset_metadata.json``'s ``n_classes``);
+  - balanced accuracy (all classification targets, one stratum since 2026-11-02; pass fold
+    scores rewritten by ``swap_classification_metric.py``) and raw RMSE (regression) are the
+    headline metrics, read from each row's ``problem_type``/``metric`` fields (cross-checked
+    against ``configs/dataset_metadata.json``'s ``n_classes``). Unswapped ROC AUC / log loss
+    rows are still accepted as binary / multiclass strata;
   - repeated repeat/fold cells are averaged into one (model, recipe, target) score before any
     higher-level aggregation, exactly like the flat-layout script's seed averaging;
   - an oracle/best-swept-value comparison is a validation check on the fixed defaults, not a
@@ -140,6 +142,8 @@ def _metric_policy_from_result(problem_type: str) -> tuple[str, str, float]:
     problem_type rather than a second, possibly-stale dataset_metadata.json lookup."""
     if problem_type == "regression":
         return "regression", "rmse", -1.0
+    if problem_type == "classification":  # swap_classification_metric.py output (2026-11-02)
+        return "classification", "balanced_accuracy", 1.0
     if problem_type == "binary":
         return "binary", "roc_auc", 1.0
     if problem_type == "multiclass":
@@ -166,6 +170,8 @@ def _check_n_classes(dataset: str, subtype: str, dataset_metadata: dict) -> None
         # Some regression datasets still carry a stale n_classes field; only classification
         # subtypes are load-bearing here, so this is a soft check.
         return
+    if subtype == "classification" and n_classes < 2:
+        raise ValueError(f"{dataset}: result says classification but dataset_metadata n_classes={n_classes}")
     if subtype == "binary" and n_classes != 2:
         raise ValueError(f"{dataset}: result says binary but dataset_metadata n_classes={n_classes}")
     if subtype == "multiclass" and n_classes <= 2:

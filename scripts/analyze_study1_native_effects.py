@@ -6,9 +6,11 @@ Companion to the normalised-score analysis (which stays the headline metric): ev
 computed from the same ``cell_scores.csv`` (repeat 0, three folds) and the same fixed-best recipes
 (``oracle_vs_used.csv``), so the two views describe the same configurations.
 
-Effects are per (model, target) pair. Regression: log RMSE ratio recipe / ``none``; multiclass:
-log log-loss ratio; ``exp(.) - 1`` is the relative change (negative = better). Binary (three
-targets) is reported only as a ROC-AUC difference in ``recipe_effects.csv``. Summaries:
+Effects are per (model, target) pair. Regression: log RMSE ratio recipe / ``none``, reported as
+the relative change ``exp(.) - 1`` in % (negative = better). Classification (binary and
+multiclass, one stratum since 2026-11-02): difference in balanced accuracy, reported in
+percentage points (positive = better); the ``*_pct`` columns of the classification rows are
+therefore pp. Summaries:
 
   median     median over (model, target) pairs
   dsw        weighted mean with a dataset-cluster bootstrap 95% interval (``--n-bootstrap``
@@ -33,14 +35,14 @@ Outputs (``--out-dir``, default ``results/main_grid/native_effects``):
   strata.csv                 SNV and per-task effects by provider preprocessing, domain, SERS
   noise_budget.csv           fold noise vs between-dataset spread; jackknife sign flips
   many_to_one.csv            Nemenyi / Bonferroni-Dunn / Holm-Wilcoxon against none per blocking
-  subsample_sensitivity.csv  multiclass with and without the 30k-subsampled targets
+  subsample_sensitivity.csv  classification with and without the 30k-subsampled targets
   tiny_selection.csv         per-task selection on the tiny datasets vs main grid, regression
   recipe_effects_by_unit.csv mean effect per recipe with pairs, targets or datasets weighted
                              equally (bootstrap over that unit)
   nested_selection.csv       per-task selection by the inner (bagged out-of-fold) validation
                              score, scored on the outer test fold, against the cross-fitted pick
-                             (needs ``--pred-metrics``; regression and multiclass)
-  calibration_check.csv      multiclass recipe effects in raw log loss, temperature-scaled log
+                             (needs ``--pred-metrics``)
+  calibration_check.csv      classification recipe effects in raw log loss, temperature-scaled log
                              loss and balanced accuracy (needs ``--pred-metrics``)
   subject_split.csv          the six subject-structured targets: best score with per-spectrum
                              (``--per-spectrum-cells``) and subject-grouped folds, and the inner
@@ -55,6 +57,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import zlib
 import sys
 from pathlib import Path
 
@@ -73,8 +76,8 @@ FAMILY = {
     "KUMO-TABULAR": "Tabular foundation", "RAMANPFN": "Tabular foundation",
 }
 FOUNDATION = ["TABPFN-V3.5", "TABICLV2", "KUMO-TABULAR", "RAMANPFN"]
-STRATA = ("regression", "multiclass")
-LOWER_BETTER = {"rmse": True, "log_loss": True, "roc_auc": False}
+STRATA = ("regression", "classification")
+LOWER_BETTER = {"rmse": True, "log_loss": True, "roc_auc": False, "balanced_accuracy": False}
 # Targets whose largest classes were subsampled to 30k spectra (paper Sec. 2), so test folds
 # are not uniform across models.
 SUBSAMPLED = ("mlrod", "wheat_lines", "bacteria_identification")
@@ -83,10 +86,26 @@ SUBJECT_DATASETS = ("alzheimer", "parkinson", "covid19_salvia", "comfile_stroke"
 SNV_ALTERNATIVES = ("msc", "emsc", "bc_sg_snv", "wavelet_bc_snv", "sg_rubberband_snv", "gcu_lvse",
                     "crr_snv", "lvse")
 LOG_5PCT = np.log(1.05)
+# Internal effect scale, negative = better in both strata: regression log RMSE, classification
+# minus balanced accuracy. ``pct`` converts to the reported unit: % change in RMSE (negative =
+# better), or the change in balanced accuracy in percentage points (positive = better).
+MEANINGFUL = {"regression": LOG_5PCT, "classification": 0.02}  # 5% RMSE, 2 pp balanced accuracy
 
 
-def pct(v):
-    return 100.0 * (np.exp(v) - 1.0)
+def tr(x, task: str):
+    """Score -> internal effect scale (negative = better)."""
+    return np.log(x) if task == "regression" else -x
+
+
+def pct(v, task: str = "regression"):
+    v = np.asarray(v, dtype=float) if np.ndim(v) else float(v)
+    return 100.0 * (np.exp(v) - 1.0) if task == "regression" else -100.0 * v
+
+
+def _conv_ci(m, lo, hi, task):
+    """Convert a mean and its interval; the classification flip swaps the bounds."""
+    a, b, c = pct(m, task), pct(lo, task), pct(hi, task)
+    return (a, b, c) if task == "regression" else (a, c, b)
 
 
 WEIGHTING = "target"  # set from --weighting in main()
@@ -104,8 +123,16 @@ def unit_mean(E: pd.DataFrame) -> pd.Series:
 
 
 class Boot:
+    """Dataset-cluster bootstrap. Each call draws from a generator seeded by ``seed`` and a hash of
+    the values it resamples, so an interval does not depend on which other intervals were computed
+    before it (dropping or adding a stratum or rule leaves every other interval unchanged)."""
+
     def __init__(self, n: int, seed: int):
-        self.n, self.rng = n, np.random.default_rng(seed)
+        self.n, self.seed = n, seed
+
+    def rng_for(self, *arrays: np.ndarray) -> np.random.Generator:
+        h = zlib.crc32(b"".join(np.ascontiguousarray(a, dtype=float).tobytes() for a in arrays))
+        return np.random.default_rng([self.seed, h])
 
     def dsw(self, df: pd.DataFrame, col: str) -> tuple[float, float, float, int]:
         """Weighted mean of ``col`` (targets or datasets weighted equally, ``WEIGHTING``) with a
@@ -117,16 +144,17 @@ class Boot:
         s, c = g.sum().to_numpy(), g.size().to_numpy().astype(float)
         if WEIGHTING == "dataset":
             s, c = s / c, np.ones_like(c)
-        idx = self.rng.integers(0, len(s), size=(self.n, len(s)))
+        idx = self.rng_for(s, c).integers(0, len(s), size=(self.n, len(s)))
         bs = s[idx].sum(axis=1) / c[idx].sum(axis=1)
         return float(s.sum() / c.sum()), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5)), len(s)
 
 
-def _row(boot: Boot, df: pd.DataFrame, col: str, prefix: str = "") -> dict:
+def _row(boot: Boot, df: pd.DataFrame, col: str, prefix: str = "", task: str = "regression") -> dict:
     m, lo, hi, n = boot.dsw(df, col)
     x = df[col].dropna()
-    return {f"{prefix}median_pct": pct(x.median()), f"{prefix}dsw_pct": pct(m),
-            f"{prefix}dsw_lo_pct": pct(lo), f"{prefix}dsw_hi_pct": pct(hi),
+    m, lo, hi = _conv_ci(m, lo, hi, task)
+    return {f"{prefix}median_pct": pct(x.median(), task), f"{prefix}dsw_pct": m,
+            f"{prefix}dsw_lo_pct": lo, f"{prefix}dsw_hi_pct": hi,
             f"{prefix}share_worse_than_none": float((x > 0).mean()), f"{prefix}n_datasets": n,
             f"{prefix}n_pairs": int(len(x))}
 
@@ -154,9 +182,10 @@ def load(analysis_dir: Path, cells_path: Path | None = None) -> tuple[pd.DataFra
 
 
 def effect_matrix(cfg: pd.DataFrame, task: str) -> pd.DataFrame:
-    """(model, dataset, key) x recipe matrix of log ratios vs none (negative = better)."""
+    """(model, dataset, key) x recipe matrix of effects vs none on the internal scale (``tr``,
+    negative = better)."""
     d = cfg[cfg["task_type"] == task]
-    L = np.log(d.pivot_table(index=["model", "dataset", "key"], columns="recipe", values="score"))
+    L = tr(d.pivot_table(index=["model", "dataset", "key"], columns="recipe", values="score"), task)
     return L.sub(L["none"], axis=0).drop(columns="none")
 
 
@@ -166,9 +195,9 @@ def effect_matrix(cfg: pd.DataFrame, task: str) -> pd.DataFrame:
 
 def crossfit_selection(cells: pd.DataFrame, task: str) -> pd.DataFrame:
     """Per (model, target): recipe picked on two folds (mean log score), scored on the third,
-    averaged over the three held-out folds; also the in-sample oracle. Log ratios vs none."""
+    averaged over the three held-out folds; also the in-sample oracle. Internal scale vs none."""
     d = cells[cells["task_type"] == task]
-    L = np.log(d.pivot_table(index=["model", "dataset", "key", "fold"], columns="recipe", values="score"))
+    L = tr(d.pivot_table(index=["model", "dataset", "key", "fold"], columns="recipe", values="score"), task)
     rows = []
     for (m, ds, k), g in L.groupby(level=[0, 1, 2]):
         g = g.droplevel([0, 1, 2])
@@ -217,19 +246,11 @@ def recipe_effects(cfg: pd.DataFrame, boot: Boot) -> pd.DataFrame:
         E = effect_matrix(cfg, task)
         for r in E.columns:
             x = E[r].rename("eff").reset_index()
-            row = {"task_type": task, "recipe": r, **_row(boot, x, "eff"),
-                   "share_5pct_better": float((x["eff"] < -LOG_5PCT).mean()),
-                   "share_5pct_worse": float((x["eff"] > LOG_5PCT).mean()),
+            row = {"task_type": task, "recipe": r, **_row(boot, x, "eff", task=task),
+                   "share_5pct_better": float((x["eff"] < -MEANINGFUL[task]).mean()),
+                   "share_5pct_worse": float((x["eff"] > MEANINGFUL[task]).mean()),
                    "time_multiplier": float(cfg[(cfg.task_type == task) & (cfg.recipe == r)].t_ratio.median())}
             rows.append(row)
-    # binary: AUC difference, no interval (three targets)
-    d = cfg[cfg["task_type"] == "binary"]
-    if len(d):
-        A = d.pivot_table(index=["model", "key"], columns="recipe", values="score")
-        for r in A.columns.drop("none"):
-            diff = A[r] - A["none"]
-            rows.append({"task_type": "binary", "recipe": r, "median_auc_diff": float(diff.median()),
-                         "share_better": float((diff > 0).mean()), "n_pairs": int(diff.notna().sum())})
     return pd.DataFrame(rows)
 
 
@@ -240,10 +261,10 @@ def family_recipe_effects(cfg: pd.DataFrame, boot: Boot) -> pd.DataFrame:
         for fam, Ef in E.groupby(lambda i: FAMILY[i[0]]):
             for r in E.columns:
                 x = Ef[r].rename("eff").reset_index()
-                rows.append({"task_type": task, "family": fam, "recipe": r, **_row(boot, x, "eff")})
+                rows.append({"task_type": task, "family": fam, "recipe": r, **_row(boot, x, "eff", task=task)})
         for r in E.columns:  # all models
             x = E[r].rename("eff").reset_index()
-            rows.append({"task_type": task, "family": "All models", "recipe": r, **_row(boot, x, "eff")})
+            rows.append({"task_type": task, "family": "All models", "recipe": r, **_row(boot, x, "eff", task=task)})
     return pd.DataFrame(rows)
 
 
@@ -268,18 +289,18 @@ def rules_and_model_gains(cells, cfg, info, boot, out_dir):
         P.to_csv(out_dir / f"selection_pairs_{task}.csv", index=False)
         for rule in ["snv", "fixed_native_insample", "transferred", "transferred_related_out", "fixed_best",
                      "per_task", "oracle"]:
-            rule_rows.append({"task_type": task, "rule": rule, **_row(boot, P, rule)})
+            rule_rows.append({"task_type": task, "rule": rule, **_row(boot, P, rule, task=task)})
         for m, g in P.groupby("model"):
             row = {"task_type": task, "model": m, "family": FAMILY[m],
                    "fixed_best_recipe": info["fixed_best"][(task, m)]}
             row["fixed_native_recipe"] = best_native[m]
             for rule in ["snv", "fixed_best", "fixed_native_insample", "transferred", "per_task", "oracle"]:
-                row.update(_row(boot, g, rule, prefix=f"{rule}_"))
+                row.update(_row(boot, g, rule, prefix=f"{rule}_", task=task))
             model_rows.append(row)
         for fam, g in P.groupby(P["model"].map(FAMILY)):
             row = {"task_type": task, "model": f"[{fam}]", "family": fam, "fixed_best_recipe": ""}
             for rule in ["snv", "fixed_best", "fixed_native_insample", "transferred", "per_task", "oracle"]:
-                row.update(_row(boot, g, rule, prefix=f"{rule}_"))
+                row.update(_row(boot, g, rule, prefix=f"{rule}_", task=task))
             model_rows.append(row)
     return pd.DataFrame(rule_rows), pd.DataFrame(model_rows)
 
@@ -291,21 +312,22 @@ def snv_vs_alternatives(cfg, boot) -> pd.DataFrame:
         for alt in SNV_ALTERNATIVES:
             x = (E["snv"] - E[alt]).rename("d").reset_index()
             m, lo, hi, n = boot.dsw(x, "d")
-            rows.append({"task_type": task, "alternative": alt, "median_pct": pct(x["d"].median()),
-                         "share_snv_better": float((x["d"] < 0).mean()), "dsw_pct": pct(m),
-                         "dsw_lo_pct": pct(lo), "dsw_hi_pct": pct(hi), "n_datasets": n})
+            m, lo, hi = _conv_ci(m, lo, hi, task)
+            rows.append({"task_type": task, "alternative": alt, "median_pct": pct(x["d"].median(), task),
+                         "share_snv_better": float((x["d"] < 0).mean()), "dsw_pct": m,
+                         "dsw_lo_pct": lo, "dsw_hi_pct": hi, "n_datasets": n})
     return pd.DataFrame(rows)
 
 
 def variance_decomposition(cells: pd.DataFrame) -> pd.DataFrame:
-    """Per target: two-way ANOVA of log score on model x recipe with folds as replicates-in-block
+    """Per target: two-way ANOVA of the score (log RMSE; balanced accuracy) on model x recipe with folds as replicates-in-block
     (model x recipe x fold residual as the error stratum)."""
     rows = []
     subsets = {"all": None, "all_but_svm": [m for m in FAMILY if m != "SVM"], "foundation": FOUNDATION}
     for (task, key), d in cells[cells["task_type"].isin(STRATA)].groupby(["task_type", "key"]):
         for sname, models in subsets.items():
             dd = d if models is None else d[d["model"].isin(models)]
-            Y = np.log(dd.pivot_table(index=["model", "recipe"], columns="fold", values="score"))
+            Y = tr(dd.pivot_table(index=["model", "recipe"], columns="fold", values="score"), task)
             if Y.isna().any().any() or Y.shape[1] != 3:
                 continue
             ms = Y.index.get_level_values(0).unique()
@@ -355,9 +377,14 @@ def model_gap(cfg: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for task in STRATA:
         d = cfg[cfg["task_type"] == task]
-        best = d.groupby("key")["score"].min()
-        d = d.assign(gap=d["score"] / d["key"].map(best) - 1.0)
-        winners = d.loc[d.groupby("key")["score"].idxmin(), "model"].value_counts()
+        if task == "regression":  # relative RMSE above the target's best configuration
+            best = d.groupby("key")["score"].min()
+            d = d.assign(gap=d["score"] / d["key"].map(best) - 1.0)
+            winners = d.loc[d.groupby("key")["score"].idxmin(), "model"].value_counts()
+        else:  # balanced accuracy below the best configuration, as a fraction
+            best = d.groupby("key")["score"].max()
+            d = d.assign(gap=d["key"].map(best) - d["score"])
+            winners = d.loc[d.groupby("key")["score"].idxmax(), "model"].value_counts()
         for m, g in d.groupby("model"):
             rows.append({"task_type": task, "model": m, "family": FAMILY[m],
                          "gap_none_median_pct": 100 * g[g.recipe == "none"].gap.median(),
@@ -379,7 +406,7 @@ def strata(cfg, info, boot, out_dir) -> pd.DataFrame:
             for val, g in P.groupby(col):
                 row = {"task_type": task, "stratum": col, "value": val}
                 for rule in ["snv", "per_task"]:
-                    row.update(_row(boot, g, rule, prefix=f"{rule}_"))
+                    row.update(_row(boot, g, rule, prefix=f"{rule}_", task=task))
                 rows.append(row)
     return pd.DataFrame(rows)
 
@@ -388,7 +415,7 @@ def noise_budget(cells: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for task in STRATA:
         d = cells[cells["task_type"] == task]
-        L = np.log(d.pivot_table(index=["dataset", "key", "model", "fold"], columns="recipe", values="score"))
+        L = tr(d.pivot_table(index=["dataset", "key", "model", "fold"], columns="recipe", values="score"), task)
         D = L.sub(L["none"], axis=0).drop(columns="none")
         snv = D["snv"].rename("d").reset_index()
         fold_var = snv.groupby(["key", "model"])["d"].var(ddof=1).mean()
@@ -406,7 +433,7 @@ def noise_budget(cells: pd.DataFrame) -> pd.DataFrame:
             full = np.sign(x.mean(0))
             jk = np.array([np.sign(np.delete(x, i, 0).mean(0)) for i in range(3)])
             flips.append((jk != full).any(0))
-        rows.append({"task_type": task, "snv_dsw_pct": pct(ds.mean()), "n_datasets": n,
+        rows.append({"task_type": task, "snv_dsw_pct": pct(ds.mean(), task), "n_datasets": n,
                      "se_dsw_between_datasets": se_between, "se_dsw_fold_noise": fold_se,
                      "fold_share_of_dsw_variance": fold_se ** 2 / se_between ** 2,
                      "fold_share_of_pair_variance": (fold_var / 3) / pair["d"].var(),
@@ -457,7 +484,7 @@ def many_to_one(long: pd.DataFrame, alpha: float = 0.05) -> pd.DataFrame:
 def subsample_sensitivity(long: pd.DataFrame) -> pd.DataFrame:
     import analyze_prep_effects as ape
     from analyze_prep_effects_kfold import _block_ranks
-    mc = long[long["task_type"] == "multiclass"]
+    mc = long[long["task_type"] == "classification"]
     full_order = mc.groupby("recipe")["within_norm_score"].mean()
     rows = []
     for label, sub in [("all", mc), ("without_subsampled", mc[~mc["dataset"].isin(SUBSAMPLED)])]:
@@ -505,10 +532,10 @@ def recipe_effects_by_unit(cfg: pd.DataFrame, boot: Boot) -> pd.DataFrame:
             x = E[r].rename("eff").reset_index()
             for unit, grp in [("pair", None), ("target", "key"), ("dataset", "dataset")]:
                 v = x["eff"].to_numpy() if grp is None else x.groupby(grp)["eff"].mean().to_numpy()
-                bs = boot.rng.choice(v, size=(boot.n, len(v)), replace=True).mean(axis=1)
+                bs = boot.rng_for(v).choice(v, size=(boot.n, len(v)), replace=True).mean(axis=1)
+                mm, lo, hi = _conv_ci(v.mean(), np.percentile(bs, 2.5), np.percentile(bs, 97.5), task)
                 rows.append({"task_type": task, "recipe": r, "unit": unit, "n_units": len(v),
-                             "mean_pct": pct(v.mean()), "lo_pct": pct(np.percentile(bs, 2.5)),
-                             "hi_pct": pct(np.percentile(bs, 97.5))})
+                             "mean_pct": mm, "lo_pct": lo, "hi_pct": hi})
     return pd.DataFrame(rows)
 
 
@@ -555,6 +582,14 @@ def load_pred_metrics(paths: list[Path], cells: pd.DataFrame) -> pd.DataFrame:
     f = pd.concat(frames).sort_values("_src").drop_duplicates(["model", "recipe", "key", "fold"], keep="last")
     meta = cells.drop_duplicates("key").set_index("key")[["dataset", "task_type"]]
     f = f[f["key"].isin(meta.index)].join(meta, on="key")
+    # The extracts can hold more recipes than the analysis (the balanced-accuracy extraction covers
+    # every recipe of a tree, parameter-sweep variants included); keep the analysis's recipes only.
+    f = f[f["recipe"].isin(cells["recipe"].unique())]
+    cls = f["task_type"] == "classification"
+    if cls.any():
+        f["native_score"] = f["score"]
+        f.loc[cls, "score"] = f.loc[cls, "balanced_accuracy"]
+        f.loc[cls, "val_score"] = f.loc[cls, "val_balanced_accuracy"]
     return f[f["model"].isin(FAMILY)]
 
 
@@ -566,29 +601,32 @@ def nested_selection(pm: pd.DataFrame, boot: Boot, out_dir: Path) -> pd.DataFram
             x = x.set_index("recipe")
             if "none" not in x.index or x["val_score"].isna().all():
                 continue
-            pick = x["val_score"].idxmin()  # RMSE / log loss: lower is better
+            pick = tr(x["val_score"], task).idxmin()  # internal scale: lower is better
             pairs.append({"task_type": task, "model": m, "dataset": ds, "key": k, "fold": f, "pick": pick,
-                          "nested": float(np.log(x.loc[pick, "score"] / x.loc["none", "score"]))})
+                          "nested": float(tr(x.loc[pick, "score"], task) - tr(x.loc["none", "score"], task))})
     P = pd.DataFrame(pairs).groupby(["task_type", "model", "dataset", "key"], as_index=False)["nested"].mean()
     for task in STRATA:
         cf = pd.read_csv(out_dir / f"selection_pairs_{task}.csv")
         q = P[P["task_type"] == task].merge(cf[["model", "key", "per_task", "snv"]], on=["model", "key"])
         for rule in ["nested", "per_task", "snv"]:
-            rows.append({"task_type": task, "rule": rule, **_row(boot, q, rule)})
+            rows.append({"task_type": task, "rule": rule, **_row(boot, q, rule, task=task)})
         sub = q[~q["dataset"].isin(SUBJECT_DATASETS)]
-        rows.append({"task_type": task, "rule": "nested_without_subject_datasets", **_row(boot, sub, "nested")})
+        rows.append({"task_type": task, "rule": "nested_without_subject_datasets",
+                     **_row(boot, sub, "nested", task=task)})
     return pd.DataFrame(rows)
 
 
 def calibration_check(pm: pd.DataFrame, boot: Boot) -> pd.DataFrame:
-    d = pm[pm["task_type"] == "multiclass"]
-    c = d.groupby(["model", "dataset", "key", "recipe"])[["score", "log_loss_ts", "balanced_accuracy"]].mean()
+    """Classification recipe effects in raw and temperature-scaled log loss next to the balanced-
+    accuracy effects of the main analysis (all classification targets, binary and multiclass)."""
+    d = pm[pm["task_type"] == "classification"]
+    c = d.groupby(["model", "dataset", "key", "recipe"])[["log_loss", "log_loss_ts", "balanced_accuracy"]].mean()
     rows = []
     for r in c.index.get_level_values("recipe").unique().drop("none"):
         a, b = c.xs(r, level="recipe"), c.xs("none", level="recipe")
         # A temperature-scaled log loss can reach 0 on separable folds; floor both sides at 1e-4.
         ts = np.log(np.maximum(a["log_loss_ts"], 1e-4) / np.maximum(b["log_loss_ts"], 1e-4))
-        x = pd.DataFrame({"raw": np.log(a["score"] / b["score"]), "ts": ts,
+        x = pd.DataFrame({"raw": np.log(np.maximum(a["log_loss"], 1e-4) / np.maximum(b["log_loss"], 1e-4)), "ts": ts,
                           "bacc": a["balanced_accuracy"] - b["balanced_accuracy"]}).dropna().reset_index()
         row = {"recipe": r}
         for col in ["raw", "ts"]:

@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze_kfold_param_ablation import FRAMEWORK_TO_MODEL_KEY  # noqa: E402
 from analyze_prep_effects import _rank_and_norm  # noqa: E402
 
-HIGHER_BETTER = {"roc_auc": True, "rmse": False, "log_loss": False}
+HIGHER_BETTER = {"roc_auc": True, "rmse": False, "log_loss": False, "balanced_accuracy": True}
 
 
 def _within_norm(cells: pd.DataFrame) -> pd.DataFrame:
@@ -52,8 +52,7 @@ def main() -> None:
                        for f in a.fold_scores], ignore_index=True)
     folds["model"] = folds["framework"].map(FRAMEWORK_TO_MODEL_KEY)
     folds = folds.dropna(subset=["model"])
-    folds["task"] = np.where(folds["metric"] == "rmse", "regression",
-                             np.where(folds["metric"] == "roc_auc", "binary", "multiclass"))
+    folds["task"] = np.where(folds["metric"] == "rmse", "regression", "classification")
     cells = (folds.groupby(["repeat", "model", "recipe", "key", "task", "metric"])["score"]
              .mean().reset_index())
     per_repeat = []

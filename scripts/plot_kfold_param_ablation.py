@@ -95,7 +95,8 @@ TASK_TYPE_LABEL = {"classification": "Classification", "regression": "Regression
 
 
 def _metric_label(task_type: str, metric: str) -> str:
-    nice = {"log_loss": "log loss", "roc_auc": "ROC AUC", "rmse": "RMSE"}.get(metric, metric)
+    nice = {"log_loss": "log loss", "roc_auc": "ROC AUC", "rmse": "RMSE",
+            "balanced_accuracy": "balanced accuracy"}.get(metric, metric)
     return f"{TASK_TYPE_LABEL[task_type]} ({nice})"
 
 

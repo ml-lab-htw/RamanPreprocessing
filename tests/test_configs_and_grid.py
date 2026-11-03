@@ -84,15 +84,22 @@ def test_published_study1_grid_matches_the_configured_scope(study1_cells, metada
     assert set(study1_cells["model"]) == set(roster) and len(roster) == 15
     assert set(study1_cells["recipe"]) == set(PRIMARY_ANALYSIS_RECIPES)
 
-    task = study1_cells.drop_duplicates("dataset").set_index("dataset")["task_type"]
-    for dataset, t in task.items():
+    # Classification is one stratum scored by balanced accuracy; the fit's own metric (ROC AUC for
+    # binary, log loss for multiclass targets) is kept as native_metric.
+    folds = R.fold_scores("main_grid", usecols=["dataset", "task_type", "metric", "native_metric"])
+    assert set(folds["task_type"]) == set(study1_cells["task_type"]) == {"regression", "classification"}
+    first = folds.drop_duplicates("dataset").set_index("dataset")
+    for dataset, row in first.iterrows():
         n_classes = metadata[dataset]["n_classes"]
-        expected = "regression" if dataset in regression else ("binary" if n_classes == 2 else "multiclass")
-        assert t == expected, dataset
+        if dataset in regression:
+            assert (row["task_type"], row["metric"]) == ("regression", "rmse"), dataset
+        else:
+            assert (row["task_type"], row["metric"]) == ("classification", "balanced_accuracy"), dataset
+            assert row["native_metric"] == ("roc_auc" if n_classes == 2 else "log_loss"), dataset
 
 
 def test_pcalda_is_classification_only(study1_cells):
-    assert set(study1_cells.loc[study1_cells["model"] == "PCALDA", "task_type"]) <= {"binary", "multiclass"}
+    assert set(study1_cells.loc[study1_cells["model"] == "PCALDA", "task_type"]) == {"classification"}
 
 
 def test_every_model_has_a_family_and_a_display_name():

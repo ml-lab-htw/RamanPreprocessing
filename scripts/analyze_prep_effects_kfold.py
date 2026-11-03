@@ -14,10 +14,11 @@ repeat 0, folds 0-2. The same result tree also holds other studies' cells (Study
 variants, extra repeats of ``none``, out-of-scope datasets), so cells are selected from the
 expected list, never by globbing.
 
-Metric policy (docs/studies.md (Analysis conventions)): ROC AUC for binary classification (higher is better), log loss for
-multiclass (lower), RMSE for regression (lower), read from each result's own ``problem_type``.
-The three are analysed as separate strata (``task_type`` = binary / multiclass / regression) and
-never pooled. Fold scores are averaged into one (model, recipe, target) score first.
+Metric policy (since 2026-11-02): balanced accuracy for all classification targets,
+binary and multiclass alike (higher is better), RMSE for regression (lower). The two are analysed
+as separate strata (``task_type`` = classification / regression) and never pooled. The fits were
+run with ROC AUC / log loss; classification cells are re-scored by balanced accuracy from the
+stored predictions (on loading, or in --extra-cell-scores files by swap_classification_metric.py). Fold scores are averaged into one (model, recipe, target) score first.
 
 Constant-prediction flag: generalizes the old SANet-only ``mcc == 0`` check to every model. A
 fold is flagged when its test predictions are constant (one predicted class, or zero spread for
@@ -100,11 +101,12 @@ EXTRA_MODEL_FAMILIES = {
 }
 
 STRATA = [  # (task_type, metric, higher_better)
-    ("binary", "roc_auc", True),
-    ("multiclass", "log_loss", False),
+    ("classification", "balanced_accuracy", True),
     ("regression", "rmse", False),
 ]
-_METRIC_BY_PROBLEM = {"binary": "roc_auc", "multiclass": "log_loss", "regression": "rmse"}
+# Metric the fits were run with; classification is re-scored by balanced accuracy on loading.
+_METRIC_BY_PROBLEM = {"binary": "roc_auc", "multiclass": "log_loss", "regression": "rmse",
+                      "classification": "balanced_accuracy"}
 
 N_REPEATS, N_SPLITS = 1, 3
 # Outer CV repeats analysed (--repeats). Repeat 0 only -- one 3-fold CV run -- is the project-wide
@@ -162,13 +164,19 @@ def _load_cell(path: str) -> dict:
         raise ValueError(f"{path}: problem_type={problem_type!r} metric={result['metric']!r} "
                          "does not match the Study 1 metric policy")
     error = float(result["metric_error"])
+    if problem_type != "regression":
+        # One classification stratum scored by balanced accuracy (2026-11-02), recomputed from
+        # the stored test predictions exactly as extract_kfold_fold_scores.py does.
+        from extract_kfold_fold_scores import _prediction_metrics
+        problem_type, metric = "classification", "balanced_accuracy"
+        error = 1.0 - _prediction_metrics(result)["balanced_accuracy"]
     bag_info = (result.get("simulation_artifacts") or {}).get("bag_info") or {}
     return {
         "task_type": problem_type,
         "metric": metric,
         # tabarena reports every metric as an error; ROC AUC is the one flipped relative to
         # its native higher-is-better statistic.
-        "score": 1.0 - error if metric == "roc_auc" else error,
+        "score": 1.0 - error if metric in ("roc_auc", "balanced_accuracy") else error,
         # Fitted bag children, not fit_kwargs_extra["num_bag_folds"]: most results do not
         # record the latter.
         "n_bag_folds": len(bag_info.get("val_idx_per_child") or []) or None,
@@ -789,7 +797,11 @@ def main() -> None:
             long["dataset"] = long["dataset"].map(lambda d: series_of.get(d, d))
             print(f"[{task_name}] {long['dataset'].nunique()} sample series")
 
-        boot_base = 20261019 + 1000 * task_idx
+        # Seed offset by stratum name, fixed to the stratum's position in the three-stratum list
+        # used before 2026-11-02 (binary, multiclass, regression), so regression keeps its
+        # bootstrap draws; classification takes multiclass's.
+        boot_base = 20261019 + 1000 * {"binary": 0, "multiclass": 1, "classification": 1,
+                                       "regression": 2}[task_name]
         for i, level in enumerate(ape.AGG_LEVELS):
             agg = ape._aggregate_level_ci(long, level, args.bootstrap, seed=boot_base + i)
             within_frames.append(agg.assign(task_type=task_name, metric=metric))

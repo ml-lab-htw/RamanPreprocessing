@@ -56,7 +56,7 @@ FOLD_SCORES = {
     "region_and_family_checks": RESULTS / "region_and_family_checks" / "fold_scores.csv.gz",
 }
 
-STRATA = ["regression", "multiclass", "binary"]
+STRATA = ["regression", "classification"]
 
 
 def load(part: str, name: str, **kwargs) -> pd.DataFrame:

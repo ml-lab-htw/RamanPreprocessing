@@ -51,7 +51,7 @@ from joblib import Parallel, delayed
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-HIGHER_BETTER = {"roc_auc": True, "log_loss": False, "rmse": False}
+HIGHER_BETTER = {"roc_auc": True, "log_loss": False, "rmse": False, "balanced_accuracy": True}
 ID_V3 = ["key", "dataset_id", "target_idx", "task_type", "n_samples_used", "n_channels_used"]
 SEED = 0
 FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "fuel_",
@@ -375,7 +375,7 @@ def boot_ci(v: pd.Series, units: pd.Series, n=2000) -> tuple[float, float]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/descriptor_selector/main_grid_cell_scores_before_refit.csv.gz"))
+    ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
     ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3.csv"))
     ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4.csv"))
     ap.add_argument("--landmarks", nargs="+", default=["RIDGE", "PLS", "KNN"])
@@ -388,7 +388,7 @@ def main() -> None:
     ap.add_argument("--num-gpus", type=int, default=0)
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--bootstrap", type=int, default=2000)
-    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results/descriptor_selector/v4"))
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "results/descriptor_selector/v4_bacc"))
     ap.add_argument("--raw-only", action="store_true",
                     help="Drop the targets whose provider had already preprocessed the spectra "
                          "(source_processed in --sample-series) from training and evaluation")

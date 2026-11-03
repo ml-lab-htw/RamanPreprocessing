@@ -6,10 +6,10 @@ large        6960  130061   1230
 medium        325    3417    502
 small          12     270    792
 
-[multiclass, ALL] mean delta (within-knob) 0.4009 (95% CI [0.2666, 0.5183]), n_cells=862, frac worse than default=0.181; Study 1 scale: within 0.0965 [0.0453, 0.1481], global 0.0137 [0.0047, 0.0232] (n=720)
-[multiclass, large] mean delta (within-knob) 0.6372 (95% CI [0.5961, 0.6588]), n_cells=270, frac worse than default=0.074; Study 1 scale: within 0.1544 [0.0833, 0.2338], global 0.0268 [0.0135, 0.0348] (n=270)
-[multiclass, medium] mean delta (within-knob) 0.3457 (95% CI [0.2478, 0.4330]), n_cells=502, frac worse than default=0.219; Study 1 scale: within 0.0726 [0.0171, 0.1439], global 0.0074 [0.0026, 0.0155] (n=360)
-[multiclass, small] mean delta (within-knob) 0.0230 (95% CI [0.0230, 0.0230]), n_cells=90, frac worse than default=0.289; Study 1 scale: within 0.0187 [0.0187, 0.0187], global -0.0006 [-0.0006, -0.0006] (n=90)
+[classification, ALL] mean delta (within-knob) 0.3161 (95% CI [0.1731, 0.4585]), n_cells=862, frac worse than default=0.211; Study 1 scale: within 0.0748 [0.0174, 0.1405], global 0.0197 [0.0110, 0.0299] (n=720)
+[classification, large] mean delta (within-knob) 0.6013 (95% CI [0.5743, 0.6277]), n_cells=270, frac worse than default=0.096; Study 1 scale: within 0.1760 [0.0895, 0.2689], global 0.0347 [0.0286, 0.0385] (n=270)
+[classification, medium] mean delta (within-knob) 0.2291 (95% CI [0.0984, 0.3478]), n_cells=502, frac worse than default=0.253; Study 1 scale: within 0.0144 [-0.0084, 0.0321], global 0.0109 [0.0014, 0.0180] (n=360)
+[classification, small] mean delta (within-knob) -0.0175 (95% CI [-0.0175, -0.0175]), n_cells=90, frac worse than default=0.322; Study 1 scale: within 0.0124 [0.0124, 0.0124], global 0.0101 [0.0101, 0.0101] (n=90)
 [regression, ALL] mean delta (within-knob) 0.3008 (95% CI [0.1172, 0.4051]), n_cells=1662, frac worse than default=0.195; Study 1 scale: within 0.0795 [0.0319, 0.1018], global 0.0183 [0.0125, 0.0196] (n=1280)
 [regression, large] mean delta (within-knob) 0.4284 (95% CI [0.3993, 0.4430]), n_cells=960, frac worse than default=0.165; Study 1 scale: within 0.0905 [0.0582, 0.1066], global 0.0191 [0.0188, 0.0198] (n=960)
 [regression, small] mean delta (within-knob) 0.1305 (95% CI [0.0874, 0.1943]), n_cells=702, frac worse than default=0.236; Study 1 scale: within 0.0465 [-0.0032, 0.0630], global 0.0159 [0.0055, 0.0194] (n=320)

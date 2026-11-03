@@ -953,7 +953,7 @@ SVM,emsc,formic_acid_species__2,formic_acid_species,2,rmse,0.004773167398904834,
 SVM,emsc,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030961970202674333,3,True,3,3600.0,fixed,,emsc,acid_titrations,Kernel methods,0.0030961970202674333
 SVM,emsc,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015010408101820332,3,True,3,3600.0,fixed,,emsc,acid_titrations,Kernel methods,0.0015010408101820332
 SVM,emsc,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0018185921256955668,3,True,3,3600.0,fixed,,emsc,acid_titrations,Kernel methods,0.0018185921256955668
-SVM,emsc,serum_prostate_cancer__0,serum_prostate_cancer,0,log_loss,1.2324135330740555,3,True,3,18000.0,fixed,,emsc,medical_sers_serum,Kernel methods,1.2324135330740555
+SVM,emsc,serum_prostate_cancer__0,serum_prostate_cancer,0,balanced_accuracy,0.41602777777777783,3,True,3,18000.0,fixed,,emsc,medical_sers_serum,Kernel methods,0.41602777777777783
 SVM,gcu,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0033587620824282335,3,True,3,18000.0,fixed,,gcu,acid_titrations,Kernel methods,0.0033587620824282335
 SVM,gcu,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0033500098655127666,3,True,3,18000.0,fixed,,gcu,acid_titrations,Kernel methods,0.0033500098655127666
 SVM,gcu,citric_acid_species__0,citric_acid_species,0,rmse,0.008633091060853967,3,True,3,18000.0,fixed,,gcu,acid_titrations,Kernel methods,0.008633091060853967
@@ -1014,7 +1014,7 @@ SVM,prep_ensemble,formic_acid_species__2,formic_acid_species,2,rmse,0.0047731673
 SVM,prep_ensemble,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030961970202674333,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Kernel methods,0.0030961970202674333
 SVM,prep_ensemble,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015010408101820332,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Kernel methods,0.0015010408101820332
 SVM,prep_ensemble,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0018185921256955668,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Kernel methods,0.0018185921256955668
-SVM,prep_ensemble,serum_prostate_cancer__0,serum_prostate_cancer,0,log_loss,1.1880663566536496,3,True,3,18000.0,fixed,,prep_ensemble,medical_sers_serum,Kernel methods,1.1880663566536496
+SVM,prep_ensemble,serum_prostate_cancer__0,serum_prostate_cancer,0,balanced_accuracy,0.4490833333333333,3,True,3,18000.0,fixed,,prep_ensemble,medical_sers_serum,Kernel methods,0.4490833333333333
 SVM,sg,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0033587620824282335,3,True,3,18000.0,fixed,,sg,acid_titrations,Kernel methods,0.0033587620824282335
 SVM,sg,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0033500098655127666,3,True,3,18000.0,fixed,,sg,acid_titrations,Kernel methods,0.0033500098655127666
 SVM,sg,citric_acid_species__0,citric_acid_species,0,rmse,0.008633091060853967,3,True,3,18000.0,fixed,,sg,acid_titrations,Kernel methods,0.008633091060853967
@@ -1032,7 +1032,7 @@ SVM,sg_d1_snv,citric_acid_species__1,citric_acid_species,1,rmse,0.00386806686908
 SVM,sg_d1_snv,formic_acid_species__0,formic_acid_species,0,rmse,0.006037034720724766,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.006037034720724766
 SVM,sg_d1_snv,formic_acid_species__1,formic_acid_species,1,rmse,0.0028721097357441334,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0028721097357441334
 SVM,sg_d1_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.004773167398904834,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.004773167398904834
-SVM,sg_d1_snv,head_neck_cancer__0,head_neck_cancer,0,log_loss,1.6559948252528656,3,True,3,18000.0,fixed,,sg_d1_snv,head_neck_multiview,Kernel methods,1.6559948252528656
+SVM,sg_d1_snv,head_neck_cancer__0,head_neck_cancer,0,balanced_accuracy,0.28787878787878785,3,True,3,18000.0,fixed,,sg_d1_snv,head_neck_multiview,Kernel methods,0.28787878787878785
 SVM,sg_d1_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030961970202674333,3,True,3,3600.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0030961970202674333
 SVM,sg_d1_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015010408101820332,3,True,3,3600.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0015010408101820332
 SVM,sg_d1_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0018185921256955668,3,True,3,3600.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0018185921256955668
@@ -1043,7 +1043,7 @@ SVM,sg_d2_snv,citric_acid_species__1,citric_acid_species,1,rmse,0.00386806686908
 SVM,sg_d2_snv,formic_acid_species__0,formic_acid_species,0,rmse,0.006037034720724766,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.006037034720724766
 SVM,sg_d2_snv,formic_acid_species__1,formic_acid_species,1,rmse,0.0028721097357441334,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0028721097357441334
 SVM,sg_d2_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.004773167398904834,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.004773167398904834
-SVM,sg_d2_snv,head_neck_cancer__0,head_neck_cancer,0,log_loss,1.6553173874791913,3,True,3,18000.0,fixed,,sg_d2_snv,head_neck_multiview,Kernel methods,1.6553173874791913
+SVM,sg_d2_snv,head_neck_cancer__0,head_neck_cancer,0,balanced_accuracy,0.26515151515151514,3,True,3,18000.0,fixed,,sg_d2_snv,head_neck_multiview,Kernel methods,0.26515151515151514
 SVM,sg_d2_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030961970202674333,3,True,3,3600.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0030961970202674333
 SVM,sg_d2_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015010408101820332,3,True,3,3600.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0015010408101820332
 SVM,sg_d2_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0018185921256955668,3,True,3,3600.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0018185921256955668

@@ -52,7 +52,7 @@ import plot_prep_effects_kfold as ppk  # noqa: E402
 import plot_style  # noqa: E402
 
 REPO_ROOT = SCRIPTS_DIR.parent
-STRATA = ["regression", "binary"]
+STRATA = ["regression", "classification"]
 POOLED = "__mean_over_models__"
 POOLED_LABEL = "Mean over models"
 

@@ -4,7 +4,7 @@ r"""Study 1 (Pipeline B, k-fold) significance figures: critical-difference diagr
 Reads the CSVs written by ``scripts/analyze_prep_effects_kfold.py`` (run that first) and renders,
 under ``<analysis-dir>/figures/``:
 
-  cd_diagram_{regression,multiclass,binary}.pdf
+  cd_diagram_{regression,classification}.pdf
         Demsar critical-difference diagram per stratum, primary blocking (one block per
         (model, target)); drawn with ``plot_prep_effects.draw_cd_diagram`` so Pipeline A and B
         share one renderer, and the CD comes from ``cd_friedman_nemenyi.csv`` (the same
@@ -21,7 +21,7 @@ under ``<analysis-dir>/figures/``:
   aggregation_robustness.pdf
         Mean within-model normalised score per recipe at target / dataset / domain level, one
         panel per stratum, CIs (``recipe_summary.csv``).
-  within_norm_heatmap_{regression,multiclass,binary}.pdf
+  within_norm_heatmap_{regression,classification}.pdf
         Model x recipe mean within-model normalised score (``within_model_summary.csv``). The
         paper includes the regression and multiclass files as
         ``within_rank_heatmap_{regression,classification}.pdf`` (legacy file names).
@@ -65,16 +65,15 @@ import plot_prep_effects as ppe  # noqa: E402  -- shared CD renderer, applies pl
 import plot_style  # noqa: E402
 
 REPO_ROOT = SCRIPTS_DIR.parent
-STRATA = ["regression", "multiclass", "binary"]
+STRATA = ["regression", "classification"]
 STRATUM_LABEL = {"regression": "Regression (RMSE)",
-                 "multiclass": "Multiclass classification (log loss)",
-                 "binary": "Binary classification (ROC AUC)"}
+                 "classification": "Classification (balanced accuracy)"}
 BLOCK_LABEL = {"model_target": "(model, target) blocks",
                "model_dataset": "(model, dataset) blocks",
                "dataset": "dataset blocks (ranks averaged over models and targets)"}
 PRIMARY_BLOCKING = "model_target"
 # Strata drawn without bootstrap whiskers: too few datasets for a dataset-clustered interval.
-NO_CI_STRATA = {"binary"}
+NO_CI_STRATA: set = set()
 MODEL_NAMES = {k: v for k, v in json.loads(
     (REPO_ROOT / "configs" / "model_display_names.json").read_text()).items() if not k.startswith("_")}
 
@@ -140,8 +139,7 @@ def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
 # Headline metric is the RamanBench-style normalised score (best = 1, median = 0); ranks are
 # secondary. No suptitles: the paper captions carry the description (commit 014bddb4).
 
-PANEL_LABEL = {"regression": "Regression", "multiclass": "Multiclass classification",
-               "binary": "Binary classification"}
+PANEL_LABEL = {"regression": "Regression", "classification": "Classification"}
 AGG_LEVELS = ["target", "dataset", "domain"]
 AGG_COLORS = {"target": plot_style.OKABE_ITO[4], "dataset": plot_style.OKABE_ITO[0],
               "domain": plot_style.OKABE_ITO[2]}

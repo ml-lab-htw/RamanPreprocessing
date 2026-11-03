@@ -387,9 +387,9 @@ GBM,wavelet_bc_snv,yeast_fermentation__0,yeast_fermentation,regression,rmse,0.04
 GBM,wavelet_bc_snv,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.0674779203475136,3,True,10.657333794981241
 GBM,wavelet_bc_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012606156463386966,3,True,10.10689003393054
 GBM,wavelet_bc_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,10.752501491457224
-PCALDA,bc_sg_msc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,multiclass,log_loss,1.3471912539452051,3,True,41.46262735314667
-PCALDA,emsc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,multiclass,log_loss,1.351086811029278,3,True,22.304513262584805
-PCALDA,msc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,multiclass,log_loss,1.2908766651145978,3,True,60.06668307073414
+PCALDA,bc_sg_msc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,classification,balanced_accuracy,0.19719267139479904,3,True,41.46262735314667
+PCALDA,emsc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,classification,balanced_accuracy,0.20000000000000004,3,True,22.304513262584805
+PCALDA,msc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,classification,balanced_accuracy,0.23832349276223078,3,True,60.06668307073414
 REZERONET,emsc,amino_acids_glycine__0,amino_acids_glycine,regression,rmse,0.8849035865490444,3,True,20.792159352451563
 REZERONET,emsc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.9135448728929685,3,True,19.561601664870977
 REZERONET,msc,amino_acids_glycine__0,amino_acids_glycine,regression,rmse,0.8765140854087926,3,True,18.092191309668124
@@ -474,7 +474,7 @@ SVM,emsc,microgel_size_lf_global__0,microgel_size_lf_global,regression,rmse,65.2
 SVM,emsc,microgel_size_rb_fingerprint__0,microgel_size_rb_fingerprint,regression,rmse,64.82028628272569,3,True,3.707578433677554
 SVM,emsc,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,7.851221831810705,3,True,1.5683664567768574
 SVM,emsc,ralstonia_fermentations__3,ralstonia_fermentations,regression,rmse,3.9928100752139515,3,True,1.4006190989166498
-SVM,emsc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,multiclass,log_loss,1.1250205127769215,3,True,0.8773549050092697
+SVM,emsc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,classification,balanced_accuracy,0.3389101907168672,3,True,0.8773549050092697
 SVM,emsc,yeast_fermentation__0,yeast_fermentation,regression,rmse,0.051182979435229065,3,True,0.9551051314920187
 SVM,emsc,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.07844020587480603,3,True,0.9887287393212316
 SVM,emsc,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012151462989229466,3,True,0.9861421827226877
@@ -493,7 +493,7 @@ SVM,msc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.88572
 SVM,msc,bioprocess_analytes_anton_532__0,bioprocess_analytes_anton_532,regression,rmse,4.271338957528143,3,True,1.1208117362111807
 SVM,msc,bioprocess_analytes_anton_532__1,bioprocess_analytes_anton_532,regression,rmse,0.5982906868479253,3,True,1.3133951257914305
 SVM,msc,bioprocess_analytes_anton_785__0,bioprocess_analytes_anton_785,regression,rmse,4.279058715703898,3,True,0.858025349676609
-SVM,msc,covid19_salvia__0,covid19_salvia,multiclass,log_loss,1.3480778243087828,3,True,8.987249542027712
+SVM,msc,covid19_salvia__0,covid19_salvia,classification,balanced_accuracy,0.3430764790764791,3,True,8.987249542027712
 SVM,msc,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.449079900991828,3,True,4.156941881403327
 SVM,msc,fuel_handheld__7,fuel_handheld,regression,rmse,3.7167740341847657,3,True,1.0581987686455248
 SVM,msc,ht_raman_bio_catalysis_axp__0,ht_raman_bio_catalysis_axp,regression,rmse,1.427225895506207,3,True,1.8357096929103136
@@ -504,7 +504,7 @@ SVM,msc,microgel_size_lf_fingerprint__0,microgel_size_lf_fingerprint,regression,
 SVM,msc,microgel_size_lf_global__0,microgel_size_lf_global,regression,rmse,65.22829137215862,3,True,6.190779373049736
 SVM,msc,microgel_size_rb_fingerprint__0,microgel_size_rb_fingerprint,regression,rmse,64.92650817727689,3,True,2.0844199266284704
 SVM,msc,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,7.408803185249813,3,True,1.0782643090933561
-SVM,msc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,multiclass,log_loss,1.1117716973592258,3,True,0.6225265283137559
+SVM,msc,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,classification,balanced_accuracy,0.3351810121619366,3,True,0.6225265283137559
 SVM,msc,yeast_fermentation__0,yeast_fermentation,regression,rmse,0.051182979435229065,3,True,0.7246075849980114
 SVM,msc,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.07850834136397238,3,True,0.8220673128962517
 SVM,msc,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012151462989229466,3,True,0.6757995877414941
@@ -523,7 +523,7 @@ SVM,none,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,7.40
 SVM,none,yeast_fermentation__0,yeast_fermentation,regression,rmse,0.051182979435229065,3,True,0.5218142587691545
 SVM,none,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.07843592175560196,3,True,0.4915132131427525
 SVM,none,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012151462989229466,3,True,0.4753022994846104
-SVM,prep_ensemble,alzheimer__0,alzheimer,binary,roc_auc,0.8865316639251578,3,True,36.001525497063994
+SVM,prep_ensemble,alzheimer__0,alzheimer,classification,balanced_accuracy,0.5022222222222222,3,True,36.001525497063994
 SVM,prep_ensemble,bioprocess_analytes_anton_785__0,bioprocess_analytes_anton_785,regression,rmse,4.279058715703898,3,True,9.835064155980945
 SVM,prep_ensemble,bioprocess_analytes_tornado__0,bioprocess_analytes_tornado,regression,rmse,3.3127764643993345,3,True,36.15899452753365
 SVM,prep_ensemble,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.783471309307012,3,True,37.509934056550264
@@ -536,8 +536,8 @@ SVM,prep_ensemble,microgel_size_lf_fingerprint__0,microgel_size_lf_fingerprint,r
 SVM,prep_ensemble,microgel_size_lf_global__0,microgel_size_lf_global,regression,rmse,65.22837988502344,3,True,113.59827043488622
 SVM,prep_ensemble,microgel_size_rb_fingerprint__0,microgel_size_rb_fingerprint,regression,rmse,64.95153415339506,3,True,24.810525277629495
 SVM,prep_ensemble,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.058696513381621,3,True,7.34964194893837
-SVM,prep_ensemble,serum_prostate_cancer__0,serum_prostate_cancer,multiclass,log_loss,1.043557846643669,3,True,1529.5182188842446
-SVM,prep_ensemble,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,multiclass,log_loss,1.1291830135913645,3,True,8.907080866396427
+SVM,prep_ensemble,serum_prostate_cancer__0,serum_prostate_cancer,classification,balanced_accuracy,0.4596231362518836,3,True,1529.5182188842446
+SVM,prep_ensemble,synthetic_organic_pigments_raw__0,synthetic_organic_pigments_raw,classification,balanced_accuracy,0.3337744607095304,3,True,8.907080866396427
 SVM,prep_ensemble,yeast_fermentation__0,yeast_fermentation,regression,rmse,0.051182979435229065,3,True,5.238465895876288
 SVM,prep_ensemble,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.07841258090396046,3,True,5.676910163834691
 SVM,prep_ensemble,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012151462989229466,3,True,5.882124187424779

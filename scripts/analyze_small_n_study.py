@@ -18,8 +18,9 @@ Input: per-fold rows from ``scripts/extract_kfold_fold_scores.py`` run on HTW ag
 ``results/tiny_datasets/fold_scores.csv.gz``). If ``--results-root`` exists
 locally, cells not in the CSVs are parsed from the pickles there instead.
 
-Metric policy and strata: RMSE (regression) and ROC AUC (binary), analysed separately, never pooled.
-The binary stratum has 4 targets (4 datasets): every binary number is a point estimate (no bootstrap,
+Metric policy and strata: RMSE (regression) and balanced accuracy (classification; the four
+datasets are binary; fold scores rewritten by swap_classification_metric.py), analysed separately,
+never pooled. The classification stratum has 4 targets (4 datasets): every classification number is a point estimate (no bootstrap,
 regardless of ``--bootstrap``) and is anecdotal.
 
 Degenerate pools: a (model, target) whose 23 recipe scores are all identical (after the 1e-6
@@ -79,11 +80,11 @@ import analyze_prep_effects_kfold as apk  # noqa: E402
 from build_kfold_jobspecs_study1 import CLASSIFICATION_ONLY_MODELS  # noqa: E402
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
 
-STRATA = [("binary", "roc_auc", True), ("regression", "rmse", False)]
-NO_BOOTSTRAP_STRATA = {"binary"}  # 4 targets / 4 datasets: point estimates only
+STRATA = [("classification", "balanced_accuracy", True), ("regression", "rmse", False)]
+NO_BOOTSTRAP_STRATA = {"classification"}  # 4 targets / 4 datasets: point estimates only
 USED = ape.USED_RECIPE
 # The published comparison with the main grid was computed against the per-spectrum split.
-DEFAULT_STUDY1_DIR = REPO_ROOT / "results" / "design_checks" / "per_spectrum_split" / "analysis"
+DEFAULT_STUDY1_DIR = REPO_ROOT / "results" / "main_grid" / "analysis"
 DEFAULT_OUT = REPO_ROOT / "results" / "tiny_datasets" / "analysis"
 POOLED = "__mean_over_models__"
 
@@ -150,7 +151,7 @@ def _coverage(expected: pd.DataFrame, cells: pd.DataFrame, dataset_metadata: dic
         meta = dataset_metadata[d]
         if meta["task_type"] != "Classification":
             return "regression"
-        return "binary" if int(meta["n_classes"]) == 2 else "multiclass"
+        return "classification"
     have = cells.groupby(["model", "dataset", "recipe"]).size().rename("n_folds_present")
     want = expected.groupby(["model", "dataset", "recipe"]).size().rename("n_folds_expected")
     cov = pd.concat([want, have], axis=1).fillna(0).astype(int).reset_index()

@@ -7,7 +7,7 @@
  "2_strata_separate": {
   "status": "pass",
   "metrics": [
-   "log_loss",
+   "balanced_accuracy",
    "rmse"
   ],
   "families_with_two_metrics": []
@@ -17,7 +17,7 @@
   "n_compared": 6762,
   "n_targets": 36,
   "n_mismatch": 0,
-  "max_rel_diff": 4.099168037752254e-16,
+  "max_rel_diff": 3.786834404720112e-16,
   "mismatch_examples": []
  },
  "4_sugar_global_reproduces_fixed": {

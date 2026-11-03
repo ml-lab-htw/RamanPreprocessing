@@ -4,8 +4,8 @@ r"""Main-text figures of the main-grid results that rest on ``analyze_study1_nat
 Reads ``<analysis-dir>/native/*.csv`` and the normalised-score outputs of the same analysis run
 (``heldout_fixed_best.csv``) and writes PDF (and PNG with ``--png``) into ``--out-dir``:
 
-  effect_map.pdf               recipe x model family change against none, regression and
-                               multiclass, mean over targets, with all-model intervals and cost
+  effect_map.pdf               recipe x model family change against none, regression (% RMSE)
+                               and classification (pp balanced accuracy), mean over targets, with all-model intervals and cost
   model_vs_recipe.pdf          error above each task's best configuration per model; variance
                                shares of model, recipe and their interaction
   evidence_ladder.pdf          regression effect by unit of analysis; recipes ranked above none
@@ -82,10 +82,18 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
     fams = plot_style.FAMILY_ORDER
     fig = plt.figure(figsize=(plot_style.TEXT_WIDTH, 4.6))
     y0, h = 0.10, 0.78
-    lim = 30
+    # Per stratum (cb: tick values in the stratum's own unit and their labels): sign that makes "better" positive, colour limit, label threshold, axis limit,
+    # unit. Regression in % RMSE (negative = better), classification in percentage points of
+    # balanced accuracy (positive = better).
+    spec = {"regression": dict(sign=-1, lim=30, lab=10, white=24, xl=45, ticks=[-30, 0, 30], unit="%",
+                               cb=([30, 15, 0, -15, -30], ["+30% (worse)", "+15", "0", "−15", "−30% (better)"])),
+            "classification": dict(sign=1, lim=8, lab=3, white=6.5, xl=12, ticks=[-8, 0, 8], unit="pp",
+                                   cb=([-8, -4, 0, 4, 8], ["−8 pp (worse)", "−4", "0", "+4", "+8 pp (better)"]))}
     for k, (task, title, x_heat, x_wh) in enumerate([
             ("regression", "Regression: change in RMSE", 0.15, 0.415),
-            ("multiclass", "Classification: change in log loss", 0.535, 0.80)]):
+            ("classification", "Classification: change in balanced accuracy", 0.535, 0.80)]):
+        sp = spec[task]
+        lim = sp["lim"]
         t = fam[fam.task_type == task]
         M = np.full((len(order), len(fams)), np.nan)
         for i, r in enumerate(order):
@@ -94,7 +102,7 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
                 if len(v):
                     M[i, j] = v.iloc[0]
         ax = fig.add_axes([x_heat, y0, 0.255, h])
-        ax.imshow(-np.clip(M, -lim, lim), cmap=CMAP, norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim),
+        ax.imshow(sp["sign"] * np.clip(M, -lim, lim), cmap=CMAP, norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim),
                   aspect="auto")
         ax.set_xticks(range(len(fams)))
         ax.set_xticklabels([FAM_SHORT[f] for f in fams], fontsize=6)
@@ -112,9 +120,9 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
         for i in range(M.shape[0]):
             for j in range(M.shape[1]):
                 v = M[i, j]
-                if np.isfinite(v) and abs(v) >= 10:
+                if np.isfinite(v) and abs(v) >= sp["lab"]:
                     ax.text(j, i, f"{v:+.0f}", ha="center", va="center", fontsize=5.5,
-                            color="white" if abs(v) >= 24 else "#1a1a1a")
+                            color="white" if abs(v) >= sp["white"] else "#1a1a1a")
         ax.set_xticks(np.arange(-0.5, len(fams)), minor=True)
         ax.set_yticks(np.arange(-0.5, len(order)), minor=True)
         ax.grid(which="minor", color="white", lw=0.8)
@@ -124,19 +132,28 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
         ax2 = fig.add_axes([x_wh, y0, 0.10, h])
         for i, r in enumerate(order):
             mu, lo, hi = a.loc[r, ["dsw_pct", "dsw_lo_pct", "dsw_hi_pct"]]
-            col = BETTER if hi < 0 else (WORSE if lo > 0 else NEUTRAL)
+            better, worse = (hi < 0, lo > 0) if sp["sign"] < 0 else (lo > 0, hi < 0)
+            col = BETTER if better else (WORSE if worse else NEUTRAL)
             ax2.plot([lo, hi], [i, i], color=col, lw=1.0, solid_capstyle="round")
             ax2.plot(mu, i, "o", ms=3, color=col, mec="white", mew=0.3)
         ax2.axvline(0, color="#555555", lw=0.5)
         ax2.set_ylim(len(order) - 0.5, -0.5)
         ax2.set_yticks([])
-        ax2.set_xlim(-45, 45)
-        ax2.set_xticks([-30, 0, 30])
+        ax2.set_xlim(-sp["xl"], sp["xl"])
+        ax2.set_xticks(sp["ticks"])
         ax2.tick_params(labelsize=6, length=1.5, pad=1)
         ax2.set_title("all models\n(95% interval)", fontsize=6, pad=3)
         ax2.grid(axis="y", visible=False)
         _clean(ax2, keep=("bottom",))
-        ax2.set_xlabel("%", fontsize=6, labelpad=1)
+        ax2.set_xlabel(sp["unit"], fontsize=6, labelpad=1)
+        cax = fig.add_axes([x_heat, 0.035, 0.255, 0.014])
+        cb = fig.colorbar(plt.cm.ScalarMappable(norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim), cmap=CMAP),
+                          cax=cax, orientation="horizontal")
+        ticks, labels = sp["cb"]
+        cb.set_ticks([sp["sign"] * t for t in ticks])
+        cb.set_ticklabels(labels)
+        cb.ax.tick_params(labelsize=5.5, length=1.5, pad=1)
+        cb.outline.set_visible(False)
     ax3 = fig.add_axes([0.915, y0, 0.08, h])
     for i, r in enumerate(order):
         c = cost[r]
@@ -151,13 +168,6 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
     ax3.set_title("training\ntime", fontsize=6, pad=3)
     _clean(ax3, keep=("bottom",))
     ax3.grid(False)
-    cax = fig.add_axes([0.15, 0.035, 0.255, 0.014])
-    cb = fig.colorbar(plt.cm.ScalarMappable(norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim), cmap=CMAP),
-                      cax=cax, orientation="horizontal")
-    cb.set_ticks([-30, -15, 0, 15, 30])
-    cb.set_ticklabels(["+30% (worse)", "+15", "0", "−15", "−30% (better)"])
-    cb.ax.tick_params(labelsize=5.5, length=1.5, pad=1)
-    cb.outline.set_visible(False)
     _save(fig, out, "effect_map", png)
 
 
@@ -192,8 +202,8 @@ def model_vs_recipe(nat: Path, out: Path, png: bool) -> None:
           Line2D([], [], marker="D", ls="", color="#333333", ms=3.6, label="best recipe per task (in-sample)")]
     ax.legend(handles=hs, fontsize=6, loc="lower left", frameon=True, framealpha=0.95)
     rows = [("regression", "all", "Regression,\nall 14 models"), ("regression", "all_but_svm", "Regression,\nwithout SVM"),
-            ("regression", "foundation", "Regression,\n4 tabular FMs"), ("multiclass", "all", "Classification,\nall 15 models"),
-            ("multiclass", "foundation", "Classification,\n4 tabular FMs")]
+            ("regression", "foundation", "Regression,\n4 tabular FMs"), ("classification", "all", "Classification,\nall 15 models"),
+            ("classification", "foundation", "Classification,\n4 tabular FMs")]
     ax2 = fig.add_axes([0.72, 0.16, 0.26, 0.72])
     cols, names = ["#9a9a9a", BETTER, "#56B4E9"], ["model", "recipe", "model × recipe"]
     for i, (task, sub, lab) in enumerate(rows):
@@ -213,7 +223,7 @@ def model_vs_recipe(nat: Path, out: Path, png: bool) -> None:
     ax2.set_xticks([0, 0.5, 1])
     ax2.set_xticklabels(["0", "50", "100%"], fontsize=6.5)
     ax2.grid(False)
-    ax2.set_title("(b) Variance in log error per task", fontsize=7.5, loc="left")
+    ax2.set_title("(b) Variance shares per task", fontsize=7.5, loc="left")
     ax2.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.4, -0.06), ncol=3, frameon=False,
                handlelength=1.0, columnspacing=0.8)
     _clean(ax2)
@@ -251,7 +261,7 @@ def evidence_ladder(nat: Path, out: Path, png: bool) -> None:
              ("better_holm_wilcoxon", "Holm–Wilcoxon", BETTER)]
     yy, ylabels = [], []
     pos = 0.0
-    for task, tl in [("regression", "Regr."), ("multiclass", "Class.")]:
+    for task, tl in [("regression", "Regr."), ("classification", "Class.")]:
         for b, bl in blocks:
             g = m2o[(m2o.task_type == task) & (m2o.blocking == b)]
             for k, (col, tname, c) in enumerate(tests):
@@ -282,7 +292,7 @@ def sensitivity_vs_heldout(analysis_dir: Path, nat: Path, out: Path, png: bool) 
     fam = {m: f for m, f in zip(gains.model, gains.family) if not m.startswith("[")}
     fig, axes = plt.subplots(1, 3, figsize=(plot_style.TEXT_WIDTH, 3.0), gridspec_kw={"wspace": 0.75})
     for ax, task, title in [(axes[0], "regression", "(a) Regression, global score"),
-                            (axes[1], "multiclass", "(b) Classification, global score")]:
+                            (axes[1], "classification", "(b) Classification, global score")]:
         t = ho[(ho.task_type == task) & ho.model.isin(list(fam))].sort_values("full_insample_gain_global_norm").reset_index(drop=True)
         for i, r in t.iterrows():
             stable = r["heldout_gain_global_norm_p2.5"] > 0
@@ -368,8 +378,8 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
 
 
 def subject_split(nat: Path, per_spectrum_cd: Path, out: Path, png: bool) -> None:
-    """Inner validation against outer test on the subject-structured multiclass targets, and the
-    multiclass count of recipes above none with and without the three subsampled targets.
+    """Inner validation against outer test on the six subject-structured targets, and the
+    classification count of recipes above none with and without the three subsampled targets.
     ``per_spectrum_cd`` is no longer drawn (the per-spectrum comparison is ESI-only); the argument
     is kept so the call signature does not change."""
     s = pd.read_csv(nat / "subject_split.csv")
@@ -377,18 +387,18 @@ def subject_split(nat: Path, per_spectrum_cd: Path, out: Path, png: bool) -> Non
     m2o = pd.read_csv(nat / "many_to_one.csv")
     fig, axes = plt.subplots(1, 2, figsize=(plot_style.TEXT_WIDTH, 2.2), gridspec_kw={"wspace": 0.75})
     names = {"covid19_salvia__0": "covid19_salvia", "serum_alzheimer_disease__0": "serum_alzheimer",
-             "serum_prostate_cancer__0": "serum_prostate"}
-    mc = s[s.task_type == "multiclass"]
+             "serum_prostate_cancer__0": "serum_prostate", "alzheimer__0": "alzheimer",
+             "parkinson__0": "parkinson", "comfile_stroke__0": "comfile_stroke"}
+    mc = s[s.task_type == "classification"]
     ax = axes[0]
     for i, (_, r) in enumerate(mc.iterrows()):
         ax.plot([r.median_val, r.median_test], [i, i], color="#c8c8c8", lw=1.4)
         ax.plot(r.median_val, i, "o", ms=4, mfc="white", mec="#333333", mew=0.9)
         ax.plot(r.median_test, i, "o", ms=4, color=WORSE)
-    ax.set_xscale("log")
     ax.set_yticks(range(len(mc)))
     ax.set_yticklabels([names[k] for k in mc.key], fontsize=6)
     ax.set_ylim(len(mc) - 0.5, -0.5)
-    ax.set_xlabel("median log loss over configurations", fontsize=6.5)
+    ax.set_xlabel("median balanced accuracy over configurations", fontsize=6.5)
     ax.set_title("(a) Inner validation vs test", fontsize=7.5, loc="left")
     ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec="#333333", ms=4,
                               label="inner bagged validation (per spectrum)"),
@@ -397,8 +407,8 @@ def subject_split(nat: Path, per_spectrum_cd: Path, out: Path, png: bool) -> Non
     ax.tick_params(labelsize=6)
     ax.grid(axis="y", visible=False)
     ax = axes[1]
-    g_all = int(m2o[(m2o.task_type == "multiclass") & (m2o.blocking == "model_target")].better_nemenyi.sum())
-    bars = [("all 11 targets", g_all, BETTER),
+    g_all = int(m2o[(m2o.task_type == "classification") & (m2o.blocking == "model_target")].better_nemenyi.sum())
+    bars = [(f"all {int(sub.loc['all', 'n_targets'])} targets", g_all, BETTER),
             ("without the 3\nsubsampled targets", int(sub.loc["without_subsampled", "n_better_than_none"]), "#7f7f7f")]
     for i, (lab, n, c) in enumerate(bars):
         ax.barh(i, n, height=0.6, color=c, lw=0)
@@ -406,7 +416,7 @@ def subject_split(nat: Path, per_spectrum_cd: Path, out: Path, png: bool) -> Non
     ax.set_yticks(range(len(bars)))
     ax.set_yticklabels([b[0] for b in bars], fontsize=6)
     ax.set_ylim(len(bars) - 0.5, -0.5)
-    ax.set_xlim(0, 9)
+    ax.set_xlim(0, max(b[1] for b in bars) * 1.15 + 0.5)
     ax.set_xlabel("classification recipes above none\n(Nemenyi, (model, task) blocks)", fontsize=6.3)
     ax.set_title("(b) Classification evidence and the large datasets", fontsize=7.5, loc="left")
     ax.tick_params(labelsize=6)
