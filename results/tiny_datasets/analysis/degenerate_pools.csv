@@ -4,9 +4,9 @@ GBM,acetic_acid_species__1,acetic_acid_species,regression,23,1,0.003531029695369
 GBM,citric_acid_species__0,citric_acid_species,regression,23,1,0.006835051665562267,23
 GBM,citric_acid_species__1,citric_acid_species,regression,23,1,0.0039651308513001665,23
 GBM,diabetes_skin_ear_lobe__0,diabetes_skin_ear_lobe,classification,23,1,0.49999999999999994,23
-GBM,diabetes_skin_inner_arm__0,diabetes_skin_inner_arm,classification,23,1,0.5,23
+GBM,diabetes_skin_inner_arm__0,diabetes_skin_inner_arm,classification,23,1,0.49999999999999994,23
 GBM,diabetes_skin_thumbnail__0,diabetes_skin_thumbnail,classification,23,1,0.49999999999999994,23
-GBM,diabetes_skin_vein__0,diabetes_skin_vein,classification,23,1,0.5,23
+GBM,diabetes_skin_vein__0,diabetes_skin_vein,classification,23,1,0.49999999999999994,23
 GBM,formic_acid_species__0,formic_acid_species,regression,23,1,0.006195476490487367,23
 GBM,formic_acid_species__1,formic_acid_species,regression,23,1,0.002870653622806667,23
 GBM,formic_acid_species__2,formic_acid_species,regression,23,1,0.004115801458809533,23

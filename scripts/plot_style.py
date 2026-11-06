@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import matplotlib.pyplot as plt
 import seaborn as sns
+from matplotlib.colors import LinearSegmentedColormap
 
 # Okabe-Ito, in the paper's own canonical order -- reuse this exact list/order everywhere a
 # categorical color sequence is needed (models, recipes, tiers, ...), so the same category never
@@ -52,6 +53,18 @@ FAMILY_COLORS = {
 # scheduler fill order in cluster/scope_full.json).
 FAMILY_ORDER = ["Chemometric", "Kernel methods", "Tree ensembles",
                 "Deep learning", "Tabular foundation"]
+
+# Roles, fixed for every figure. Data marks use Okabe-Ito only; NEUTRAL is the palette's grey (the
+# ninth colour of R's "Okabe-Ito" palette), for marks that carry no category such as connectors or
+# intervals that include zero. Text, axes and reference lines stay in dark ink.
+NEUTRAL = "#999999"
+BETTER = OKABE_ITO[4]   # blue
+WORSE = OKABE_ITO[5]    # vermillion
+RULE_COLORS = {"global": OKABE_ITO[1], "family": OKABE_ITO[0], "per_task": OKABE_ITO[4], "oracle": OKABE_ITO[7]}
+LEVEL_COLORS = {"pair": NEUTRAL, "target": OKABE_ITO[4], "dataset": OKABE_ITO[0], "domain": OKABE_ITO[2]}
+# Colour maps built from the same two poles: blue is always the better direction.
+DIVERGING = LinearSegmentedColormap.from_list("okabe_ito_diverging", [WORSE, "#F7F7F7", BETTER])
+SEQUENTIAL = LinearSegmentedColormap.from_list("okabe_ito_sequential", ["#FFFFFF", BETTER])
 
 DPI = 150
 

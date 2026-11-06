@@ -1,0 +1,2 @@
+n_datasets_all,n_datasets_regression,n_configs,median_abs_pct,p90_abs_pct,max_abs_pct,max_dataset,max_target,max_model,share_reference_better,mean_log_ratio,mean_log_ratio_lo,mean_log_ratio_hi,top5
+33,26,216,2.001554509218584,12.254239629502688,37.57968613857769,fuel_benchtop,4,KNN,0.48148148148148145,-0.005161287978942168,-0.014032230529507686,0.004318259458725578,fuel_benchtop__4 KNN 37.6%; fuel_benchtop__11 PLS 36.4%; fuel_benchtop__11 RIDGE 35.4%; fuel_benchtop__2 KNN 31.8%; fuel_benchtop__3 KNN 30.0%

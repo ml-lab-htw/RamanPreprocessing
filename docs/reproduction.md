@@ -23,11 +23,13 @@ Every default input points to the published files, so a bare run reproduces the 
 |---|---|---|
 | Main grid (normalised scores, rank tests, tiers, spectral-quality proxy) | `results/main_grid/fold_scores.csv.gz` | `python scripts/analyze_prep_effects_kfold.py --results-root <empty dir> --extra-cell-scores results/main_grid/fold_scores.csv.gz --out-dir <new dir>` |
 | Main grid in native units | the above, `prediction_metrics.csv.gz`, `subject_grouped_fold_scores.csv.gz`, the per-spectrum and tiny-dataset scores | `python scripts/analyze_study1_native_effects.py --out-dir <new dir>` |
+| Family recipes, chemometric versus foundation models | the above | `python scripts/family_recipes_by_median.py --out <new CSV>`, `python scripts/chemometric_vs_foundation.py --native-dir <copy of native_effects/>` |
 | Per-spectrum folds | `results/design_checks/per_spectrum_split/fold_scores.csv.gz` | as for the main grid |
 | Tuned models, physical units | `results/design_checks/{tuned_models,physical_units}/arm_fold_scores.csv.gz` | `python scripts/build_revision_cell_scores.py --arm A` (or `B`) `--fold-scores <arm CSV> --out <grid CSV>`, then as for the main grid with `--extra-cell-scores <grid CSV>` |
 | Parameter sweep | `results/parameter_sweep/fold_scores.csv.gz`, `method_alone_fold_scores.csv.gz` | `python scripts/analyze_kfold_param_ablation.py --skip-audit --out-dir <new dir>` (`--split-matched-only` for `split_matched/`) |
 | Parameter selection | `results/parameter_sweep/fold_scores.csv.gz` | `python scripts/analyze_param_hpo_generalization.py --out-dir <new dir>` |
 | Tiny datasets | `results/tiny_datasets/fold_scores.csv.gz` | `python scripts/analyze_small_n_study.py --out-dir <new dir>` |
+| Tiny datasets, mechanism check | `results/main_grid/native_effects/`, the two score files and collapse flags | `python scripts/tiny_mechanism_check.py --out-dir <new dir>` |
 | Tiny datasets, repeat variance | `fold_scores.csv.gz` and `fold_scores_repeats_1_to_9.csv.gz` | `python scripts/study9_repeat_variance.py --fold-scores <both> --out-dir <new dir>` |
 | Region and family checks (Sugar SNR and region, MSC fitting region, families) | `results/region_and_family_checks/fold_scores.csv.gz` and the three `refit_*` files | `python scripts/analyze_study5_kfold.py --refit-fold-scores <the three refit files> --out-dir <new dir>` |
 | Microgel region | `results/region_and_family_checks/microgel_region/fits/` | `python scripts/analyze_microgel_fingerprint_study.py --results-root results/region_and_family_checks/microgel_region/fits --out-dir <new dir>` |

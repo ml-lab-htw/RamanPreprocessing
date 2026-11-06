@@ -18,11 +18,11 @@ The fits themselves store ROC AUC (binary) or log loss (multiclass), the metrics
 | `design_checks/physical_units/` | ESI, preprocessing parameters in physical units | as above |
 | `parameter_sweep/` | Robustness to preprocessing parameters; ESI, parameter sweep | swept variants (`fold_scores.csv.gz`), method-alone groups, training-set sizes, `analysis/`, `split_matched/`, `airpls_check/` |
 | `parameter_selection/` | ESI, parameter-selection check | per-dataset parameter selection scored on held-out folds |
-| `tiny_datasets/` | Recipe selection on tiny datasets; ESI, tiny-dataset study | repeat 0 (`fold_scores.csv.gz`) and repeats 1–9, `analysis/`, `repeat_variance/` |
+| `tiny_datasets/` | Recipe selection on tiny datasets; ESI, tiny-dataset study | repeat 0 (`fold_scores.csv.gz`, all models), validation scores of the nested rule, repeats 1–9 of the CPU models, `analysis/`, `repeat_variance/`, `mechanism_check/` |
 | `spectral_quality/` | Preprocessing benefit and spectral quality; ESI, spectral-quality checks | `replicate_averaging/`, `cross_instrument_averaging/` (scores and analysis); the label-free proxy is in `main_grid/analysis/spectral_quality_*.csv`, the Sugar SNR contrast in `region_and_family_checks/analysis/sugar_snr_contrast.csv` |
 | `region_and_family_checks/` | Spectral regions and related datasets; ESI, region checks and dataset-family study | Sugar region, MSC fitting region and dataset families (`fold_scores.csv.gz` plus the three refits the analysis swaps in), `microgel_region/` |
 | `descriptor_selector/` | ESI, choosing a recipe from dataset descriptors (exploratory) | dataset descriptors, the main-grid scores the selectors were run on, and the selector results: `v4_bacc/` and `v4_raw_bacc/` (balanced accuracy, run on `main_grid/fold_scores.csv.gz`; the ESI's numbers), and the earlier ROC AUC/log-loss runs `v4/`, `v4_fm/`, `v4_raw/`, `v4fm_raw/` on the main grid before the subsample refit (the foundation-model presets are reported only there) |
-| `compute/` | ESI, compute resources | fits and training hours per part and model |
+| `compute/` | ESI, compute resources | fits and training hours per part and model; `used/` holds the fits the analyses read, the paper's table |
 
 ## Fold-score files
 

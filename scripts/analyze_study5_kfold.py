@@ -444,6 +444,12 @@ def lange_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 # Checks and driver
 # ---------------------------------------------------------------------------------------------
 
+# Main-grid targets fitted separately from Study 5's own fits: the 2026-11-06 target swap fitted
+# ecoli_metabolites_dig4bio__1 on a second cluster for the main grid, while Study 5 keeps its fits of that
+# target (same folds; scores differ by fit noise across machines, up to 5% for XGB).
+SEPARATELY_FITTED_KEYS = ("ecoli_metabolites_dig4bio__1",)
+
+
 def check_study1_agreement(cells: pd.DataFrame, study1_cells: Path) -> dict:
     if not study1_cells.is_file():
         return {"status": "skipped", "reason": f"{study1_cells} not found"}
@@ -455,8 +461,16 @@ def check_study1_agreement(cells: pd.DataFrame, study1_cells: Path) -> dict:
     fixed = cells[cells["vgroup"].eq("fixed")]
     both = fixed.merge(s1, left_on=["model", "variant", "key"], right_on=["model", "recipe", "key"])
     rel = (both["raw_score"] - both["s1_score"]).abs() / both["s1_score"].abs().clip(lower=1e-12)
+    # Keys the main grid refitted separately: compared and reported, not tested (other fits).
+    refit = both["key"].isin(SEPARATELY_FITTED_KEYS)
+    refit_report = {k: {"n_compared": int((both["key"] == k).sum()),
+                        "n_differ": int(((both["key"] == k) & (rel > TIE_RTOL)).sum()),
+                        "max_rel_diff": float(rel[both["key"] == k].max())}
+                    for k in SEPARATELY_FITTED_KEYS if (both["key"] == k).any()}
+    both, rel = both[~refit], rel[~refit]
     bad = both[rel > TIE_RTOL]
     return {"status": "pass" if bad.empty and len(both) else "fail", "n_compared": len(both),
+            "separately_fitted_keys": refit_report,
             "n_targets": int(both["key"].nunique()), "n_mismatch": len(bad),
             "max_rel_diff": float(rel.max()) if len(rel) else None,
             "mismatch_examples": bad[["model", "variant", "key", "raw_score", "s1_score"]].head(5).to_dict("records")}

@@ -945,509 +945,509 @@ classification,Medical,Tree ensembles,stdscale,high,0.0,0.0,3,3.0
 classification,Medical,Tree ensembles,wavelet_bc_snv,low,0.24289931820040161,0.24289931820040161,2,3.0
 classification,Medical,Tree ensembles,wavelet_bc_snv,middle,-0.13820928973135413,0.10629514963880249,3,3.0
 classification,Medical,Tree ensembles,wavelet_bc_snv,high,0.2857558981092956,0.3252451596680913,3,3.0
-regression,Biological,Chemometric,airpls_snv,low,0.07636526194902288,0.229770976534931,3,4.0
-regression,Biological,Chemometric,airpls_snv,middle,0.05893823480668365,0.06988943186800979,4,4.0
-regression,Biological,Chemometric,airpls_snv,high,-0.2206299473622513,-0.26955046457728193,4,4.0
-regression,Biological,Chemometric,all,low,0.10153041817556097,0.1690720551211541,3,4.0
-regression,Biological,Chemometric,all,middle,0.3518530221034206,0.3277901914093503,4,4.0
-regression,Biological,Chemometric,all,high,-0.08305807828701112,-0.16614733279214325,4,4.0
-regression,Biological,Chemometric,arpls_snv,low,0.015500184690210084,0.06737956526046093,3,4.0
-regression,Biological,Chemometric,arpls_snv,middle,0.06088493128904466,0.02815640251065801,4,4.0
-regression,Biological,Chemometric,arpls_snv,high,-0.13422107779075604,-0.2791912304623336,4,4.0
-regression,Biological,Chemometric,bc,low,0.030461123036045198,0.0,3,4.0
-regression,Biological,Chemometric,bc,middle,-0.04323986471776563,-0.04105693703566408,4,4.0
-regression,Biological,Chemometric,bc,high,0.007048752680015438,0.09113406223737366,4,4.0
-regression,Biological,Chemometric,bc_sg,low,0.032703813816749056,0.0,3,4.0
-regression,Biological,Chemometric,bc_sg,middle,-0.012329252273851008,-0.04130027999686113,4,4.0
-regression,Biological,Chemometric,bc_sg,high,0.026003854281485522,0.08595846931005588,4,4.0
-regression,Biological,Chemometric,bc_sg_msc,low,0.05609466038449279,0.1576150943465252,3,4.0
-regression,Biological,Chemometric,bc_sg_msc,middle,0.22237644116996666,0.20637983091463646,4,4.0
-regression,Biological,Chemometric,bc_sg_msc,high,-0.2113689436692558,-0.2350212962345792,4,4.0
-regression,Biological,Chemometric,bc_sg_snv,low,0.18026663358373649,0.2503599742795791,3,4.0
-regression,Biological,Chemometric,bc_sg_snv,middle,0.25967326476670977,0.22213434043108274,4,4.0
-regression,Biological,Chemometric,bc_sg_snv,high,-0.16168949126808224,-0.18427953758243354,4,4.0
-regression,Biological,Chemometric,bc_snv,low,0.08302357481052529,0.1479535878828363,3,4.0
-regression,Biological,Chemometric,bc_snv,middle,0.10858238718484836,0.07832486364301286,4,4.0
-regression,Biological,Chemometric,bc_snv,high,-0.1604264621491679,-0.20338453047436972,4,4.0
-regression,Biological,Chemometric,crr_snv,low,0.19028148290100497,0.3404576762313831,3,4.0
-regression,Biological,Chemometric,crr_snv,middle,0.10984338162671348,0.10102973491585673,4,4.0
-regression,Biological,Chemometric,crr_snv,high,0.05863070370712308,0.14573356372319235,4,4.0
-regression,Biological,Chemometric,emsc,low,0.2329011206946261,0.36673129040122704,3,4.0
-regression,Biological,Chemometric,emsc,middle,0.25782041229232955,0.2515809815482922,4,4.0
-regression,Biological,Chemometric,emsc,high,0.20449312882761678,0.3292447844678939,4,4.0
-regression,Biological,Chemometric,gcu,low,0.08341732833039012,0.08333333333333333,3,4.0
-regression,Biological,Chemometric,gcu,middle,0.039674708412631404,0.004526608760557474,4,4.0
-regression,Biological,Chemometric,gcu,high,0.06589766958549159,0.06629246860015535,4,4.0
-regression,Biological,Chemometric,gcu_lvse,low,0.028859416490701142,0.009469414499925843,3,4.0
-regression,Biological,Chemometric,gcu_lvse,middle,0.05603729760785526,0.010997662965386262,4,4.0
-regression,Biological,Chemometric,gcu_lvse,high,0.026451786275669728,0.046949684815021576,4,4.0
-regression,Biological,Chemometric,lvse,low,-0.10383544437385128,0.0,3,4.0
-regression,Biological,Chemometric,lvse,middle,0.11213236673011755,0.14331249287492928,4,4.0
-regression,Biological,Chemometric,lvse,high,-0.020127090300021123,-0.010049548372940075,4,4.0
-regression,Biological,Chemometric,msc,low,0.18632929885609442,0.21466490075031863,3,4.0
-regression,Biological,Chemometric,msc,middle,0.16508435719319434,0.1002689572870183,4,4.0
-regression,Biological,Chemometric,msc,high,0.039776834225008516,0.17054157592472127,4,4.0
-regression,Biological,Chemometric,prep_ensemble,low,0.38138770309641484,0.40912804803394,3,4.0
-regression,Biological,Chemometric,prep_ensemble,middle,0.15934630633832947,0.15184456922936163,4,4.0
-regression,Biological,Chemometric,prep_ensemble,high,-0.03576537067506712,0.015605602482054566,4,4.0
-regression,Biological,Chemometric,sg,low,-0.0022344361985118144,0.0,3,4.0
-regression,Biological,Chemometric,sg,middle,0.08317537922766192,0.0663679506603397,4,4.0
-regression,Biological,Chemometric,sg,high,0.017669468065919416,0.018475530982169447,4,4.0
-regression,Biological,Chemometric,sg_d1_snv,low,-0.05801974963833778,0.057953598294552794,3,4.0
-regression,Biological,Chemometric,sg_d1_snv,middle,0.022137822524355016,-0.005553924684341732,4,4.0
-regression,Biological,Chemometric,sg_d1_snv,high,-0.2570043483016206,-0.2662471285925728,4,4.0
-regression,Biological,Chemometric,sg_d2_snv,low,-0.08186242709879782,0.08333333333333333,3,4.0
-regression,Biological,Chemometric,sg_d2_snv,middle,-0.0014207915624009845,0.012026446924528703,4,4.0
-regression,Biological,Chemometric,sg_d2_snv,high,-0.28476776461742864,-0.29550470057458006,4,4.0
-regression,Biological,Chemometric,sg_rubberband_snv,low,0.3089656129388481,0.6228747013645045,3,4.0
-regression,Biological,Chemometric,sg_rubberband_snv,middle,0.05465227321880413,0.07373272590167236,4,4.0
-regression,Biological,Chemometric,sg_rubberband_snv,high,0.09997124338962447,0.09736123363512958,4,4.0
-regression,Biological,Chemometric,snv,low,0.28064061906878407,0.44181356970617186,3,4.0
-regression,Biological,Chemometric,snv,middle,0.11927715086171249,0.11262159552087553,4,4.0
-regression,Biological,Chemometric,snv,high,0.05947605696571157,0.19831352960346743,4,4.0
-regression,Biological,Chemometric,stdscale,low,-0.054890970290254325,0.0,3,4.0
-regression,Biological,Chemometric,stdscale,middle,-0.00031142328055397406,0.021898740676964797,4,4.0
-regression,Biological,Chemometric,stdscale,high,-0.018368599497906847,-0.004245075120468619,4,4.0
-regression,Biological,Chemometric,wavelet_bc_snv,low,0.14672365808571677,0.3600863986334611,3,4.0
-regression,Biological,Chemometric,wavelet_bc_snv,middle,0.2580915758112281,0.26134895177215156,4,4.0
-regression,Biological,Chemometric,wavelet_bc_snv,high,-0.1713153529249502,-0.20267398021626928,4,4.0
-regression,Biological,Deep learning,airpls_snv,low,0.09936631064659734,-0.030320062305162918,3,2.0
-regression,Biological,Deep learning,airpls_snv,middle,-0.03638277033452036,-0.03833379052121564,4,2.0
-regression,Biological,Deep learning,airpls_snv,high,0.21230339596582934,0.15021432974718063,4,2.0
-regression,Biological,Deep learning,all,low,-0.02286997890220822,-0.2190720978003602,3,2.0
-regression,Biological,Deep learning,all,middle,0.23419624766761532,0.07721060963067869,4,2.0
-regression,Biological,Deep learning,all,high,0.2880443862083126,0.2607435990544814,4,2.0
-regression,Biological,Deep learning,arpls_snv,low,0.02986948020352681,-0.138336598672292,3,2.0
-regression,Biological,Deep learning,arpls_snv,middle,-0.05526713746423111,-0.04576084380857097,4,2.0
-regression,Biological,Deep learning,arpls_snv,high,0.12491975052578116,0.13474480886530338,4,2.0
-regression,Biological,Deep learning,bc,low,-0.05851354388561717,0.0,3,2.0
-regression,Biological,Deep learning,bc,middle,-0.028217564004968852,-0.027689672445231298,4,2.0
-regression,Biological,Deep learning,bc,high,0.1963753769086714,0.15757839489904826,4,2.0
-regression,Biological,Deep learning,bc_sg,low,-0.08250395781769422,-0.12209650265652411,3,2.0
-regression,Biological,Deep learning,bc_sg,middle,0.18444402712005226,0.16475419058893076,4,2.0
-regression,Biological,Deep learning,bc_sg,high,0.27014470394233014,0.23115861718435568,4,2.0
-regression,Biological,Deep learning,bc_sg_msc,low,-0.013042469039974405,0.0,3,2.0
-regression,Biological,Deep learning,bc_sg_msc,middle,0.2909599453366939,0.30792929344724634,4,2.0
-regression,Biological,Deep learning,bc_sg_msc,high,0.37241086697175324,0.43229758663450385,4,2.0
-regression,Biological,Deep learning,bc_sg_snv,low,0.3490237524819846,0.31288240924788224,3,2.0
-regression,Biological,Deep learning,bc_sg_snv,middle,0.2741419694650947,0.31545185762893974,4,2.0
-regression,Biological,Deep learning,bc_sg_snv,high,0.33557215815611713,0.3904563739276812,4,2.0
-regression,Biological,Deep learning,bc_snv,low,0.18298717824235947,0.20033690845806057,3,2.0
-regression,Biological,Deep learning,bc_snv,middle,-0.04052774704565856,-0.015439365215669604,4,2.0
-regression,Biological,Deep learning,bc_snv,high,0.24446745222734476,0.27222784225754115,4,2.0
-regression,Biological,Deep learning,crr_snv,low,0.03252922463300689,-0.12563423322293857,3,2.0
-regression,Biological,Deep learning,crr_snv,middle,0.16579877374150404,0.12671435490992372,4,2.0
-regression,Biological,Deep learning,crr_snv,high,0.1151878598685631,0.09510845651013648,4,2.0
-regression,Biological,Deep learning,emsc,low,-0.02737728373548955,0.0,3,2.0
-regression,Biological,Deep learning,emsc,middle,0.02373584166387886,0.016652771543094667,4,2.0
-regression,Biological,Deep learning,emsc,high,0.08172140085119006,0.12191358729296231,4,2.0
-regression,Biological,Deep learning,gcu,low,0.026537360047240832,0.0,3,2.0
-regression,Biological,Deep learning,gcu,middle,0.16720086783731694,0.032674442121918834,4,2.0
-regression,Biological,Deep learning,gcu,high,0.22583165635649158,0.15387248379897128,4,2.0
-regression,Biological,Deep learning,gcu_lvse,low,-0.0088575507478836,0.0650310032241821,3,2.0
-regression,Biological,Deep learning,gcu_lvse,middle,0.19694576978568287,0.10405194806112426,4,2.0
-regression,Biological,Deep learning,gcu_lvse,high,0.1511902156381644,0.08138688249738596,4,2.0
-regression,Biological,Deep learning,lvse,low,-0.004396232565132237,0.06304776291353592,3,2.0
-regression,Biological,Deep learning,lvse,middle,0.20414448607420638,0.20571499133509322,4,2.0
-regression,Biological,Deep learning,lvse,high,0.11246297177315799,0.016913395635163187,4,2.0
-regression,Biological,Deep learning,msc,low,-0.05262226038756307,0.0,3,2.0
-regression,Biological,Deep learning,msc,middle,0.13270123315265905,0.08271635344940594,4,2.0
-regression,Biological,Deep learning,msc,high,0.14404993813493477,0.2053728078365249,4,2.0
-regression,Biological,Deep learning,prep_ensemble,low,0.098937599655622,-0.10952810036065763,3,2.0
-regression,Biological,Deep learning,prep_ensemble,middle,-0.017513617216336406,-0.016071475996811427,4,2.0
-regression,Biological,Deep learning,prep_ensemble,high,0.004297726901037191,0.03637334572713765,4,2.0
-regression,Biological,Deep learning,sg,low,0.05622118380976827,0.05924064620744812,3,2.0
-regression,Biological,Deep learning,sg,middle,0.15343371629378652,0.11557278612543312,4,2.0
-regression,Biological,Deep learning,sg,high,0.029497174380126702,0.016398207833285383,4,2.0
-regression,Biological,Deep learning,sg_d1_snv,low,0.19015506915271593,0.22738946868293036,3,2.0
-regression,Biological,Deep learning,sg_d1_snv,middle,0.14746495018670802,0.15594836145293262,4,2.0
-regression,Biological,Deep learning,sg_d1_snv,high,0.30096510099937634,0.30762102294223465,4,2.0
-regression,Biological,Deep learning,sg_d2_snv,low,-0.10860753132109435,-0.15051002318781131,3,2.0
-regression,Biological,Deep learning,sg_d2_snv,middle,-0.004612385425181253,0.013302254822935244,4,2.0
-regression,Biological,Deep learning,sg_d2_snv,high,0.06073754452765096,0.028639038601915807,4,2.0
-regression,Biological,Deep learning,sg_rubberband_snv,low,0.312731210635455,0.5761210817505584,3,2.0
-regression,Biological,Deep learning,sg_rubberband_snv,middle,0.19165596749705413,0.21893543528921885,4,2.0
-regression,Biological,Deep learning,sg_rubberband_snv,high,0.3154320031598019,0.29482990609349524,4,2.0
-regression,Biological,Deep learning,snv,low,0.2078296166094978,0.27703740351049533,3,2.0
-regression,Biological,Deep learning,snv,middle,0.12229484602265502,0.0721227180430982,4,2.0
-regression,Biological,Deep learning,snv,high,0.17948272332349535,0.23008941529046106,4,2.0
-regression,Biological,Deep learning,stdscale,low,-0.1651083516999352,-0.2190720978003602,3,2.0
-regression,Biological,Deep learning,stdscale,middle,0.2713173154802508,0.0907242790966523,4,2.0
-regression,Biological,Deep learning,stdscale,high,0.024583809677929936,0.024675755100694734,4,2.0
-regression,Biological,Deep learning,wavelet_bc_snv,low,0.2268178576011802,0.12671563637150973,3,2.0
-regression,Biological,Deep learning,wavelet_bc_snv,middle,0.29889889974873507,0.3296292644772044,4,2.0
-regression,Biological,Deep learning,wavelet_bc_snv,high,0.34979824608724475,0.3760590916042028,4,2.0
-regression,Biological,Kernel methods,airpls_snv,low,-0.07658963426601795,0.3520089504537663,3,1.0
-regression,Biological,Kernel methods,airpls_snv,middle,0.166212218304957,0.15706364285008778,4,1.0
-regression,Biological,Kernel methods,airpls_snv,high,0.3144563101698757,0.3495474293055751,4,1.0
-regression,Biological,Kernel methods,all,low,0.09216261544043154,0.5744885874333308,3,1.0
+regression,Biological,Chemometric,airpls_snv,low,0.05727394646176716,0.1148854882674655,4,4.0
+regression,Biological,Chemometric,airpls_snv,middle,0.10726122402533597,0.11447948491000612,4,4.0
+regression,Biological,Chemometric,airpls_snv,high,-0.20531895257406713,-0.17597902679803806,5,4.0
+regression,Biological,Chemometric,all,low,0.17695903561232185,0.28615847152187934,4,4.0
+regression,Biological,Chemometric,all,middle,0.3149115978688242,0.3277901914093503,4,4.0
+regression,Biological,Chemometric,all,high,0.07899887296038735,-0.1233221655808899,5,4.0
+regression,Biological,Chemometric,arpls_snv,low,0.014183448972933374,0.038806403540782096,4,4.0
+regression,Biological,Chemometric,arpls_snv,middle,0.07476841503305076,0.03471592152267344,4,4.0
+regression,Biological,Chemometric,arpls_snv,high,-0.1184836492278097,-0.17993547357595616,5,4.0
+regression,Biological,Chemometric,bc,low,0.022845842277033897,0.0,4,4.0
+regression,Biological,Chemometric,bc,middle,-0.043996468221047885,-0.0425701440422286,4,4.0
+regression,Biological,Chemometric,bc,high,0.006244284946638157,0.06901625478362954,5,4.0
+regression,Biological,Chemometric,bc_sg,low,0.02452786036256179,0.0,4,4.0
+regression,Biological,Chemometric,bc_sg,middle,-0.008889085096111292,-0.03441994564138169,4,4.0
+regression,Biological,Chemometric,bc_sg,high,0.02000303418856485,0.06706604587214342,5,4.0
+regression,Biological,Chemometric,bc_sg_msc,low,0.16488044645230548,0.3154427110794054,4,4.0
+regression,Biological,Chemometric,bc_sg_msc,middle,0.35351010528116816,0.20637983091463646,4,4.0
+regression,Biological,Chemometric,bc_sg_msc,high,-0.11116864331540947,-0.10745428964552477,5,4.0
+regression,Biological,Chemometric,bc_sg_snv,low,0.25488960690050344,0.36455925056519173,4,4.0
+regression,Biological,Chemometric,bc_sg_snv,middle,0.40321444090023795,0.43438800918205295,4,4.0
+regression,Biological,Chemometric,bc_sg_snv,high,-0.11000473830085933,-0.07794478278647177,5,4.0
+regression,Biological,Chemometric,bc_snv,low,0.07555547917563715,0.10055239007690453,4,4.0
+regression,Biological,Chemometric,bc_snv,middle,0.14843061457097478,0.15802131841526568,4,4.0
+regression,Biological,Chemometric,bc_snv,high,-0.12217657614267856,-0.07763661809980717,5,4.0
+regression,Biological,Chemometric,crr_snv,low,0.2508142055082353,0.3864350247806547,4,4.0
+regression,Biological,Chemometric,crr_snv,middle,0.20050108844761272,0.18815374447655064,4,4.0
+regression,Biological,Chemometric,crr_snv,high,0.018881851212966694,0.1295720667685775,5,4.0
+regression,Biological,Chemometric,emsc,low,0.24591259180050176,0.3258391477596779,4,4.0
+regression,Biological,Chemometric,emsc,middle,0.40232716582790695,0.3805324247969617,4,4.0
+regression,Biological,Chemometric,emsc,high,0.20555256995291118,0.25633290615634924,5,4.0
+regression,Biological,Chemometric,gcu,low,0.08824830916730197,0.09303729250568543,4,4.0
+regression,Biological,Chemometric,gcu,middle,0.08352596097656333,0.06231970676515167,4,4.0
+regression,Biological,Chemometric,gcu,high,0.035675902612707956,0.05372330742010617,5,4.0
+regression,Biological,Chemometric,gcu_lvse,low,0.042695974985522016,0.043282140720036125,4,4.0
+regression,Biological,Chemometric,gcu_lvse,middle,0.11359047609708706,0.08344330921831054,4,4.0
+regression,Biological,Chemometric,gcu_lvse,high,-0.001253962113580992,0.010201750647651914,5,4.0
+regression,Biological,Chemometric,lvse,low,-0.06370776372616532,0.0,4,4.0
+regression,Biological,Chemometric,lvse,middle,0.1333161473537641,0.14331249287492928,4,4.0
+regression,Biological,Chemometric,lvse,high,-0.03184645289642931,-0.036853656524689256,5,4.0
+regression,Biological,Chemometric,msc,low,0.26291683671615595,0.3536721755233296,4,4.0
+regression,Biological,Chemometric,msc,middle,0.32563164369408226,0.2760472475388592,4,4.0
+regression,Biological,Chemometric,msc,high,0.046992512586262095,0.11355011725866945,5,4.0
+regression,Biological,Chemometric,prep_ensemble,low,0.342397875401418,0.3172782201751837,4,4.0
+regression,Biological,Chemometric,prep_ensemble,middle,0.31157877627188646,0.2766547183144259,4,4.0
+regression,Biological,Chemometric,prep_ensemble,high,-0.034517562267906546,-0.02952632863926425,5,4.0
+regression,Biological,Chemometric,sg,low,0.015149057532669784,0.0,4,4.0
+regression,Biological,Chemometric,sg,middle,0.10717479487581467,0.09400924898172222,4,4.0
+regression,Biological,Chemometric,sg,high,0.008849308542596369,0.01431818953373265,5,4.0
+regression,Biological,Chemometric,sg_d1_snv,low,0.022689312183390334,0.1379438675328558,4,4.0
+regression,Biological,Chemometric,sg_d1_snv,middle,0.052180168452791525,0.003367425211776377,4,4.0
+regression,Biological,Chemometric,sg_d1_snv,high,-0.2296373553840457,-0.16270594538554886,5,4.0
+regression,Biological,Chemometric,sg_d2_snv,low,-0.025438435720650077,0.10450670574562632,4,4.0
+regression,Biological,Chemometric,sg_d2_snv,middle,0.029136125289504766,0.012642661018059824,4,4.0
+regression,Biological,Chemometric,sg_d2_snv,high,-0.2522597451754675,-0.21256241380044907,5,4.0
+regression,Biological,Chemometric,sg_rubberband_snv,low,0.3409133499503221,0.5298156311746243,4,4.0
+regression,Biological,Chemometric,sg_rubberband_snv,middle,0.15358053679579214,0.1989940687607452,4,4.0
+regression,Biological,Chemometric,sg_rubberband_snv,high,0.05083438385010917,-0.1457130543079521,5,4.0
+regression,Biological,Chemometric,snv,low,0.2699433500226023,0.33983255629511444,4,4.0
+regression,Biological,Chemometric,snv,middle,0.14884619869639293,0.11262159552087553,4,4.0
+regression,Biological,Chemometric,snv,high,0.030700373435392496,0.18531965722674357,5,4.0
+regression,Biological,Chemometric,stdscale,low,-0.04116822771769074,0.0,4,4.0
+regression,Biological,Chemometric,stdscale,middle,0.03603698469375336,0.021898740676964797,4,4.0
+regression,Biological,Chemometric,stdscale,high,-0.04377360597777134,-0.008490150240937237,5,4.0
+regression,Biological,Chemometric,wavelet_bc_snv,low,0.12664187533956023,0.21324146286727585,4,4.0
+regression,Biological,Chemometric,wavelet_bc_snv,middle,0.3743051600562529,0.46437530685217154,4,4.0
+regression,Biological,Chemometric,wavelet_bc_snv,high,-0.12385466627019984,-0.07823218615737593,5,4.0
+regression,Biological,Deep learning,airpls_snv,low,0.17926603584508402,0.19432257456769056,4,2.0
+regression,Biological,Deep learning,airpls_snv,middle,-0.015577247467657672,-0.02591687857090721,4,2.0
+regression,Biological,Deep learning,airpls_snv,high,0.16999934967363967,0.10877032038926926,5,2.0
+regression,Biological,Deep learning,all,low,-0.017152484176656164,-0.1095360489001801,4,2.0
+regression,Biological,Deep learning,all,middle,0.17053898454512587,0.07721060963067869,4,2.0
+regression,Biological,Deep learning,all,high,0.4218261319450998,0.40966102122679643,5,2.0
+regression,Biological,Deep learning,arpls_snv,low,0.09921270910881093,0.08445289857618564,4,2.0
+regression,Biological,Deep learning,arpls_snv,middle,-0.05543795223596422,-0.04610247335203718,4,2.0
+regression,Biological,Deep learning,arpls_snv,high,0.10007245223801142,0.004970594147055016,5,2.0
+regression,Biological,Deep learning,bc,low,-0.04388515791421288,0.0,4,2.0
+regression,Biological,Deep learning,bc,middle,-0.028338770319903332,-0.027932085075100255,4,2.0
+regression,Biological,Deep learning,bc,high,0.15719726657888472,0.11333283392872825,5,2.0
+regression,Biological,Deep learning,bc_sg,low,-0.05225229481456324,-0.061048251328262054,4,2.0
+regression,Biological,Deep learning,bc_sg,middle,0.15099463747313932,0.0978554112951049,4,2.0
+regression,Biological,Deep learning,bc_sg,high,0.2633037248646256,0.23593980855380747,5,2.0
+regression,Biological,Deep learning,bc_sg_msc,low,0.18535427236109947,0.10805152984667489,4,2.0
+regression,Biological,Deep learning,bc_sg_msc,middle,0.3746233098404115,0.40298094206399004,4,2.0
+regression,Biological,Deep learning,bc_sg_msc,high,0.3509253219498977,0.3112594488476639,5,2.0
+regression,Biological,Deep learning,bc_sg_snv,low,0.45407090959248647,0.5410473950859372,4,2.0
+regression,Biological,Deep learning,bc_sg_snv,middle,0.3641586622539555,0.38913714251667486,4,2.0
+regression,Biological,Deep learning,bc_sg_snv,high,0.32088663386971106,0.29192926950546405,5,2.0
+regression,Biological,Deep learning,bc_snv,low,0.2792305133644416,0.3841487135943743,4,2.0
+regression,Biological,Deep learning,bc_snv,middle,0.018793850052653348,0.002535880317034788,4,2.0
+regression,Biological,Deep learning,bc_snv,high,0.19832688673153148,0.19917115723779302,5,2.0
+regression,Biological,Deep learning,crr_snv,low,0.10240426601817532,0.09319757847537101,4,2.0
+regression,Biological,Deep learning,crr_snv,middle,0.20850668772167844,0.19714264665959677,4,2.0
+regression,Biological,Deep learning,crr_snv,high,0.0970867381201184,0.024682251126339556,5,2.0
+regression,Biological,Deep learning,emsc,low,0.07236895042075422,0.13904590617298676,4,2.0
+regression,Biological,Deep learning,emsc,middle,0.027925136280268364,0.02503136077587368,4,2.0
+regression,Biological,Deep learning,emsc,high,0.06650897169877215,0.06997923601433968,5,2.0
+regression,Biological,Deep learning,gcu,low,0.036312724485358744,0.032819408899856246,4,2.0
+regression,Biological,Deep learning,gcu,middle,0.2470008114178055,0.19227432928289598,4,2.0
+regression,Biological,Deep learning,gcu,high,0.1822674699005657,0.008010724076862109,5,2.0
+regression,Biological,Deep learning,gcu_lvse,low,0.028242170180914565,0.0962497227783547,4,2.0
+regression,Biological,Deep learning,gcu_lvse,middle,0.2636570504382931,0.23747450936634465,4,2.0
+regression,Biological,Deep learning,gcu_lvse,high,0.1223349475597911,0.006913875246297975,5,2.0
+regression,Biological,Deep learning,lvse,low,0.12170282557615082,0.10294170005248174,4,2.0
+regression,Biological,Deep learning,lvse,middle,0.2419833695541423,0.281392758294965,4,2.0
+regression,Biological,Deep learning,lvse,high,0.11254222399785578,0.033826791270326374,5,2.0
+regression,Biological,Deep learning,msc,low,0.0855333047093277,0.08224681261647918,4,2.0
+regression,Biological,Deep learning,msc,middle,0.12982645423389763,0.0769667956118831,4,2.0
+regression,Biological,Deep learning,msc,high,0.11753977364295695,0.1691627331846785,5,2.0
+regression,Biological,Deep learning,prep_ensemble,low,0.0742031997417165,-0.054764050180328816,4,2.0
+regression,Biological,Deep learning,prep_ensemble,middle,-0.017901257977216936,-0.016846757518572487,4,2.0
+regression,Biological,Deep learning,prep_ensemble,high,0.0037482941295341743,0.030079347411775162,5,2.0
+regression,Biological,Deep learning,sg,low,0.054249718169873194,0.053787983728818045,4,2.0
+regression,Biological,Deep learning,sg,middle,0.08318855110995368,0.10310277375184426,4,2.0
+regression,Biological,Deep learning,sg,high,0.07979387165116762,0.027066236618180924,5,2.0
+regression,Biological,Deep learning,sg_d1_snv,low,0.2407428725152271,0.30994787564284554,4,2.0
+regression,Biological,Deep learning,sg_d1_snv,middle,0.14101176595752699,0.14304199299457054,4,2.0
+regression,Biological,Deep learning,sg_d1_snv,high,0.27276862212981123,0.21312809044268488,5,2.0
+regression,Biological,Deep learning,sg_d2_snv,low,-0.08145564849082076,-0.07525501159390566,4,2.0
+regression,Biological,Deep learning,sg_d2_snv,middle,-0.011387299982581752,-0.0002475742918657542,4,2.0
+regression,Biological,Deep learning,sg_d2_snv,high,0.05400996726804117,0.027099658229601996,5,2.0
+regression,Biological,Deep learning,sg_rubberband_snv,low,0.2805102108792973,0.37998414668069125,4,2.0
+regression,Biological,Deep learning,sg_rubberband_snv,middle,0.2833650282048969,0.21893543528921885,4,2.0
+regression,Biological,Deep learning,sg_rubberband_snv,high,0.30141304176877626,0.2875353960465202,5,2.0
+regression,Biological,Deep learning,snv,low,0.24033007048147376,0.30743441780394853,4,2.0
+regression,Biological,Deep learning,snv,middle,0.1689960188409847,0.16552506367975756,4,2.0
+regression,Biological,Deep learning,snv,high,0.14359141594155098,0.12705948705505057,5,2.0
+regression,Biological,Deep learning,stdscale,low,-0.1238312637749514,-0.1095360489001801,4,2.0
+regression,Biological,Deep learning,stdscale,middle,0.030787481084155757,0.012175985707326576,4,2.0
+regression,Biological,Deep learning,stdscale,high,0.21209091525922,0.04935151020138947,5,2.0
+regression,Biological,Deep learning,wavelet_bc_snv,low,0.17011339320088514,0.06335781818575487,4,2.0
+regression,Biological,Deep learning,wavelet_bc_snv,middle,0.4497277314330125,0.47355647404744167,4,2.0
+regression,Biological,Deep learning,wavelet_bc_snv,high,0.35917553152237386,0.3966846732628905,5,2.0
+regression,Biological,Kernel methods,airpls_snv,low,-0.025021303344759327,0.24084631993639138,4,1.0
+regression,Biological,Kernel methods,airpls_snv,middle,0.19268241757976515,0.2100040413997041,4,1.0
+regression,Biological,Kernel methods,airpls_snv,high,0.25297435097982574,0.2633895347153978,5,1.0
+regression,Biological,Kernel methods,all,low,0.2800387019918702,0.6205776270499987,4,1.0
 regression,Biological,Kernel methods,all,middle,0.7438807740729053,0.6992609457989395,4,1.0
-regression,Biological,Kernel methods,all,high,0.745651506232485,0.8487000503133297,4,1.0
-regression,Biological,Kernel methods,arpls_snv,low,-0.11351554226209297,0.2895416544410076,3,1.0
-regression,Biological,Kernel methods,arpls_snv,middle,0.17846798427929436,0.17544035143775977,4,1.0
-regression,Biological,Kernel methods,arpls_snv,high,0.19982220460885047,0.1438181527792655,4,1.0
-regression,Biological,Kernel methods,bc,low,-0.12357328221755993,0.0,3,1.0
-regression,Biological,Kernel methods,bc,middle,0.06401053361644816,0.045659895718651075,4,1.0
-regression,Biological,Kernel methods,bc,high,0.2445506466919298,0.21296684628611168,4,1.0
-regression,Biological,Kernel methods,bc_sg,low,-0.12675701214363322,0.008427656650142305,3,1.0
-regression,Biological,Kernel methods,bc_sg,middle,0.09572127354168306,0.0890836353511142,4,1.0
-regression,Biological,Kernel methods,bc_sg,high,0.26046233435678373,0.2242150710023893,4,1.0
-regression,Biological,Kernel methods,bc_sg_msc,low,-0.02727870411508652,0.4453390196722535,3,1.0
-regression,Biological,Kernel methods,bc_sg_msc,middle,0.18401778573846622,0.15054068793342995,4,1.0
-regression,Biological,Kernel methods,bc_sg_msc,high,0.1428683633029342,0.09511552362963742,4,1.0
-regression,Biological,Kernel methods,bc_sg_snv,low,-0.04651425027752102,0.3784867750649785,3,1.0
-regression,Biological,Kernel methods,bc_sg_snv,middle,0.19332318879419608,0.15323785137586898,4,1.0
-regression,Biological,Kernel methods,bc_sg_snv,high,0.3437332263723044,0.31578372074225336,4,1.0
-regression,Biological,Kernel methods,bc_snv,low,-0.056117874343841335,0.3996657863034893,3,1.0
-regression,Biological,Kernel methods,bc_snv,middle,0.17334070998145634,0.1331725226207964,4,1.0
-regression,Biological,Kernel methods,bc_snv,high,0.3228499697464029,0.27414483382342586,4,1.0
-regression,Biological,Kernel methods,crr_snv,low,-0.32802652842707686,0.0,3,1.0
-regression,Biological,Kernel methods,crr_snv,middle,0.03139378105630936,0.01146607558538281,4,1.0
-regression,Biological,Kernel methods,crr_snv,high,0.03232625561896723,0.0,4,1.0
-regression,Biological,Kernel methods,emsc,low,-0.3091475981084011,0.0,3,1.0
-regression,Biological,Kernel methods,emsc,middle,-0.006469565600700833,-0.0005033551894774724,4,1.0
-regression,Biological,Kernel methods,emsc,high,0.007737214074346385,0.0,4,1.0
-regression,Biological,Kernel methods,gcu,low,-0.0037413124216043223,0.0,3,1.0
-regression,Biological,Kernel methods,gcu,middle,0.08846893066970969,0.0903913646918014,4,1.0
-regression,Biological,Kernel methods,gcu,high,0.33383719644142446,0.3592232031751378,4,1.0
-regression,Biological,Kernel methods,gcu_lvse,low,0.0945114693612704,0.0027820995730878373,3,1.0
-regression,Biological,Kernel methods,gcu_lvse,middle,0.107424187383787,0.09608492428191895,4,1.0
-regression,Biological,Kernel methods,gcu_lvse,high,0.2949996767386213,0.32564576885410035,4,1.0
-regression,Biological,Kernel methods,lvse,low,-0.05873381619565506,0.0,3,1.0
-regression,Biological,Kernel methods,lvse,middle,0.11288418152495408,0.08325084413577569,4,1.0
-regression,Biological,Kernel methods,lvse,high,0.16454386586574035,0.03987881667993579,4,1.0
-regression,Biological,Kernel methods,msc,low,-0.2938439295795832,0.0,3,1.0
-regression,Biological,Kernel methods,msc,middle,0.02856111405500068,0.006943857213706721,4,1.0
-regression,Biological,Kernel methods,msc,high,0.02019475150360381,0.0,4,1.0
-regression,Biological,Kernel methods,prep_ensemble,low,-0.001877803787958034,0.0,3,1.0
-regression,Biological,Kernel methods,prep_ensemble,middle,-0.02018414501688448,-0.01691057429549233,4,1.0
-regression,Biological,Kernel methods,prep_ensemble,high,-4.398387386629334e-05,0.0,4,1.0
-regression,Biological,Kernel methods,sg,low,0.005306804906256494,0.0,3,1.0
+regression,Biological,Kernel methods,all,high,0.796521204985988,0.8793351355591623,5,1.0
+regression,Biological,Kernel methods,arpls_snv,low,-0.07646508825540838,0.1621139641028265,4,1.0
+regression,Biological,Kernel methods,arpls_snv,middle,0.19628506303589402,0.17625959584178869,4,1.0
+regression,Biological,Kernel methods,arpls_snv,high,0.16143235539210193,0.037293911920959454,5,1.0
+regression,Biological,Kernel methods,bc,low,-0.049263844291116826,0.05680497122483243,4,1.0
+regression,Biological,Kernel methods,bc,middle,0.06387473406508884,0.04538829661593243,4,1.0
+regression,Biological,Kernel methods,bc,high,0.1957491569946313,0.2077124801613016,5,1.0
+regression,Biological,Kernel methods,bc_sg,low,-0.03378619634426018,0.044669686171245,4,1.0
+regression,Biological,Kernel methods,bc_sg,middle,0.09559766258928114,0.0890836353511142,4,1.0
+regression,Biological,Kernel methods,bc_sg,high,0.20846875624734854,0.22017220211253544,5,1.0
+regression,Biological,Kernel methods,bc_sg_msc,low,0.053460793645898924,0.37050915330055434,4,1.0
+regression,Biological,Kernel methods,bc_sg_msc,middle,0.2126346948218503,0.20777450610019804,4,1.0
+regression,Biological,Kernel methods,bc_sg_msc,high,0.11445206919900627,0.01963806647134075,5,1.0
+regression,Biological,Kernel methods,bc_sg_snv,low,0.03988561706620497,0.33878599708118073,4,1.0
+regression,Biological,Kernel methods,bc_sg_snv,middle,0.22714539752042906,0.220882268828335,4,1.0
+regression,Biological,Kernel methods,bc_sg_snv,high,0.27511819609395305,0.2627044146875388,5,1.0
+regression,Biological,Kernel methods,bc_snv,low,0.010458000938569051,0.30492570654464474,4,1.0
+regression,Biological,Kernel methods,bc_snv,middle,0.20346888373924504,0.19342887013637378,4,1.0
+regression,Biological,Kernel methods,bc_snv,high,0.25853205444915817,0.18466598376907176,5,1.0
+regression,Biological,Kernel methods,crr_snv,low,-0.24601989632030763,0.0,4,1.0
+regression,Biological,Kernel methods,crr_snv,middle,0.02836689315534355,0.005412299783451195,4,1.0
+regression,Biological,Kernel methods,crr_snv,high,0.02828251481594643,0.0,5,1.0
+regression,Biological,Kernel methods,emsc,low,-0.23186069858130082,0.0,4,1.0
+regression,Biological,Kernel methods,emsc,middle,-0.008749078966199373,-0.005062381920474551,4,1.0
+regression,Biological,Kernel methods,emsc,high,0.00801338195187594,0.0,5,1.0
+regression,Biological,Kernel methods,gcu,low,-0.0028059843162032416,0.0,4,1.0
+regression,Biological,Kernel methods,gcu,middle,0.17390952696879275,0.09149944545509983,4,1.0
+regression,Biological,Kernel methods,gcu,high,0.29060073224181826,0.26355979499800114,5,1.0
+regression,Biological,Kernel methods,gcu_lvse,low,0.0708836020209528,0.0013910497865439186,4,1.0
+regression,Biological,Kernel methods,gcu_lvse,middle,0.1926362441622256,0.14662385902490377,4,1.0
+regression,Biological,Kernel methods,gcu_lvse,high,0.2563112824856767,0.2677904396266933,5,1.0
+regression,Biological,Kernel methods,lvse,low,-0.044050362146741295,0.0,4,1.0
+regression,Biological,Kernel methods,lvse,middle,0.11815622343005852,0.09379492794598457,4,1.0
+regression,Biological,Kernel methods,lvse,high,0.13996289510544252,0.04163901206425119,5,1.0
+regression,Biological,Kernel methods,msc,low,-0.22038294718468743,0.0,4,1.0
+regression,Biological,Kernel methods,msc,middle,0.027780727513260058,0.0053830841302254726,4,1.0
+regression,Biological,Kernel methods,msc,high,0.016780110436275548,0.0,5,1.0
+regression,Biological,Kernel methods,prep_ensemble,low,-0.0014083528409685256,0.0,4,1.0
+regression,Biological,Kernel methods,prep_ensemble,middle,-0.021039862788517435,-0.01691057429549233,4,1.0
+regression,Biological,Kernel methods,prep_ensemble,high,0.0006493871182133297,0.0,5,1.0
+regression,Biological,Kernel methods,sg,low,0.0039801036796923706,0.0,4,1.0
 regression,Biological,Kernel methods,sg,middle,5.523356664045391e-05,1.5705226040848192e-05,4,1.0
-regression,Biological,Kernel methods,sg,high,-4.398387386629334e-05,0.0,4,1.0
-regression,Biological,Kernel methods,sg_d1_snv,low,-0.10329886095691758,0.18930988130643267,3,1.0
-regression,Biological,Kernel methods,sg_d1_snv,middle,0.11959146136897031,0.048755957097640815,4,1.0
-regression,Biological,Kernel methods,sg_d1_snv,high,0.19484685918131184,0.18197598678042073,4,1.0
-regression,Biological,Kernel methods,sg_d2_snv,low,-0.11051164266322888,0.15808408370795038,3,1.0
-regression,Biological,Kernel methods,sg_d2_snv,middle,0.1634666183038019,0.07865751605707105,4,1.0
-regression,Biological,Kernel methods,sg_d2_snv,high,0.07754121299335144,0.08366280944992542,4,1.0
-regression,Biological,Kernel methods,sg_rubberband_snv,low,-0.10212001822765789,0.27128016799925775,3,1.0
-regression,Biological,Kernel methods,sg_rubberband_snv,middle,0.0471503149651516,0.017469020263196695,4,1.0
-regression,Biological,Kernel methods,sg_rubberband_snv,high,0.25641784024992004,0.26057896302690575,4,1.0
-regression,Biological,Kernel methods,snv,low,-0.2639274301756696,0.0,3,1.0
-regression,Biological,Kernel methods,snv,middle,0.02905337739770242,0.0074140594340722475,4,1.0
-regression,Biological,Kernel methods,snv,high,0.02563637014912683,0.0,4,1.0
-regression,Biological,Kernel methods,stdscale,low,-0.21174921780913555,0.0,3,1.0
-regression,Biological,Kernel methods,stdscale,middle,0.11363034666067566,0.08496010224335089,4,1.0
-regression,Biological,Kernel methods,stdscale,high,0.16407046159118416,0.04032322736450958,4,1.0
-regression,Biological,Kernel methods,wavelet_bc_snv,low,-0.06047005863382685,0.34573947233641783,3,1.0
-regression,Biological,Kernel methods,wavelet_bc_snv,middle,0.15945435214953949,0.16797527403517662,4,1.0
-regression,Biological,Kernel methods,wavelet_bc_snv,high,0.3238624899985158,0.2761937656003683,4,1.0
-regression,Biological,Tabular foundation,airpls_snv,low,-0.1108830939934317,0.14233263982055078,3,4.0
-regression,Biological,Tabular foundation,airpls_snv,middle,-0.12695205102275794,-0.11677765456413,4,4.0
-regression,Biological,Tabular foundation,airpls_snv,high,-0.13316664033672726,-0.13489342784701852,4,4.0
-regression,Biological,Tabular foundation,all,low,-0.02611484695316398,0.24587830905563468,3,4.0
-regression,Biological,Tabular foundation,all,middle,0.02201525258307612,-0.001021912624701457,4,4.0
-regression,Biological,Tabular foundation,all,high,-0.03188340519034783,-0.06467272627177435,4,4.0
-regression,Biological,Tabular foundation,arpls_snv,low,-0.09649948051663561,-0.0030746053087608756,3,4.0
-regression,Biological,Tabular foundation,arpls_snv,middle,-0.21883686707663524,-0.2138432971384785,4,4.0
-regression,Biological,Tabular foundation,arpls_snv,high,-0.05641337706343162,-0.0038409424132991483,4,4.0
-regression,Biological,Tabular foundation,bc,low,-0.042681633240860294,0.04944932034790298,3,4.0
-regression,Biological,Tabular foundation,bc,middle,-0.17023495318808934,-0.2091603993214705,4,4.0
-regression,Biological,Tabular foundation,bc,high,0.021289836597593717,0.16049818489371376,4,4.0
-regression,Biological,Tabular foundation,bc_sg,low,-0.050993343540259285,0.06662792369922352,3,4.0
-regression,Biological,Tabular foundation,bc_sg,middle,-0.05454149911044605,-0.06584107685801038,4,4.0
-regression,Biological,Tabular foundation,bc_sg,high,0.06196527589504072,0.19455730957347406,4,4.0
-regression,Biological,Tabular foundation,bc_sg_msc,low,0.12680993327052079,0.2676072303494904,3,4.0
-regression,Biological,Tabular foundation,bc_sg_msc,middle,0.10897830608736767,0.11057599149914382,4,4.0
-regression,Biological,Tabular foundation,bc_sg_msc,high,0.021838171911066802,0.037612295273083914,4,4.0
-regression,Biological,Tabular foundation,bc_sg_snv,low,-0.008322307974630036,0.24489466965819778,3,4.0
-regression,Biological,Tabular foundation,bc_sg_snv,middle,0.08098426388346476,0.060220719807926926,4,4.0
-regression,Biological,Tabular foundation,bc_sg_snv,high,-0.002769640800042425,0.003384295532917546,4,4.0
-regression,Biological,Tabular foundation,bc_snv,low,-0.0009586541728929809,0.1628688420193177,3,4.0
-regression,Biological,Tabular foundation,bc_snv,middle,-0.09935869178435988,-0.1271768683095479,4,4.0
-regression,Biological,Tabular foundation,bc_snv,high,-0.05149853380406125,-0.047475921838172355,4,4.0
-regression,Biological,Tabular foundation,crr_snv,low,-0.10747787580280926,0.09640398681739488,3,4.0
-regression,Biological,Tabular foundation,crr_snv,middle,0.004784121220486021,9.741613507928751e-05,4,4.0
-regression,Biological,Tabular foundation,crr_snv,high,0.06957766279530744,0.010918810816627277,4,4.0
-regression,Biological,Tabular foundation,emsc,low,0.29438239731393484,0.757654693776147,3,4.0
-regression,Biological,Tabular foundation,emsc,middle,0.014070685474525797,0.017126244741088766,4,4.0
-regression,Biological,Tabular foundation,emsc,high,0.3326443429282013,0.3661449341642561,4,4.0
-regression,Biological,Tabular foundation,gcu,low,-0.08622285696360514,-0.017697256709044012,3,4.0
-regression,Biological,Tabular foundation,gcu,middle,-0.04651162927330913,-0.13080012167552885,4,4.0
-regression,Biological,Tabular foundation,gcu,high,-0.01721699441567956,-0.04299906007536683,4,4.0
-regression,Biological,Tabular foundation,gcu_lvse,low,-0.018602224742684654,0.045152275161773656,3,4.0
-regression,Biological,Tabular foundation,gcu_lvse,middle,0.32748594028448325,0.28120935058197205,4,4.0
-regression,Biological,Tabular foundation,gcu_lvse,high,0.19127802413810815,0.17421438946451057,4,4.0
-regression,Biological,Tabular foundation,lvse,low,-0.09295943509650724,0.010586176943943195,3,4.0
-regression,Biological,Tabular foundation,lvse,middle,0.2888517411263073,0.2681873160251508,4,4.0
-regression,Biological,Tabular foundation,lvse,high,0.18316416782714626,0.19335731419154678,4,4.0
-regression,Biological,Tabular foundation,msc,low,-0.005772456219722333,0.23787779262208053,3,4.0
-regression,Biological,Tabular foundation,msc,middle,0.046211235416355634,0.02689106945339222,4,4.0
-regression,Biological,Tabular foundation,msc,high,0.1871019814053059,0.1672427533972454,4,4.0
-regression,Biological,Tabular foundation,prep_ensemble,low,0.3479864124967759,0.3745457103399257,3,4.0
-regression,Biological,Tabular foundation,prep_ensemble,middle,0.0023098668493420696,0.0028117210042724675,4,4.0
-regression,Biological,Tabular foundation,prep_ensemble,high,0.1753368094975374,0.16179043236692436,4,4.0
-regression,Biological,Tabular foundation,sg,low,0.016923485882463413,0.02048668295968117,3,4.0
-regression,Biological,Tabular foundation,sg,middle,0.17153267062628513,0.1842630194025372,4,4.0
-regression,Biological,Tabular foundation,sg,high,-0.015643208920983406,-0.009522887319340034,4,4.0
-regression,Biological,Tabular foundation,sg_d1_snv,low,-0.08504417511134303,0.21487251294502238,3,4.0
-regression,Biological,Tabular foundation,sg_d1_snv,middle,-0.012732515413976228,-0.08394791421479489,4,4.0
-regression,Biological,Tabular foundation,sg_d1_snv,high,0.0021419625914219087,0.06544143141999811,4,4.0
-regression,Biological,Tabular foundation,sg_d2_snv,low,-0.23918757340208693,-0.02006063941818568,3,4.0
-regression,Biological,Tabular foundation,sg_d2_snv,middle,-0.1861258013320459,-0.16558169927270983,4,4.0
-regression,Biological,Tabular foundation,sg_d2_snv,high,-0.20569385483633024,-0.16231313914924503,4,4.0
-regression,Biological,Tabular foundation,sg_rubberband_snv,low,0.055289133952471294,0.27581966868355756,3,4.0
-regression,Biological,Tabular foundation,sg_rubberband_snv,middle,-0.06569275221267017,-0.005607115796744902,4,4.0
-regression,Biological,Tabular foundation,sg_rubberband_snv,high,0.07949020061928876,0.19979191198143434,4,4.0
-regression,Biological,Tabular foundation,snv,low,-0.07228324423775097,0.15237296058754193,3,4.0
-regression,Biological,Tabular foundation,snv,middle,0.04919592540706087,0.03107423309501059,4,4.0
-regression,Biological,Tabular foundation,snv,high,0.20274829755343435,0.1610275763307708,4,4.0
-regression,Biological,Tabular foundation,stdscale,low,-0.0349707904164181,-0.028210048314371017,3,4.0
-regression,Biological,Tabular foundation,stdscale,middle,-0.012397811464306891,-0.01080307594964275,4,4.0
-regression,Biological,Tabular foundation,stdscale,high,-0.03509404474270962,-0.028750633293476366,4,4.0
-regression,Biological,Tabular foundation,wavelet_bc_snv,low,-0.06532927579290619,0.18178387433185217,3,4.0
-regression,Biological,Tabular foundation,wavelet_bc_snv,middle,0.15106295536756636,0.11295540936286841,4,4.0
-regression,Biological,Tabular foundation,wavelet_bc_snv,high,-0.01739083247221214,-0.005073074631980413,4,4.0
-regression,Biological,Tree ensembles,airpls_snv,low,0.17719360610377702,0.23587982001655497,3,2.6666666666666665
-regression,Biological,Tree ensembles,airpls_snv,middle,0.05886682697887668,0.04167419653453429,4,3.0
-regression,Biological,Tree ensembles,airpls_snv,high,0.21930694353328736,0.20936742009824758,4,2.75
-regression,Biological,Tree ensembles,all,low,0.22504057685386847,0.3570763182280568,3,2.6666666666666665
-regression,Biological,Tree ensembles,all,middle,0.29418906631074765,0.33783716237118394,4,3.0
-regression,Biological,Tree ensembles,all,high,0.20647210143964315,0.1761640121034816,4,2.75
-regression,Biological,Tree ensembles,arpls_snv,low,0.13423618479887642,0.11057771913836589,3,2.6666666666666665
-regression,Biological,Tree ensembles,arpls_snv,middle,0.0009261637321581924,-0.0200415549376975,4,3.0
-regression,Biological,Tree ensembles,arpls_snv,high,0.25035124294230227,0.15728794064292131,4,2.75
-regression,Biological,Tree ensembles,bc,low,-0.012254597521093702,0.0,3,2.6666666666666665
-regression,Biological,Tree ensembles,bc,middle,-0.018434002940506247,-0.016906081942047735,4,3.0
-regression,Biological,Tree ensembles,bc,high,0.16813069075196418,0.15806515299757565,4,2.75
-regression,Biological,Tree ensembles,bc_sg,low,0.006966271096460651,0.0,3,2.6666666666666665
-regression,Biological,Tree ensembles,bc_sg,middle,0.11832232694476495,0.08435622762000043,4,3.0
-regression,Biological,Tree ensembles,bc_sg,high,0.20015535462417203,0.20091074093750116,4,2.75
-regression,Biological,Tree ensembles,bc_sg_msc,low,0.2958820744826984,0.42570314230153655,3,2.6666666666666665
-regression,Biological,Tree ensembles,bc_sg_msc,middle,0.30619420537006253,0.29682301296902497,4,3.0
-regression,Biological,Tree ensembles,bc_sg_msc,high,0.33604375923171553,0.36089552900445404,4,2.75
-regression,Biological,Tree ensembles,bc_sg_snv,low,0.27904389149592884,0.3878964578996535,3,2.6666666666666665
-regression,Biological,Tree ensembles,bc_sg_snv,middle,0.34223433085985244,0.36458180627906955,4,3.0
-regression,Biological,Tree ensembles,bc_sg_snv,high,0.2962485137639612,0.34737633951399804,4,2.75
-regression,Biological,Tree ensembles,bc_snv,low,0.2630059326565416,0.33244354083248495,3,2.6666666666666665
-regression,Biological,Tree ensembles,bc_snv,middle,0.14238733020440653,0.08441541899185658,4,3.0
-regression,Biological,Tree ensembles,bc_snv,high,0.24475578578181745,0.2965862358252597,4,2.75
-regression,Biological,Tree ensembles,crr_snv,low,-0.022065807941830485,0.0,3,2.6666666666666665
+regression,Biological,Kernel methods,sg,high,-3.5187099093034675e-05,0.0,5,1.0
+regression,Biological,Kernel methods,sg_d1_snv,low,0.17252585428231182,0.3370915012052389,4,1.0
+regression,Biological,Kernel methods,sg_d1_snv,middle,0.11713318315034152,0.048755957097640815,4,1.0
+regression,Biological,Kernel methods,sg_d1_snv,high,0.1578441099199525,0.0511414736957714,5,1.0
+regression,Biological,Kernel methods,sg_d2_snv,low,0.15915745695384242,0.32627232864577194,4,1.0
+regression,Biological,Kernel methods,sg_d2_snv,middle,0.16148657724495044,0.07812923612350453,4,1.0
+regression,Biological,Kernel methods,sg_d2_snv,high,0.06361700324176232,0.0811414085278767,5,1.0
+regression,Biological,Kernel methods,sg_rubberband_snv,low,-0.07659001367074342,0.13564008399962887,4,1.0
+regression,Biological,Kernel methods,sg_rubberband_snv,middle,0.0456292779434069,0.014426946219707276,4,1.0
+regression,Biological,Kernel methods,sg_rubberband_snv,high,0.2063511018173318,0.26037799220236457,5,1.0
+regression,Biological,Kernel methods,snv,low,-0.1979455726317522,0.0,4,1.0
+regression,Biological,Kernel methods,snv,middle,0.028103641802186472,0.0055145882430403526,4,1.0
+regression,Biological,Kernel methods,snv,high,0.021268884595714223,0.0,5,1.0
+regression,Biological,Kernel methods,stdscale,low,-0.15881191335685166,0.0,4,1.0
+regression,Biological,Kernel methods,stdscale,middle,0.11547729789324203,0.08865400470848363,4,1.0
+regression,Biological,Kernel methods,stdscale,high,0.14027661785859352,0.045101242928231054,5,1.0
+regression,Biological,Kernel methods,wavelet_bc_snv,low,0.0062149436931414614,0.2760047115052321,4,1.0
+regression,Biological,Kernel methods,wavelet_bc_snv,middle,0.18848622628964357,0.22603902231538475,4,1.0
+regression,Biological,Kernel methods,wavelet_bc_snv,high,0.25934713081230926,0.19464477405422362,5,1.0
+regression,Biological,Tabular foundation,airpls_snv,low,-0.14543588150244685,-0.053380802104470756,4,4.0
+regression,Biological,Tabular foundation,airpls_snv,middle,-0.14003209313085557,-0.14293773878032529,4,4.0
+regression,Biological,Tabular foundation,airpls_snv,high,-0.13898188185647123,-0.1594617300242235,5,4.0
+regression,Biological,Tabular foundation,all,low,-0.056845114507326766,0.04842119594290979,4,4.0
+regression,Biological,Tabular foundation,all,middle,-0.004165238336881236,-0.05338289446461617,4,4.0
+regression,Biological,Tabular foundation,all,high,0.017791924785329604,-0.04219087083433445,5,4.0
+regression,Biological,Tabular foundation,arpls_snv,low,-0.13464817139484977,-0.1260844246691266,4,4.0
+regression,Biological,Tabular foundation,arpls_snv,middle,-0.23103733333391965,-0.2382442296530473,4,4.0
+regression,Biological,Tabular foundation,arpls_snv,high,-0.07828293191848527,-0.026137213987912383,5,4.0
+regression,Biological,Tabular foundation,bc,low,-0.09404502779100782,-0.09934294554677373,4,4.0
+regression,Biological,Tabular foundation,bc,middle,-0.19128812547979,-0.2512667439048718,4,4.0
+regression,Biological,Tabular foundation,bc,high,-0.009038196162132018,0.15938385677765016,5,4.0
+regression,Biological,Tabular foundation,bc_sg,low,-0.09522101634533875,-0.08063805553067681,4,4.0
+regression,Biological,Tabular foundation,bc_sg,middle,-0.10181341453138314,-0.16038490769988456,4,4.0
+regression,Biological,Tabular foundation,bc_sg,high,0.07906648145523995,0.15967417082883578,5,4.0
+regression,Biological,Tabular foundation,bc_sg_msc,low,0.049287347377704294,0.0421634100243726,4,4.0
+regression,Biological,Tabular foundation,bc_sg_msc,middle,0.057025558912934635,0.010115279327673032,4,4.0
+regression,Biological,Tabular foundation,bc_sg_msc,high,0.10738569604788817,0.07963289328582908,5,4.0
+regression,Biological,Tabular foundation,bc_sg_snv,low,-0.053792843638726245,0.027345109513591426,4,4.0
+regression,Biological,Tabular foundation,bc_sg_snv,middle,0.006366046473070146,-0.04323294372499496,4,4.0
+regression,Biological,Tabular foundation,bc_sg_snv,high,0.0859982552300864,0.05990985750681635,5,4.0
+regression,Biological,Tabular foundation,bc_snv,low,-0.04547387813131154,-0.008075353993624773,4,4.0
+regression,Biological,Tabular foundation,bc_snv,middle,-0.14114031402758995,-0.21074011279600802,4,4.0
+regression,Biological,Tabular foundation,bc_snv,high,-0.05068613252223246,-0.04743652739491733,5,4.0
+regression,Biological,Tabular foundation,crr_snv,low,-0.009654786612094346,0.1638498122783841,4,4.0
+regression,Biological,Tabular foundation,crr_snv,middle,0.02492099694734099,9.741613507928751e-05,4,4.0
+regression,Biological,Tabular foundation,crr_snv,high,0.021336466076025035,0.0011170796946093132,5,4.0
+regression,Biological,Tabular foundation,emsc,low,0.21832756812483792,0.37390888716684706,4,4.0
+regression,Biological,Tabular foundation,emsc,middle,-0.010776484902743341,-0.03256809601344951,4,4.0
+regression,Biological,Tabular foundation,emsc,high,0.28883889063827206,0.3503550415326215,5,4.0
+regression,Biological,Tabular foundation,gcu,low,0.05850225572764901,-0.008848628354522006,4,4.0
+regression,Biological,Tabular foundation,gcu,middle,0.034230944481621305,0.03068502583433201,4,4.0
+regression,Biological,Tabular foundation,gcu,high,-0.048099259692764566,-0.05837896712945435,5,4.0
+regression,Biological,Tabular foundation,gcu_lvse,low,0.1502602228547607,0.05381412052309706,4,4.0
+regression,Biological,Tabular foundation,gcu_lvse,middle,0.4308008481950514,0.3971423461682728,4,4.0
+regression,Biological,Tabular foundation,gcu_lvse,high,0.2123178738160793,0.18599222126674902,5,4.0
+regression,Biological,Tabular foundation,lvse,low,0.014046680263550118,0.01757678929973637,4,4.0
+regression,Biological,Tabular foundation,lvse,middle,0.28335022367574325,0.2681873160251508,4,4.0
+regression,Biological,Tabular foundation,lvse,high,0.22503068338464688,0.20551692281808168,5,4.0
+regression,Biological,Tabular foundation,msc,low,0.05393726106988814,0.23547210278040004,4,4.0
+regression,Biological,Tabular foundation,msc,middle,0.07904143088344115,0.08294302677303511,4,4.0
+regression,Biological,Tabular foundation,msc,high,0.13604609379151192,0.05075594317806069,5,4.0
+regression,Biological,Tabular foundation,prep_ensemble,low,0.2953440057586477,0.2559812479420944,4,4.0
+regression,Biological,Tabular foundation,prep_ensemble,middle,0.005742782963372127,0.0028117210042724675,4,4.0
+regression,Biological,Tabular foundation,prep_ensemble,high,0.10727308194056326,0.05240274365733286,5,4.0
+regression,Biological,Tabular foundation,sg,low,0.09183781038596199,0.025385228823695122,4,4.0
+regression,Biological,Tabular foundation,sg,middle,0.1547450991570674,0.15068787646410176,4,4.0
+regression,Biological,Tabular foundation,sg,high,0.03129754972520176,-0.007875757195691495,5,4.0
+regression,Biological,Tabular foundation,sg_d1_snv,low,-0.11163991001646612,0.011722699106593501,4,4.0
+regression,Biological,Tabular foundation,sg_d1_snv,middle,-0.13722552016790798,-0.15475058418577303,4,4.0
+regression,Biological,Tabular foundation,sg_d1_snv,high,0.058395370602715414,0.20522885232419624,5,4.0
+regression,Biological,Tabular foundation,sg_d2_snv,low,-0.24166424105893827,-0.13457744172383898,4,4.0
+regression,Biological,Tabular foundation,sg_d2_snv,middle,-0.22018659992741263,-0.22787724618165203,4,4.0
+regression,Biological,Tabular foundation,sg_d2_snv,high,-0.1802190482663383,-0.11734569862904091,5,4.0
+regression,Biological,Tabular foundation,sg_rubberband_snv,low,-0.008541294807098754,0.03789354379887433,4,4.0
+regression,Biological,Tabular foundation,sg_rubberband_snv,middle,-0.08501440240422795,-0.039331670770674426,4,4.0
+regression,Biological,Tabular foundation,sg_rubberband_snv,high,0.08479338445422964,0.1460299432538521,5,4.0
+regression,Biological,Tabular foundation,snv,low,0.004110204893001124,0.19283175643639963,4,4.0
+regression,Biological,Tabular foundation,snv,middle,0.08150537473206365,0.08836790049019141,4,4.0
+regression,Biological,Tabular foundation,snv,high,0.14922487939556875,0.039308627559540926,5,4.0
+regression,Biological,Tabular foundation,stdscale,low,-0.07981959577333432,-0.05245618562462716,4,4.0
+regression,Biological,Tabular foundation,stdscale,middle,-0.07231838028355098,-0.040256857713927244,4,4.0
+regression,Biological,Tabular foundation,stdscale,high,-0.022932249916906927,-0.026413413948917247,5,4.0
+regression,Biological,Tabular foundation,wavelet_bc_snv,low,-0.11127051785205272,-0.03365518484882006,4,4.0
+regression,Biological,Tabular foundation,wavelet_bc_snv,middle,0.12354595314803983,0.05792140492381534,4,4.0
+regression,Biological,Tabular foundation,wavelet_bc_snv,high,0.06437041475821613,0.04427704526998939,5,4.0
+regression,Biological,Tree ensembles,airpls_snv,low,0.13302228057083637,0.11819406199428467,4,2.75
+regression,Biological,Tree ensembles,airpls_snv,middle,0.12832773479121815,0.11583093668118961,4,3.0
+regression,Biological,Tree ensembles,airpls_snv,high,0.17544555482662988,0.0442412053501823,5,2.8
+regression,Biological,Tree ensembles,all,low,0.31283575231473015,0.46664879846268603,4,2.75
+regression,Biological,Tree ensembles,all,middle,0.42981883970753615,0.33783716237118394,4,3.0
+regression,Biological,Tree ensembles,all,high,0.2512745662320684,0.18342974716668783,5,2.8
+regression,Biological,Tree ensembles,arpls_snv,low,0.16879269556782353,0.19151997350651542,4,2.75
+regression,Biological,Tree ensembles,arpls_snv,middle,-0.02327547851519149,-0.02046518416785003,4,3.0
+regression,Biological,Tree ensembles,arpls_snv,high,0.22592324329536098,0.1282112447075959,5,2.8
+regression,Biological,Tree ensembles,bc,low,-0.009190948140820276,0.0,4,2.75
+regression,Biological,Tree ensembles,bc,middle,-0.019186932819239055,-0.01841194169951335,4,3.0
+regression,Biological,Tree ensembles,bc,high,0.1351068965045576,0.10256371456111756,5,2.8
+regression,Biological,Tree ensembles,bc_sg,low,0.005224703322345488,0.0,4,2.75
+regression,Biological,Tree ensembles,bc_sg,middle,0.10598355101354738,0.05967867575756529,4,3.0
+regression,Biological,Tree ensembles,bc_sg,high,0.18057908744819157,0.15292552808928822,5,2.8
+regression,Biological,Tree ensembles,bc_sg_msc,low,0.3266608315260169,0.4223501224787545,4,2.75
+regression,Biological,Tree ensembles,bc_sg_msc,middle,0.3974008823804931,0.29682301296902497,4,3.0
+regression,Biological,Tree ensembles,bc_sg_msc,high,0.39455529029911385,0.46935857681704546,5,2.8
+regression,Biological,Tree ensembles,bc_sg_snv,low,0.3027389673005727,0.3808603263070789,4,2.75
+regression,Biological,Tree ensembles,bc_sg_snv,middle,0.4352121791321598,0.36458180627906955,4,3.0
+regression,Biological,Tree ensembles,bc_sg_snv,high,0.35428549265846243,0.38374228652666753,5,2.8
+regression,Biological,Tree ensembles,bc_snv,low,0.19731445862306554,0.16634178867756114,4,2.75
+regression,Biological,Tree ensembles,bc_snv,middle,0.10260264638735028,0.08441541899185658,4,3.0
+regression,Biological,Tree ensembles,bc_snv,high,0.268640055759627,0.3563008289109182,5,2.8
+regression,Biological,Tree ensembles,crr_snv,low,-0.016549355956372865,0.0,4,2.75
 regression,Biological,Tree ensembles,crr_snv,middle,0.11417748935938839,0.11655264390879425,4,3.0
-regression,Biological,Tree ensembles,crr_snv,high,0.15795087381191625,0.03506347252876799,4,2.75
-regression,Biological,Tree ensembles,emsc,low,0.3545277657978974,0.3663627732275981,3,2.6666666666666665
-regression,Biological,Tree ensembles,emsc,middle,0.1513466940701154,0.13241829039275027,4,3.0
-regression,Biological,Tree ensembles,emsc,high,0.4904892306731018,0.46283162649929543,4,2.75
-regression,Biological,Tree ensembles,gcu,low,0.10674854916359922,0.0,3,2.6666666666666665
+regression,Biological,Tree ensembles,crr_snv,high,0.126360699049533,0.0,5,2.8
+regression,Biological,Tree ensembles,emsc,low,0.45388366591962476,0.5591570697562024,4,2.75
+regression,Biological,Tree ensembles,emsc,middle,0.1388099841079421,0.13241829039275027,4,3.0
+regression,Biological,Tree ensembles,emsc,high,0.44296031794614166,0.43438185221612985,5,2.8
+regression,Biological,Tree ensembles,gcu,low,0.17642108862270045,0.16012282374539882,4,2.75
 regression,Biological,Tree ensembles,gcu,middle,0.19125073433480674,0.10989773044073536,4,3.0
-regression,Biological,Tree ensembles,gcu,high,0.29112309905039735,0.26130603810054776,4,2.75
-regression,Biological,Tree ensembles,gcu_lvse,low,0.0859789662996655,0.058230146053402175,3,2.6666666666666665
-regression,Biological,Tree ensembles,gcu_lvse,middle,0.4859994093162752,0.5009737380533996,4,3.0
-regression,Biological,Tree ensembles,gcu_lvse,high,0.4227508273319879,0.403978978184789,4,2.75
-regression,Biological,Tree ensembles,lvse,low,0.01864840458054109,0.01113890525613275,3,2.6666666666666665
-regression,Biological,Tree ensembles,lvse,middle,0.3500195083818859,0.3782226133835608,4,3.0
-regression,Biological,Tree ensembles,lvse,high,0.352986599200409,0.2704338772385431,4,2.75
-regression,Biological,Tree ensembles,msc,low,0.11797357993440478,0.0,3,2.6666666666666665
+regression,Biological,Tree ensembles,gcu,high,0.23289847924031787,0.030916588836637848,5,2.8
+regression,Biological,Tree ensembles,gcu_lvse,low,0.30849604598278135,0.1038833767343514,4,2.75
+regression,Biological,Tree ensembles,gcu_lvse,middle,0.40896965250623674,0.3698520382503351,4,3.0
+regression,Biological,Tree ensembles,gcu_lvse,high,0.4271245175551709,0.4446192784479029,5,2.8
+regression,Biological,Tree ensembles,lvse,low,0.2300759273370685,0.02344840890155748,4,2.75
+regression,Biological,Tree ensembles,lvse,middle,0.24514495017333282,0.16847349696645467,4,3.0
+regression,Biological,Tree ensembles,lvse,high,0.3841769144101331,0.34819760347711765,5,2.8
+regression,Biological,Tree ensembles,msc,low,0.08848018495080359,0.0,4,2.75
 regression,Biological,Tree ensembles,msc,middle,0.1212070175390051,0.13060644287678713,4,3.0
-regression,Biological,Tree ensembles,msc,high,0.28321193651400334,0.2388088233498376,4,2.75
-regression,Biological,Tree ensembles,prep_ensemble,low,0.43875834685418535,0.6104950277398313,3,2.6666666666666665
-regression,Biological,Tree ensembles,prep_ensemble,middle,0.3954306869249206,0.32740718198111274,4,3.0
-regression,Biological,Tree ensembles,prep_ensemble,high,0.5571126621294622,0.5823347649694821,4,2.75
-regression,Biological,Tree ensembles,sg,low,-0.0013812246236736755,0.0,3,2.6666666666666665
+regression,Biological,Tree ensembles,msc,high,0.22656954921120268,0.18295366243793668,5,2.8
+regression,Biological,Tree ensembles,prep_ensemble,low,0.5272148468755766,0.701539687339791,4,2.75
+regression,Biological,Tree ensembles,prep_ensemble,middle,0.4453130310018829,0.3975413755441498,4,3.0
+regression,Biological,Tree ensembles,prep_ensemble,high,0.49177089850710454,0.5304223548027244,5,2.8
+regression,Biological,Tree ensembles,sg,low,-0.0010359184677552567,0.0,4,2.75
 regression,Biological,Tree ensembles,sg,middle,0.0026488671861982383,0.00125501531993417,4,3.0
-regression,Biological,Tree ensembles,sg,high,0.0,0.0,4,2.75
-regression,Biological,Tree ensembles,sg_d1_snv,low,0.24942127164680886,0.4369202021328065,3,2.6666666666666665
-regression,Biological,Tree ensembles,sg_d1_snv,middle,0.2761178143978557,0.20237835737500498,4,3.0
-regression,Biological,Tree ensembles,sg_d1_snv,high,0.36601589868708584,0.4188104958995207,4,2.75
-regression,Biological,Tree ensembles,sg_d2_snv,low,-0.03204426251876944,0.0,3,2.6666666666666665
-regression,Biological,Tree ensembles,sg_d2_snv,middle,0.1775305036261266,0.0783022058319062,4,3.0
-regression,Biological,Tree ensembles,sg_d2_snv,high,0.004154898751418902,0.0,4,2.75
-regression,Biological,Tree ensembles,sg_rubberband_snv,low,0.2509113917838863,0.45965182484521655,3,2.6666666666666665
-regression,Biological,Tree ensembles,sg_rubberband_snv,middle,0.11620295976823097,0.13615731717125393,4,3.0
-regression,Biological,Tree ensembles,sg_rubberband_snv,high,0.19800617867303205,0.18992927406368032,4,2.75
-regression,Biological,Tree ensembles,snv,low,0.11272511454997648,0.054582774814682926,3,2.6666666666666665
+regression,Biological,Tree ensembles,sg,high,0.0,0.0,5,2.8
+regression,Biological,Tree ensembles,sg_d1_snv,low,0.20021150091558104,0.24475119542735205,4,2.75
+regression,Biological,Tree ensembles,sg_d1_snv,middle,0.11577219190369027,0.05929772620505681,4,3.0
+regression,Biological,Tree ensembles,sg_d1_snv,high,0.421089216945001,0.478890104091854,5,2.8
+regression,Biological,Tree ensembles,sg_d2_snv,low,-0.024033196889077083,0.0,4,2.75
+regression,Biological,Tree ensembles,sg_d2_snv,middle,0.042514570718482095,0.04179877238607241,4,3.0
+regression,Biological,Tree ensembles,sg_d2_snv,high,0.1113366653272507,0.0,5,2.8
+regression,Biological,Tree ensembles,sg_rubberband_snv,low,0.19598484649218592,0.24542851773115076,4,2.75
+regression,Biological,Tree ensembles,sg_rubberband_snv,middle,0.21190064184931262,0.18684547793842932,4,3.0
+regression,Biological,Tree ensembles,sg_rubberband_snv,high,0.15840494293842564,0.13627325660407044,5,2.8
+regression,Biological,Tree ensembles,snv,low,0.088347399066097,0.034898513714570714,4,2.75
 regression,Biological,Tree ensembles,snv,middle,0.11814443508527654,0.12410587745460723,4,3.0
-regression,Biological,Tree ensembles,snv,high,0.2175583360619474,0.13165382069398676,4,2.75
-regression,Biological,Tree ensembles,stdscale,low,1.0813428178046402e-05,0.0,3,2.6666666666666665
+regression,Biological,Tree ensembles,snv,high,0.17404666884955794,0.12430121054085282,5,2.8
+regression,Biological,Tree ensembles,stdscale,low,8.110071133534801e-06,0.0,4,2.75
 regression,Biological,Tree ensembles,stdscale,middle,-0.0020493543173690197,0.0,4,3.0
-regression,Biological,Tree ensembles,stdscale,high,0.0,0.0,4,2.75
-regression,Biological,Tree ensembles,wavelet_bc_snv,low,0.11538065384851583,0.3010069112333603,3,2.6666666666666665
-regression,Biological,Tree ensembles,wavelet_bc_snv,middle,0.49705509027024103,0.5612058145504131,4,3.0
-regression,Biological,Tree ensembles,wavelet_bc_snv,high,0.312907378646425,0.34811846405938973,4,2.75
+regression,Biological,Tree ensembles,stdscale,high,0.0,0.0,5,2.8
+regression,Biological,Tree ensembles,wavelet_bc_snv,low,0.08653549038638687,0.15050345561668016,4,2.75
+regression,Biological,Tree ensembles,wavelet_bc_snv,middle,0.534493659881631,0.5831819592796881,4,3.0
+regression,Biological,Tree ensembles,wavelet_bc_snv,high,0.3807413955356713,0.3593197078316823,5,2.8
 regression,Chemical,Chemometric,airpls_snv,low,0.10813958217833626,0.14212332845024522,5,3.6
-regression,Chemical,Chemometric,airpls_snv,middle,0.11184492355074195,0.02033464167464427,6,4.0
+regression,Chemical,Chemometric,airpls_snv,middle,0.1118419568583371,0.032537115431746866,6,4.0
 regression,Chemical,Chemometric,airpls_snv,high,0.04156009235430069,0.06792910421158274,6,4.0
 regression,Chemical,Chemometric,all,low,0.05441252229528648,-0.004191764961091406,5,3.6
-regression,Chemical,Chemometric,all,middle,-0.041914545690598326,-0.12820750610331041,6,4.0
+regression,Chemical,Chemometric,all,middle,-0.041349559387968936,-0.13184518927186376,6,4.0
 regression,Chemical,Chemometric,all,high,-0.10527619632323891,-0.07387549372581714,6,4.0
 regression,Chemical,Chemometric,arpls_snv,low,-0.008266280088280564,0.04775307880498758,5,3.6
-regression,Chemical,Chemometric,arpls_snv,middle,0.17503441943262288,0.1523518062132651,6,4.0
+regression,Chemical,Chemometric,arpls_snv,middle,0.18084450077498582,0.16931637149972192,6,4.0
 regression,Chemical,Chemometric,arpls_snv,high,0.0959895914855879,-0.017509343896771577,6,4.0
 regression,Chemical,Chemometric,bc,low,0.014496625994894208,0.0,5,3.6
-regression,Chemical,Chemometric,bc,middle,0.006209043116076722,0.03944393719326239,6,4.0
+regression,Chemical,Chemometric,bc,middle,0.00035960306936835595,0.02189561705313729,6,4.0
 regression,Chemical,Chemometric,bc,high,0.05262398200123335,0.14466388239121358,6,4.0
 regression,Chemical,Chemometric,bc_sg,low,-0.02497364124789015,0.0,5,3.6
-regression,Chemical,Chemometric,bc_sg,middle,0.010219498992449188,0.025964425755368607,6,4.0
+regression,Chemical,Chemometric,bc_sg,middle,0.0024492707817814255,0.002653741123365319,6,4.0
 regression,Chemical,Chemometric,bc_sg,high,0.06188063577321904,0.15489078242690704,6,4.0
 regression,Chemical,Chemometric,bc_sg_msc,low,-0.04642594278201498,0.0,5,3.6
-regression,Chemical,Chemometric,bc_sg_msc,middle,0.06383863585419648,0.016893127963466634,6,4.0
+regression,Chemical,Chemometric,bc_sg_msc,middle,0.06735065456442006,0.016893127963466634,6,4.0
 regression,Chemical,Chemometric,bc_sg_msc,high,0.13441116959602084,0.1473775395635384,6,4.0
 regression,Chemical,Chemometric,bc_sg_snv,low,0.15735132545255365,0.26634264841579375,5,3.6
-regression,Chemical,Chemometric,bc_sg_snv,middle,0.1608259916026384,0.08128863679920775,6,4.0
+regression,Chemical,Chemometric,bc_sg_snv,middle,0.16290407281054198,0.09575060961874599,6,4.0
 regression,Chemical,Chemometric,bc_sg_snv,high,0.14929034744807726,0.1844957090261399,6,4.0
 regression,Chemical,Chemometric,bc_snv,low,0.2655025472592278,0.1813378685315926,5,3.6
-regression,Chemical,Chemometric,bc_snv,middle,0.14378714682425633,0.09159801288905395,6,4.0
+regression,Chemical,Chemometric,bc_snv,middle,0.1466583943201163,0.10657752404865295,6,4.0
 regression,Chemical,Chemometric,bc_snv,high,0.15819980324886465,0.19253576832354946,6,4.0
 regression,Chemical,Chemometric,crr_snv,low,0.35593925553967976,0.38141465049710604,5,3.6
-regression,Chemical,Chemometric,crr_snv,middle,0.20165418563978843,0.1795214489014036,6,4.0
+regression,Chemical,Chemometric,crr_snv,middle,0.20287742065998748,0.1795214489014036,6,4.0
 regression,Chemical,Chemometric,crr_snv,high,-0.08072670879555745,-0.013334253671165096,6,4.0
 regression,Chemical,Chemometric,emsc,low,0.09958815647417493,0.0,5,3.6
-regression,Chemical,Chemometric,emsc,middle,0.18684319910734137,0.1241970115868957,6,4.0
+regression,Chemical,Chemometric,emsc,middle,0.18774602958069106,0.1241970115868957,6,4.0
 regression,Chemical,Chemometric,emsc,high,0.17660122336295814,0.2150343682340977,6,4.0
 regression,Chemical,Chemometric,gcu,low,0.02928210098017367,0.0,5,3.6
-regression,Chemical,Chemometric,gcu,middle,0.09087988545787469,0.07150625663956992,6,4.0
+regression,Chemical,Chemometric,gcu,middle,0.09155411542594342,0.07606887564875925,6,4.0
 regression,Chemical,Chemometric,gcu,high,0.10005324682082274,0.10312095489840485,6,4.0
 regression,Chemical,Chemometric,gcu_lvse,low,-0.021640846059860202,-0.02908195730191229,5,3.6
-regression,Chemical,Chemometric,gcu_lvse,middle,-0.05135906113992852,-0.048339795123557516,6,4.0
+regression,Chemical,Chemometric,gcu_lvse,middle,-0.05044550777020836,-0.045599135014397066,6,4.0
 regression,Chemical,Chemometric,gcu_lvse,high,-0.026331095501484908,-0.10449973822115866,6,4.0
 regression,Chemical,Chemometric,lvse,low,-0.02817052921475304,0.0,5,3.6
-regression,Chemical,Chemometric,lvse,middle,-0.05149026917231225,-0.037701767263225314,6,4.0
+regression,Chemical,Chemometric,lvse,middle,-0.05138840855083875,-0.03330023305123395,6,4.0
 regression,Chemical,Chemometric,lvse,high,-0.03265851577915737,-0.12030065296259156,6,4.0
 regression,Chemical,Chemometric,msc,low,0.31074098095474734,0.2466074507409237,5,3.6
-regression,Chemical,Chemometric,msc,middle,0.2613381654611977,0.21334165513840386,6,4.0
+regression,Chemical,Chemometric,msc,middle,0.2662440921346069,0.20722418365236822,6,4.0
 regression,Chemical,Chemometric,msc,high,0.09795270546214545,0.10423285403610823,6,4.0
 regression,Chemical,Chemometric,prep_ensemble,low,0.10773407210844974,0.05257837464641962,5,3.6
-regression,Chemical,Chemometric,prep_ensemble,middle,0.05850672666604878,0.07747004913371631,6,4.0
+regression,Chemical,Chemometric,prep_ensemble,middle,0.061058202028819154,0.08425230266062123,6,4.0
 regression,Chemical,Chemometric,prep_ensemble,high,0.10411802229160642,0.0958238452978906,6,4.0
 regression,Chemical,Chemometric,sg,low,-0.002968899401050846,0.0,5,3.6
-regression,Chemical,Chemometric,sg,middle,-0.004498680601753897,-0.006162180560026196,6,4.0
+regression,Chemical,Chemometric,sg,middle,-0.0058237509842807384,-0.006432462306065148,6,4.0
 regression,Chemical,Chemometric,sg,high,-0.008275428057927846,0.0009237832850581015,6,4.0
 regression,Chemical,Chemometric,sg_d1_snv,low,0.04640867297644221,-0.001750044870829151,5,3.6
-regression,Chemical,Chemometric,sg_d1_snv,middle,-0.0128497384070657,0.01004220911176984,6,4.0
+regression,Chemical,Chemometric,sg_d1_snv,middle,-0.010861261526311094,0.01004220911176984,6,4.0
 regression,Chemical,Chemometric,sg_d1_snv,high,-0.03650581749011519,-0.11188407529615514,6,4.0
 regression,Chemical,Chemometric,sg_d2_snv,low,-0.03164387725962381,0.0491225897441814,5,3.6
-regression,Chemical,Chemometric,sg_d2_snv,middle,-0.07899531955345053,-0.1029675303908323,6,4.0
+regression,Chemical,Chemometric,sg_d2_snv,middle,-0.07798241807004636,-0.10356219956004802,6,4.0
 regression,Chemical,Chemometric,sg_d2_snv,high,-0.09392176604218065,-0.1871909305194166,6,4.0
 regression,Chemical,Chemometric,sg_rubberband_snv,low,0.10293286825967692,0.050138441140407886,5,3.6
-regression,Chemical,Chemometric,sg_rubberband_snv,middle,0.33408508103309825,0.4018632761707587,6,4.0
+regression,Chemical,Chemometric,sg_rubberband_snv,middle,0.3296010444366431,0.4018632761707587,6,4.0
 regression,Chemical,Chemometric,sg_rubberband_snv,high,0.1336559532659929,0.175942035523689,6,4.0
 regression,Chemical,Chemometric,snv,low,0.384670465618901,0.3771268951321904,5,3.6
-regression,Chemical,Chemometric,snv,middle,0.49436451169939405,0.47068318846275203,6,4.0
+regression,Chemical,Chemometric,snv,middle,0.49872255171835533,0.4628465844569049,6,4.0
 regression,Chemical,Chemometric,snv,high,0.1468033896181732,0.18202884705422764,6,4.0
 regression,Chemical,Chemometric,stdscale,low,0.0048323671927677616,0.0,5,3.6
-regression,Chemical,Chemometric,stdscale,middle,-0.13630021500532327,-0.12860412240167068,6,4.0
+regression,Chemical,Chemometric,stdscale,middle,-0.13478207858472144,-0.12361722605800107,6,4.0
 regression,Chemical,Chemometric,stdscale,high,-0.07232011524192399,-0.02201742035678007,6,4.0
 regression,Chemical,Chemometric,wavelet_bc_snv,low,0.17668790504818876,0.22077531064083977,5,3.6
-regression,Chemical,Chemometric,wavelet_bc_snv,middle,0.17531858351439358,0.12334222083419623,6,4.0
+regression,Chemical,Chemometric,wavelet_bc_snv,middle,0.1792347016969158,0.14296749516642382,6,4.0
 regression,Chemical,Chemometric,wavelet_bc_snv,high,0.1565099547224997,0.18333517794821663,6,4.0
 regression,Chemical,Deep learning,airpls_snv,low,-0.33275745999492784,-0.5534433616324574,3,2.0
-regression,Chemical,Deep learning,airpls_snv,middle,0.054190038563149634,0.041964146983378234,6,2.0
+regression,Chemical,Deep learning,airpls_snv,middle,0.06084570370356173,0.041964146983378234,6,2.0
 regression,Chemical,Deep learning,airpls_snv,high,-0.09628340355839611,-0.049348621404631164,6,1.6666666666666667
 regression,Chemical,Deep learning,all,low,-0.460087482174961,-0.5081561606010382,3,2.0
-regression,Chemical,Deep learning,all,middle,0.0002122223888111873,-0.028695902003292535,6,2.0
+regression,Chemical,Deep learning,all,middle,0.004084188770624546,-0.021702670326494613,6,2.0
 regression,Chemical,Deep learning,all,high,-0.04321862666306787,0.00818442864239835,6,1.6666666666666667
 regression,Chemical,Deep learning,arpls_snv,low,-0.4499031191002552,-0.6170232471177333,3,2.0
-regression,Chemical,Deep learning,arpls_snv,middle,0.01076209566498229,-0.0907527866772137,6,2.0
+regression,Chemical,Deep learning,arpls_snv,middle,0.017424102039109064,-0.0907527866772137,6,2.0
 regression,Chemical,Deep learning,arpls_snv,high,0.0077073227797888584,-0.004148653438789269,6,1.6666666666666667
 regression,Chemical,Deep learning,bc,low,-0.21273286899255528,-0.13821246304893714,3,2.0
-regression,Chemical,Deep learning,bc,middle,-0.05620870351259996,-0.08885270991334576,6,2.0
+regression,Chemical,Deep learning,bc,middle,-0.05648965083210048,-0.08885270991334576,6,2.0
 regression,Chemical,Deep learning,bc,high,-0.10442189630532868,-0.05799019278647633,6,1.6666666666666667
 regression,Chemical,Deep learning,bc_sg,low,-0.17849047591943892,-0.18769835359961445,3,2.0
-regression,Chemical,Deep learning,bc_sg,middle,-0.02698363447925714,-0.03285341144040517,6,2.0
+regression,Chemical,Deep learning,bc_sg,middle,-0.02761672436183607,-0.03285341144040517,6,2.0
 regression,Chemical,Deep learning,bc_sg,high,-0.06863042517946823,-0.05196642757862105,6,1.6666666666666667
 regression,Chemical,Deep learning,bc_sg_msc,low,-0.3993085339745112,-0.5640149748657957,3,2.0
-regression,Chemical,Deep learning,bc_sg_msc,middle,0.02335259137009535,-0.08233742997727471,6,2.0
+regression,Chemical,Deep learning,bc_sg_msc,middle,0.022406629956644285,-0.08233742997727471,6,2.0
 regression,Chemical,Deep learning,bc_sg_msc,high,0.00943473029420507,-0.052623028039264184,6,1.6666666666666667
 regression,Chemical,Deep learning,bc_sg_snv,low,-0.3145197050265973,-0.5664361168610558,3,2.0
-regression,Chemical,Deep learning,bc_sg_snv,middle,0.10289410817448306,0.04863069495838841,6,2.0
+regression,Chemical,Deep learning,bc_sg_snv,middle,0.10621577601776087,0.05578031003430338,6,2.0
 regression,Chemical,Deep learning,bc_sg_snv,high,-0.07063626174541292,-0.04734294707123429,6,1.6666666666666667
 regression,Chemical,Deep learning,bc_snv,low,-0.29846482337008434,-0.6030704588354778,3,2.0
-regression,Chemical,Deep learning,bc_snv,middle,0.07419098442471202,0.03178232260148235,6,2.0
+regression,Chemical,Deep learning,bc_snv,middle,0.07686538282759389,0.04191187956854786,6,2.0
 regression,Chemical,Deep learning,bc_snv,high,-0.07903004861728775,-0.06330162790325937,6,1.6666666666666667
 regression,Chemical,Deep learning,crr_snv,low,-0.22619352818224167,-0.37911458176906077,3,2.0
-regression,Chemical,Deep learning,crr_snv,middle,0.025345974826800816,-0.04679670855081125,6,2.0
+regression,Chemical,Deep learning,crr_snv,middle,0.028157787619228603,-0.03935222410975322,6,2.0
 regression,Chemical,Deep learning,crr_snv,high,-0.007553975442733177,0.06600192240543434,6,1.6666666666666667
 regression,Chemical,Deep learning,emsc,low,-0.49805577059357714,-0.6088058556880415,3,2.0
-regression,Chemical,Deep learning,emsc,middle,0.04497866190291532,-0.04512535915663437,6,2.0
+regression,Chemical,Deep learning,emsc,middle,0.03912617075840363,-0.04512535915663437,6,2.0
 regression,Chemical,Deep learning,emsc,high,0.1813701485832212,0.1562459769964409,6,1.6666666666666667
 regression,Chemical,Deep learning,gcu,low,-0.32104693809234114,-0.07777935818433357,3,2.0
-regression,Chemical,Deep learning,gcu,middle,0.49068324861655227,0.5162579850304662,6,2.0
+regression,Chemical,Deep learning,gcu,middle,0.49459445205396535,0.5200241869197141,6,2.0
 regression,Chemical,Deep learning,gcu,high,0.6120492598971317,0.5869097570632299,6,1.6666666666666667
 regression,Chemical,Deep learning,gcu_lvse,low,-0.433996810980271,-0.4166289768481231,3,2.0
-regression,Chemical,Deep learning,gcu_lvse,middle,0.4482991710084721,0.5085044762025163,6,2.0
+regression,Chemical,Deep learning,gcu_lvse,middle,0.45322237980639946,0.5085044762025163,6,2.0
 regression,Chemical,Deep learning,gcu_lvse,high,0.4183452954836926,0.5036209210972552,6,1.6666666666666667
 regression,Chemical,Deep learning,lvse,low,-0.4399614574581699,-0.5574078382390582,3,2.0
-regression,Chemical,Deep learning,lvse,middle,0.3264522708660366,0.3312013959767752,6,2.0
+regression,Chemical,Deep learning,lvse,middle,0.3301531801051804,0.33382400825102465,6,2.0
 regression,Chemical,Deep learning,lvse,high,0.5421223502313778,0.6298526201277009,6,1.6666666666666667
 regression,Chemical,Deep learning,msc,low,-0.240139381926094,-0.5626797014456776,3,2.0
-regression,Chemical,Deep learning,msc,middle,0.02196546951319933,-0.07009150390291448,6,2.0
+regression,Chemical,Deep learning,msc,middle,0.021858985766833493,-0.07009150390291448,6,2.0
 regression,Chemical,Deep learning,msc,high,0.20582081824101295,0.12658937312986532,6,1.6666666666666667
 regression,Chemical,Deep learning,prep_ensemble,low,-0.3935836870506184,-0.29538960505916534,3,2.0
-regression,Chemical,Deep learning,prep_ensemble,middle,-0.03587824401217548,-0.08868088735105956,6,2.0
+regression,Chemical,Deep learning,prep_ensemble,middle,-0.03854220542274816,-0.08868088735105956,6,2.0
 regression,Chemical,Deep learning,prep_ensemble,high,0.06435729837655575,0.0,6,1.6666666666666667
 regression,Chemical,Deep learning,sg,low,0.03930320199382059,0.05659995504705986,3,2.0
-regression,Chemical,Deep learning,sg,middle,0.07144754610157343,0.014817354299027643,6,2.0
+regression,Chemical,Deep learning,sg,middle,0.07335491047535993,0.022659713718769736,6,2.0
 regression,Chemical,Deep learning,sg,high,0.062491176999380615,-0.007376172004703305,6,1.6666666666666667
 regression,Chemical,Deep learning,sg_d1_snv,low,-0.25701895760907506,-0.6170232471177333,3,2.0
-regression,Chemical,Deep learning,sg_d1_snv,middle,0.06309412742831193,0.027498239760816,6,2.0
+regression,Chemical,Deep learning,sg_d1_snv,middle,0.06876105082136812,0.029302252236454468,6,2.0
 regression,Chemical,Deep learning,sg_d1_snv,high,-0.10172888091529957,-0.06088975919247393,6,1.6666666666666667
 regression,Chemical,Deep learning,sg_d2_snv,low,-0.4480161172388204,-0.6170232471177333,3,2.0
-regression,Chemical,Deep learning,sg_d2_snv,middle,-0.05537012622908246,-0.09219649167538328,6,2.0
+regression,Chemical,Deep learning,sg_d2_snv,middle,-0.05464292696587944,-0.09219649167538328,6,2.0
 regression,Chemical,Deep learning,sg_d2_snv,high,-0.09972540212922563,-0.05592545589855606,6,1.6666666666666667
 regression,Chemical,Deep learning,sg_rubberband_snv,low,-0.3865809834357708,-0.5219972385856707,3,2.0
-regression,Chemical,Deep learning,sg_rubberband_snv,middle,0.06426511458708677,0.0410330995198316,6,2.0
+regression,Chemical,Deep learning,sg_rubberband_snv,middle,0.07119870825352397,0.0410330995198316,6,2.0
 regression,Chemical,Deep learning,sg_rubberband_snv,high,0.13194143117575416,0.06673673544354435,6,1.6666666666666667
 regression,Chemical,Deep learning,snv,low,0.08594506793559824,0.06563418403211463,3,2.0
-regression,Chemical,Deep learning,snv,middle,0.1375916893297739,0.14777826302459002,6,2.0
+regression,Chemical,Deep learning,snv,middle,0.1437447349351063,0.15931776641809567,6,2.0
 regression,Chemical,Deep learning,snv,high,0.10759284029606453,0.02065861143981689,6,1.6666666666666667
 regression,Chemical,Deep learning,stdscale,low,-0.3809273942737108,-0.2574207267284424,3,2.0
-regression,Chemical,Deep learning,stdscale,middle,-0.07241376669865203,-0.08056592589294036,6,2.0
+regression,Chemical,Deep learning,stdscale,middle,-0.06956859670108105,-0.08056592589294036,6,2.0
 regression,Chemical,Deep learning,stdscale,high,0.17591308173175135,0.17240012982718028,6,1.6666666666666667
 regression,Chemical,Deep learning,wavelet_bc_snv,low,-0.17111784888513112,-0.5174237932615926,3,2.0
-regression,Chemical,Deep learning,wavelet_bc_snv,middle,0.10842606867138384,0.05262328294894618,6,2.0
+regression,Chemical,Deep learning,wavelet_bc_snv,middle,0.11564246064087076,0.06813372915029292,6,2.0
 regression,Chemical,Deep learning,wavelet_bc_snv,high,0.04291469325475746,0.005690953763621098,6,1.6666666666666667
 regression,Chemical,Kernel methods,airpls_snv,low,0.5712093567686851,0.7400252246632797,3,1.0
-regression,Chemical,Kernel methods,airpls_snv,middle,0.5545548967351127,0.645507089181705,6,1.0
+regression,Chemical,Kernel methods,airpls_snv,middle,0.5594273778106048,0.645507089181705,6,1.0
 regression,Chemical,Kernel methods,airpls_snv,high,0.09247280996216532,0.008002817535129327,6,1.0
 regression,Chemical,Kernel methods,all,low,0.3333333333333333,0.0,3,1.0
-regression,Chemical,Kernel methods,all,middle,0.5459396298699696,0.3986053223322332,6,1.0
+regression,Chemical,Kernel methods,all,middle,0.5369014962969035,0.3986053223322332,6,1.0
 regression,Chemical,Kernel methods,all,high,0.6260716983699623,0.7492544374870767,6,1.0
 regression,Chemical,Kernel methods,arpls_snv,low,0.4707209366723062,0.40165584811478044,3,1.0
-regression,Chemical,Kernel methods,arpls_snv,middle,0.676985036973937,0.8796545050041182,6,1.0
+regression,Chemical,Kernel methods,arpls_snv,middle,0.6815630394764568,0.8796545050041182,6,1.0
 regression,Chemical,Kernel methods,arpls_snv,high,0.140357071514285,-0.00028587616619819964,6,1.0
 regression,Chemical,Kernel methods,bc,low,0.0,0.0,3,1.0
-regression,Chemical,Kernel methods,bc,middle,0.17479942838136808,0.14478676596198142,6,1.0
+regression,Chemical,Kernel methods,bc,middle,0.1743839237728656,0.143540252136474,6,1.0
 regression,Chemical,Kernel methods,bc,high,0.04942762439023446,-0.00028587616619819964,6,1.0
 regression,Chemical,Kernel methods,bc_sg,low,0.016549292537735308,0.0,3,1.0
-regression,Chemical,Kernel methods,bc_sg,middle,0.17133255805098443,0.1343861549708305,6,1.0
+regression,Chemical,Kernel methods,bc_sg,middle,0.17133679419431605,0.1343988634008254,6,1.0
 regression,Chemical,Kernel methods,bc_sg,high,0.04936307748181343,-0.00028587616619819964,6,1.0
 regression,Chemical,Kernel methods,bc_sg_msc,low,0.4568858336391024,0.6366092234289578,3,1.0
-regression,Chemical,Kernel methods,bc_sg_msc,middle,0.42478318013117544,0.513266557676092,6,1.0
+regression,Chemical,Kernel methods,bc_sg_msc,middle,0.42715452459036807,0.513266557676092,6,1.0
 regression,Chemical,Kernel methods,bc_sg_msc,high,0.07161465894200053,-0.00028587616619819964,6,1.0
 regression,Chemical,Kernel methods,bc_sg_snv,low,0.7324601554536877,0.6493620960062367,3,1.0
-regression,Chemical,Kernel methods,bc_sg_snv,middle,0.5449966147856219,0.6596210649045937,6,1.0
+regression,Chemical,Kernel methods,bc_sg_snv,middle,0.5470205543291623,0.6596210649045937,6,1.0
 regression,Chemical,Kernel methods,bc_sg_snv,high,0.0863254456401214,-0.00028587616619819964,6,1.0
 regression,Chemical,Kernel methods,bc_snv,low,0.5413896524620151,0.5908869304154858,3,1.0
-regression,Chemical,Kernel methods,bc_snv,middle,0.549329200650671,0.6594584122304492,6,1.0
+regression,Chemical,Kernel methods,bc_snv,middle,0.5512807586049997,0.6594584122304492,6,1.0
 regression,Chemical,Kernel methods,bc_snv,high,0.08629595428326525,-0.00028587616619819964,6,1.0
 regression,Chemical,Kernel methods,crr_snv,low,0.431892704434128,0.5304630029247762,3,1.0
-regression,Chemical,Kernel methods,crr_snv,middle,0.031976862069065574,0.0,6,1.0
+regression,Chemical,Kernel methods,crr_snv,middle,0.029843645458444087,0.0,6,1.0
 regression,Chemical,Kernel methods,crr_snv,high,-0.0008839485574843343,0.014224472545453306,6,1.0
 regression,Chemical,Kernel methods,emsc,low,0.10298668987294755,0.0,3,1.0
-regression,Chemical,Kernel methods,emsc,middle,0.03611868716436788,0.0,6,1.0
+regression,Chemical,Kernel methods,emsc,middle,0.03940220417931042,0.0,6,1.0
 regression,Chemical,Kernel methods,emsc,high,-0.023812996945231143,0.0,6,1.0
 regression,Chemical,Kernel methods,gcu,low,0.0,0.0,3,1.0
-regression,Chemical,Kernel methods,gcu,middle,0.2256727736169287,0.034872555652715326,6,1.0
+regression,Chemical,Kernel methods,gcu,middle,0.2186714072289028,0.034872555652715326,6,1.0
 regression,Chemical,Kernel methods,gcu,high,0.08461622362813288,0.0,6,1.0
 regression,Chemical,Kernel methods,gcu_lvse,low,0.0,0.0,3,1.0
-regression,Chemical,Kernel methods,gcu_lvse,middle,0.175768757219207,0.0,6,1.0
+regression,Chemical,Kernel methods,gcu_lvse,middle,0.17220673723229687,0.0,6,1.0
 regression,Chemical,Kernel methods,gcu_lvse,high,0.37830600626159966,0.23253105727114512,6,1.0
 regression,Chemical,Kernel methods,lvse,low,0.0,0.0,3,1.0
-regression,Chemical,Kernel methods,lvse,middle,0.18950588446974106,0.048034325470466606,6,1.0
+regression,Chemical,Kernel methods,lvse,middle,0.19204078781486458,0.048034325470466606,6,1.0
 regression,Chemical,Kernel methods,lvse,high,0.7293612598491025,0.8227003624575967,6,1.0
 regression,Chemical,Kernel methods,msc,low,0.21984219502541866,0.28582007241759483,3,1.0
-regression,Chemical,Kernel methods,msc,middle,0.06231280085763661,0.0,6,1.0
+regression,Chemical,Kernel methods,msc,middle,0.06583052666374171,0.0,6,1.0
 regression,Chemical,Kernel methods,msc,high,-0.023812996945231143,0.0,6,1.0
 regression,Chemical,Kernel methods,prep_ensemble,low,0.0,0.0,3,1.0
 regression,Chemical,Kernel methods,prep_ensemble,middle,0.04402802365734353,0.0,6,1.0
@@ -1456,152 +1456,152 @@ regression,Chemical,Kernel methods,sg,low,0.10070678644618557,0.0,3,1.0
 regression,Chemical,Kernel methods,sg,middle,0.0,0.0,6,1.0
 regression,Chemical,Kernel methods,sg,high,-7.0870599274223496e-06,0.0,6,1.0
 regression,Chemical,Kernel methods,sg_d1_snv,low,0.45827835659442623,0.4550770365314192,3,1.0
-regression,Chemical,Kernel methods,sg_d1_snv,middle,0.2575550841528775,0.17088657558049075,6,1.0
+regression,Chemical,Kernel methods,sg_d1_snv,middle,0.2537129499322302,0.16997774074313796,6,1.0
 regression,Chemical,Kernel methods,sg_d1_snv,high,0.04436757025440888,0.0,6,1.0
 regression,Chemical,Kernel methods,sg_d2_snv,low,0.3195480643718643,0.297906134091889,3,1.0
-regression,Chemical,Kernel methods,sg_d2_snv,middle,0.150828910532136,0.08008568134998363,6,1.0
+regression,Chemical,Kernel methods,sg_d2_snv,middle,0.150517185805214,0.08736619783634579,6,1.0
 regression,Chemical,Kernel methods,sg_d2_snv,high,0.10920349736487056,0.0,6,1.0
 regression,Chemical,Kernel methods,sg_rubberband_snv,low,0.6094022628477616,0.49864797493242735,3,1.0
-regression,Chemical,Kernel methods,sg_rubberband_snv,middle,0.17670212240957692,0.00033633131815543303,6,1.0
+regression,Chemical,Kernel methods,sg_rubberband_snv,middle,0.1810023501993521,0.00036690689253319965,6,1.0
 regression,Chemical,Kernel methods,sg_rubberband_snv,high,-0.023812996945231143,0.0,6,1.0
 regression,Chemical,Kernel methods,snv,low,0.495536886594331,0.35607166753519526,3,1.0
-regression,Chemical,Kernel methods,snv,middle,0.15722145460891468,0.0,6,1.0
+regression,Chemical,Kernel methods,snv,middle,0.16056750966899813,0.0,6,1.0
 regression,Chemical,Kernel methods,snv,high,-0.023812996945231143,0.0,6,1.0
 regression,Chemical,Kernel methods,stdscale,low,0.0,0.0,3,1.0
-regression,Chemical,Kernel methods,stdscale,middle,0.10276984543992089,0.0,6,1.0
+regression,Chemical,Kernel methods,stdscale,middle,0.10429754286279207,0.0,6,1.0
 regression,Chemical,Kernel methods,stdscale,high,0.6948444361207176,0.7852555460442784,6,1.0
 regression,Chemical,Kernel methods,wavelet_bc_snv,low,0.7820019977790426,0.7683562255572597,3,1.0
-regression,Chemical,Kernel methods,wavelet_bc_snv,middle,0.5456281330165412,0.6594584122304492,6,1.0
+regression,Chemical,Kernel methods,wavelet_bc_snv,middle,0.5475473024360776,0.6594584122304492,6,1.0
 regression,Chemical,Kernel methods,wavelet_bc_snv,high,0.08629595428326525,-0.00028587616619819964,6,1.0
 regression,Chemical,Tabular foundation,airpls_snv,low,-0.419693485910486,-0.48038353570983794,5,4.0
-regression,Chemical,Tabular foundation,airpls_snv,middle,-0.06828278869380137,-0.08252002377129745,6,4.0
+regression,Chemical,Tabular foundation,airpls_snv,middle,-0.05090228881549292,-0.07176381944419297,6,4.0
 regression,Chemical,Tabular foundation,airpls_snv,high,-0.3701381001676071,-0.3861986326721142,6,4.0
 regression,Chemical,Tabular foundation,all,low,-0.2955207301747634,-0.48038353570983794,5,4.0
-regression,Chemical,Tabular foundation,all,middle,-0.2610896036313581,-0.264018247491808,6,4.0
+regression,Chemical,Tabular foundation,all,middle,-0.25305470286016657,-0.264018247491808,6,4.0
 regression,Chemical,Tabular foundation,all,high,-0.4314458935070853,-0.38624990590422603,6,4.0
 regression,Chemical,Tabular foundation,arpls_snv,low,-0.4364043347656147,-0.48038353570983794,5,4.0
-regression,Chemical,Tabular foundation,arpls_snv,middle,-0.1300487641374248,-0.2297816039133512,6,4.0
+regression,Chemical,Tabular foundation,arpls_snv,middle,-0.11514178319134878,-0.2297816039133512,6,4.0
 regression,Chemical,Tabular foundation,arpls_snv,high,-0.39569812548467853,-0.38624990590422603,6,4.0
 regression,Chemical,Tabular foundation,bc,low,-0.07494086655824442,-0.06604653575357278,5,4.0
-regression,Chemical,Tabular foundation,bc,middle,-0.21080123590395047,-0.21536809980428945,6,4.0
+regression,Chemical,Tabular foundation,bc,middle,-0.20867356994765093,-0.21536809980428945,6,4.0
 regression,Chemical,Tabular foundation,bc,high,-0.3810037800731186,-0.3727577206354878,6,4.0
 regression,Chemical,Tabular foundation,bc_sg,low,-0.006086783746992663,0.07241005506417643,5,4.0
-regression,Chemical,Tabular foundation,bc_sg,middle,-0.17580437753869604,-0.20881155242439955,6,4.0
+regression,Chemical,Tabular foundation,bc_sg,middle,-0.17627190026702322,-0.20596811987225727,6,4.0
 regression,Chemical,Tabular foundation,bc_sg,high,-0.38048174619476766,-0.37296181231970593,6,4.0
 regression,Chemical,Tabular foundation,bc_sg_msc,low,-0.36062096741324445,-0.48038353570983794,5,4.0
-regression,Chemical,Tabular foundation,bc_sg_msc,middle,-0.18526138458386118,-0.20144536219220482,6,4.0
+regression,Chemical,Tabular foundation,bc_sg_msc,middle,-0.16693807697953103,-0.20144536219220482,6,4.0
 regression,Chemical,Tabular foundation,bc_sg_msc,high,-0.4011577674249435,-0.3405750125694783,6,4.0
 regression,Chemical,Tabular foundation,bc_sg_snv,low,-0.2984857085442367,-0.39746873127535903,5,4.0
-regression,Chemical,Tabular foundation,bc_sg_snv,middle,-0.1340975373372166,-0.1628280570696223,6,4.0
+regression,Chemical,Tabular foundation,bc_sg_snv,middle,-0.11601256593449179,-0.14005007969185707,6,4.0
 regression,Chemical,Tabular foundation,bc_sg_snv,high,-0.40931296507642223,-0.36530450400470615,6,4.0
 regression,Chemical,Tabular foundation,bc_snv,low,-0.37084804366585283,-0.3712718098692731,5,4.0
-regression,Chemical,Tabular foundation,bc_snv,middle,-0.10438974417960127,-0.1070178820882142,6,4.0
+regression,Chemical,Tabular foundation,bc_snv,middle,-0.08380855207611283,-0.07110934158598287,6,4.0
 regression,Chemical,Tabular foundation,bc_snv,high,-0.407910611281981,-0.36132666191046814,6,4.0
 regression,Chemical,Tabular foundation,crr_snv,low,-0.28804653154180027,-0.2908436490044038,5,4.0
-regression,Chemical,Tabular foundation,crr_snv,middle,0.06622477509377588,0.08767402956356271,6,4.0
+regression,Chemical,Tabular foundation,crr_snv,middle,0.07530270176779114,0.09740806648964416,6,4.0
 regression,Chemical,Tabular foundation,crr_snv,high,-0.06701511224808161,-0.059593700016385684,6,4.0
 regression,Chemical,Tabular foundation,emsc,low,-0.18748637710893729,0.02948323382045029,5,4.0
-regression,Chemical,Tabular foundation,emsc,middle,-0.07276896340589674,-0.1392285153449454,6,4.0
+regression,Chemical,Tabular foundation,emsc,middle,-0.061462803735646866,-0.1392285153449454,6,4.0
 regression,Chemical,Tabular foundation,emsc,high,0.012776625559563583,0.019727275376496795,6,4.0
 regression,Chemical,Tabular foundation,gcu,low,-0.07240367017571878,-0.011317006060885676,5,4.0
-regression,Chemical,Tabular foundation,gcu,middle,-0.04826189513793036,-0.08242243575401535,6,4.0
+regression,Chemical,Tabular foundation,gcu,middle,-0.03150547385246495,-0.06315601754988079,6,4.0
 regression,Chemical,Tabular foundation,gcu,high,-0.18030080929613454,-0.2449619538622842,6,4.0
 regression,Chemical,Tabular foundation,gcu_lvse,low,0.07264258638335545,0.006766808849822829,5,4.0
-regression,Chemical,Tabular foundation,gcu_lvse,middle,-0.0627504935840425,-0.12890379269283186,6,4.0
+regression,Chemical,Tabular foundation,gcu_lvse,middle,-0.05057763278844087,-0.09238521030602695,6,4.0
 regression,Chemical,Tabular foundation,gcu_lvse,high,0.2578873371176708,0.2671748276377215,6,4.0
 regression,Chemical,Tabular foundation,lvse,low,0.09916939471104297,0.07616654768739087,5,4.0
-regression,Chemical,Tabular foundation,lvse,middle,-0.10445973397327714,-0.1602319030645013,6,4.0
+regression,Chemical,Tabular foundation,lvse,middle,-0.09399589324120301,-0.12884038086827887,6,4.0
 regression,Chemical,Tabular foundation,lvse,high,0.3305980196324309,0.3242335914777501,6,4.0
 regression,Chemical,Tabular foundation,msc,low,-0.07794319501868092,0.06043731869624236,5,4.0
-regression,Chemical,Tabular foundation,msc,middle,0.19656673270641786,0.26675362200699704,6,4.0
+regression,Chemical,Tabular foundation,msc,middle,0.21813389664128713,0.29832928644581896,6,4.0
 regression,Chemical,Tabular foundation,msc,high,0.31548936446237547,0.3633087923603488,6,4.0
 regression,Chemical,Tabular foundation,prep_ensemble,low,-0.05013027358341454,-0.061151259609298105,5,4.0
-regression,Chemical,Tabular foundation,prep_ensemble,middle,-0.007173434966894043,-0.09856502342011017,6,4.0
+regression,Chemical,Tabular foundation,prep_ensemble,middle,0.002066693491638988,-0.09094207147552111,6,4.0
 regression,Chemical,Tabular foundation,prep_ensemble,high,-0.03896332769104987,-0.025644719109286257,6,4.0
 regression,Chemical,Tabular foundation,sg,low,0.027955470459712195,-0.02111541776740089,5,4.0
-regression,Chemical,Tabular foundation,sg,middle,-0.0029187284602736323,-0.003970463118418538,6,4.0
+regression,Chemical,Tabular foundation,sg,middle,0.0029444624770564123,-0.0005793440113037204,6,4.0
 regression,Chemical,Tabular foundation,sg,high,-0.03487465576599611,-0.02208017682083195,6,4.0
 regression,Chemical,Tabular foundation,sg_d1_snv,low,-0.25918482098116513,-0.39121780967292313,5,4.0
-regression,Chemical,Tabular foundation,sg_d1_snv,middle,-0.06779356118654349,-0.0990675851973532,6,4.0
+regression,Chemical,Tabular foundation,sg_d1_snv,middle,-0.04786281124242495,-0.08064390761081171,6,4.0
 regression,Chemical,Tabular foundation,sg_d1_snv,high,-0.3548567016559802,-0.38624990590422603,6,4.0
 regression,Chemical,Tabular foundation,sg_d2_snv,low,-0.36926928543899284,-0.48038353570983794,5,4.0
-regression,Chemical,Tabular foundation,sg_d2_snv,middle,-0.23088519152063744,-0.28509192867038513,6,4.0
+regression,Chemical,Tabular foundation,sg_d2_snv,middle,-0.21208469008626193,-0.28509192867038513,6,4.0
 regression,Chemical,Tabular foundation,sg_d2_snv,high,-0.3976913967523393,-0.38624990590422603,6,4.0
 regression,Chemical,Tabular foundation,sg_rubberband_snv,low,-0.2770893681780104,-0.48038353570983794,5,4.0
-regression,Chemical,Tabular foundation,sg_rubberband_snv,middle,0.10722543205691792,0.07271626992227583,6,4.0
+regression,Chemical,Tabular foundation,sg_rubberband_snv,middle,0.12663440394463368,0.13094318558542312,6,4.0
 regression,Chemical,Tabular foundation,sg_rubberband_snv,high,0.2665875180742927,0.2965565302823974,6,4.0
 regression,Chemical,Tabular foundation,snv,low,-0.07426633700957172,0.07584257158745475,5,4.0
-regression,Chemical,Tabular foundation,snv,middle,0.25240337029626864,0.23441955988023883,6,4.0
+regression,Chemical,Tabular foundation,snv,middle,0.27302157919864367,0.2623534018159197,6,4.0
 regression,Chemical,Tabular foundation,snv,high,0.30488874898198454,0.35746386575901856,6,4.0
 regression,Chemical,Tabular foundation,stdscale,low,0.006696836637098562,0.0059524373751178306,5,4.0
-regression,Chemical,Tabular foundation,stdscale,middle,-0.011182180763902311,-0.0244784887590378,6,4.0
+regression,Chemical,Tabular foundation,stdscale,middle,-0.012497925495600248,-0.025440668781883898,6,4.0
 regression,Chemical,Tabular foundation,stdscale,high,-0.04136351799149692,-0.0387095478304183,6,4.0
 regression,Chemical,Tabular foundation,wavelet_bc_snv,low,-0.3446645899443444,-0.4123236081819046,5,4.0
-regression,Chemical,Tabular foundation,wavelet_bc_snv,middle,-0.11196880899546001,-0.13516909724405354,6,4.0
+regression,Chemical,Tabular foundation,wavelet_bc_snv,middle,-0.09445633365569465,-0.11309165970737814,6,4.0
 regression,Chemical,Tabular foundation,wavelet_bc_snv,high,-0.40377802606680585,-0.34934116618036815,6,4.0
 regression,Chemical,Tree ensembles,airpls_snv,low,0.09455491555593092,0.20592718066739094,5,2.6
-regression,Chemical,Tree ensembles,airpls_snv,middle,0.10447538821192522,0.07549776765511053,6,3.0
+regression,Chemical,Tree ensembles,airpls_snv,middle,0.10722086863180663,0.07549776765511053,6,3.0
 regression,Chemical,Tree ensembles,airpls_snv,high,-0.2450685319551891,-0.13890762423375608,6,2.6666666666666665
 regression,Chemical,Tree ensembles,all,low,0.09697988271644785,0.0,5,2.6
-regression,Chemical,Tree ensembles,all,middle,0.22818395024218055,0.1668123090538669,6,3.0
+regression,Chemical,Tree ensembles,all,middle,0.22937495692667675,0.1686350522009178,6,3.0
 regression,Chemical,Tree ensembles,all,high,-0.28064632325149114,-0.14794136706754857,6,2.6666666666666665
 regression,Chemical,Tree ensembles,arpls_snv,low,-0.031160951499379207,0.003058425393699993,5,2.6
-regression,Chemical,Tree ensembles,arpls_snv,middle,0.18513306600404109,0.24403782159307189,6,3.0
+regression,Chemical,Tree ensembles,arpls_snv,middle,0.18719178543814474,0.2506594892695365,6,3.0
 regression,Chemical,Tree ensembles,arpls_snv,high,-0.23644149161164807,-0.13317637631379212,6,2.6666666666666665
 regression,Chemical,Tree ensembles,bc,low,-0.002491345556002357,0.0,5,2.6
-regression,Chemical,Tree ensembles,bc,middle,0.054613911830284856,0.010990646127922596,6,3.0
+regression,Chemical,Tree ensembles,bc,middle,0.05316954716720462,0.011989795775915557,6,3.0
 regression,Chemical,Tree ensembles,bc,high,-0.17374092358423643,-0.14794136706754857,6,2.6666666666666665
 regression,Chemical,Tree ensembles,bc_sg,low,-0.003359948110108618,0.0,5,2.6
-regression,Chemical,Tree ensembles,bc_sg,middle,0.05501264824888677,0.003986773545186277,6,3.0
+regression,Chemical,Tree ensembles,bc_sg,middle,0.05109025148318851,0.0004508649848544943,6,3.0
 regression,Chemical,Tree ensembles,bc_sg,high,-0.1460819147537306,-0.1475886692785077,6,2.6666666666666665
 regression,Chemical,Tree ensembles,bc_sg_msc,low,0.19948409049967206,0.13329895789026577,5,2.6
-regression,Chemical,Tree ensembles,bc_sg_msc,middle,0.43335268024017237,0.43835263667413826,6,3.0
+regression,Chemical,Tree ensembles,bc_sg_msc,middle,0.43258652290415794,0.43529976816613736,6,3.0
 regression,Chemical,Tree ensembles,bc_sg_msc,high,-0.01984039771952355,0.039984449628829424,6,2.6666666666666665
 regression,Chemical,Tree ensembles,bc_sg_snv,low,0.4548510052444764,0.4151346135115825,5,2.6
-regression,Chemical,Tree ensembles,bc_sg_snv,middle,0.39947031777897934,0.40503599064221585,6,3.0
+regression,Chemical,Tree ensembles,bc_sg_snv,middle,0.3996119022273336,0.4054607439872788,6,3.0
 regression,Chemical,Tree ensembles,bc_sg_snv,high,-0.10052343418955695,0.014495021545894608,6,2.6666666666666665
 regression,Chemical,Tree ensembles,bc_snv,low,0.1822836761032874,0.21008546086670876,5,2.6
-regression,Chemical,Tree ensembles,bc_snv,middle,0.3357838005419422,0.3489941738166401,6,3.0
+regression,Chemical,Tree ensembles,bc_snv,middle,0.33775204195638936,0.34967109573946265,6,3.0
 regression,Chemical,Tree ensembles,bc_snv,high,-0.162860234385454,-0.08210778315888172,6,2.6666666666666665
 regression,Chemical,Tree ensembles,crr_snv,low,-0.02122966658107616,0.0,5,2.6
-regression,Chemical,Tree ensembles,crr_snv,middle,0.1715163583930135,0.10223379077789893,6,3.0
+regression,Chemical,Tree ensembles,crr_snv,middle,0.1723243766683579,0.10386179666736453,6,3.0
 regression,Chemical,Tree ensembles,crr_snv,high,-0.17467636703281722,-0.14794136706754857,6,2.6666666666666665
 regression,Chemical,Tree ensembles,emsc,low,0.3404446733641864,0.29113398131165724,5,2.6
-regression,Chemical,Tree ensembles,emsc,middle,0.26576646068364046,0.3187270528711444,6,3.0
+regression,Chemical,Tree ensembles,emsc,middle,0.2670402428343696,0.32046478965181013,6,3.0
 regression,Chemical,Tree ensembles,emsc,high,-0.13014939488537755,-0.09173460076374393,6,2.6666666666666665
 regression,Chemical,Tree ensembles,gcu,low,0.307941537932732,0.2755834145344019,5,2.6
-regression,Chemical,Tree ensembles,gcu,middle,0.1591172388554274,0.11529781376166395,6,3.0
+regression,Chemical,Tree ensembles,gcu,middle,0.1533892095421282,0.09811372582176645,6,3.0
 regression,Chemical,Tree ensembles,gcu,high,-0.1718390137095064,-0.14794136706754857,6,2.6666666666666665
 regression,Chemical,Tree ensembles,gcu_lvse,low,0.4190185363583515,0.27135635832722554,5,2.6
-regression,Chemical,Tree ensembles,gcu_lvse,middle,0.49291068209332206,0.5689477672892447,6,3.0
+regression,Chemical,Tree ensembles,gcu_lvse,middle,0.48840456235657576,0.5689477672892447,6,3.0
 regression,Chemical,Tree ensembles,gcu_lvse,high,0.20277237260550826,0.12388210471121104,6,2.6666666666666665
 regression,Chemical,Tree ensembles,lvse,low,0.09435290081361052,0.04501187986351348,5,2.6
-regression,Chemical,Tree ensembles,lvse,middle,0.264065143976833,0.1679743348834914,6,3.0
+regression,Chemical,Tree ensembles,lvse,middle,0.2571708550004206,0.1679743348834914,6,3.0
 regression,Chemical,Tree ensembles,lvse,high,0.27618135150257833,0.15907122492326328,6,2.6666666666666665
 regression,Chemical,Tree ensembles,msc,low,0.2171176963833661,0.06420607641918413,5,2.6
-regression,Chemical,Tree ensembles,msc,middle,0.1675884033215265,0.1459432521038893,6,3.0
+regression,Chemical,Tree ensembles,msc,middle,0.17219802891905525,0.1459432521038893,6,3.0
 regression,Chemical,Tree ensembles,msc,high,0.23503532860866097,0.2858770237541546,6,2.6666666666666665
 regression,Chemical,Tree ensembles,prep_ensemble,low,0.3850763175051798,0.10720727665826328,5,2.6
-regression,Chemical,Tree ensembles,prep_ensemble,middle,0.3854056863849024,0.39382212759451307,6,3.0
+regression,Chemical,Tree ensembles,prep_ensemble,middle,0.3914928996782063,0.4120837674744246,6,3.0
 regression,Chemical,Tree ensembles,prep_ensemble,high,-0.07970799597560509,0.014036542629025223,6,2.6666666666666665
 regression,Chemical,Tree ensembles,sg,low,0.0007920194342684329,0.0,5,2.6
-regression,Chemical,Tree ensembles,sg,middle,-0.001724883929617377,0.0,6,3.0
+regression,Chemical,Tree ensembles,sg,middle,-0.005371356222136033,-0.0008605130122131187,6,3.0
 regression,Chemical,Tree ensembles,sg,high,0.03058668970048743,0.017036089477461103,6,2.6666666666666665
 regression,Chemical,Tree ensembles,sg_d1_snv,low,0.24137327914081935,0.16333337211035898,5,2.6
-regression,Chemical,Tree ensembles,sg_d1_snv,middle,0.11138132686473039,0.07405267414251461,6,3.0
+regression,Chemical,Tree ensembles,sg_d1_snv,middle,0.11213443740433253,0.07405267414251461,6,3.0
 regression,Chemical,Tree ensembles,sg_d1_snv,high,-0.27673807387176236,-0.15479010274165936,6,2.6666666666666665
 regression,Chemical,Tree ensembles,sg_d2_snv,low,0.015135926261668436,0.04062727472015548,5,2.6
-regression,Chemical,Tree ensembles,sg_d2_snv,middle,0.06985457969679051,0.0,6,3.0
+regression,Chemical,Tree ensembles,sg_d2_snv,middle,0.07071926959431217,0.0,6,3.0
 regression,Chemical,Tree ensembles,sg_d2_snv,high,-0.28703656664167815,-0.15479010274165936,6,2.6666666666666665
 regression,Chemical,Tree ensembles,sg_rubberband_snv,low,0.02092788125109103,0.0,5,2.6
-regression,Chemical,Tree ensembles,sg_rubberband_snv,middle,0.2524145604230514,0.19410976466248345,6,3.0
+regression,Chemical,Tree ensembles,sg_rubberband_snv,middle,0.24814929848347458,0.1979601111116458,6,3.0
 regression,Chemical,Tree ensembles,sg_rubberband_snv,high,0.2684441626573295,0.49590855685030655,6,2.6666666666666665
 regression,Chemical,Tree ensembles,snv,low,0.10582178400678173,0.026039016984543695,5,2.6
-regression,Chemical,Tree ensembles,snv,middle,0.2975215239209114,0.30150908659944053,6,3.0
+regression,Chemical,Tree ensembles,snv,middle,0.30100323060288753,0.30995903914059353,6,3.0
 regression,Chemical,Tree ensembles,snv,high,0.27846496899430684,0.4182284966085008,6,2.6666666666666665
 regression,Chemical,Tree ensembles,stdscale,low,0.0,0.0,5,2.6
 regression,Chemical,Tree ensembles,stdscale,middle,0.0,0.0,6,3.0
 regression,Chemical,Tree ensembles,stdscale,high,-0.0075433080306969375,0.0,6,2.6666666666666665
 regression,Chemical,Tree ensembles,wavelet_bc_snv,low,0.24924216483460132,0.2011015208971834,5,2.6
-regression,Chemical,Tree ensembles,wavelet_bc_snv,middle,0.41248124065823893,0.4567821538883002,6,3.0
+regression,Chemical,Tree ensembles,wavelet_bc_snv,middle,0.4148611692962641,0.46367045064559886,6,3.0
 regression,Chemical,Tree ensembles,wavelet_bc_snv,high,-0.15913315006498177,-0.07780059378616348,6,2.6666666666666665

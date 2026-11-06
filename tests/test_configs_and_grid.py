@@ -63,7 +63,7 @@ def test_recipe_configs_carry_no_machine_specific_paths():
 def test_study1_dataset_lists_match_metadata_and_manifest(metadata):
     regression = _json("datasets/regression_study1_100target.json")
     classification = _json("datasets/classification_study1_100target.json")
-    assert len(set(regression) | set(classification)) == len(regression) + len(classification) == 42
+    assert len(set(regression) | set(classification)) == len(regression) + len(classification) == 44
     assert all(metadata[d]["task_type"] == "Regression" for d in regression)
     assert all(metadata[d]["task_type"] == "Classification" for d in classification)
     assert all(metadata[d]["n_samples"] >= 50 for d in regression + classification)
@@ -71,7 +71,9 @@ def test_study1_dataset_lists_match_metadata_and_manifest(metadata):
     manifest = _json("datasets/study1_100target_manifest.json")
     strata = manifest["strata"]
     assert sum(s["n_targets"] for s in strata.values()) == manifest["total_targets"] == 100
-    assert {d for s in strata.values() for d in s["datasets"]} == set(regression) | set(classification)
+    # The strata describe the original selection; the target swap added these two datasets after it.
+    swapped_in = {"ecoli_fermentation", "ecoli_metabolites_dig4bio"}
+    assert {d for s in strata.values() for d in s["datasets"]} | swapped_in == set(regression) | set(classification)
 
 
 def test_published_study1_grid_matches_the_configured_scope(study1_cells, metadata):

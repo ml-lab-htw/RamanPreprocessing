@@ -63,17 +63,30 @@ def load_json(path: str) -> dict | list:
 
 def dataset_targets(dataset_list_paths: list[str], dataset_metadata: dict,
                      dataset_filter: str | None) -> list[tuple[str, int, str]]:
-    """[(dataset_name, target_idx, task_type), ...]."""
+    """[(dataset_name, target_idx, task_type), ...].
+
+    A list ``<name>.json`` may have a sidecar ``<name>.targets.json`` whose ``targets`` maps a
+    dataset to the target indices it keeps (2026-11-06 swap of the fuel MON targets); datasets
+    without an entry keep every target."""
     out = []
     for path in dataset_list_paths:
-        for dataset_name in load_json(path):
+        sidecar = Path(path).with_suffix(".targets.json")
+        restrict = load_json(str(sidecar))["targets"] if sidecar.exists() else {}
+        datasets = load_json(path)
+        unknown = sorted(set(restrict) - set(datasets))
+        if unknown:
+            raise KeyError(f"{sidecar} restricts datasets not in {path}: {unknown}")
+        for dataset_name in datasets:
             if dataset_filter is not None and dataset_name != dataset_filter:
                 continue
             meta = dataset_metadata.get(dataset_name)
             if meta is None:
                 raise KeyError(f"dataset {dataset_name!r} not in dataset_metadata.json")
             task_type = meta["task_type"]
-            for target_idx in range(meta["n_targets"]):
+            keep = restrict.get(dataset_name, range(meta["n_targets"]))
+            if not set(keep) <= set(range(meta["n_targets"])):
+                raise ValueError(f"{dataset_name}: target indices {keep} outside 0..{meta['n_targets'] - 1}")
+            for target_idx in keep:
                 out.append((dataset_name, target_idx, task_type))
     return out
 

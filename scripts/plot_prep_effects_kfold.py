@@ -54,7 +54,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 import pandas as pd
 import seaborn as sns
@@ -97,16 +96,11 @@ def plot_cd_diagrams(summary: pd.DataFrame, ranks: pd.DataFrame, out_dir: Path) 
             continue  # one target per dataset: identical to the primary diagram
         avg =(ranks[(ranks["task_type"] == task) & (ranks["blocking"] == blocking)]
                .set_index("recipe")["avg_rank"])
-        p = row["friedman_p"]
-        # Stratum and blocking are in the paper caption (commit 014bddb4: no titles duplicating
-        # captions); the title keeps only what the captions do not state. "5% level", not
-        # alpha: the paper reserves alpha for the AsLS asymmetry parameter.
-        level = f"{100 * float(row['alpha']):g}% level"
-        title = (f"{row['n_blocks']} blocks; lower rank = better; Friedman p "
-                 f"{'< 0.001' if p < 1e-3 else f'= {p:.3f}'};\nheavy bar = not significantly "
-                 f"different (Nemenyi, {level})")
+        # No title: block count, rank direction and the meaning of the bars are in the paper's
+        # captions, and the Friedman p-values in the ESI text (saves ~0.4 in per diagram).
         suffix = "" if blocking == PRIMARY_BLOCKING else f"_{blocking}"
-        ppe.draw_cd_diagram(avg, float(row["cd"]), title, out_dir / f"cd_diagram_{task}{suffix}.pdf")
+        ppe.draw_cd_diagram(avg, float(row["cd"]), None, out_dir / f"cd_diagram_{task}{suffix}.pdf",
+                            n_blocks=int(row["n_blocks"]))
 
 
 def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
@@ -141,12 +135,11 @@ def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
 
 PANEL_LABEL = {"regression": "Regression", "classification": "Classification"}
 AGG_LEVELS = ["target", "dataset", "domain"]
-AGG_COLORS = {"target": plot_style.OKABE_ITO[4], "dataset": plot_style.OKABE_ITO[0],
-              "domain": plot_style.OKABE_ITO[2]}
+AGG_COLORS = plot_style.LEVEL_COLORS
 TIER_STYLE = {  # column prefix -> (legend label, colour, marker)
     "used": ("Used (none)", plot_style.OKABE_ITO[5], "o"),
     "fixed_best": ("Fixed-best recipe", plot_style.OKABE_ITO[4], "s"),
-    "oracle": ("Oracle (per target)", plot_style.OKABE_ITO[2], "D"),
+    "oracle": ("Oracle (per target)", plot_style.RULE_COLORS["oracle"], "D"),
 }
 
 
@@ -182,7 +175,7 @@ def plot_win_rate(recipes: pd.DataFrame, out_dir: Path, strata: list[str]) -> No
         ax.axvline(0.5, color="black", linestyle="--", linewidth=1)
         ax.set_xlim(0, 1)
         n_t = int(sub["n_units"].iloc[0])
-        ax.set_title(f"{PANEL_LABEL[task]}\n({n_t} targets)")
+        ax.set_title(f"{PANEL_LABEL[task]}\nN = {n_t}")
         ax.set_xlabel("Win rate vs none")
     _save(fig, out_dir / "win_rate_by_recipe.pdf")
 
@@ -191,7 +184,7 @@ def plot_aggregation_robustness(recipes: pd.DataFrame, out_dir: Path, strata: li
     """Mean within-model normalised score per recipe at target / dataset / domain aggregation,
     one panel per stratum (recipes ordered by the target-level score), CI whiskers."""
     tasks = _tasks(recipes, strata)
-    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 4.1),
+    fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.TEXT_WIDTH, 6.3),
                              layout="constrained")
     offsets = {"target": -0.25, "dataset": 0.0, "domain": 0.25}
     for ax, task in zip(np.atleast_1d(axes), tasks):
@@ -224,7 +217,7 @@ def plot_within_norm_heatmaps(within: pd.DataFrame, families: pd.Series, out_dir
     """Model x recipe mean within-model normalised score (target level), one file per stratum.
     Recipes ordered by their mean over models (best left); models grouped by family."""
     df = within[within["agg_level"] == "target"]
-    cmap = LinearSegmentedColormap.from_list("okabe_ito_seq", ["#FFFFFF", plot_style.OKABE_ITO[4]])
+    cmap = plot_style.SEQUENTIAL
     for task in _tasks(df, strata):
         pivot = df[df["task_type"] == task].pivot(index="model", columns="recipe",
                                                   values="within_norm_score")
@@ -234,13 +227,13 @@ def plot_within_norm_heatmaps(within: pd.DataFrame, families: pd.Series, out_dir
                                layout="constrained")
         sns.heatmap(pivot, annot=True, fmt=".2f", annot_kws={"fontsize": 5.5}, cmap=cmap,
                     vmin=0, vmax=1, linewidths=0.3, linecolor="0.9", ax=ax,
-                    cbar_kws={"label": "Mean within-model normalised score", "shrink": 0.8})
+                    cbar_kws={"label": "within-model normalised score", "shrink": 0.8})
         ax.set_yticks(np.arange(len(pivot.index)) + 0.5, [_mname(m) for m in pivot.index],
                       rotation=0)
         for lbl, model in zip(ax.get_yticklabels(), pivot.index):
             lbl.set_color(plot_style.FAMILY_COLORS.get(families.get(model), "black"))
-        ax.set_xlabel("Recipe")
-        ax.set_ylabel("Model")
+        ax.set_xlabel("")
+        ax.set_ylabel("")
         _save(fig, out_dir / f"within_norm_heatmap_{task}.pdf")
 
 
@@ -321,12 +314,19 @@ def plot_speed_vs_score(cells: pd.DataFrame, global_summary: pd.DataFrame, famil
                         capsize=2)
             texts.append(ax.text(r["median"], r["score"], _mname(r["model"]), fontsize=5.5, color=color))
         ax.set_title(PANEL_LABEL[task])
-        ax.set_xlabel("Median training time per fit (s)")
+        ax.set_xlabel("training time per fit (s)")
         ax.set_xlim(0.5 * df["p25"].min(), 2 * df["p75"].max())
-        ax.set_ylim(-0.03, 1.0)
-        adjust_text(texts, ax=ax, expand=(1.2, 1.4),
+        # y range from the data (shared by both panels), not the score's full 0-1 range
+        pad = 0.08 * (df["score"].max() - df["score"].min())
+        ax.set_ylim(df["score"].min() - pad, df["score"].max() + pad)
+        # Points to keep labels off: each marker and its interquartile bar, sampled on the log axis.
+        pts = df[df["task_type"] == task]
+        bx = np.concatenate([np.geomspace(a, b, 8) for a, b in zip(pts["p25"], pts["p75"])])
+        by = np.repeat(pts["score"].to_numpy(), 8)
+        adjust_text(texts, x=bx, y=by, ax=ax,
+                    expand=(1.3, 1.6), force_text=(0.3, 0.6), force_static=(0.4, 0.8), max_move=None, iter_lim=3000,
                     arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5))
-    np.atleast_1d(axes)[0].set_ylabel("Mean global normalised score")
+    np.atleast_1d(axes)[0].set_ylabel("global normalised score")
     fam_handles = [Line2D([], [], color=c, marker="o", ls="", label=f)
                    for f, c in plot_style.FAMILY_COLORS.items() if f in set(families.reindex(df["model"]))]
     fig.legend(handles=fam_handles, loc="outside lower center", ncols=len(fam_handles))

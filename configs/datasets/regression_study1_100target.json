@@ -12,6 +12,8 @@
   "bioprocess_analytes_timegate",
   "bioprocess_analytes_tornado",
   "bioprocess_substrates",
+  "ecoli_fermentation",
+  "ecoli_metabolites_dig4bio",
   "flow_microgel_synthesis",
   "fuel_benchtop",
   "fuel_handheld",

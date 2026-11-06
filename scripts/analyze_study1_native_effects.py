@@ -21,11 +21,12 @@ therefore pp. Summaries:
 
 Outputs (``--out-dir``, default ``results/main_grid/native_effects``):
 
-  recipe_effects.csv         per stratum x recipe: median, >=5% better/worse shares, dsw [CI],
+  recipe_effects.csv         per stratum x recipe: median [CI], >=5% better/worse shares, dsw [CI],
                              training-time multiplier vs none
-  family_recipe_effects.csv  per stratum x family x recipe: dsw [CI] and median (effect map)
+  family_recipe_effects.csv  per stratum x family x recipe: dsw [CI] and median [CI] (effect map)
   model_gains.csv            per stratum x model: SNV, fixed-best (in-sample), per-task (cross-
-                             fitted), transferred (leave-one-dataset-out) and oracle effects
+                             fitted), transferred (leave-one-dataset-out), oracle and, with
+                             ``--pred-metrics``, nested per-task effects
   selection_rules.csv        per stratum x rule: median, share worse than none, dsw [CI]
   selection_pairs_<s>.csv    per (model, target) values of every rule
   snv_vs_alternatives.csv    plain SNV against other leading recipes, paired
@@ -37,6 +38,12 @@ Outputs (``--out-dir``, default ``results/main_grid/native_effects``):
   many_to_one.csv            Nemenyi / Bonferroni-Dunn / Holm-Wilcoxon against none per blocking
   subsample_sensitivity.csv  classification with and without the 30k-subsampled targets
   tiny_selection.csv         per-task selection on the tiny datasets vs main grid, regression
+                             (nested rule too with ``--study9-val`` and ``--pred-metrics``)
+  gbm_without_tied.csv       LightGBM regression with and without its all-tied targets
+  selection_by_size_pairs.csv  per (model, target) values and size bin, Fig. 5's models, regression
+  tiny_selection_pairs.csv   per (model, target) values of every rule on the tiny datasets (Fig. 5)
+  selection_by_target_size.csv  selection rules on the main grid by labelled spectra per target,
+                             all models and the tiny-dataset models (needs ``--pred-metrics``)
   recipe_effects_by_unit.csv mean effect per recipe with pairs, targets or datasets weighted
                              equally (bootstrap over that unit)
   nested_selection.csv       per-task selection by the inner (bagged out-of-fold) validation
@@ -67,6 +74,7 @@ from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from recipe_rule import median_rule  # noqa: E402
 
 FAMILY = {
     "PLS": "Chemometric", "PCR": "Chemometric", "RIDGE": "Chemometric", "KNN": "Chemometric",
@@ -149,14 +157,40 @@ class Boot:
         return float(s.sum() / c.sum()), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5)), len(s)
 
 
+    def median(self, df: pd.DataFrame, col: str) -> tuple[float, float]:
+        """Dataset-cluster bootstrap 95% interval of the median of ``col`` over all rows (the
+        (model, target) pairs): datasets are resampled with their pairs. Own generator stream
+        (``rng_for`` on the values and a tag), so adding it left every ``dsw`` interval as it was."""
+        d = df[["dataset", col]].dropna()
+        if len(d) == 0:
+            return np.nan, np.nan
+        groups = [g[col].to_numpy() for _, g in d.groupby("dataset")]
+        rng = self.rng_for(d[col].to_numpy(), np.array([1.0]))
+        idx = rng.integers(0, len(groups), size=(self.n, len(groups)))
+        bs = np.array([np.median(np.concatenate([groups[i] for i in row])) for row in idx])
+        return float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
+
+
 def _row(boot: Boot, df: pd.DataFrame, col: str, prefix: str = "", task: str = "regression") -> dict:
     m, lo, hi, n = boot.dsw(df, col)
     x = df[col].dropna()
     m, lo, hi = _conv_ci(m, lo, hi, task)
-    return {f"{prefix}median_pct": pct(x.median(), task), f"{prefix}dsw_pct": m,
+    med, mlo, mhi = _conv_ci(x.median(), *boot.median(df, col), task)
+    return {f"{prefix}median_pct": med, f"{prefix}median_lo_pct": mlo, f"{prefix}median_hi_pct": mhi,
+            f"{prefix}dsw_pct": m,
             f"{prefix}dsw_lo_pct": lo, f"{prefix}dsw_hi_pct": hi,
             f"{prefix}share_worse_than_none": float((x > 0).mean()), f"{prefix}n_datasets": n,
             f"{prefix}n_pairs": int(len(x))}
+
+
+def _target_row(boot: Boot, df: pd.DataFrame, col: str, task: str = "regression") -> dict:
+    """Target-level summary of Fig. 5: per target the median over its models,
+    then the median over targets with a dataset-cluster interval; the share of targets whose
+    median is worse than ``none``."""
+    t = df.groupby(["dataset", "key"])[col].median().dropna().reset_index()
+    med, lo, hi = _conv_ci(t[col].median(), *boot.median(t, col), task)
+    return {"target_median_pct": med, "target_median_lo_pct": lo, "target_median_hi_pct": hi,
+            "target_share_worse_than_none": float((t[col] > 0).mean()), "n_targets": len(t)}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -214,23 +248,46 @@ def crossfit_selection(cells: pd.DataFrame, task: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def transferred(E: pd.DataFrame, related: dict | None = None) -> pd.Series:
-    """Recipe with the best mean effect (``WEIGHTING``) for the model on all other datasets
-    (optionally holding out datasets of the same related group), scored on the held-out one."""
-    out = pd.Series(index=E.index, dtype=float)
-    for m in E.index.get_level_values("model").unique():
-        Em = E.xs(m, level="model", drop_level=False)
-        datasets = Em.index.get_level_values("dataset")
+def recipe_cost(cfg: pd.DataFrame, task: str) -> pd.Series:
+    """Median training-time multiplier against ``none`` per recipe (the median rule's tie-break)."""
+    d = cfg[cfg["task_type"] == task]
+    base = d[d["recipe"] == "none"].set_index(["model", "key"])["t_train"]
+    ratio = d["t_train"].to_numpy() / d.set_index(["model", "key"]).index.map(base).to_numpy()
+    return d.assign(r=ratio).groupby("recipe")["r"].median()
+
+
+def _value(E: pd.DataFrame, idx, recipe: str) -> np.ndarray:
+    """Effects of ``recipe`` on rows ``idx`` (0 for ``none``, which ``E`` has no column for)."""
+    return np.zeros(len(idx)) if recipe == "none" else E.loc[idx, recipe].to_numpy()
+
+
+def heldout_rule(E: pd.DataFrame, task: str, cost: pd.Series, group: str = "model",
+                 related: dict | None = None) -> tuple[pd.Series, pd.Series]:
+    """A fixed recipe chosen by the median rule (``recipe_rule.median_rule``) on all other datasets
+    and scored on the held-out one. ``group``: ``model`` (per-model recipe, was "transferred"),
+    ``family`` (family recipe) or ``all`` (global recipe). With ``related``, datasets of the
+    held-out dataset's related group are left out of the choice too. Returns (effect, recipe)."""
+    keys = {"model": E.index.get_level_values("model"),
+            "family": E.index.get_level_values("model").map(FAMILY),
+            "all": pd.Index(["all"] * len(E))}[group]
+    out, pick = pd.Series(index=E.index, dtype=float), pd.Series(index=E.index, dtype=object)
+    for g in keys.unique():
+        Eg = E[keys == g]
+        datasets = Eg.index.get_level_values("dataset")
         for ds in datasets.unique():
-            if related is not None:
-                grp = related.get(ds, ds)
-                keep = [x for x in datasets.unique() if related.get(x, x) != grp]
-            else:
-                keep = [x for x in datasets.unique() if x != ds]
-            pick = unit_mean(Em[datasets.isin(keep)]).idxmin()
-            idx = Em.index[datasets == ds]
-            out.loc[idx] = E.loc[idx, pick].to_numpy()
-    return out
+            grp = related.get(ds, ds) if related is not None else ds
+            keep = [x for x in datasets.unique()
+                    if (related.get(x, x) if related is not None else x) != grp]
+            r = median_rule(Eg[datasets.isin(keep)], task, cost)
+            idx = Eg.index[datasets == ds]
+            out.loc[idx], pick.loc[idx] = _value(E, idx, r), r
+    return out, pick
+
+
+def transferred(E: pd.DataFrame, related: dict | None = None, task: str = "regression",
+                cost: pd.Series | None = None) -> pd.Series:
+    """Per-model recipe (median rule) chosen on all other datasets, scored on the held-out one."""
+    return heldout_rule(E, task, cost, "model", related)[0]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -268,7 +325,13 @@ def family_recipe_effects(cfg: pd.DataFrame, boot: Boot) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def rules_and_model_gains(cells, cfg, info, boot, out_dir):
+def global_recipe(cfg: pd.DataFrame, task: str) -> str:
+    """The paper's global recipe of a task type: the median rule over all models and targets."""
+    return median_rule(effect_matrix(cfg, task), task, recipe_cost(cfg, task))
+
+
+def rules_and_model_gains(cells, cfg, info, boot, out_dir, nested: pd.DataFrame | None = None):
+    """``nested``: per (model, target) effect of the nested per-task pick (``nested_pairs``)."""
     rule_rows, model_rows = [], []
     for task in STRATA:
         E = effect_matrix(cfg, task)
@@ -276,30 +339,49 @@ def rules_and_model_gains(cells, cfg, info, boot, out_dir):
         P["snv"] = E["snv"]
         fb = [info["fixed_best"][(task, i[0])] for i in E.index]
         P["fixed_best"] = [0.0 if r == "none" else E.loc[i, r] for i, r in zip(E.index, fb)]
-        # In-sample counterpart of ``transferred``: the model's recipe with the best mean effect
-        # (``WEIGHTING``) on all datasets, scored on the same datasets.
-        best_native = pd.Series({m: unit_mean(E.xs(m, level="model", drop_level=False)).idxmin()
+        cost = recipe_cost(cfg, task)
+        # In-sample counterpart of ``transferred``: the model's recipe by the median rule on all
+        # datasets, scored on the same datasets (the model's best recipe).
+        best_native = pd.Series({m: median_rule(E.xs(m, level="model"), task, cost)
                                  for m in E.index.get_level_values("model").unique()})
-        P["fixed_native_insample"] = [E.loc[i, best_native[i[0]]] for i in E.index]
-        P["transferred"] = transferred(E)
-        P["transferred_related_out"] = transferred(E, info["related"])
+        P["fixed_native_insample"] = [0.0 if best_native[i[0]] == "none" else E.loc[i, best_native[i[0]]]
+                                      for i in E.index]
+        # Fixed recipes chosen on the other datasets by the median rule: family
+        # recipe, per-model recipe (``transferred``) and, for reference only, the global recipe
+        # chosen held out (``global_heldout``). The paper's global recipe (``global``) is the median
+        # rule's choice over all models and datasets of the task type, in-sample: snv in both task
+        # types until the 2026-11-06 target swap, since then bc_sg_snv in regression (user
+        # 2026-11-06: follow the rule). ``snv`` stays as a reference column.
+        for name, group in (("global_heldout", "all"), ("family", "family"), ("transferred", "model")):
+            P[name], picks = heldout_rule(E, task, cost, group)
+            P[f"{name}_related_out"] = heldout_rule(E, task, cost, group, info["related"])[0]
+            print(f"[{task}] {name} held-out picks: {picks.value_counts().to_dict()}", flush=True)
+        P["global"] = E[global_recipe(cfg, task)]
         cf = crossfit_selection(cells, task).set_index(["model", "dataset", "key"])
         P = P.join(cf[["per_task", "oracle"]])
+        if nested is not None:
+            nt = nested[nested["task_type"] == task].set_index(["model", "dataset", "key"])["nested"]
+            P = P.join(nt)
         P = P.reset_index()
         P.to_csv(out_dir / f"selection_pairs_{task}.csv", index=False)
-        for rule in ["snv", "fixed_native_insample", "transferred", "transferred_related_out", "fixed_best",
-                     "per_task", "oracle"]:
+        rules = ["snv", "global", "family", "fixed_best", "fixed_native_insample", "transferred", "per_task",
+                 "oracle"]
+        if nested is not None:
+            rules.append("nested")
+        for rule in ["snv", "global", "global_heldout", "global_heldout_related_out", "family", "family_related_out",
+                     "fixed_native_insample", "transferred", "transferred_related_out", "fixed_best",
+                     "per_task", "oracle"] + (["nested"] if nested is not None else []):
             rule_rows.append({"task_type": task, "rule": rule, **_row(boot, P, rule, task=task)})
         for m, g in P.groupby("model"):
             row = {"task_type": task, "model": m, "family": FAMILY[m],
                    "fixed_best_recipe": info["fixed_best"][(task, m)]}
             row["fixed_native_recipe"] = best_native[m]
-            for rule in ["snv", "fixed_best", "fixed_native_insample", "transferred", "per_task", "oracle"]:
+            for rule in rules:
                 row.update(_row(boot, g, rule, prefix=f"{rule}_", task=task))
             model_rows.append(row)
         for fam, g in P.groupby(P["model"].map(FAMILY)):
             row = {"task_type": task, "model": f"[{fam}]", "family": fam, "fixed_best_recipe": ""}
-            for rule in ["snv", "fixed_best", "fixed_native_insample", "transferred", "per_task", "oracle"]:
+            for rule in rules:
                 row.update(_row(boot, g, rule, prefix=f"{rule}_", task=task))
             model_rows.append(row)
     return pd.DataFrame(rule_rows), pd.DataFrame(model_rows)
@@ -319,14 +401,26 @@ def snv_vs_alternatives(cfg, boot) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def variance_decomposition(cells: pd.DataFrame) -> pd.DataFrame:
+def variance_decomposition(cells: pd.DataFrame, flags: pd.DataFrame) -> pd.DataFrame:
     """Per target: two-way ANOVA of the score (log RMSE; balanced accuracy) on model x recipe with folds as replicates-in-block
-    (model x recipe x fold residual as the error stratum)."""
+    (model x recipe x fold residual as the error stratum).
+
+    ``without_collapsed`` drops, per target, every model with a constant-prediction configuration on
+    that target (whole models, so the model x recipe grid stays balanced); ``all_but_svm_gbm`` drops
+    the two models that account for most flags everywhere. ``noise_share_interaction`` =
+    df_mr * MS_e / SS_mr = 1/F, the share of the interaction sum of squares that fold noise alone
+    would produce in expectation (capped at 1)."""
     rows = []
-    subsets = {"all": None, "all_but_svm": [m for m in FAMILY if m != "SVM"], "foundation": FOUNDATION}
+    subsets = {"all": None, "all_but_svm": [m for m in FAMILY if m != "SVM"],
+               "all_but_svm_gbm": [m for m in FAMILY if m not in ("SVM", "GBM")],
+               "without_collapsed": "flags", "foundation": FOUNDATION}
+    flagged = flags[flags["constant_prediction"]].groupby("key")["model"].agg(set)
     for (task, key), d in cells[cells["task_type"].isin(STRATA)].groupby(["task_type", "key"]):
         for sname, models in subsets.items():
-            dd = d if models is None else d[d["model"].isin(models)]
+            if models == "flags":
+                dd = d[~d["model"].isin(flagged.get(key, set()))]
+            else:
+                dd = d if models is None else d[d["model"].isin(models)]
             Y = tr(dd.pivot_table(index=["model", "recipe"], columns="fold", values="score"), task)
             if Y.isna().any().any() or Y.shape[1] != 3:
                 continue
@@ -352,6 +446,7 @@ def variance_decomposition(cells: pd.DataFrame) -> pd.DataFrame:
             rows.append({"task_type": task, "key": key, "dataset": d["dataset"].iloc[0], "subset": sname,
                          "n_models": M, "share_model": ss_m / tot, "share_recipe": ss_r / tot,
                          "share_interaction": ss_mr / tot, "f_interaction": f_mr,
+                         "noise_share_interaction": min(1.0, 1.0 / f_mr) if f_mr > 0 else 1.0,
                          "p_interaction": float(stats.f.sf(f_mr, df_mr, df_e)),
                          "f_recipe": f_r, "p_recipe": float(stats.f.sf(f_r, df_r, df_rf))})
     return pd.DataFrame(rows)
@@ -364,6 +459,8 @@ def variance_summary(dec: pd.DataFrame) -> pd.DataFrame:
         rows.append({"task_type": task, "subset": sub, "n_targets": len(g), "n_datasets": g.dataset.nunique(),
                      "mean_share_model": g.share_model.mean(), "mean_share_recipe": g.share_recipe.mean(),
                      "mean_share_interaction": g.share_interaction.mean(),
+                     "mean_noise_share_interaction": g.noise_share_interaction.mean(),
+                     "median_noise_share_interaction": g.noise_share_interaction.median(),
                      "dsw_share_model": dw.share_model, "dsw_share_recipe": dw.share_recipe,
                      "dsw_share_interaction": dw.share_interaction,
                      "share_targets_interaction_p05": float((g.p_interaction < 0.05).mean()),
@@ -372,10 +469,11 @@ def variance_summary(dec: pd.DataFrame) -> pd.DataFrame:
 
 
 def model_gap(cfg: pd.DataFrame) -> pd.DataFrame:
-    """Median relative error above each target's best configuration, per model, under none,
-    snv, the fixed-best recipe is not needed here; the per-target oracle is the model's best."""
+    """Median relative error above each target's best configuration, per model, under none, snv
+    and the global recipe (``global_recipe``); the per-target oracle is the model's best."""
     rows = []
     for task in STRATA:
+        g_task = global_recipe(cfg, task)
         d = cfg[cfg["task_type"] == task]
         if task == "regression":  # relative RMSE above the target's best configuration
             best = d.groupby("key")["score"].min()
@@ -389,6 +487,7 @@ def model_gap(cfg: pd.DataFrame) -> pd.DataFrame:
             rows.append({"task_type": task, "model": m, "family": FAMILY[m],
                          "gap_none_median_pct": 100 * g[g.recipe == "none"].gap.median(),
                          "gap_snv_median_pct": 100 * g[g.recipe == "snv"].gap.median(),
+                         "gap_global_median_pct": 100 * g[g.recipe == g_task].gap.median(),
                          "gap_oracle_median_pct": 100 * g.groupby("key").gap.min().median(),
                          "n_targets_best_config": int(winners.get(m, 0)), "n_targets": g.key.nunique()})
     return pd.DataFrame(rows)
@@ -502,25 +601,111 @@ def subsample_sensitivity(long: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot) -> pd.DataFrame:
+def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
+                   nested_main: pd.DataFrame | None = None, study9_val: Path | None = None,
+                   related_main: dict | None = None, *, g_main: str, pairs_out: Path) -> pd.DataFrame:
     """Per-task cross-fitted selection and plain SNV, regression, on Study 9's tiny datasets and on
-    the main grid with the same models. Models whose every configuration is constant are dropped."""
+    the main grid with the same models. Models whose every configuration is constant are dropped.
+    With ``nested_main`` (``nested_pairs`` of the main grid) and ``study9_val`` (Study 9 fold
+    extract with ``val_score``), also the nested per-task pick. ``transferred_related_out`` holds
+    out datasets that share samples together: on the tiny datasets the families of
+    ``configs/dataset_specific_ablation/manifest.json`` (Kaiser/time-gated E. coli and S.
+    thermophilus variants), on the main grid ``related_main`` (``sample_series.json``). ``global``
+    applies ``g_main``, the main grid's global regression recipe (``global_recipe``), to both."""
     s9 = pd.read_csv(study9_cells)
     s9 = s9[(s9["repeat"] == 0) & (s9["task_type"] == "regression")]
     collapsed = s9.groupby("model")["constant_prediction"].all()
     s9 = s9[~s9["model"].isin(collapsed[collapsed].index)]
     models = sorted(s9["model"].unique())
+    nested9 = None
+    if study9_val is not None:
+        v = pd.read_csv(study9_val, low_memory=False)
+        v = v[v["repeat"] == 0].assign(model=lambda x: x["framework"].map(FRAMEWORK_TO_MODEL))
+        meta = s9.drop_duplicates("key").set_index("key")[["dataset", "task_type"]]
+        v = v[v["key"].isin(meta.index) & v["recipe"].isin(s9["recipe"].unique())].join(meta, on="key")
+        nested9 = nested_pairs(v[v["model"].isin(models)])
+    fams = json.loads((REPO_ROOT / "configs/dataset_specific_ablation/manifest.json").read_text())["families"]
+    related9 = {d: f for f, v in fams.items() for d in v["datasets"]}
     rows = []
     for label, c in [("n<50 (Study 9)", s9), ("n>=50 (main grid)",
                                                 cells_main[cells_main["model"].isin(models)])]:
         sel = crossfit_selection(c, "regression")
-        cfg = c.groupby(["task_type", "dataset", "key", "model", "recipe"], as_index=False)["score"].mean()
+        cfg = c.groupby(["task_type", "dataset", "key", "model", "recipe"], as_index=False).agg(
+            score=("score", "mean"), t_train=("time_train_s", "sum"))
         E = effect_matrix(cfg, "regression")
+        cost = recipe_cost(cfg, "regression")
         sel = sel.set_index(["model", "dataset", "key"]).join(E["snv"].rename("snv")).reset_index()
-        sel["transferred"] = transferred(E).reindex(
-            pd.MultiIndex.from_frame(sel[["model", "dataset", "key"]])).to_numpy()
-        for rule in ["snv", "transferred", "per_task"]:
-            rows.append({"sample_size": label, "rule": rule, "models": ";".join(models), **_row(boot, sel, rule)})
+        idx = pd.MultiIndex.from_frame(sel[["model", "dataset", "key"]])
+        rel = related9 if label.startswith("n<50") else related_main
+        for name, group in (("global_heldout", "all"), ("family", "family"), ("transferred", "model")):
+            sel[name] = heldout_rule(E, "regression", cost, group)[0].reindex(idx).to_numpy()
+            sel[f"{name}_related_out"] = heldout_rule(E, "regression", cost, group, rel)[0].reindex(idx).to_numpy()
+        sel["global"] = E[g_main].reindex(idx).to_numpy()  # the main grid's global recipe
+        nst = nested9 if label.startswith("n<50") else nested_main
+        rules = ["snv", "global", "global_heldout", "family", "family_related_out", "transferred",
+                 "transferred_related_out", "per_task"]
+        if nst is not None:
+            nst = nst[(nst["task_type"] == "regression") & nst["model"].isin(models)]
+            sel = sel.merge(nst[["model", "key", "nested"]], on=["model", "key"], how="left")
+            assert sel["nested"].notna().all(), (label, int(sel["nested"].isna().sum()))
+            rules.append("nested")
+        for rule in rules:
+            rows.append({"sample_size": label, "rule": rule, "models": ";".join(models), **_row(boot, sel, rule),
+                         **_target_row(boot, sel, rule)})
+        if label.startswith("n<50"):
+            sel[["model", "dataset", "key", *rules]].to_csv(pairs_out, index=False)
+    return pd.DataFrame(rows)
+
+
+SIZE_BINS = [(50, 100), (100, 200), (200, 500), (500, np.inf)]
+
+
+def selection_by_target_size(pm: pd.DataFrame, out_dir: Path, boot: Boot, models: list[str]) -> pd.DataFrame:
+    """Selection rules on the main grid by the number of labelled spectra of the target (test rows
+    summed over the three folds), for every model and for the ``models`` subset (Fig. 5's)."""
+    n = (pm[pm["recipe"] == "none"].groupby(["key", "model"])["n_test"].sum()
+         .groupby("key").median().rename("n_spectra"))
+    rows = []
+    for task in STRATA:
+        q = pd.read_csv(out_dir / f"selection_pairs_{task}.csv").join(n, on="key")
+        assert q["n_spectra"].notna().all()
+        if task == "regression":  # panel (b) of Fig. 5 draws every pair
+            f5 = q[q["model"].isin(models)]
+            f5.assign(n_lo=[next(lo for lo, hi in SIZE_BINS if lo <= n < hi) for n in f5["n_spectra"]])[
+                ["model", "dataset", "key", "n_spectra", "n_lo", "global", "family", "nested"]
+            ].to_csv(out_dir / "selection_by_size_pairs.csv", index=False)
+        for subset, qq in [("all", q), ("fig5_models", q[q["model"].isin(models)])]:
+            for lo, hi in SIZE_BINS:
+                b = qq[(qq["n_spectra"] >= lo) & (qq["n_spectra"] < hi)]
+                if b.empty:
+                    continue
+                for rule in ["snv", "global", "family", "transferred", "per_task", "nested", "oracle"]:
+                    rows.append({"task_type": task, "models": subset, "n_lo": lo, "n_hi": hi, "rule": rule,
+                                 **_row(boot, b, rule, task=task), **_target_row(boot, b, rule, task)})
+    return pd.DataFrame(rows)
+
+
+def gbm_without_tied(analysis_dir: Path, out_dir: Path, boot: Boot) -> pd.DataFrame:
+    """LightGBM regression with and without the targets on which every recipe scores identically
+    (its leaf-size limit allows no split): fixed-best within-model score and native rules."""
+    w = pd.read_csv(analysis_dir / "within_cell_ranks.csv")
+    w = w[(w["model"] == "GBM") & (w["task_type"] == "regression")]
+    spread = w.groupby("key")["score"].agg(lambda x: x.max() - x.min())
+    tied = set(spread[spread < 1e-12].index)
+    p = pd.read_csv(out_dir / "selection_pairs_regression.csv")
+    p = p[p["model"] == "GBM"]
+    ovu = pd.read_csv(analysis_dir / "oracle_vs_used.csv")
+    fb = ovu[(ovu["task_type"] == "regression") & (ovu["model"] == "GBM")]["fixed_best_recipe"].iloc[0]
+    rows = []
+    for subset, keep in [("all", lambda k: True), ("without_tied", lambda k: k not in tied)]:
+        ww, pp = w[w["key"].map(keep)], p[p["key"].map(keep)]
+        row = {"subset": subset, "n_targets": pp["key"].nunique(), "n_tied": len(tied),
+               "fixed_best_recipe": fb,
+               "fixed_best_within": ww.loc[ww["recipe"] == fb, "within_norm_score"].mean(),
+               "none_within": ww.loc[ww["recipe"] == "none", "within_norm_score"].mean()}
+        for rule in ["snv", "fixed_best", "nested", "per_task"]:
+            row.update(_row(boot, pp, rule, prefix=f"{rule}_"))
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
@@ -579,7 +764,8 @@ def load_pred_metrics(paths: list[Path], cells: pd.DataFrame) -> pd.DataFrame:
         f = pd.read_csv(pth, low_memory=False)
         f = f[f["repeat"] == 0].assign(model=lambda x: x["framework"].map(FRAMEWORK_TO_MODEL), _src=i)
         frames.append(f)
-    f = pd.concat(frames).sort_values("_src").drop_duplicates(["model", "recipe", "key", "fold"], keep="last")
+    # Stable: the nested rule breaks validation-score ties by row order.
+    f = pd.concat(frames).sort_values("_src", kind="stable").drop_duplicates(["model", "recipe", "key", "fold"], keep="last")
     meta = cells.drop_duplicates("key").set_index("key")[["dataset", "task_type"]]
     f = f[f["key"].isin(meta.index)].join(meta, on="key")
     # The extracts can hold more recipes than the analysis (the balanced-accuracy extraction covers
@@ -593,8 +779,10 @@ def load_pred_metrics(paths: list[Path], cells: pd.DataFrame) -> pd.DataFrame:
     return f[f["model"].isin(FAMILY)]
 
 
-def nested_selection(pm: pd.DataFrame, boot: Boot, out_dir: Path) -> pd.DataFrame:
-    rows, pairs = [], []
+def nested_pairs(pm: pd.DataFrame) -> pd.DataFrame:
+    """Per (model, target): the recipe with the best bagged out-of-fold validation score inside
+    each training fold, scored on that fold's test fold against ``none``, averaged over folds."""
+    pairs = []
     for task in STRATA:
         d = pm[pm["task_type"] == task]
         for (m, ds, k, f), x in d.groupby(["model", "dataset", "key", "fold"]):
@@ -604,15 +792,20 @@ def nested_selection(pm: pd.DataFrame, boot: Boot, out_dir: Path) -> pd.DataFram
             pick = tr(x["val_score"], task).idxmin()  # internal scale: lower is better
             pairs.append({"task_type": task, "model": m, "dataset": ds, "key": k, "fold": f, "pick": pick,
                           "nested": float(tr(x.loc[pick, "score"], task) - tr(x.loc["none", "score"], task))})
-    P = pd.DataFrame(pairs).groupby(["task_type", "model", "dataset", "key"], as_index=False)["nested"].mean()
+    return pd.DataFrame(pairs).groupby(["task_type", "model", "dataset", "key"], as_index=False)["nested"].mean()
+
+
+def nested_selection(P: pd.DataFrame, boot: Boot, out_dir: Path) -> pd.DataFrame:
+    rows = []
     for task in STRATA:
         cf = pd.read_csv(out_dir / f"selection_pairs_{task}.csv")
         q = P[P["task_type"] == task].merge(cf[["model", "key", "per_task", "snv"]], on=["model", "key"])
         for rule in ["nested", "per_task", "snv"]:
             rows.append({"task_type": task, "rule": rule, **_row(boot, q, rule, task=task)})
         sub = q[~q["dataset"].isin(SUBJECT_DATASETS)]
-        rows.append({"task_type": task, "rule": "nested_without_subject_datasets",
-                     **_row(boot, sub, "nested", task=task)})
+        for rule in ["nested", "per_task", "snv"]:
+            rows.append({"task_type": task, "rule": f"{rule}_without_subject_datasets",
+                         **_row(boot, sub, rule, task=task)})
     return pd.DataFrame(rows)
 
 
@@ -657,6 +850,9 @@ def main() -> None:
                     default=[REPO_ROOT / "results/main_grid/prediction_metrics.csv.gz"],
                     help="extract_kfold_fold_scores.py --prediction-metrics outputs, later files "
                          "replacing earlier ones (main grid, then the subject-grouped refit, ...)")
+    ap.add_argument("--study9-val", type=Path, default=REPO_ROOT / "results/tiny_datasets/validation_scores.csv.gz",
+                    help="Study 9 fold extract with val_score (extract_kfold_fold_scores.py, repeat 0); "
+                         "adds the nested rule to tiny_selection.csv")
     ap.add_argument("--cells", type=Path, default=REPO_ROOT / "results/main_grid/fold_scores.csv.gz",
                     help="Per-fold scores of the analysis run (default: <analysis-dir>/cell_scores.csv)")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results/main_grid/native_effects")
@@ -676,11 +872,17 @@ def main() -> None:
 
     recipe_effects(cfg, boot).to_csv(out / "recipe_effects.csv", index=False)
     family_recipe_effects(cfg, boot).to_csv(out / "family_recipe_effects.csv", index=False)
-    rules, gains = rules_and_model_gains(cells, cfg, info, boot, out)
+    pm = nested = None
+    if args.pred_metrics and all(p.exists() for p in args.pred_metrics):
+        pm = load_pred_metrics(args.pred_metrics, cells)
+        nested = nested_pairs(pm)
+    rules, gains = rules_and_model_gains(cells, cfg, info, boot, out, nested)
+    pd.DataFrame({"task_type": STRATA, "recipe": [global_recipe(cfg, t) for t in STRATA]}).to_csv(
+        out / "global_recipe.csv", index=False)
     rules.to_csv(out / "selection_rules.csv", index=False)
     gains.to_csv(out / "model_gains.csv", index=False)
     snv_vs_alternatives(cfg, boot).to_csv(out / "snv_vs_alternatives.csv", index=False)
-    dec = variance_decomposition(cells)
+    dec = variance_decomposition(cells, pd.read_csv(args.analysis_dir / "collapse_flags.csv"))
     dec.to_csv(out / "variance_decomposition.csv", index=False)
     variance_summary(dec).to_csv(out / "variance_summary.csv", index=False)
     model_gap(cfg).to_csv(out / "model_gap.csv", index=False)
@@ -689,11 +891,16 @@ def main() -> None:
     many_to_one(long).to_csv(out / "many_to_one.csv", index=False)
     subsample_sensitivity(long).to_csv(out / "subsample_sensitivity.csv", index=False)
     if args.study9_cells.exists():
-        tiny_selection(cells, args.study9_cells, boot).to_csv(out / "tiny_selection.csv", index=False)
+        tiny = tiny_selection(cells, args.study9_cells, boot, nested, args.study9_val, info["related"],
+                              g_main=global_recipe(cfg, "regression"), pairs_out=out / "tiny_selection_pairs.csv")
+        tiny.to_csv(out / "tiny_selection.csv", index=False)
+        if pm is not None:
+            selection_by_target_size(pm, out, boot, tiny["models"].iloc[0].split(";")).to_csv(
+                out / "selection_by_target_size.csv", index=False)
     recipe_effects_by_unit(cfg, boot).to_csv(out / "recipe_effects_by_unit.csv", index=False)
-    if args.pred_metrics and all(p.exists() for p in args.pred_metrics):
-        pm = load_pred_metrics(args.pred_metrics, cells)
-        nested_selection(pm, boot, out).to_csv(out / "nested_selection.csv", index=False)
+    if pm is not None:
+        nested_selection(nested, boot, out).to_csv(out / "nested_selection.csv", index=False)
+        gbm_without_tied(args.analysis_dir, out, boot).to_csv(out / "gbm_without_tied.csv", index=False)
         calibration_check(pm, boot).to_csv(out / "calibration_check.csv", index=False)
     if args.per_spectrum_cells.exists():
         subject_split(cfg, args.per_spectrum_cells, args.grouped_fold_scores).to_csv(

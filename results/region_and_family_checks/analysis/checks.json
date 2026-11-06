@@ -15,6 +15,13 @@
  "3_study1_agreement": {
   "status": "pass",
   "n_compared": 6762,
+  "separately_fitted_keys": {
+   "ecoli_metabolites_dig4bio__1": {
+    "n_compared": 184,
+    "n_differ": 63,
+    "max_rel_diff": 0.04991479262190056
+   }
+  },
   "n_targets": 36,
   "n_mismatch": 0,
   "max_rel_diff": 3.786834404720112e-16,

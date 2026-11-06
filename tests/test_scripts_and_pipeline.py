@@ -16,7 +16,7 @@ from raman_preprocessing_paper.plotting import pipeline as pipeline_module
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = sorted(p for p in (ROOT / "scripts").glob("*.py"))
 # Library modules, not CLIs.
-NOT_CLI = {"plot_style.py"}
+NOT_CLI = {"plot_style.py", "recipe_rule.py"}
 # Runners that import RamanBench at module level (the `experiments` extra).
 NEEDS_RAMAN_BENCH = {"run_benchmark.py", "run_cross_instrument_averaged.py", "run_replicate_averaged.py"}
 HAS_RAMAN_BENCH = importlib.util.find_spec("raman_bench") is not None

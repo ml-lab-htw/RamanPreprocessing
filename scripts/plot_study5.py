@@ -35,7 +35,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import seaborn as sns  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -49,8 +48,7 @@ MODEL_NAMES = {k: v for k, v in json.loads(
 METRIC_LABEL = {"rmse": "Regression (RMSE)", "log_loss": "Multiclass classification (log loss)",
                 "balanced_accuracy": "Classification (balanced accuracy)"}
 VERDICT_MARK = {"consistent-helps": "+", "consistent-hurts": "−", "inconsistent": ""}
-DIVERGING = LinearSegmentedColormap.from_list(
-    "okabe_ito_div", [plot_style.OKABE_ITO[5], "#FFFFFF", plot_style.OKABE_ITO[4]])
+DIVERGING = plot_style.DIVERGING
 
 
 def _rname(recipe: str) -> str:

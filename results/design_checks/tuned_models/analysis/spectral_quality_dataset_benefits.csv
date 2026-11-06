@@ -1553,8 +1553,8 @@ Chemometric,airpls_snv,bioprocess_analytes_timegate,Biological,0.370929296810689
 Chemometric,airpls_snv,bioprocess_analytes_tornado,Biological,0.2189043370666097,58.425774,4,12,regression,high,full_grid
 Chemometric,airpls_snv,bioprocess_substrates,Biological,0.38907980197350317,42.490768,4,32,regression,middle,full_grid
 Chemometric,airpls_snv,flow_microgel_synthesis,Chemical,0.05513569870764279,78.380064,4,4,regression,high,full_grid
-Chemometric,airpls_snv,fuel_benchtop,Chemical,0.2695349346842486,46.259593,4,48,regression,middle,full_grid
-Chemometric,airpls_snv,fuel_handheld,Chemical,0.47532047946668743,48.036482,4,48,regression,middle,full_grid
+Chemometric,airpls_snv,fuel_benchtop,Chemical,0.2932778108438179,46.259593,4,44,regression,middle,full_grid
+Chemometric,airpls_snv,fuel_handheld,Chemical,0.44304748505253316,48.036482,4,44,regression,middle,full_grid
 Chemometric,airpls_snv,ht_raman_bio_catalysis_axp,Biological,-0.04822151063098446,50.895945,4,16,regression,middle,full_grid
 Chemometric,airpls_snv,microgel_size_lf_fingerprint,Chemical,0.5815065053032331,62.271971,4,4,regression,middle,full_grid
 Chemometric,airpls_snv,microgel_size_lf_global,Chemical,0.4428669579335017,86.757959,4,4,regression,high,full_grid
@@ -1581,8 +1581,8 @@ Chemometric,all,bioprocess_analytes_timegate,Biological,0.4728900594817516,41.46
 Chemometric,all,bioprocess_analytes_tornado,Biological,0.3579431586634386,58.425774,4,12,regression,high,full_grid
 Chemometric,all,bioprocess_substrates,Biological,0.24013278963077606,42.490768,4,32,regression,middle,full_grid
 Chemometric,all,flow_microgel_synthesis,Chemical,0.0,78.380064,4,4,regression,high,full_grid
-Chemometric,all,fuel_benchtop,Chemical,0.007085315248135221,46.259593,4,48,regression,middle,full_grid
-Chemometric,all,fuel_handheld,Chemical,-0.03188470674976694,48.036482,4,48,regression,middle,full_grid
+Chemometric,all,fuel_benchtop,Chemical,0.0077294348161475145,46.259593,4,44,regression,middle,full_grid
+Chemometric,all,fuel_handheld,Chemical,-0.03478331645429121,48.036482,4,44,regression,middle,full_grid
 Chemometric,all,ht_raman_bio_catalysis_axp,Biological,0.7847673228538323,50.895945,4,16,regression,middle,full_grid
 Chemometric,all,microgel_size_lf_fingerprint,Chemical,-0.01840158555784649,62.271971,4,4,regression,middle,full_grid
 Chemometric,all,microgel_size_lf_global,Chemical,-0.19695636128414237,86.757959,4,4,regression,high,full_grid
@@ -1609,8 +1609,8 @@ Chemometric,arpls_snv,bioprocess_analytes_timegate,Biological,0.4585082459278473
 Chemometric,arpls_snv,bioprocess_analytes_tornado,Biological,0.5577681170194635,58.425774,4,12,regression,high,full_grid
 Chemometric,arpls_snv,bioprocess_substrates,Biological,0.30235806012847766,42.490768,4,32,regression,middle,full_grid
 Chemometric,arpls_snv,flow_microgel_synthesis,Chemical,0.07083510292510205,78.380064,4,4,regression,high,full_grid
-Chemometric,arpls_snv,fuel_benchtop,Chemical,0.49920558481150407,46.259593,4,48,regression,middle,full_grid
-Chemometric,arpls_snv,fuel_handheld,Chemical,0.5180407073093543,48.036482,4,48,regression,middle,full_grid
+Chemometric,arpls_snv,fuel_benchtop,Chemical,0.4989850640582718,46.259593,4,44,regression,middle,full_grid
+Chemometric,arpls_snv,fuel_handheld,Chemical,0.5008677465349984,48.036482,4,44,regression,middle,full_grid
 Chemometric,arpls_snv,ht_raman_bio_catalysis_axp,Biological,-0.048314791119510356,50.895945,4,16,regression,middle,full_grid
 Chemometric,arpls_snv,microgel_size_lf_fingerprint,Chemical,0.6612283058409277,62.271971,4,4,regression,middle,full_grid
 Chemometric,arpls_snv,microgel_size_lf_global,Chemical,0.512906523009024,86.757959,4,4,regression,high,full_grid
@@ -1637,8 +1637,8 @@ Chemometric,bc,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12,regres
 Chemometric,bc,bioprocess_analytes_tornado,Biological,0.07346164284208954,58.425774,4,12,regression,high,full_grid
 Chemometric,bc,bioprocess_substrates,Biological,-0.08715384707599663,42.490768,4,32,regression,middle,full_grid
 Chemometric,bc,flow_microgel_synthesis,Chemical,0.07596726566190154,78.380064,4,4,regression,high,full_grid
-Chemometric,bc,fuel_benchtop,Chemical,0.06727964988314018,46.259593,4,48,regression,middle,full_grid
-Chemometric,bc,fuel_handheld,Chemical,-0.017518167758907754,48.036482,4,48,regression,middle,full_grid
+Chemometric,bc,fuel_benchtop,Chemical,0.03181498425423611,46.259593,4,44,regression,middle,full_grid
+Chemometric,bc,fuel_handheld,Chemical,-0.019110728464263003,48.036482,4,44,regression,middle,full_grid
 Chemometric,bc,ht_raman_bio_catalysis_axp,Biological,-0.03747063753461316,50.895945,4,16,regression,middle,full_grid
 Chemometric,bc,microgel_size_lf_fingerprint,Chemical,-0.0019971221261140953,62.271971,4,4,regression,middle,full_grid
 Chemometric,bc,microgel_size_lf_global,Chemical,0.21547709053397898,86.757959,4,4,regression,high,full_grid
@@ -1665,8 +1665,8 @@ Chemometric,bc_sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12,reg
 Chemometric,bc_sg,bioprocess_analytes_tornado,Biological,0.06706604587214342,58.425774,4,12,regression,high,full_grid
 Chemometric,bc_sg,bioprocess_substrates,Biological,-0.042573266601852004,42.490768,4,32,regression,middle,full_grid
 Chemometric,bc_sg,flow_microgel_synthesis,Chemical,0.07360042576911684,78.380064,4,4,regression,high,full_grid
-Chemometric,bc_sg,fuel_benchtop,Chemical,0.08050663743205169,46.259593,4,48,regression,middle,full_grid
-Chemometric,bc_sg,fuel_handheld,Chemical,-0.012009300069047659,48.036482,4,48,regression,middle,full_grid
+Chemometric,bc_sg,fuel_benchtop,Chemical,0.03182186213455354,46.259593,4,44,regression,middle,full_grid
+Chemometric,bc_sg,fuel_handheld,Chemical,-0.013101054620779264,48.036482,4,44,regression,middle,full_grid
 Chemometric,bc_sg,ht_raman_bio_catalysis_axp,Biological,0.32422321044872604,50.895945,4,16,regression,middle,full_grid
 Chemometric,bc_sg,microgel_size_lf_fingerprint,Chemical,0.04698163100478625,62.271971,4,4,regression,middle,full_grid
 Chemometric,bc_sg,microgel_size_lf_global,Chemical,0.23623430616076785,86.757959,4,4,regression,high,full_grid
@@ -1693,8 +1693,8 @@ Chemometric,bc_sg_msc,bioprocess_analytes_timegate,Biological,0.4897855786682016
 Chemometric,bc_sg_msc,bioprocess_analytes_tornado,Biological,0.20268977701154184,58.425774,4,12,regression,high,full_grid
 Chemometric,bc_sg_msc,bioprocess_substrates,Biological,0.25096867570438286,42.490768,4,32,regression,middle,full_grid
 Chemometric,bc_sg_msc,flow_microgel_synthesis,Chemical,0.1790041943539041,78.380064,4,4,regression,high,full_grid
-Chemometric,bc_sg_msc,fuel_benchtop,Chemical,0.5157479721604588,46.259593,4,48,regression,middle,full_grid
-Chemometric,bc_sg_msc,fuel_handheld,Chemical,0.3012160233393531,48.036482,4,48,regression,middle,full_grid
+Chemometric,bc_sg_msc,fuel_benchtop,Chemical,0.5541705596559431,46.259593,4,44,regression,middle,full_grid
+Chemometric,bc_sg_msc,fuel_handheld,Chemical,0.27688842465380514,48.036482,4,44,regression,middle,full_grid
 Chemometric,bc_sg_msc,ht_raman_bio_catalysis_axp,Biological,0.4617961680307512,50.895945,4,16,regression,middle,full_grid
 Chemometric,bc_sg_msc,microgel_size_lf_fingerprint,Chemical,0.019362088877153072,62.271971,4,4,regression,middle,full_grid
 Chemometric,bc_sg_msc,microgel_size_lf_global,Chemical,0.008472931174444753,86.757959,4,4,regression,high,full_grid
@@ -1721,8 +1721,8 @@ Chemometric,bc_sg_snv,bioprocess_analytes_timegate,Biological,0.6896349990489885
 Chemometric,bc_sg_snv,bioprocess_analytes_tornado,Biological,0.21806437976260518,58.425774,4,12,regression,high,full_grid
 Chemometric,bc_sg_snv,bioprocess_substrates,Biological,0.5848934699999218,42.490768,4,32,regression,middle,full_grid
 Chemometric,bc_sg_snv,flow_microgel_synthesis,Chemical,0.5340377385218462,78.380064,4,4,regression,high,full_grid
-Chemometric,bc_sg_snv,fuel_benchtop,Chemical,0.4546762039878025,46.259593,4,48,regression,middle,full_grid
-Chemometric,bc_sg_snv,fuel_handheld,Chemical,0.44138647637495926,48.036482,4,48,regression,middle,full_grid
+Chemometric,bc_sg_snv,fuel_benchtop,Chemical,0.4795947377905706,46.259593,4,44,regression,middle,full_grid
+Chemometric,bc_sg_snv,fuel_handheld,Chemical,0.42793580083614313,48.036482,4,44,regression,middle,full_grid
 Chemometric,bc_sg_snv,ht_raman_bio_catalysis_axp,Biological,0.36291605813672634,50.895945,4,16,regression,middle,full_grid
 Chemometric,bc_sg_snv,microgel_size_lf_fingerprint,Chemical,0.14042354387153572,62.271971,4,4,regression,middle,full_grid
 Chemometric,bc_sg_snv,microgel_size_lf_global,Chemical,0.2429437937281982,86.757959,4,4,regression,high,full_grid
@@ -1749,8 +1749,8 @@ Chemometric,bc_snv,bioprocess_analytes_timegate,Biological,0.46855357147260807,4
 Chemometric,bc_snv,bioprocess_analytes_tornado,Biological,0.29025661469014513,58.425774,4,12,regression,high,full_grid
 Chemometric,bc_snv,bioprocess_substrates,Biological,0.46173989965895085,42.490768,4,32,regression,middle,full_grid
 Chemometric,bc_snv,flow_microgel_synthesis,Chemical,0.5413456341585287,78.380064,4,4,regression,high,full_grid
-Chemometric,bc_snv,fuel_benchtop,Chemical,0.5731738191421376,46.259593,4,48,regression,middle,full_grid
-Chemometric,bc_snv,fuel_handheld,Chemical,0.42849540432647065,48.036482,4,48,regression,middle,full_grid
+Chemometric,bc_snv,fuel_benchtop,Chemical,0.6029217719953273,46.259593,4,44,regression,middle,full_grid
+Chemometric,bc_snv,fuel_handheld,Chemical,0.41306974478004854,48.036482,4,44,regression,middle,full_grid
 Chemometric,bc_snv,ht_raman_bio_catalysis_axp,Biological,0.10648048553973422,50.895945,4,16,regression,middle,full_grid
 Chemometric,bc_snv,microgel_size_lf_fingerprint,Chemical,0.14360867130187127,62.271971,4,4,regression,middle,full_grid
 Chemometric,bc_snv,microgel_size_lf_global,Chemical,0.23654107277501388,86.757959,4,4,regression,high,full_grid
@@ -1777,8 +1777,8 @@ Chemometric,crr_snv,bioprocess_analytes_timegate,Biological,0.3461712992560628,4
 Chemometric,crr_snv,bioprocess_analytes_tornado,Biological,0.08130523221647584,58.425774,4,12,regression,high,full_grid
 Chemometric,crr_snv,bioprocess_substrates,Biological,0.25321107166494305,42.490768,4,32,regression,middle,full_grid
 Chemometric,crr_snv,flow_microgel_synthesis,Chemical,0.01613931035993871,78.380064,4,4,regression,high,full_grid
-Chemometric,crr_snv,fuel_benchtop,Chemical,0.058314628846001464,46.259593,4,48,regression,middle,full_grid
-Chemometric,crr_snv,fuel_handheld,Chemical,-0.05738091069901249,48.036482,4,48,regression,middle,full_grid
+Chemometric,crr_snv,fuel_benchtop,Chemical,0.06361595874109251,46.259593,4,44,regression,middle,full_grid
+Chemometric,crr_snv,fuel_handheld,Chemical,-0.07952339431045109,48.036482,4,44,regression,middle,full_grid
 Chemometric,crr_snv,ht_raman_bio_catalysis_axp,Biological,-0.08444949164599333,50.895945,4,16,regression,middle,full_grid
 Chemometric,crr_snv,microgel_size_lf_fingerprint,Chemical,0.14466426318547682,62.271971,4,4,regression,middle,full_grid
 Chemometric,crr_snv,microgel_size_lf_global,Chemical,0.07789590768060112,86.757959,4,4,regression,high,full_grid
@@ -1805,8 +1805,8 @@ Chemometric,emsc,bioprocess_analytes_timegate,Biological,0.3717520270528243,41.4
 Chemometric,emsc,bioprocess_analytes_tornado,Biological,0.6728586322042155,58.425774,4,12,regression,high,full_grid
 Chemometric,emsc,bioprocess_substrates,Biological,0.002956047189647565,42.490768,4,32,regression,middle,full_grid
 Chemometric,emsc,flow_microgel_synthesis,Chemical,0.06009938330618898,78.380064,4,4,regression,high,full_grid
-Chemometric,emsc,fuel_benchtop,Chemical,0.5314333112260152,46.259593,4,48,regression,middle,full_grid
-Chemometric,emsc,fuel_handheld,Chemical,0.2795246056566137,48.036482,4,48,regression,middle,full_grid
+Chemometric,emsc,fuel_benchtop,Chemical,0.5552047365191913,46.259593,4,44,regression,middle,full_grid
+Chemometric,emsc,fuel_handheld,Chemical,0.2520339581384549,48.036482,4,44,regression,middle,full_grid
 Chemometric,emsc,ht_raman_bio_catalysis_axp,Biological,0.207307616359644,50.895945,4,16,regression,middle,full_grid
 Chemometric,emsc,microgel_size_lf_fingerprint,Chemical,0.19556769092445242,62.271971,4,4,regression,middle,full_grid
 Chemometric,emsc,microgel_size_lf_global,Chemical,0.22707356591113526,86.757959,4,4,regression,high,full_grid
@@ -1833,8 +1833,8 @@ Chemometric,gcu,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12,regre
 Chemometric,gcu,bioprocess_analytes_tornado,Biological,0.06596946189806682,58.425774,4,12,regression,high,full_grid
 Chemometric,gcu,bioprocess_substrates,Biological,0.008495275013417972,42.490768,4,32,regression,middle,full_grid
 Chemometric,gcu,flow_microgel_synthesis,Chemical,0.37520632261372544,78.380064,4,4,regression,high,full_grid
-Chemometric,gcu,fuel_benchtop,Chemical,0.04832317200658202,46.259593,4,48,regression,middle,full_grid
-Chemometric,gcu,fuel_handheld,Chemical,-0.06003567174227885,48.036482,4,48,regression,middle,full_grid
+Chemometric,gcu,fuel_benchtop,Chemical,0.009120209115404912,46.259593,4,44,regression,middle,full_grid
+Chemometric,gcu,fuel_handheld,Chemical,-0.06549346008248602,48.036482,4,44,regression,middle,full_grid
 Chemometric,gcu,ht_raman_bio_catalysis_axp,Biological,-0.016728697824691087,50.895945,4,16,regression,middle,full_grid
 Chemometric,gcu,microgel_size_lf_fingerprint,Chemical,0.06508976681688089,62.271971,4,4,regression,middle,full_grid
 Chemometric,gcu,microgel_size_lf_global,Chemical,-0.13480533059071476,86.757959,4,4,regression,high,full_grid
@@ -1861,8 +1861,8 @@ Chemometric,gcu_lvse,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12,
 Chemometric,gcu_lvse,bioprocess_analytes_tornado,Biological,0.010201750647651914,58.425774,4,12,regression,high,full_grid
 Chemometric,gcu_lvse,bioprocess_substrates,Biological,0.01023126780179981,42.490768,4,32,regression,middle,full_grid
 Chemometric,gcu_lvse,flow_microgel_synthesis,Chemical,0.05792504895388625,78.380064,4,4,regression,high,full_grid
-Chemometric,gcu_lvse,fuel_benchtop,Chemical,-0.005765791537237438,46.259593,4,48,regression,middle,full_grid
-Chemometric,gcu_lvse,fuel_handheld,Chemical,-0.04515699699357874,48.036482,4,48,regression,middle,full_grid
+Chemometric,gcu_lvse,fuel_benchtop,Chemical,-0.0062899544042590225,46.259593,4,44,regression,middle,full_grid
+Chemometric,gcu_lvse,fuel_handheld,Chemical,-0.049262178538449525,48.036482,4,44,regression,middle,full_grid
 Chemometric,gcu_lvse,ht_raman_bio_catalysis_axp,Biological,-0.040331652925669134,50.895945,4,16,regression,middle,full_grid
 Chemometric,gcu_lvse,microgel_size_lf_fingerprint,Chemical,-0.0729910460782592,62.271971,4,4,regression,middle,full_grid
 Chemometric,gcu_lvse,microgel_size_lf_global,Chemical,-0.19695636128414237,86.757959,4,4,regression,high,full_grid
@@ -1889,8 +1889,8 @@ Chemometric,lvse,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12,regr
 Chemometric,lvse,bioprocess_analytes_tornado,Biological,0.0,58.425774,4,12,regression,high,full_grid
 Chemometric,lvse,bioprocess_substrates,Biological,0.01145916412619592,42.490768,4,32,regression,middle,full_grid
 Chemometric,lvse,flow_microgel_synthesis,Chemical,0.0,78.380064,4,4,regression,high,full_grid
-Chemometric,lvse,fuel_benchtop,Chemical,-0.004517775207800286,46.259593,4,48,regression,middle,full_grid
-Chemometric,lvse,fuel_handheld,Chemical,-0.055480410302847276,48.036482,4,48,regression,middle,full_grid
+Chemometric,lvse,fuel_benchtop,Chemical,-0.004928482044873039,46.259593,4,44,regression,middle,full_grid
+Chemometric,lvse,fuel_handheld,Chemical,-0.060524083966742484,48.036482,4,44,regression,middle,full_grid
 Chemometric,lvse,ht_raman_bio_catalysis_axp,Biological,-0.08154898089801119,50.895945,4,16,regression,middle,full_grid
 Chemometric,lvse,microgel_size_lf_fingerprint,Chemical,-0.0729910460782592,62.271971,4,4,regression,middle,full_grid
 Chemometric,lvse,microgel_size_lf_global,Chemical,-0.19695636128414237,86.757959,4,4,regression,high,full_grid
@@ -1917,8 +1917,8 @@ Chemometric,msc,bioprocess_analytes_timegate,Biological,0.24606249354476312,41.4
 Chemometric,msc,bioprocess_analytes_tornado,Biological,0.2738620504207512,58.425774,4,12,regression,high,full_grid
 Chemometric,msc,bioprocess_substrates,Biological,0.07673412237289798,42.490768,4,32,regression,middle,full_grid
 Chemometric,msc,flow_microgel_synthesis,Chemical,0.11167091931176186,78.380064,4,4,regression,high,full_grid
-Chemometric,msc,fuel_benchtop,Chemical,0.4826072864865997,46.259593,4,48,regression,middle,full_grid
-Chemometric,msc,fuel_handheld,Chemical,0.31646261885835836,48.036482,4,48,regression,middle,full_grid
+Chemometric,msc,fuel_benchtop,Chemical,0.517826232716973,46.259593,4,44,regression,middle,full_grid
+Chemometric,msc,fuel_handheld,Chemical,0.2963153448317035,48.036482,4,44,regression,middle,full_grid
 Chemometric,msc,ht_raman_bio_catalysis_axp,Biological,0.04660976603726162,50.895945,4,16,regression,middle,full_grid
 Chemometric,msc,microgel_size_lf_fingerprint,Chemical,0.15528262315116714,62.271971,4,4,regression,middle,full_grid
 Chemometric,msc,microgel_size_lf_global,Chemical,-0.01371642771557232,86.757959,4,4,regression,high,full_grid
@@ -1945,8 +1945,8 @@ Chemometric,prep_ensemble,bioprocess_analytes_timegate,Biological,0.469883755785
 Chemometric,prep_ensemble,bioprocess_analytes_tornado,Biological,0.4393273807520667,58.425774,4,12,regression,high,full_grid
 Chemometric,prep_ensemble,bioprocess_substrates,Biological,0.10845434086800343,42.490768,4,32,regression,middle,full_grid
 Chemometric,prep_ensemble,flow_microgel_synthesis,Chemical,0.007729712882545676,78.380064,4,4,regression,high,full_grid
-Chemometric,prep_ensemble,fuel_benchtop,Chemical,0.12760045415421478,46.259593,4,48,regression,middle,full_grid
-Chemometric,prep_ensemble,fuel_handheld,Chemical,0.21729922678654423,48.036482,4,48,regression,middle,full_grid
+Chemometric,prep_ensemble,fuel_benchtop,Chemical,0.10435363236505733,46.259593,4,44,regression,middle,full_grid
+Chemometric,prep_ensemble,fuel_handheld,Chemical,0.23705370194895736,48.036482,4,44,regression,middle,full_grid
 Chemometric,prep_ensemble,ht_raman_bio_catalysis_axp,Biological,-0.022967351982357977,50.895945,4,16,regression,middle,full_grid
 Chemometric,prep_ensemble,microgel_size_lf_fingerprint,Chemical,-0.03371414424852277,62.271971,4,4,regression,middle,full_grid
 Chemometric,prep_ensemble,microgel_size_lf_global,Chemical,0.049039324636565906,86.757959,4,4,regression,high,full_grid
@@ -1973,8 +1973,8 @@ Chemometric,sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12,regres
 Chemometric,sg,bioprocess_analytes_tornado,Biological,0.0,58.425774,4,12,regression,high,full_grid
 Chemometric,sg,bioprocess_substrates,Biological,0.011186036863459006,42.490768,4,32,regression,middle,full_grid
 Chemometric,sg,flow_microgel_synthesis,Chemical,0.029414555460874948,78.380064,4,4,regression,high,full_grid
-Chemometric,sg,fuel_benchtop,Chemical,-0.0018211483855754443,46.259593,4,48,regression,middle,full_grid
-Chemometric,sg,fuel_handheld,Chemical,-0.01684239284632841,48.036482,4,48,regression,middle,full_grid
+Chemometric,sg,fuel_benchtop,Chemical,-0.012322330862344279,46.259593,4,44,regression,middle,full_grid
+Chemometric,sg,fuel_handheld,Chemical,-0.018373519468721903,48.036482,4,44,regression,middle,full_grid
 Chemometric,sg,ht_raman_bio_catalysis_axp,Biological,0.17569007222208632,50.895945,4,16,regression,middle,full_grid
 Chemometric,sg,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,4,4,regression,middle,full_grid
 Chemometric,sg,microgel_size_lf_global,Chemical,0.009976380257382567,86.757959,4,4,regression,high,full_grid
@@ -2001,8 +2001,8 @@ Chemometric,sg_d1_snv,bioprocess_analytes_timegate,Biological,0.2391211444146546
 Chemometric,sg_d1_snv,bioprocess_analytes_tornado,Biological,0.11213027999208822,58.425774,4,12,regression,high,full_grid
 Chemometric,sg_d1_snv,bioprocess_substrates,Biological,0.16450752822982953,42.490768,4,32,regression,middle,full_grid
 Chemometric,sg_d1_snv,flow_microgel_synthesis,Chemical,0.9843291687550124,78.380064,4,4,regression,high,full_grid
-Chemometric,sg_d1_snv,fuel_benchtop,Chemical,0.3243099988349341,46.259593,4,48,regression,middle,full_grid
-Chemometric,sg_d1_snv,fuel_handheld,Chemical,0.3256849659460913,48.036482,4,48,regression,middle,full_grid
+Chemometric,sg_d1_snv,fuel_benchtop,Chemical,0.34460606988336584,46.259593,4,44,regression,middle,full_grid
+Chemometric,sg_d1_snv,fuel_handheld,Chemical,0.3175308230440043,48.036482,4,44,regression,middle,full_grid
 Chemometric,sg_d1_snv,ht_raman_bio_catalysis_axp,Biological,0.014922104380404713,50.895945,4,16,regression,middle,full_grid
 Chemometric,sg_d1_snv,microgel_size_lf_fingerprint,Chemical,0.06930707172135314,62.271971,4,4,regression,middle,full_grid
 Chemometric,sg_d1_snv,microgel_size_lf_global,Chemical,-0.04250948570295432,86.757959,4,4,regression,high,full_grid
@@ -2029,8 +2029,8 @@ Chemometric,sg_d2_snv,bioprocess_analytes_timegate,Biological,0.1256800781579193
 Chemometric,sg_d2_snv,bioprocess_analytes_tornado,Biological,0.054800149797910036,58.425774,4,12,regression,high,full_grid
 Chemometric,sg_d2_snv,bioprocess_substrates,Biological,0.0677041854663163,42.490768,4,32,regression,middle,full_grid
 Chemometric,sg_d2_snv,flow_microgel_synthesis,Chemical,0.9452796395549078,78.380064,4,4,regression,high,full_grid
-Chemometric,sg_d2_snv,fuel_benchtop,Chemical,0.44621999527753536,46.259593,4,48,regression,middle,full_grid
-Chemometric,sg_d2_snv,fuel_handheld,Chemical,0.08623189356362837,48.036482,4,48,regression,middle,full_grid
+Chemometric,sg_d2_snv,fuel_benchtop,Chemical,0.4540366757454534,46.259593,4,44,regression,middle,full_grid
+Chemometric,sg_d2_snv,fuel_handheld,Chemical,0.09407115661486731,48.036482,4,44,regression,middle,full_grid
 Chemometric,sg_d2_snv,ht_raman_bio_catalysis_axp,Biological,-0.07754646230838037,50.895945,4,16,regression,middle,full_grid
 Chemometric,sg_d2_snv,microgel_size_lf_fingerprint,Chemical,0.023962960836709055,62.271971,4,4,regression,middle,full_grid
 Chemometric,sg_d2_snv,microgel_size_lf_global,Chemical,-0.1367127896705275,86.757959,4,4,regression,high,full_grid
@@ -2057,8 +2057,8 @@ Chemometric,sg_rubberband_snv,bioprocess_analytes_timegate,Biological,0.56038948
 Chemometric,sg_rubberband_snv,bioprocess_analytes_tornado,Biological,0.6893128387865243,58.425774,4,12,regression,high,full_grid
 Chemometric,sg_rubberband_snv,bioprocess_substrates,Biological,0.1914998361746757,42.490768,4,32,regression,middle,full_grid
 Chemometric,sg_rubberband_snv,flow_microgel_synthesis,Chemical,0.12546130249559795,78.380064,4,4,regression,high,full_grid
-Chemometric,sg_rubberband_snv,fuel_benchtop,Chemical,0.37963076489737124,46.259593,4,48,regression,middle,full_grid
-Chemometric,sg_rubberband_snv,fuel_handheld,Chemical,0.48208637728942694,48.036482,4,48,regression,middle,full_grid
+Chemometric,sg_rubberband_snv,fuel_benchtop,Chemical,0.37251023835897534,46.259593,4,44,regression,middle,full_grid
+Chemometric,sg_rubberband_snv,fuel_handheld,Chemical,0.4709520286419958,48.036482,4,44,regression,middle,full_grid
 Chemometric,sg_rubberband_snv,ht_raman_bio_catalysis_axp,Biological,0.403298453269067,50.895945,4,16,regression,middle,full_grid
 Chemometric,sg_rubberband_snv,microgel_size_lf_fingerprint,Chemical,0.19916188112783892,62.271971,4,4,regression,middle,full_grid
 Chemometric,sg_rubberband_snv,microgel_size_lf_global,Chemical,0.12040707717109793,86.757959,4,4,regression,high,full_grid
@@ -2085,8 +2085,8 @@ Chemometric,snv,bioprocess_analytes_timegate,Biological,0.4601653625768127,41.46
 Chemometric,snv,bioprocess_analytes_tornado,Biological,0.1976683597725052,58.425774,4,12,regression,high,full_grid
 Chemometric,snv,bioprocess_substrates,Biological,0.18150282570303342,42.490768,4,32,regression,middle,full_grid
 Chemometric,snv,flow_microgel_synthesis,Chemical,0.12135880197170139,78.380064,4,4,regression,high,full_grid
-Chemometric,snv,fuel_benchtop,Chemical,0.43318073139145924,46.259593,4,48,regression,middle,full_grid
-Chemometric,snv,fuel_handheld,Chemical,0.5214080747600695,48.036482,4,48,regression,middle,full_grid
+Chemometric,snv,fuel_benchtop,Chemical,0.462932765105672,46.259593,4,44,regression,middle,full_grid
+Chemometric,snv,fuel_handheld,Chemical,0.5200601749417464,48.036482,4,44,regression,middle,full_grid
 Chemometric,snv,ht_raman_bio_catalysis_axp,Biological,-0.06612720352740459,50.895945,4,16,regression,middle,full_grid
 Chemometric,snv,microgel_size_lf_fingerprint,Chemical,0.13260217647644337,62.271971,4,4,regression,middle,full_grid
 Chemometric,snv,microgel_size_lf_global,Chemical,0.11093790512402682,86.757959,4,4,regression,high,full_grid
@@ -2113,8 +2113,8 @@ Chemometric,stdscale,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12,
 Chemometric,stdscale,bioprocess_analytes_tornado,Biological,0.0,58.425774,4,12,regression,high,full_grid
 Chemometric,stdscale,bioprocess_substrates,Biological,-8.24114221537756e-05,42.490768,4,32,regression,middle,full_grid
 Chemometric,stdscale,flow_microgel_synthesis,Chemical,0.08620455586606918,78.380064,4,4,regression,high,full_grid
-Chemometric,stdscale,fuel_benchtop,Chemical,0.008360191689121168,46.259593,4,48,regression,middle,full_grid
-Chemometric,stdscale,fuel_handheld,Chemical,-0.020932389636305174,48.036482,4,48,regression,middle,full_grid
+Chemometric,stdscale,fuel_benchtop,Chemical,0.009120209115404912,46.259593,4,44,regression,middle,full_grid
+Chemometric,stdscale,fuel_handheld,Chemical,-0.022835334148696554,48.036482,4,44,regression,middle,full_grid
 Chemometric,stdscale,ht_raman_bio_catalysis_axp,Biological,-0.0837340361053348,50.895945,4,16,regression,middle,full_grid
 Chemometric,stdscale,microgel_size_lf_fingerprint,Chemical,-0.0729910460782592,62.271971,4,4,regression,middle,full_grid
 Chemometric,stdscale,microgel_size_lf_global,Chemical,-0.09894046309223267,86.757959,4,4,regression,high,full_grid
@@ -2141,8 +2141,8 @@ Chemometric,wavelet_bc_snv,bioprocess_analytes_timegate,Biological,0.41968342799
 Chemometric,wavelet_bc_snv,bioprocess_analytes_tornado,Biological,0.22951343878441038,58.425774,4,12,regression,high,full_grid
 Chemometric,wavelet_bc_snv,bioprocess_substrates,Biological,0.5202527021298954,42.490768,4,32,regression,middle,full_grid
 Chemometric,wavelet_bc_snv,flow_microgel_synthesis,Chemical,0.5403922453947013,78.380064,4,4,regression,high,full_grid
-Chemometric,wavelet_bc_snv,fuel_benchtop,Chemical,0.567445872257734,46.259593,4,48,regression,middle,full_grid
-Chemometric,wavelet_bc_snv,fuel_handheld,Chemical,0.43975682508969494,48.036482,4,48,regression,middle,full_grid
+Chemometric,wavelet_bc_snv,fuel_benchtop,Chemical,0.6002483295700161,46.259593,4,44,regression,middle,full_grid
+Chemometric,wavelet_bc_snv,fuel_handheld,Chemical,0.4258375418788066,48.036482,4,44,regression,middle,full_grid
 Chemometric,wavelet_bc_snv,ht_raman_bio_catalysis_axp,Biological,0.19322131722109726,50.895945,4,16,regression,middle,full_grid
 Chemometric,wavelet_bc_snv,microgel_size_lf_fingerprint,Chemical,0.14637469232924316,62.271971,4,4,regression,middle,full_grid
 Chemometric,wavelet_bc_snv,microgel_size_lf_global,Chemical,0.2407511481397162,86.757959,4,4,regression,high,full_grid
@@ -2169,8 +2169,8 @@ Deep learning,airpls_snv,bioprocess_analytes_timegate,Biological,0.5624650996197
 Deep learning,airpls_snv,bioprocess_analytes_tornado,Biological,0.19165833910509197,58.425774,2,6,regression,high,full_grid
 Deep learning,airpls_snv,bioprocess_substrates,Biological,0.0256169884054979,42.490768,2,16,regression,middle,full_grid
 Deep learning,airpls_snv,flow_microgel_synthesis,Chemical,-0.09913757784596736,78.380064,2,2,regression,high,full_grid
-Deep learning,airpls_snv,fuel_benchtop,Chemical,0.2046174384014096,46.259593,2,24,regression,middle,full_grid
-Deep learning,airpls_snv,fuel_handheld,Chemical,0.24395934466071384,48.036482,2,24,regression,middle,full_grid
+Deep learning,airpls_snv,fuel_benchtop,Chemical,0.23975636257029886,46.259593,2,22,regression,middle,full_grid
+Deep learning,airpls_snv,fuel_handheld,Chemical,0.26613746690259693,48.036482,2,22,regression,middle,full_grid
 Deep learning,airpls_snv,ht_raman_bio_catalysis_axp,Biological,0.0007831645048810417,50.895945,2,8,regression,middle,full_grid
 Deep learning,airpls_snv,microgel_size_lf_fingerprint,Chemical,-0.10543902654591021,62.271971,2,2,regression,middle,full_grid
 Deep learning,airpls_snv,microgel_size_lf_global,Chemical,-0.10130214955405525,86.757959,2,2,regression,high,full_grid
@@ -2197,8 +2197,8 @@ Deep learning,all,bioprocess_analytes_timegate,Biological,0.37605840959232845,41
 Deep learning,all,bioprocess_analytes_tornado,Biological,0.11182617688216644,58.425774,2,6,regression,high,full_grid
 Deep learning,all,bioprocess_substrates,Biological,-0.023976659051610123,42.490768,2,16,regression,middle,full_grid
 Deep learning,all,flow_microgel_synthesis,Chemical,-0.173942530680431,78.380064,2,2,regression,high,full_grid
-Deep learning,all,fuel_benchtop,Chemical,-0.0009284522494209992,46.259593,2,24,regression,middle,full_grid
-Deep learning,all,fuel_handheld,Chemical,0.10078793057224436,48.036482,2,24,regression,middle,full_grid
+Deep learning,all,fuel_benchtop,Chemical,-0.007120444239457934,46.259593,2,22,regression,middle,full_grid
+Deep learning,all,fuel_handheld,Chemical,0.10995046971517566,48.036482,2,22,regression,middle,full_grid
 Deep learning,all,ht_raman_bio_catalysis_axp,Biological,0.9569531148922488,50.895945,2,8,regression,middle,full_grid
 Deep learning,all,microgel_size_lf_fingerprint,Chemical,-0.0824018512401112,62.271971,2,2,regression,middle,full_grid
 Deep learning,all,microgel_size_lf_global,Chemical,0.0163688572847967,86.757959,2,2,regression,high,full_grid
@@ -2225,8 +2225,8 @@ Deep learning,arpls_snv,bioprocess_analytes_timegate,Biological,0.58537270910687
 Deep learning,arpls_snv,bioprocess_analytes_tornado,Biological,0.38657712510502495,58.425774,2,6,regression,high,full_grid
 Deep learning,arpls_snv,bioprocess_substrates,Biological,0.011857687090455316,42.490768,2,16,regression,middle,full_grid
 Deep learning,arpls_snv,flow_microgel_synthesis,Chemical,0.09383884853378062,78.380064,2,2,regression,high,full_grid
-Deep learning,arpls_snv,fuel_benchtop,Chemical,0.14150573263661514,46.259593,2,24,regression,middle,full_grid
-Deep learning,arpls_snv,fuel_handheld,Chemical,0.3085082807497438,48.036482,2,24,regression,middle,full_grid
+Deep learning,arpls_snv,fuel_benchtop,Chemical,0.16999193991440364,46.259593,2,22,regression,middle,full_grid
+Deep learning,arpls_snv,fuel_handheld,Chemical,0.3365544880906296,48.036482,2,22,regression,middle,full_grid
 Deep learning,arpls_snv,ht_raman_bio_catalysis_axp,Biological,0.0006832590869324189,50.895945,2,8,regression,middle,full_grid
 Deep learning,arpls_snv,microgel_size_lf_fingerprint,Chemical,-0.09829995774724062,62.271971,2,2,regression,middle,full_grid
 Deep learning,arpls_snv,microgel_size_lf_global,Chemical,-0.04375404205040799,86.757959,2,2,regression,high,full_grid
@@ -2253,8 +2253,8 @@ Deep learning,bc,bioprocess_analytes_timegate,Biological,0.0,41.467388,2,6,regre
 Deep learning,bc,bioprocess_analytes_tornado,Biological,0.20182395586936827,58.425774,2,6,regression,high,full_grid
 Deep learning,bc,bioprocess_substrates,Biological,0.005975622525797149,42.490768,2,16,regression,middle,full_grid
 Deep learning,bc,flow_microgel_synthesis,Chemical,-0.173942530680431,78.380064,2,2,regression,high,full_grid
-Deep learning,bc,fuel_benchtop,Chemical,0.03760268412557802,46.259593,2,24,regression,middle,full_grid
-Deep learning,bc,fuel_handheld,Chemical,0.03729017446625422,48.036482,2,24,regression,middle,full_grid
+Deep learning,bc,fuel_benchtop,Chemical,0.03971314491200452,46.259593,2,22,regression,middle,full_grid
+Deep learning,bc,fuel_handheld,Chemical,0.019282941626043847,48.036482,2,22,regression,middle,full_grid
 Deep learning,bc,ht_raman_bio_catalysis_axp,Biological,0.00048482525973791253,50.895945,2,8,regression,middle,full_grid
 Deep learning,bc,microgel_size_lf_fingerprint,Chemical,-0.09449980421950474,62.271971,2,2,regression,middle,full_grid
 Deep learning,bc,microgel_size_lf_global,Chemical,-0.10122804156354605,86.757959,2,2,regression,high,full_grid
@@ -2281,8 +2281,8 @@ Deep learning,bc_sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,2,6,re
 Deep learning,bc_sg,bioprocess_analytes_tornado,Biological,0.21088938894970177,58.425774,2,6,regression,high,full_grid
 Deep learning,bc_sg,bioprocess_substrates,Biological,0.09027447769993409,42.490768,2,16,regression,middle,full_grid
 Deep learning,bc_sg,flow_microgel_synthesis,Chemical,-0.17228808843819332,78.380064,2,2,regression,high,full_grid
-Deep learning,bc_sg,fuel_benchtop,Chemical,0.06115238042938882,46.259593,2,24,regression,middle,full_grid
-Deep learning,bc_sg,fuel_handheld,Chemical,0.07609950618257989,48.036482,2,24,regression,middle,full_grid
+Deep learning,bc_sg,fuel_benchtop,Chemical,0.05958123220626008,46.259593,2,22,regression,middle,full_grid
+Deep learning,bc_sg,fuel_handheld,Chemical,0.058210193606229074,48.036482,2,22,regression,middle,full_grid
 Deep learning,bc_sg,ht_raman_bio_catalysis_axp,Biological,0.23593980855380747,50.895945,2,8,regression,middle,full_grid
 Deep learning,bc_sg,microgel_size_lf_fingerprint,Chemical,-0.09576238050940779,62.271971,2,2,regression,middle,full_grid
 Deep learning,bc_sg,microgel_size_lf_global,Chemical,-0.08918051114783548,86.757959,2,2,regression,high,full_grid
@@ -2309,8 +2309,8 @@ Deep learning,bc_sg_msc,bioprocess_analytes_timegate,Biological,0.0,41.467388,2,
 Deep learning,bc_sg_msc,bioprocess_analytes_tornado,Biological,0.6323621507178669,58.425774,2,6,regression,high,full_grid
 Deep learning,bc_sg_msc,bioprocess_substrates,Biological,0.35087544503201734,42.490768,2,16,regression,middle,full_grid
 Deep learning,bc_sg_msc,flow_microgel_synthesis,Chemical,-0.173942530680431,78.380064,2,2,regression,high,full_grid
-Deep learning,bc_sg_msc,fuel_benchtop,Chemical,0.2173109026201946,46.259593,2,24,regression,middle,full_grid
-Deep learning,bc_sg_msc,fuel_handheld,Chemical,0.2931174612586322,48.036482,2,24,regression,middle,full_grid
+Deep learning,bc_sg_msc,fuel_benchtop,Chemical,0.22317108558536988,46.259593,2,22,regression,middle,full_grid
+Deep learning,bc_sg_msc,fuel_handheld,Chemical,0.2994041488122512,48.036482,2,22,regression,middle,full_grid
 Deep learning,bc_sg_msc,ht_raman_bio_catalysis_axp,Biological,0.26498314186247535,50.895945,2,8,regression,middle,full_grid
 Deep learning,bc_sg_msc,microgel_size_lf_fingerprint,Chemical,-0.10543902654591021,62.271971,2,2,regression,middle,full_grid
 Deep learning,bc_sg_msc,microgel_size_lf_global,Chemical,-0.10524605607852837,86.757959,2,2,regression,high,full_grid
@@ -2337,8 +2337,8 @@ Deep learning,bc_sg_snv,bioprocess_analytes_timegate,Biological,0.83423551961712
 Deep learning,bc_sg_snv,bioprocess_analytes_tornado,Biological,0.48898347834989836,58.425774,2,6,regression,high,full_grid
 Deep learning,bc_sg_snv,bioprocess_substrates,Biological,0.3687591785337927,42.490768,2,16,regression,middle,full_grid
 Deep learning,bc_sg_snv,flow_microgel_synthesis,Chemical,-0.173942530680431,78.380064,2,2,regression,high,full_grid
-Deep learning,bc_sg_snv,fuel_benchtop,Chemical,0.18481370058186047,46.259593,2,24,regression,middle,full_grid
-Deep learning,bc_sg_snv,fuel_handheld,Chemical,0.31288218830250547,48.036482,2,24,regression,middle,full_grid
+Deep learning,bc_sg_snv,fuel_benchtop,Chemical,0.19476623567579354,46.259593,2,22,regression,middle,full_grid
+Deep learning,bc_sg_snv,fuel_handheld,Chemical,0.3185587662011822,48.036482,2,22,regression,middle,full_grid
 Deep learning,bc_sg_snv,ht_raman_bio_catalysis_axp,Biological,0.2621445367240868,50.895945,2,8,regression,middle,full_grid
 Deep learning,bc_sg_snv,microgel_size_lf_fingerprint,Chemical,-0.10543902654591021,62.271971,2,2,regression,middle,full_grid
 Deep learning,bc_sg_snv,microgel_size_lf_global,Chemical,-0.09099890055023188,86.757959,2,2,regression,high,full_grid
@@ -2365,8 +2365,8 @@ Deep learning,bc_snv,bioprocess_analytes_timegate,Biological,0.6382736989612062,
 Deep learning,bc_snv,bioprocess_analytes_tornado,Biological,0.3452845272772893,58.425774,2,6,regression,high,full_grid
 Deep learning,bc_snv,bioprocess_substrates,Biological,0.04971511581368715,42.490768,2,16,regression,middle,full_grid
 Deep learning,bc_snv,flow_microgel_synthesis,Chemical,-0.173942530680431,78.380064,2,2,regression,high,full_grid
-Deep learning,bc_snv,fuel_benchtop,Chemical,0.1524092257934097,46.259593,2,24,regression,middle,full_grid
-Deep learning,bc_snv,fuel_handheld,Chemical,0.2609509966307071,48.036482,2,24,regression,middle,full_grid
+Deep learning,bc_snv,fuel_benchtop,Chemical,0.1670293747442825,46.259593,2,22,regression,middle,full_grid
+Deep learning,bc_snv,fuel_handheld,Chemical,0.27105375974736284,48.036482,2,22,regression,middle,full_grid
 Deep learning,bc_snv,ht_raman_bio_catalysis_axp,Biological,0.013764624748278368,50.895945,2,8,regression,middle,full_grid
 Deep learning,bc_snv,microgel_size_lf_fingerprint,Chemical,-0.09583367309629505,62.271971,2,2,regression,middle,full_grid
 Deep learning,bc_snv,microgel_size_lf_global,Chemical,-0.11185091179711212,86.757959,2,2,regression,high,full_grid
@@ -2393,8 +2393,8 @@ Deep learning,crr_snv,bioprocess_analytes_timegate,Biological,0.3778673600263462
 Deep learning,crr_snv,bioprocess_analytes_tornado,Biological,0.3742760127948303,58.425774,2,6,regression,high,full_grid
 Deep learning,crr_snv,bioprocess_substrates,Biological,0.19877138627215638,42.490768,2,16,regression,middle,full_grid
 Deep learning,crr_snv,flow_microgel_synthesis,Chemical,-0.173942530680431,78.380064,2,2,regression,high,full_grid
-Deep learning,crr_snv,fuel_benchtop,Chemical,-0.04859420592175122,46.259593,2,24,regression,middle,full_grid
-Deep learning,crr_snv,fuel_handheld,Chemical,0.11075804766322186,48.036482,2,24,regression,middle,full_grid
+Deep learning,crr_snv,fuel_benchtop,Chemical,-0.035710070282239034,46.259593,2,22,regression,middle,full_grid
+Deep learning,crr_snv,fuel_handheld,Chemical,0.0946323175958777,48.036482,2,22,regression,middle,full_grid
 Deep learning,crr_snv,ht_raman_bio_catalysis_axp,Biological,0.024682251126339556,50.895945,2,8,regression,middle,full_grid
 Deep learning,crr_snv,microgel_size_lf_fingerprint,Chemical,-0.07511301884414931,62.271971,2,2,regression,middle,full_grid
 Deep learning,crr_snv,microgel_size_lf_global,Chemical,0.0744970831535714,86.757959,2,2,regression,high,full_grid
@@ -2421,8 +2421,8 @@ Deep learning,emsc,bioprocess_analytes_timegate,Biological,0.0,41.467388,2,6,reg
 Deep learning,emsc,bioprocess_analytes_tornado,Biological,0.19728463040627275,58.425774,2,6,regression,high,full_grid
 Deep learning,emsc,bioprocess_substrates,Biological,0.02764628799708886,42.490768,2,16,regression,middle,full_grid
 Deep learning,emsc,flow_microgel_synthesis,Chemical,0.17061856954854912,78.380064,2,2,regression,high,full_grid
-Deep learning,emsc,fuel_benchtop,Chemical,0.2344115049441588,46.259593,2,24,regression,middle,full_grid
-Deep learning,emsc,fuel_handheld,Chemical,0.2933975973513433,48.036482,2,24,regression,middle,full_grid
+Deep learning,emsc,fuel_benchtop,Chemical,0.22745629846335003,46.259593,2,22,regression,middle,full_grid
+Deep learning,emsc,fuel_handheld,Chemical,0.2837300259282012,48.036482,2,22,regression,middle,full_grid
 Deep learning,emsc,ht_raman_bio_catalysis_axp,Biological,0.005659255089100473,50.895945,2,8,regression,middle,full_grid
 Deep learning,emsc,microgel_size_lf_fingerprint,Chemical,-0.08499121378428087,62.271971,2,2,regression,middle,full_grid
 Deep learning,emsc,microgel_size_lf_global,Chemical,0.17106821262509544,86.757959,2,2,regression,high,full_grid
@@ -2449,8 +2449,8 @@ Deep learning,gcu,bioprocess_analytes_timegate,Biological,0.0,41.467388,2,6,regr
 Deep learning,gcu,bioprocess_analytes_tornado,Biological,0.0,58.425774,2,6,regression,high,full_grid
 Deep learning,gcu,bioprocess_substrates,Biological,0.6089566544450165,42.490768,2,16,regression,middle,full_grid
 Deep learning,gcu,flow_microgel_synthesis,Chemical,0.7182665365518606,78.380064,2,2,regression,high,full_grid
-Deep learning,gcu,fuel_benchtop,Chemical,0.08749453803033982,46.259593,2,24,regression,middle,full_grid
-Deep learning,gcu,fuel_handheld,Chemical,0.1816817042451341,48.036482,2,24,regression,middle,full_grid
+Deep learning,gcu,fuel_benchtop,Chemical,0.11275037766549663,46.259593,2,22,regression,middle,full_grid
+Deep learning,gcu,fuel_handheld,Chemical,0.19819822281287355,48.036482,2,22,regression,middle,full_grid
 Deep learning,gcu,ht_raman_bio_catalysis_axp,Biological,0.008010724076862109,50.895945,2,8,regression,middle,full_grid
 Deep learning,gcu,microgel_size_lf_fingerprint,Chemical,0.8945609734540898,62.271971,2,2,regression,middle,full_grid
 Deep learning,gcu,microgel_size_lf_global,Chemical,0.38814908820288785,86.757959,2,2,regression,high,full_grid
@@ -2477,8 +2477,8 @@ Deep learning,gcu_lvse,bioprocess_analytes_timegate,Biological,0.127468442332527
 Deep learning,gcu_lvse,bioprocess_analytes_tornado,Biological,0.0,58.425774,2,6,regression,high,full_grid
 Deep learning,gcu_lvse,bioprocess_substrates,Biological,0.6071464243963633,42.490768,2,16,regression,middle,full_grid
 Deep learning,gcu_lvse,flow_microgel_synthesis,Chemical,0.28786688413303974,78.380064,2,2,regression,high,full_grid
-Deep learning,gcu_lvse,fuel_benchtop,Chemical,0.04961135785560108,46.259593,2,24,regression,middle,full_grid
-Deep learning,gcu_lvse,fuel_handheld,Chemical,0.23089532275135272,48.036482,2,24,regression,middle,full_grid
+Deep learning,gcu_lvse,fuel_benchtop,Chemical,0.05669056768558986,46.259593,2,22,regression,middle,full_grid
+Deep learning,gcu_lvse,fuel_handheld,Chemical,0.20643126118329386,48.036482,2,22,regression,middle,full_grid
 Deep learning,gcu_lvse,ht_raman_bio_catalysis_axp,Biological,0.006913875246297975,50.895945,2,8,regression,middle,full_grid
 Deep learning,gcu_lvse,microgel_size_lf_fingerprint,Chemical,0.69592518691539,62.271971,2,2,regression,middle,full_grid
 Deep learning,gcu_lvse,microgel_size_lf_global,Chemical,0.47941302765327887,86.757959,2,2,regression,high,full_grid
@@ -2505,8 +2505,8 @@ Deep learning,lvse,bioprocess_analytes_timegate,Biological,0.14283563719142756,4
 Deep learning,lvse,bioprocess_analytes_tornado,Biological,0.0,58.425774,2,6,regression,high,full_grid
 Deep learning,lvse,bioprocess_substrates,Biological,0.2985707497735395,42.490768,2,16,regression,middle,full_grid
 Deep learning,lvse,flow_microgel_synthesis,Chemical,0.2837682787477853,78.380064,2,2,regression,high,full_grid
-Deep learning,lvse,fuel_benchtop,Chemical,0.07534250658026909,46.259593,2,24,regression,middle,full_grid
-Deep learning,lvse,fuel_handheld,Chemical,0.13338925301165955,48.036482,2,24,regression,middle,full_grid
+Deep learning,lvse,fuel_benchtop,Chemical,0.054039070629055816,46.259593,2,22,regression,middle,full_grid
+Deep learning,lvse,fuel_handheld,Chemical,0.11464163229882231,48.036482,2,22,regression,middle,full_grid
 Deep learning,lvse,ht_raman_bio_catalysis_axp,Biological,0.11285923289664694,50.895945,2,8,regression,middle,full_grid
 Deep learning,lvse,microgel_size_lf_fingerprint,Chemical,0.553006384203227,62.271971,2,2,regression,middle,full_grid
 Deep learning,lvse,microgel_size_lf_global,Chemical,0.7953433316236591,86.757959,2,2,regression,high,full_grid
@@ -2533,8 +2533,8 @@ Deep learning,msc,bioprocess_analytes_timegate,Biological,0.0,41.467388,2,6,regr
 Deep learning,msc,bioprocess_analytes_tornado,Biological,0.2955230548738484,58.425774,2,6,regression,high,full_grid
 Deep learning,msc,bioprocess_substrates,Biological,0.1539335912237662,42.490768,2,16,regression,middle,full_grid
 Deep learning,msc,flow_microgel_synthesis,Chemical,0.30002751668182864,78.380064,2,2,regression,high,full_grid
-Deep learning,msc,fuel_benchtop,Chemical,0.18306755930288987,46.259593,2,24,regression,middle,full_grid
-Deep learning,msc,fuel_handheld,Chemical,0.26982442628294623,48.036482,2,24,regression,middle,full_grid
+Deep learning,msc,fuel_benchtop,Chemical,0.19394779931637274,46.259593,2,22,regression,middle,full_grid
+Deep learning,msc,fuel_handheld,Chemical,0.27112882872016486,48.036482,2,22,regression,middle,full_grid
 Deep learning,msc,ht_raman_bio_catalysis_axp,Biological,0.011499115675045671,50.895945,2,8,regression,middle,full_grid
 Deep learning,msc,microgel_size_lf_fingerprint,Chemical,-0.09255233788612792,62.271971,2,2,regression,middle,full_grid
 Deep learning,msc,microgel_size_lf_global,Chemical,0.3373329265958367,86.757959,2,2,regression,high,full_grid
@@ -2561,8 +2561,8 @@ Deep learning,prep_ensemble,bioprocess_analytes_timegate,Biological,0.5204344969
 Deep learning,prep_ensemble,bioprocess_analytes_tornado,Biological,0.07001558149698406,58.425774,2,6,regression,high,full_grid
 Deep learning,prep_ensemble,bioprocess_substrates,Biological,-0.033693515037144975,42.490768,2,16,regression,middle,full_grid
 Deep learning,prep_ensemble,flow_microgel_synthesis,Chemical,0.222836057397255,78.380064,2,2,regression,high,full_grid
-Deep learning,prep_ensemble,fuel_benchtop,Chemical,-0.017717311911017802,46.259593,2,24,regression,middle,full_grid
-Deep learning,prep_ensemble,fuel_handheld,Chemical,0.19496701094679705,48.036482,2,24,regression,middle,full_grid
+Deep learning,prep_ensemble,fuel_benchtop,Chemical,-0.014501802759567528,46.259593,2,22,regression,middle,full_grid
+Deep learning,prep_ensemble,fuel_handheld,Chemical,0.16723673921468768,48.036482,2,22,regression,middle,full_grid
 Deep learning,prep_ensemble,ht_raman_bio_catalysis_axp,Biological,0.0015505630435221226,50.895945,2,8,regression,middle,full_grid
 Deep learning,prep_ensemble,microgel_size_lf_fingerprint,Chemical,-0.10543902654591021,62.271971,2,2,regression,middle,full_grid
 Deep learning,prep_ensemble,microgel_size_lf_global,Chemical,0.11166556122483864,86.757959,2,2,regression,high,full_grid
@@ -2589,8 +2589,8 @@ Deep learning,sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,2,6,regre
 Deep learning,sg,bioprocess_analytes_tornado,Biological,0.0,58.425774,2,6,regression,high,full_grid
 Deep learning,sg,bioprocess_substrates,Biological,0.10459691531474005,42.490768,2,16,regression,middle,full_grid
 Deep learning,sg,flow_microgel_synthesis,Chemical,0.21601838954345162,78.380064,2,2,regression,high,full_grid
-Deep learning,sg,fuel_benchtop,Chemical,0.012089298617805954,46.259593,2,24,regression,middle,full_grid
-Deep learning,sg,fuel_handheld,Chemical,0.00768032631901013,48.036482,2,24,regression,middle,full_grid
+Deep learning,sg,fuel_benchtop,Chemical,0.02758177892235567,46.259593,2,22,regression,middle,full_grid
+Deep learning,sg,fuel_handheld,Chemical,0.0020500797652404576,48.036482,2,22,regression,middle,full_grid
 Deep learning,sg,ht_raman_bio_catalysis_axp,Biological,0.28098066073533134,50.895945,2,8,regression,middle,full_grid
 Deep learning,sg,microgel_size_lf_fingerprint,Chemical,0.09150290166738215,62.271971,2,2,regression,middle,full_grid
 Deep learning,sg,microgel_size_lf_global,Chemical,-0.11185091179711212,86.757959,2,2,regression,high,full_grid
@@ -2617,8 +2617,8 @@ Deep learning,sg_d1_snv,bioprocess_analytes_timegate,Biological,0.54349905422898
 Deep learning,sg_d1_snv,bioprocess_analytes_tornado,Biological,0.6764690440295437,58.425774,2,6,regression,high,full_grid
 Deep learning,sg_d1_snv,bioprocess_substrates,Biological,0.23703397064184475,42.490768,2,16,regression,middle,full_grid
 Deep learning,sg_d1_snv,flow_microgel_synthesis,Chemical,-0.15918827879963363,78.380064,2,2,regression,high,full_grid
-Deep learning,sg_d1_snv,fuel_benchtop,Chemical,0.16732528842028088,46.259593,2,24,regression,middle,full_grid
-Deep learning,sg_d1_snv,fuel_handheld,Chemical,0.05163221234111751,48.036482,2,24,regression,middle,full_grid
+Deep learning,sg_d1_snv,fuel_benchtop,Chemical,0.19983846899997781,46.259593,2,22,regression,middle,full_grid
+Deep learning,sg_d1_snv,fuel_handheld,Chemical,0.048273214464619414,48.036482,2,22,regression,middle,full_grid
 Deep learning,sg_d1_snv,ht_raman_bio_catalysis_axp,Biological,0.15998270665155087,50.895945,2,8,regression,middle,full_grid
 Deep learning,sg_d1_snv,microgel_size_lf_fingerprint,Chemical,-0.09257214963449817,62.271971,2,2,regression,middle,full_grid
 Deep learning,sg_d1_snv,microgel_size_lf_global,Chemical,-0.10702717437554124,86.757959,2,2,regression,high,full_grid
@@ -2645,8 +2645,8 @@ Deep learning,sg_d2_snv,bioprocess_analytes_timegate,Biological,0.16666666666666
 Deep learning,sg_d2_snv,bioprocess_analytes_tornado,Biological,0.32657196699939656,58.425774,2,6,regression,high,full_grid
 Deep learning,sg_d2_snv,bioprocess_substrates,Biological,-0.0004951485837315084,42.490768,2,16,regression,middle,full_grid
 Deep learning,sg_d2_snv,flow_microgel_synthesis,Chemical,0.10970803953860281,78.380064,2,2,regression,high,full_grid
-Deep learning,sg_d2_snv,fuel_benchtop,Chemical,0.09614166430269966,46.259593,2,24,regression,middle,full_grid
-Deep learning,sg_d2_snv,fuel_handheld,Chemical,-0.015814799913728226,48.036482,2,24,regression,middle,full_grid
+Deep learning,sg_d2_snv,fuel_benchtop,Chemical,0.1214039076760306,46.259593,2,22,regression,middle,full_grid
+Deep learning,sg_d2_snv,fuel_handheld,Chemical,-0.04012058490225881,48.036482,2,22,regression,middle,full_grid
 Deep learning,sg_d2_snv,ht_raman_bio_catalysis_axp,Biological,0.027099658229601996,50.895945,2,8,regression,middle,full_grid
 Deep learning,sg_d2_snv,microgel_size_lf_fingerprint,Chemical,-0.10543902654591021,62.271971,2,2,regression,middle,full_grid
 Deep learning,sg_d2_snv,microgel_size_lf_global,Chemical,-0.11185091179711212,86.757959,2,2,regression,high,full_grid
@@ -2673,8 +2673,8 @@ Deep learning,sg_rubberband_snv,bioprocess_analytes_timegate,Biological,0.576121
 Deep learning,sg_rubberband_snv,bioprocess_analytes_tornado,Biological,0.2875353960465202,58.425774,2,6,regression,high,full_grid
 Deep learning,sg_rubberband_snv,bioprocess_substrates,Biological,0.22260153921465792,42.490768,2,16,regression,middle,full_grid
 Deep learning,sg_rubberband_snv,flow_microgel_synthesis,Chemical,0.32605746931956897,78.380064,2,2,regression,high,full_grid
-Deep learning,sg_rubberband_snv,fuel_benchtop,Chemical,0.2210860087144853,46.259593,2,24,regression,middle,full_grid
-Deep learning,sg_rubberband_snv,fuel_handheld,Chemical,0.2245722338021931,48.036482,2,24,regression,middle,full_grid
+Deep learning,sg_rubberband_snv,fuel_benchtop,Chemical,0.25848652750274626,46.259593,2,22,regression,middle,full_grid
+Deep learning,sg_rubberband_snv,fuel_handheld,Chemical,0.24125701850257636,48.036482,2,22,regression,middle,full_grid
 Deep learning,sg_rubberband_snv,ht_raman_bio_catalysis_axp,Biological,0.2453371962046736,50.895945,2,8,regression,middle,full_grid
 Deep learning,sg_rubberband_snv,microgel_size_lf_fingerprint,Chemical,-0.062373389870200954,62.271971,2,2,regression,middle,full_grid
 Deep learning,sg_rubberband_snv,microgel_size_lf_global,Chemical,0.1834784524358623,86.757959,2,2,regression,high,full_grid
@@ -2701,8 +2701,8 @@ Deep learning,snv,bioprocess_analytes_timegate,Biological,0.5653650478374934,41.
 Deep learning,snv,bioprocess_analytes_tornado,Biological,0.3331193435258716,58.425774,2,6,regression,high,full_grid
 Deep learning,snv,bioprocess_substrates,Biological,0.1442192496724229,42.490768,2,16,regression,middle,full_grid
 Deep learning,snv,flow_microgel_synthesis,Chemical,0.1410923434503685,78.380064,2,2,regression,high,full_grid
-Deep learning,snv,fuel_benchtop,Chemical,0.1388153586138817,46.259593,2,24,regression,middle,full_grid
-Deep learning,snv,fuel_handheld,Chemical,0.2832118351288506,48.036482,2,24,regression,middle,full_grid
+Deep learning,snv,fuel_benchtop,Chemical,0.16375091195153635,46.259593,2,22,regression,middle,full_grid
+Deep learning,snv,fuel_handheld,Chemical,0.3089583655951098,48.036482,2,22,regression,middle,full_grid
 Deep learning,snv,ht_raman_bio_catalysis_axp,Biological,2.6186413773503978e-05,50.895945,2,8,regression,middle,full_grid
 Deep learning,snv,microgel_size_lf_fingerprint,Chemical,-0.08775929363802598,62.271971,2,2,regression,middle,full_grid
 Deep learning,snv,microgel_size_lf_global,Chemical,0.3979633366176177,86.757959,2,2,regression,high,full_grid
@@ -2729,8 +2729,8 @@ Deep learning,stdscale,bioprocess_analytes_timegate,Biological,0.036185926440256
 Deep learning,stdscale,bioprocess_analytes_tornado,Biological,0.04935151020138947,58.425774,2,6,regression,high,full_grid
 Deep learning,stdscale,bioprocess_substrates,Biological,0.024351971414653152,42.490768,2,16,regression,middle,full_grid
 Deep learning,stdscale,flow_microgel_synthesis,Chemical,0.38498101670116963,78.380064,2,2,regression,high,full_grid
-Deep learning,stdscale,fuel_benchtop,Chemical,-0.05617618347630297,46.259593,2,24,regression,middle,full_grid
-Deep learning,stdscale,fuel_handheld,Chemical,0.011412033711140829,48.036482,2,24,regression,middle,full_grid
+Deep learning,stdscale,fuel_benchtop,Chemical,-0.043981318523568236,46.259593,2,22,regression,middle,full_grid
+Deep learning,stdscale,fuel_handheld,Chemical,0.012449491321244541,48.036482,2,22,regression,middle,full_grid
 Deep learning,stdscale,ht_raman_bio_catalysis_axp,Biological,0.9621193375843802,50.895945,2,8,regression,middle,full_grid
 Deep learning,stdscale,microgel_size_lf_fingerprint,Chemical,-0.10543902654591021,62.271971,2,2,regression,middle,full_grid
 Deep learning,stdscale,microgel_size_lf_global,Chemical,-0.11185091179711212,86.757959,2,2,regression,high,full_grid
@@ -2757,8 +2757,8 @@ Deep learning,wavelet_bc_snv,bioprocess_analytes_timegate,Biological,0.889844643
 Deep learning,wavelet_bc_snv,bioprocess_analytes_tornado,Biological,0.3995036977770662,58.425774,2,6,regression,high,full_grid
 Deep learning,wavelet_bc_snv,bioprocess_substrates,Biological,0.26257385569151837,42.490768,2,16,regression,middle,full_grid
 Deep learning,wavelet_bc_snv,flow_microgel_synthesis,Chemical,0.04500172681730665,78.380064,2,2,regression,high,full_grid
-Deep learning,wavelet_bc_snv,fuel_benchtop,Chemical,0.19395797473910878,46.259593,2,24,regression,middle,full_grid
-Deep learning,wavelet_bc_snv,fuel_handheld,Chemical,0.3517424055520887,48.036482,2,24,regression,middle,full_grid
+Deep learning,wavelet_bc_snv,fuel_benchtop,Chemical,0.20257434985683095,46.259593,2,22,regression,middle,full_grid
+Deep learning,wavelet_bc_snv,fuel_handheld,Chemical,0.3804768914143188,48.036482,2,22,regression,middle,full_grid
 Deep learning,wavelet_bc_snv,ht_raman_bio_catalysis_axp,Biological,0.3966846732628905,50.895945,2,8,regression,middle,full_grid
 Deep learning,wavelet_bc_snv,microgel_size_lf_fingerprint,Chemical,-0.10543902654591021,62.271971,2,2,regression,middle,full_grid
 Deep learning,wavelet_bc_snv,microgel_size_lf_global,Chemical,-0.11185091179711212,86.757959,2,2,regression,high,full_grid
@@ -2785,8 +2785,8 @@ Kernel methods,airpls_snv,bioprocess_analytes_timegate,Biological,0.661872036477
 Kernel methods,airpls_snv,bioprocess_analytes_tornado,Biological,0.5461972680798869,58.425774,1,3,regression,high,full_grid
 Kernel methods,airpls_snv,bioprocess_substrates,Biological,0.5895509390538964,42.490768,1,8,regression,middle,full_grid
 Kernel methods,airpls_snv,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,airpls_snv,fuel_benchtop,Chemical,-0.27950581958202364,46.259593,1,12,regression,middle,full_grid
-Kernel methods,airpls_snv,fuel_handheld,Chemical,0.40619961952230604,48.036482,1,12,regression,middle,full_grid
+Kernel methods,airpls_snv,fuel_benchtop,Chemical,-0.2763048044961789,46.259593,1,11,regression,middle,full_grid
+Kernel methods,airpls_snv,fuel_handheld,Chemical,0.35429084995713345,48.036482,1,11,regression,middle,full_grid
 Kernel methods,airpls_snv,ht_raman_bio_catalysis_axp,Biological,-0.001974868945543497,50.895945,1,4,regression,middle,full_grid
 Kernel methods,airpls_snv,microgel_size_lf_fingerprint,Chemical,1.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,airpls_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -2813,8 +2813,8 @@ Kernel methods,all,bioprocess_analytes_timegate,Biological,0.05289195268519863,4
 Kernel methods,all,bioprocess_analytes_tornado,Biological,0.426194778178905,58.425774,1,3,regression,high,full_grid
 Kernel methods,all,bioprocess_substrates,Biological,0.3491121777039605,42.490768,1,8,regression,middle,full_grid
 Kernel methods,all,flow_microgel_synthesis,Chemical,0.1757374862524654,78.380064,1,1,regression,high,full_grid
-Kernel methods,all,fuel_benchtop,Chemical,-0.007205413865766064,46.259593,1,12,regression,middle,full_grid
-Kernel methods,all,fuel_handheld,Chemical,0.10744185782150088,48.036482,1,12,regression,middle,full_grid
+Kernel methods,all,fuel_benchtop,Chemical,0.020750183557920264,46.259593,1,11,regression,middle,full_grid
+Kernel methods,all,fuel_handheld,Chemical,0.11720929944163733,48.036482,1,11,regression,middle,full_grid
 Kernel methods,all,ht_raman_bio_catalysis_axp,Biological,0.998011970321296,50.895945,1,4,regression,middle,full_grid
 Kernel methods,all,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,all,microgel_size_lf_global,Chemical,0.6972802314167058,86.757959,1,1,regression,high,full_grid
@@ -2841,8 +2841,8 @@ Kernel methods,arpls_snv,bioprocess_analytes_timegate,Biological,0.6715402980947
 Kernel methods,arpls_snv,bioprocess_analytes_tornado,Biological,0.5405495989946184,58.425774,1,3,regression,high,full_grid
 Kernel methods,arpls_snv,bioprocess_substrates,Biological,0.565301570426973,42.490768,1,8,regression,middle,full_grid
 Kernel methods,arpls_snv,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,arpls_snv,fuel_benchtop,Chemical,-0.278134498508381,46.259593,1,12,regression,middle,full_grid
-Kernel methods,arpls_snv,fuel_handheld,Chemical,0.4620504686677837,48.036482,1,12,regression,middle,full_grid
+Kernel methods,arpls_snv,fuel_benchtop,Chemical,-0.2748088178703869,46.259593,1,11,regression,middle,full_grid
+Kernel methods,arpls_snv,fuel_handheld,Chemical,0.4166997270865788,48.036482,1,11,regression,middle,full_grid
 Kernel methods,arpls_snv,ht_raman_bio_catalysis_axp,Biological,-0.0019732984350020466,50.895945,1,4,regression,middle,full_grid
 Kernel methods,arpls_snv,microgel_size_lf_fingerprint,Chemical,0.16725894240308836,62.271971,1,1,regression,middle,full_grid
 Kernel methods,arpls_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -2869,8 +2869,8 @@ Kernel methods,bc,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,3,regr
 Kernel methods,bc,bioprocess_analytes_tornado,Biological,0.14483426632780735,58.425774,1,3,regression,high,full_grid
 Kernel methods,bc,bioprocess_substrates,Biological,0.3044235655529892,42.490768,1,8,regression,middle,full_grid
 Kernel methods,bc,flow_microgel_synthesis,Chemical,0.08976368044858447,78.380064,1,1,regression,high,full_grid
-Kernel methods,bc,fuel_benchtop,Chemical,0.04842628198284446,46.259593,1,12,regression,middle,full_grid
-Kernel methods,bc,fuel_handheld,Chemical,-0.003691128023783354,48.036482,1,12,regression,middle,full_grid
+Kernel methods,bc,fuel_benchtop,Chemical,0.07503254529112811,46.259593,1,11,regression,middle,full_grid
+Kernel methods,bc,fuel_handheld,Chemical,-0.004026685116854568,48.036482,1,11,regression,middle,full_grid
 Kernel methods,bc,ht_raman_bio_catalysis_axp,Biological,-0.000527981346752804,50.895945,1,4,regression,middle,full_grid
 Kernel methods,bc,microgel_size_lf_fingerprint,Chemical,0.15498928522763966,62.271971,1,1,regression,middle,full_grid
 Kernel methods,bc,microgel_size_lf_global,Chemical,0.0,86.757959,1,1,regression,high,full_grid
@@ -2897,8 +2897,8 @@ Kernel methods,bc_sg,bioprocess_analytes_timegate,Biological,0.08351937944039735
 Kernel methods,bc_sg,bioprocess_analytes_tornado,Biological,0.17344061569274336,58.425774,1,3,regression,high,full_grid
 Kernel methods,bc_sg,bioprocess_substrates,Biological,0.3694914853737149,42.490768,1,8,regression,middle,full_grid
 Kernel methods,bc_sg,flow_microgel_synthesis,Chemical,0.08810075506105845,78.380064,1,1,regression,high,full_grid
-Kernel methods,bc_sg,fuel_benchtop,Chemical,0.03349342249771527,46.259593,1,12,regression,middle,full_grid
-Kernel methods,bc_sg,fuel_handheld,Chemical,-0.003691128023783354,48.036482,1,12,regression,middle,full_grid
+Kernel methods,bc_sg,fuel_benchtop,Chemical,-0.015435790468730332,46.259593,1,11,regression,middle,full_grid
+Kernel methods,bc_sg,fuel_handheld,Chemical,-0.004026685116854568,48.036482,1,11,regression,middle,full_grid
 Kernel methods,bc_sg,ht_raman_bio_catalysis_axp,Biological,-0.00013733546438784538,50.895945,1,4,regression,middle,full_grid
 Kernel methods,bc_sg,microgel_size_lf_fingerprint,Chemical,0.15498928522763966,62.271971,1,1,regression,middle,full_grid
 Kernel methods,bc_sg,microgel_size_lf_global,Chemical,0.0,86.757959,1,1,regression,high,full_grid
@@ -2925,8 +2925,8 @@ Kernel methods,bc_sg_msc,bioprocess_analytes_timegate,Biological,0.9780904472400
 Kernel methods,bc_sg_msc,bioprocess_analytes_tornado,Biological,0.6344369933793578,58.425774,1,3,regression,high,full_grid
 Kernel methods,bc_sg_msc,bioprocess_substrates,Biological,0.7211588004875346,42.490768,1,8,regression,middle,full_grid
 Kernel methods,bc_sg_msc,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,bc_sg_msc,fuel_benchtop,Chemical,0.4544299327218048,46.259593,1,12,regression,middle,full_grid
-Kernel methods,bc_sg_msc,fuel_handheld,Chemical,0.27626166031578864,48.036482,1,12,regression,middle,full_grid
+Kernel methods,bc_sg_msc,fuel_benchtop,Chemical,0.43344328892617945,46.259593,1,11,regression,middle,full_grid
+Kernel methods,bc_sg_msc,fuel_handheld,Chemical,0.30137635670813306,48.036482,1,11,regression,middle,full_grid
 Kernel methods,bc_sg_msc,ht_raman_bio_catalysis_axp,Biological,0.00013906298599032093,50.895945,1,4,regression,middle,full_grid
 Kernel methods,bc_sg_msc,microgel_size_lf_fingerprint,Chemical,0.22337534388712602,62.271971,1,1,regression,middle,full_grid
 Kernel methods,bc_sg_msc,microgel_size_lf_global,Chemical,8.420247392102007e-05,86.757959,1,1,regression,high,full_grid
@@ -2953,8 +2953,8 @@ Kernel methods,bc_sg_snv,bioprocess_analytes_timegate,Biological,0.9331859755283
 Kernel methods,bc_sg_snv,bioprocess_analytes_tornado,Biological,0.7499840499821651,58.425774,1,3,regression,high,full_grid
 Kernel methods,bc_sg_snv,bioprocess_substrates,Biological,0.7485215370320139,42.490768,1,8,regression,middle,full_grid
 Kernel methods,bc_sg_snv,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,bc_sg_snv,fuel_benchtop,Chemical,-0.2893905860212139,46.259593,1,12,regression,middle,full_grid
-Kernel methods,bc_sg_snv,fuel_handheld,Chemical,0.4338973856452588,48.036482,1,12,regression,middle,full_grid
+Kernel methods,bc_sg_snv,fuel_benchtop,Chemical,-0.2870881860662047,46.259593,1,11,regression,middle,full_grid
+Kernel methods,bc_sg_snv,fuel_handheld,Chemical,0.3834703975419336,48.036482,1,11,regression,middle,full_grid
 Kernel methods,bc_sg_snv,ht_raman_bio_catalysis_axp,Biological,-0.0019150454421406904,50.895945,1,4,regression,middle,full_grid
 Kernel methods,bc_sg_snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,bc_sg_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -2981,8 +2981,8 @@ Kernel methods,bc_snv,bioprocess_analytes_timegate,Biological,0.7000883492182247
 Kernel methods,bc_snv,bioprocess_analytes_tornado,Biological,0.6598835052320041,58.425774,1,3,regression,high,full_grid
 Kernel methods,bc_snv,bioprocess_substrates,Biological,0.645123088328012,42.490768,1,8,regression,middle,full_grid
 Kernel methods,bc_snv,flow_microgel_synthesis,Chemical,0.0021773576456056774,78.380064,1,1,regression,high,full_grid
-Kernel methods,bc_snv,fuel_benchtop,Chemical,-0.2703795403423939,46.259593,1,12,regression,middle,full_grid
-Kernel methods,bc_snv,fuel_handheld,Chemical,0.4388219428859777,48.036482,1,12,regression,middle,full_grid
+Kernel methods,bc_snv,fuel_benchtop,Chemical,-0.26634886350749193,46.259593,1,11,regression,middle,full_grid
+Kernel methods,bc_snv,fuel_handheld,Chemical,0.3887211478393112,48.036482,1,11,regression,middle,full_grid
 Kernel methods,bc_snv,ht_raman_bio_catalysis_axp,Biological,-0.0019880296787039738,50.895945,1,4,regression,middle,full_grid
 Kernel methods,bc_snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,bc_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3009,8 +3009,8 @@ Kernel methods,crr_snv,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,3
 Kernel methods,crr_snv,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,crr_snv,bioprocess_substrates,Biological,-0.0025944027247857826,42.490768,1,8,regression,middle,full_grid
 Kernel methods,crr_snv,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,crr_snv,fuel_benchtop,Chemical,-0.2893905860212139,46.259593,1,12,regression,middle,full_grid
-Kernel methods,crr_snv,fuel_handheld,Chemical,0.07925354412116276,48.036482,1,12,regression,middle,full_grid
+Kernel methods,crr_snv,fuel_benchtop,Chemical,-0.2870881860662047,46.259593,1,11,regression,middle,full_grid
+Kernel methods,crr_snv,fuel_handheld,Chemical,0.06474882123237809,48.036482,1,11,regression,middle,full_grid
 Kernel methods,crr_snv,ht_raman_bio_catalysis_axp,Biological,0.0012591877446226198,50.895945,1,4,regression,middle,full_grid
 Kernel methods,crr_snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,crr_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3037,8 +3037,8 @@ Kernel methods,emsc,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,3,re
 Kernel methods,emsc,bioprocess_analytes_tornado,Biological,0.3333333333333333,58.425774,1,3,regression,high,full_grid
 Kernel methods,emsc,bioprocess_substrates,Biological,-0.09363542817969027,42.490768,1,8,regression,middle,full_grid
 Kernel methods,emsc,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,emsc,fuel_benchtop,Chemical,0.5675689752734548,46.259593,1,12,regression,middle,full_grid
-Kernel methods,emsc,fuel_handheld,Chemical,0.2761995725769671,48.036482,1,12,regression,middle,full_grid
+Kernel methods,emsc,fuel_benchtop,Chemical,0.559971720343708,46.259593,1,11,regression,middle,full_grid
+Kernel methods,emsc,fuel_handheld,Chemical,0.21077271117678797,48.036482,1,11,regression,middle,full_grid
 Kernel methods,emsc,ht_raman_bio_catalysis_axp,Biological,-0.0016904310343906711,50.895945,1,4,regression,middle,full_grid
 Kernel methods,emsc,microgel_size_lf_fingerprint,Chemical,0.08591253024323531,62.271971,1,1,regression,middle,full_grid
 Kernel methods,emsc,microgel_size_lf_global,Chemical,8.420247392102007e-05,86.757959,1,1,regression,high,full_grid
@@ -3065,8 +3065,8 @@ Kernel methods,gcu,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,3,reg
 Kernel methods,gcu,bioprocess_analytes_tornado,Biological,0.10023770015134599,58.425774,1,3,regression,high,full_grid
 Kernel methods,gcu,bioprocess_substrates,Biological,0.031177994264563233,42.490768,1,8,regression,middle,full_grid
 Kernel methods,gcu,flow_microgel_synthesis,Chemical,0.35723747412330925,78.380064,1,1,regression,high,full_grid
-Kernel methods,gcu,fuel_benchtop,Chemical,0.4327209852984722,46.259593,1,12,regression,middle,full_grid
-Kernel methods,gcu,fuel_handheld,Chemical,0.11512112277847315,48.036482,1,12,regression,middle,full_grid
+Kernel methods,gcu,fuel_benchtop,Chemical,0.4146251802820878,46.259593,1,11,regression,middle,full_grid
+Kernel methods,gcu,fuel_handheld,Chemical,0.125586679394698,48.036482,1,11,regression,middle,full_grid
 Kernel methods,gcu,ht_raman_bio_catalysis_axp,Biological,0.10260148263398138,50.895945,1,4,regression,middle,full_grid
 Kernel methods,gcu,microgel_size_lf_fingerprint,Chemical,0.3622742681506138,62.271971,1,1,regression,middle,full_grid
 Kernel methods,gcu,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3093,8 +3093,8 @@ Kernel methods,gcu_lvse,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,
 Kernel methods,gcu_lvse,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,gcu_lvse,bioprocess_substrates,Biological,0.05763215329977394,42.490768,1,8,regression,middle,full_grid
 Kernel methods,gcu_lvse,flow_microgel_synthesis,Chemical,0.3398012244999225,78.380064,1,1,regression,high,full_grid
-Kernel methods,gcu_lvse,fuel_benchtop,Chemical,-0.14415539436281297,46.259593,1,12,regression,middle,full_grid
-Kernel methods,gcu_lvse,fuel_handheld,Chemical,0.1265688053987419,48.036482,1,12,regression,middle,full_grid
+Kernel methods,gcu_lvse,fuel_benchtop,Chemical,-0.1286497951661309,46.259593,1,11,regression,middle,full_grid
+Kernel methods,gcu_lvse,fuel_handheld,Chemical,0.13807506043499115,48.036482,1,11,regression,middle,full_grid
 Kernel methods,gcu_lvse,ht_raman_bio_catalysis_axp,Biological,0.149416959531662,50.895945,1,4,regression,middle,full_grid
 Kernel methods,gcu_lvse,microgel_size_lf_fingerprint,Chemical,0.7000358134803738,62.271971,1,1,regression,middle,full_grid
 Kernel methods,gcu_lvse,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3121,8 +3121,8 @@ Kernel methods,lvse,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,3,re
 Kernel methods,lvse,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,lvse,bioprocess_substrates,Biological,0.027046213652784715,42.490768,1,8,regression,middle,full_grid
 Kernel methods,lvse,flow_microgel_synthesis,Chemical,0.20463116040492774,78.380064,1,1,regression,high,full_grid
-Kernel methods,lvse,fuel_benchtop,Chemical,-0.15081556893544207,46.259593,1,12,regression,middle,full_grid
-Kernel methods,lvse,fuel_handheld,Chemical,0.09399705713826832,48.036482,1,12,regression,middle,full_grid
+Kernel methods,lvse,fuel_benchtop,Chemical,-0.13591544015445356,46.259593,1,11,regression,middle,full_grid
+Kernel methods,lvse,fuel_handheld,Chemical,0.10254224415083817,48.036482,1,11,regression,middle,full_grid
 Kernel methods,lvse,ht_raman_bio_catalysis_axp,Biological,0.131507893823344,50.895945,1,4,regression,middle,full_grid
 Kernel methods,lvse,microgel_size_lf_fingerprint,Chemical,0.41645255564302647,62.271971,1,1,regression,middle,full_grid
 Kernel methods,lvse,microgel_size_lf_global,Chemical,0.8824743533030877,86.757959,1,1,regression,high,full_grid
@@ -3149,8 +3149,8 @@ Kernel methods,msc,bioprocess_analytes_timegate,Biological,0.22682780182234308,4
 Kernel methods,msc,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,msc,bioprocess_substrates,Biological,-0.0025183702877698694,42.490768,1,8,regression,middle,full_grid
 Kernel methods,msc,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,msc,fuel_benchtop,Chemical,0.5830145839299617,46.259593,1,12,regression,middle,full_grid
-Kernel methods,msc,fuel_handheld,Chemical,0.25103779345899935,48.036482,1,12,regression,middle,full_grid
+Kernel methods,msc,fuel_benchtop,Chemical,0.5785249681710681,46.259593,1,11,regression,middle,full_grid
+Kernel methods,msc,fuel_handheld,Chemical,0.2723609181485215,48.036482,1,11,regression,middle,full_grid
 Kernel methods,msc,ht_raman_bio_catalysis_axp,Biological,0.00037416898878860967,50.895945,1,4,regression,middle,full_grid
 Kernel methods,msc,microgel_size_lf_fingerprint,Chemical,0.015678600368427387,62.271971,1,1,regression,middle,full_grid
 Kernel methods,msc,microgel_size_lf_global,Chemical,8.420247392102007e-05,86.757959,1,1,regression,high,full_grid
@@ -3177,8 +3177,8 @@ Kernel methods,prep_ensemble,bioprocess_analytes_timegate,Biological,0.577189877
 Kernel methods,prep_ensemble,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,prep_ensemble,bioprocess_substrates,Biological,-0.01319300575037953,42.490768,1,8,regression,middle,full_grid
 Kernel methods,prep_ensemble,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,prep_ensemble,fuel_benchtop,Chemical,0.05773343711901127,46.259593,1,12,regression,middle,full_grid
-Kernel methods,prep_ensemble,fuel_handheld,Chemical,0.1545949401837695,48.036482,1,12,regression,middle,full_grid
+Kernel methods,prep_ensemble,fuel_benchtop,Chemical,0.026945576592480383,46.259593,1,11,regression,middle,full_grid
+Kernel methods,prep_ensemble,fuel_handheld,Chemical,0.1686490256550213,48.036482,1,11,regression,middle,full_grid
 Kernel methods,prep_ensemble,ht_raman_bio_catalysis_axp,Biological,7.522595042648225e-06,50.895945,1,4,regression,middle,full_grid
 Kernel methods,prep_ensemble,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,prep_ensemble,microgel_size_lf_global,Chemical,4.0351221554480864e-05,86.757959,1,1,regression,high,full_grid
@@ -3205,8 +3205,8 @@ Kernel methods,sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,3,regr
 Kernel methods,sg,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,sg,bioprocess_substrates,Biological,-0.0004080172210276789,42.490768,1,8,regression,middle,full_grid
 Kernel methods,sg,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,sg,fuel_benchtop,Chemical,-0.08653092254377985,46.259593,1,12,regression,middle,full_grid
-Kernel methods,sg,fuel_handheld,Chemical,2.266997792501763e-05,48.036482,1,12,regression,middle,full_grid
+Kernel methods,sg,fuel_benchtop,Chemical,-0.09102575827178305,46.259593,1,11,regression,middle,full_grid
+Kernel methods,sg,fuel_handheld,Chemical,2.4730885009110144e-05,48.036482,1,11,regression,middle,full_grid
 Kernel methods,sg,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,1,4,regression,middle,full_grid
 Kernel methods,sg,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,sg,microgel_size_lf_global,Chemical,0.0,86.757959,1,1,regression,high,full_grid
@@ -3233,8 +3233,8 @@ Kernel methods,sg_d1_snv,bioprocess_analytes_timegate,Biological,0.5650606919991
 Kernel methods,sg_d1_snv,bioprocess_analytes_tornado,Biological,0.5637218245169425,58.425774,1,3,regression,high,full_grid
 Kernel methods,sg_d1_snv,bioprocess_substrates,Biological,0.6268463720186401,42.490768,1,8,regression,middle,full_grid
 Kernel methods,sg_d1_snv,flow_microgel_synthesis,Chemical,0.8417103161606638,78.380064,1,1,regression,high,full_grid
-Kernel methods,sg_d1_snv,fuel_benchtop,Chemical,-0.10558215327126312,46.259593,1,12,regression,middle,full_grid
-Kernel methods,sg_d1_snv,fuel_handheld,Chemical,0.6908569127708422,48.036482,1,12,regression,middle,full_grid
+Kernel methods,sg_d1_snv,fuel_benchtop,Chemical,-0.13286376277165848,46.259593,1,11,regression,middle,full_grid
+Kernel methods,sg_d1_snv,fuel_handheld,Chemical,0.6917219460187245,48.036482,1,11,regression,middle,full_grid
 Kernel methods,sg_d1_snv,ht_raman_bio_catalysis_axp,Biological,-0.0019880296787039738,50.895945,1,4,regression,middle,full_grid
 Kernel methods,sg_d1_snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,sg_d1_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3261,8 +3261,8 @@ Kernel methods,sg_d2_snv,bioprocess_analytes_timegate,Biological,0.0990984822858
 Kernel methods,sg_d2_snv,bioprocess_analytes_tornado,Biological,0.03094173297866507,58.425774,1,3,regression,high,full_grid
 Kernel methods,sg_d2_snv,bioprocess_substrates,Biological,0.47219061660581896,42.490768,1,8,regression,middle,full_grid
 Kernel methods,sg_d2_snv,flow_microgel_synthesis,Chemical,1.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,sg_d2_snv,fuel_benchtop,Chemical,0.3155898550191181,46.259593,1,12,regression,middle,full_grid
-Kernel methods,sg_d2_snv,fuel_handheld,Chemical,0.2394064378674106,48.036482,1,12,regression,middle,full_grid
+Kernel methods,sg_d2_snv,fuel_benchtop,Chemical,0.2866618829641729,46.259593,1,11,regression,middle,full_grid
+Kernel methods,sg_d2_snv,fuel_handheld,Chemical,0.26117065949172064,48.036482,1,11,regression,middle,full_grid
 Kernel methods,sg_d2_snv,ht_raman_bio_catalysis_axp,Biological,-0.0019880296787039738,50.895945,1,4,regression,middle,full_grid
 Kernel methods,sg_d2_snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,sg_d2_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3289,8 +3289,8 @@ Kernel methods,sg_rubberband_snv,bioprocess_analytes_timegate,Biological,0.80683
 Kernel methods,sg_rubberband_snv,bioprocess_analytes_tornado,Biological,0.6691103370745993,58.425774,1,3,regression,high,full_grid
 Kernel methods,sg_rubberband_snv,bioprocess_substrates,Biological,0.09548089428819764,42.490768,1,8,regression,middle,full_grid
 Kernel methods,sg_rubberband_snv,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,sg_rubberband_snv,fuel_benchtop,Chemical,-0.2893905860212139,46.259593,1,12,regression,middle,full_grid
-Kernel methods,sg_rubberband_snv,fuel_handheld,Chemical,0.39310276451418935,48.036482,1,12,regression,middle,full_grid
+Kernel methods,sg_rubberband_snv,fuel_benchtop,Chemical,-0.2870881860662047,46.259593,1,11,regression,middle,full_grid
+Kernel methods,sg_rubberband_snv,fuel_handheld,Chemical,0.34068612172973184,48.036482,1,11,regression,middle,full_grid
 Kernel methods,sg_rubberband_snv,ht_raman_bio_catalysis_axp,Biological,0.0011296004461679226,50.895945,1,4,regression,middle,full_grid
 Kernel methods,sg_rubberband_snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,sg_rubberband_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3317,8 +3317,8 @@ Kernel methods,snv,bioprocess_analytes_timegate,Biological,0.24815966579757565,4
 Kernel methods,snv,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,snv,bioprocess_substrates,Biological,-0.0013522406336657355,42.490768,1,8,regression,middle,full_grid
 Kernel methods,snv,flow_microgel_synthesis,Chemical,0.0,78.380064,1,1,regression,high,full_grid
-Kernel methods,snv,fuel_benchtop,Chemical,-0.2893905860212139,46.259593,1,12,regression,middle,full_grid
-Kernel methods,snv,fuel_handheld,Chemical,0.4075075478858316,48.036482,1,12,regression,middle,full_grid
+Kernel methods,snv,fuel_benchtop,Chemical,-0.2870881860662047,46.259593,1,11,regression,middle,full_grid
+Kernel methods,snv,fuel_handheld,Chemical,0.35815082706657975,48.036482,1,11,regression,middle,full_grid
 Kernel methods,snv,ht_raman_bio_catalysis_axp,Biological,-0.0011092098984280432,50.895945,1,4,regression,middle,full_grid
 Kernel methods,snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3345,8 +3345,8 @@ Kernel methods,stdscale,bioprocess_analytes_timegate,Biological,0.0,41.467388,1,
 Kernel methods,stdscale,bioprocess_analytes_tornado,Biological,0.0,58.425774,1,3,regression,high,full_grid
 Kernel methods,stdscale,bioprocess_substrates,Biological,0.025959063095205154,42.490768,1,8,regression,middle,full_grid
 Kernel methods,stdscale,flow_microgel_synthesis,Chemical,0.27899393369157327,78.380064,1,1,regression,high,full_grid
-Kernel methods,stdscale,fuel_benchtop,Chemical,-0.2308982960404844,46.259593,1,12,regression,middle,full_grid
-Kernel methods,stdscale,fuel_handheld,Chemical,0.008263627602447109,48.036482,1,12,regression,middle,full_grid
+Kernel methods,stdscale,fuel_benchtop,Chemical,-0.22327841517813607,46.259593,1,11,regression,middle,full_grid
+Kernel methods,stdscale,fuel_handheld,Chemical,0.009014866475396845,48.036482,1,11,regression,middle,full_grid
 Kernel methods,stdscale,ht_raman_bio_catalysis_axp,Biological,0.20273456178691068,50.895945,1,4,regression,middle,full_grid
 Kernel methods,stdscale,microgel_size_lf_fingerprint,Chemical,0.7453459119639294,62.271971,1,1,regression,middle,full_grid
 Kernel methods,stdscale,microgel_size_lf_global,Chemical,0.9996383909589833,86.757959,1,1,regression,high,full_grid
@@ -3373,8 +3373,8 @@ Kernel methods,wavelet_bc_snv,bioprocess_analytes_timegate,Biological,0.81410987
 Kernel methods,wavelet_bc_snv,bioprocess_analytes_tornado,Biological,0.7295545706379526,58.425774,1,3,regression,high,full_grid
 Kernel methods,wavelet_bc_snv,bioprocess_substrates,Biological,0.674135654282196,42.490768,1,8,regression,middle,full_grid
 Kernel methods,wavelet_bc_snv,flow_microgel_synthesis,Chemical,0.0021773576456056774,78.380064,1,1,regression,high,full_grid
-Kernel methods,wavelet_bc_snv,fuel_benchtop,Chemical,-0.2727634780205203,46.259593,1,12,regression,middle,full_grid
-Kernel methods,wavelet_bc_snv,fuel_handheld,Chemical,0.43457461341571063,48.036482,1,12,regression,middle,full_grid
+Kernel methods,wavelet_bc_snv,fuel_benchtop,Chemical,-0.2689495227927207,46.259593,1,11,regression,middle,full_grid
+Kernel methods,wavelet_bc_snv,fuel_handheld,Chemical,0.38317230554441156,48.036482,1,11,regression,middle,full_grid
 Kernel methods,wavelet_bc_snv,ht_raman_bio_catalysis_axp,Biological,-0.0019880296787039738,50.895945,1,4,regression,middle,full_grid
 Kernel methods,wavelet_bc_snv,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,1,1,regression,middle,full_grid
 Kernel methods,wavelet_bc_snv,microgel_size_lf_global,Chemical,-0.0003616090410167182,86.757959,1,1,regression,high,full_grid
@@ -3401,8 +3401,8 @@ Tabular foundation,airpls_snv,bioprocess_analytes_timegate,Biological,0.24368993
 Tabular foundation,airpls_snv,bioprocess_analytes_tornado,Biological,0.15217047077139564,58.425774,4,12,regression,high,full_grid
 Tabular foundation,airpls_snv,bioprocess_substrates,Biological,-0.2746558262993711,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,airpls_snv,flow_microgel_synthesis,Chemical,-0.1707493978234626,78.380064,4,4,regression,high,full_grid
-Tabular foundation,airpls_snv,fuel_benchtop,Chemical,-0.10770873644368884,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,airpls_snv,fuel_handheld,Chemical,0.11853705242587678,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,airpls_snv,fuel_benchtop,Chemical,-0.06990133404387007,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,airpls_snv,fuel_handheld,Chemical,0.18501264929590877,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,airpls_snv,ht_raman_bio_catalysis_axp,Biological,-0.16224284793544702,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,airpls_snv,microgel_size_lf_fingerprint,Chemical,-0.2521073301601642,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,airpls_snv,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3429,8 +3429,8 @@ Tabular foundation,all,bioprocess_analytes_timegate,Biological,0.410971390279444
 Tabular foundation,all,bioprocess_analytes_tornado,Biological,0.2544177651696967,58.425774,4,12,regression,high,full_grid
 Tabular foundation,all,bioprocess_substrates,Biological,-0.21853706993744224,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,all,flow_microgel_synthesis,Chemical,-0.1707493978234626,78.380064,4,4,regression,high,full_grid
-Tabular foundation,all,fuel_benchtop,Chemical,-0.1083255293253402,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,all,fuel_handheld,Chemical,-0.04010046482467442,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,all,fuel_benchtop,Chemical,-0.07057419900567155,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,all,fuel_handheld,Chemical,-0.0296423905171943,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,all,ht_raman_bio_catalysis_axp,Biological,0.21649324468803932,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,all,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,all,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3457,8 +3457,8 @@ Tabular foundation,arpls_snv,bioprocess_analytes_timegate,Biological,0.454200805
 Tabular foundation,arpls_snv,bioprocess_analytes_tornado,Biological,0.21355156039323828,58.425774,4,12,regression,high,full_grid
 Tabular foundation,arpls_snv,bioprocess_substrates,Biological,-0.2619254429382571,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,arpls_snv,flow_microgel_synthesis,Chemical,-0.1707493978234626,78.380064,4,4,regression,high,full_grid
-Tabular foundation,arpls_snv,fuel_benchtop,Chemical,0.16992848020223786,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,arpls_snv,fuel_handheld,Chemical,0.23161940909155507,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,arpls_snv,fuel_benchtop,Chemical,0.18999195433965044,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,arpls_snv,fuel_handheld,Chemical,0.30099782063059854,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,arpls_snv,ht_raman_bio_catalysis_axp,Biological,-0.16576115133869992,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,arpls_snv,microgel_size_lf_fingerprint,Chemical,-0.4519064469646317,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,arpls_snv,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3485,8 +3485,8 @@ Tabular foundation,bc,bioprocess_analytes_timegate,Biological,0.1591460112927639
 Tabular foundation,bc,bioprocess_analytes_tornado,Biological,0.17978149351097877,58.425774,4,12,regression,high,full_grid
 Tabular foundation,bc,bioprocess_substrates,Biological,-0.287970471441906,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,bc,flow_microgel_synthesis,Chemical,0.025389047539551846,78.380064,4,4,regression,high,full_grid
-Tabular foundation,bc,fuel_benchtop,Chemical,0.08838631021533058,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,bc,fuel_handheld,Chemical,-0.03238239337593664,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,bc,fuel_benchtop,Chemical,0.0682323264617086,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,bc,fuel_handheld,Chemical,0.0005375861154825103,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,bc,ht_raman_bio_catalysis_axp,Biological,-0.13035032720103498,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,bc,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,bc,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3513,8 +3513,8 @@ Tabular foundation,bc_sg,bioprocess_analytes_timegate,Biological,0.1033479155519
 Tabular foundation,bc_sg,bioprocess_analytes_tornado,Biological,0.22944044831811236,58.425774,4,12,regression,high,full_grid
 Tabular foundation,bc_sg,bioprocess_substrates,Biological,-0.2791534574120576,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,bc_sg,flow_microgel_synthesis,Chemical,0.028929434178093846,78.380064,4,4,regression,high,full_grid
-Tabular foundation,bc_sg,fuel_benchtop,Chemical,-0.0016980070452967506,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,bc_sg,fuel_handheld,Chemical,-0.043068529543485876,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,bc_sg,fuel_benchtop,Chemical,-0.037381664439201295,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,bc_sg,fuel_handheld,Chemical,-0.010190008519544365,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,bc_sg,ht_raman_bio_catalysis_axp,Biological,0.14747130369603684,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,bc_sg,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,bc_sg,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3541,8 +3541,8 @@ Tabular foundation,bc_sg_msc,bioprocess_analytes_timegate,Biological,0.687430485
 Tabular foundation,bc_sg_msc,bioprocess_analytes_tornado,Biological,0.2534926348226344,58.425774,4,12,regression,high,full_grid
 Tabular foundation,bc_sg_msc,bioprocess_substrates,Biological,-0.23481455124399064,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,bc_sg_msc,flow_microgel_synthesis,Chemical,-0.1706894419446902,78.380064,4,4,regression,high,full_grid
-Tabular foundation,bc_sg_msc,fuel_benchtop,Chemical,0.0692278605002607,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,bc_sg_msc,fuel_handheld,Chemical,0.1121696890354998,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,bc_sg_msc,fuel_benchtop,Chemical,0.10256817216093203,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,bc_sg_msc,fuel_handheld,Chemical,0.1887692230008092,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,bc_sg_msc,ht_raman_bio_catalysis_axp,Biological,0.44957579259517366,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,bc_sg_msc,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,bc_sg_msc,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3569,8 +3569,8 @@ Tabular foundation,bc_sg_snv,bioprocess_analytes_timegate,Biological,0.437812420
 Tabular foundation,bc_sg_snv,bioprocess_analytes_tornado,Biological,0.23365356900222836,58.425774,4,12,regression,high,full_grid
 Tabular foundation,bc_sg_snv,bioprocess_substrates,Biological,-0.2290628571590132,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,bc_sg_snv,flow_microgel_synthesis,Chemical,-0.1593724957418332,78.380064,4,4,regression,high,full_grid
-Tabular foundation,bc_sg_snv,fuel_benchtop,Chemical,0.04889846116606861,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,bc_sg_snv,fuel_handheld,Chemical,0.13244044381939316,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,bc_sg_snv,fuel_benchtop,Chemical,0.0944544159215991,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,bc_sg_snv,fuel_handheld,Chemical,0.19539431748021155,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,bc_sg_snv,ht_raman_bio_catalysis_axp,Biological,0.44106983935060173,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,bc_sg_snv,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,bc_sg_snv,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3597,8 +3597,8 @@ Tabular foundation,bc_snv,bioprocess_analytes_timegate,Biological,0.500114386860
 Tabular foundation,bc_snv,bioprocess_analytes_tornado,Biological,0.2368184649109634,58.425774,4,12,regression,high,full_grid
 Tabular foundation,bc_snv,bioprocess_substrates,Biological,-0.27554514375744754,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,bc_snv,flow_microgel_synthesis,Chemical,-0.1589140571636617,78.380064,4,4,regression,high,full_grid
-Tabular foundation,bc_snv,fuel_benchtop,Chemical,0.22705180012885207,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,bc_snv,fuel_handheld,Chemical,0.16051881112888483,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,bc_snv,fuel_benchtop,Chemical,0.27872187174532,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,bc_snv,fuel_handheld,Chemical,0.2323358921333475,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,bc_snv,ht_raman_bio_catalysis_axp,Biological,-0.04743652739491733,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,bc_snv,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,bc_snv,microgel_size_lf_global,Chemical,-0.2694128245513262,86.757959,4,4,regression,high,full_grid
@@ -3625,8 +3625,8 @@ Tabular foundation,crr_snv,bioprocess_analytes_timegate,Biological,0.09640398681
 Tabular foundation,crr_snv,bioprocess_analytes_tornado,Biological,0.02072054193864524,58.425774,4,12,regression,high,full_grid
 Tabular foundation,crr_snv,bioprocess_substrates,Biological,0.19056997341289011,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,crr_snv,flow_microgel_synthesis,Chemical,0.40496920254686153,78.380064,4,4,regression,high,full_grid
-Tabular foundation,crr_snv,fuel_benchtop,Chemical,-0.13859581473048027,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,crr_snv,fuel_handheld,Chemical,-0.011189247304350817,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,crr_snv,fuel_benchtop,Chemical,-0.10359632853855162,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,crr_snv,fuel_handheld,Chemical,0.008278826547812094,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,crr_snv,ht_raman_bio_catalysis_axp,Biological,-0.1716283208011046,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,crr_snv,microgel_size_lf_fingerprint,Chemical,0.18653730643147623,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,crr_snv,microgel_size_lf_global,Chemical,0.017163750017755747,86.757959,4,4,regression,high,full_grid
@@ -3653,8 +3653,8 @@ Tabular foundation,emsc,bioprocess_analytes_timegate,Biological,0.76865928769850
 Tabular foundation,emsc,bioprocess_analytes_tornado,Biological,0.6076386795250504,58.425774,4,12,regression,high,full_grid
 Tabular foundation,emsc,bioprocess_substrates,Biological,-0.07936459199637799,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,emsc,flow_microgel_synthesis,Chemical,-0.026245836786672055,78.380064,4,4,regression,high,full_grid
-Tabular foundation,emsc,fuel_benchtop,Chemical,0.26260127638796205,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,emsc,fuel_handheld,Chemical,0.1917484302329074,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,emsc,fuel_benchtop,Chemical,0.2626804593354237,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,emsc,fuel_handheld,Chemical,0.25950620530694496,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,emsc,ht_raman_bio_catalysis_axp,Biological,0.11361708147855552,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,emsc,microgel_size_lf_fingerprint,Chemical,-0.41687717433090216,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,emsc,microgel_size_lf_global,Chemical,0.2155529098266114,86.757959,4,4,regression,high,full_grid
@@ -3681,8 +3681,8 @@ Tabular foundation,gcu,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,1
 Tabular foundation,gcu,bioprocess_analytes_tornado,Biological,-0.05837896712945435,58.425774,4,12,regression,high,full_grid
 Tabular foundation,gcu,bioprocess_substrates,Biological,0.3069939863711082,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,gcu,flow_microgel_synthesis,Chemical,0.3565703858175335,78.380064,4,4,regression,high,full_grid
-Tabular foundation,gcu,fuel_benchtop,Chemical,0.017952568271632083,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,gcu,fuel_handheld,Chemical,-0.11292356468601622,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,gcu,fuel_benchtop,Chemical,0.06718372564557094,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,gcu,fuel_handheld,Chemical,-0.06161619434716262,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,gcu,ht_raman_bio_catalysis_axp,Biological,-0.1716283208011046,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,gcu,microgel_size_lf_fingerprint,Chemical,-0.10014903075543176,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,gcu,microgel_size_lf_global,Chemical,-0.12439468558596481,86.757959,4,4,regression,high,full_grid
@@ -3709,8 +3709,8 @@ Tabular foundation,gcu_lvse,bioprocess_analytes_timegate,Biological,0.0624759658
 Tabular foundation,gcu_lvse,bioprocess_analytes_tornado,Biological,0.05893087767765059,58.425774,4,12,regression,high,full_grid
 Tabular foundation,gcu_lvse,bioprocess_substrates,Biological,0.5283432637005656,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,gcu_lvse,flow_microgel_synthesis,Chemical,0.6147216466142389,78.380064,4,4,regression,high,full_grid
-Tabular foundation,gcu_lvse,fuel_benchtop,Chemical,-0.10513368974147165,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,gcu_lvse,fuel_handheld,Chemical,-0.15267389564419206,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,gcu_lvse,fuel_benchtop,Chemical,-0.08480503687842837,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,gcu_lvse,fuel_handheld,Chemical,-0.09996538373362554,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,gcu_lvse,ht_raman_bio_catalysis_axp,Biological,0.296477272527964,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,gcu_lvse,microgel_size_lf_fingerprint,Chemical,-0.21230892520953412,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,gcu_lvse,microgel_size_lf_global,Chemical,0.5159214275664447,86.757959,4,4,regression,high,full_grid
@@ -3737,8 +3737,8 @@ Tabular foundation,lvse,bioprocess_analytes_timegate,Biological,0.02456740165552
 Tabular foundation,lvse,bioprocess_analytes_tornado,Biological,0.08932473011299027,58.425774,4,12,regression,high,full_grid
 Tabular foundation,lvse,bioprocess_substrates,Biological,0.22653558684027808,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,lvse,flow_microgel_synthesis,Chemical,0.5698536779670447,78.380064,4,4,regression,high,full_grid
-Tabular foundation,lvse,fuel_benchtop,Chemical,-0.1427072615818468,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,lvse,fuel_handheld,Chemical,-0.1777565445471558,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,lvse,fuel_benchtop,Chemical,-0.12997160218981474,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,lvse,fuel_handheld,Chemical,-0.12770915954674303,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,lvse,ht_raman_bio_catalysis_axp,Biological,0.3924967456146494,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,lvse,microgel_size_lf_fingerprint,Chemical,-0.28286701231567224,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,lvse,microgel_size_lf_global,Chemical,0.6140730607207464,86.757959,4,4,regression,high,full_grid
@@ -3765,8 +3765,8 @@ Tabular foundation,msc,bioprocess_analytes_timegate,Biological,0.237877792622080
 Tabular foundation,msc,bioprocess_analytes_tornado,Biological,0.2837295636164301,58.425774,4,12,regression,high,full_grid
 Tabular foundation,msc,bioprocess_substrates,Biological,0.19924025942230217,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,msc,flow_microgel_synthesis,Chemical,0.3414873962943824,78.380064,4,4,regression,high,full_grid
-Tabular foundation,msc,fuel_benchtop,Chemical,0.23457798905605354,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,msc,fuel_handheld,Chemical,0.029021063291154142,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,msc,fuel_benchtop,Chemical,0.29772931793369745,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,msc,fuel_handheld,Chemical,0.09527271802272587,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,msc,ht_raman_bio_catalysis_axp,Biological,-0.06817745666366407,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,msc,microgel_size_lf_fingerprint,Chemical,0.31734243647675087,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,msc,microgel_size_lf_global,Chemical,0.4172696338837174,86.757959,4,4,regression,high,full_grid
@@ -3793,8 +3793,8 @@ Tabular foundation,prep_ensemble,bioprocess_analytes_timegate,Biological,0.70431
 Tabular foundation,prep_ensemble,bioprocess_analytes_tornado,Biological,0.27117812107651584,58.425774,4,12,regression,high,full_grid
 Tabular foundation,prep_ensemble,bioprocess_substrates,Biological,-0.017689328955691724,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,prep_ensemble,flow_microgel_synthesis,Chemical,0.1954811442659157,78.380064,4,4,regression,high,full_grid
-Tabular foundation,prep_ensemble,fuel_benchtop,Chemical,-0.08108689996185378,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,prep_ensemble,fuel_handheld,Chemical,0.08299002576698655,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,prep_ensemble,fuel_benchtop,Chemical,-0.06584099607267567,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,prep_ensemble,fuel_handheld,Chemical,0.12318489262900664,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,prep_ensemble,ht_raman_bio_catalysis_axp,Biological,-0.16498182828733327,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,prep_ensemble,microgel_size_lf_fingerprint,Chemical,-0.11604314687836656,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,prep_ensemble,microgel_size_lf_global,Chemical,0.13522694827468962,86.757959,4,4,regression,high,full_grid
@@ -3821,8 +3821,8 @@ Tabular foundation,sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,4,12
 Tabular foundation,sg,bioprocess_analytes_tornado,Biological,-0.011170017442988575,58.425774,4,12,regression,high,full_grid
 Tabular foundation,sg,bioprocess_substrates,Biological,0.08147791505844383,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,sg,flow_microgel_synthesis,Chemical,-0.0228189665896342,78.380064,4,4,regression,high,full_grid
-Tabular foundation,sg,fuel_benchtop,Chemical,-0.003802900948191139,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,sg,fuel_handheld,Chemical,0.008698673570589921,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,sg,fuel_benchtop,Chemical,0.02154301533797836,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,sg,fuel_handheld,Chemical,0.018531902908400694,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,sg,ht_raman_bio_catalysis_axp,Biological,0.21906058430994244,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,sg,microgel_size_lf_fingerprint,Chemical,-0.016981848762903148,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,sg,microgel_size_lf_global,Chemical,0.004183265589542481,86.757959,4,4,regression,high,full_grid
@@ -3849,8 +3849,8 @@ Tabular foundation,sg_d1_snv,bioprocess_analytes_timegate,Biological,0.270619603
 Tabular foundation,sg_d1_snv,bioprocess_analytes_tornado,Biological,0.2742709380260834,58.425774,4,12,regression,high,full_grid
 Tabular foundation,sg_d1_snv,bioprocess_substrates,Biological,-0.16644323587420456,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,sg_d1_snv,flow_microgel_synthesis,Chemical,0.09935825022286059,78.380064,4,4,regression,high,full_grid
-Tabular foundation,sg_d1_snv,fuel_benchtop,Chemical,-0.0170938950593902,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,sg_d1_snv,fuel_handheld,Chemical,0.2623824694088121,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,sg_d1_snv,fuel_benchtop,Chemical,0.019753460113692813,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,sg_d1_snv,fuel_handheld,Chemical,0.3451196139004403,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,sg_d1_snv,ht_raman_bio_catalysis_axp,Biological,0.28340900264788943,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,sg_d1_snv,microgel_size_lf_fingerprint,Chemical,-0.42053917565342963,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,sg_d1_snv,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3877,8 +3877,8 @@ Tabular foundation,sg_d2_snv,bioprocess_analytes_timegate,Biological,0.043122561
 Tabular foundation,sg_d2_snv,bioprocess_analytes_tornado,Biological,-0.05837896712945435,58.425774,4,12,regression,high,full_grid
 Tabular foundation,sg_d2_snv,bioprocess_substrates,Biological,-0.2411914759954665,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,sg_d2_snv,flow_microgel_synthesis,Chemical,0.03177758270501362,78.380064,4,4,regression,high,full_grid
-Tabular foundation,sg_d2_snv,fuel_benchtop,Chemical,0.06418385108454813,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,sg_d2_snv,fuel_handheld,Chemical,0.01076398978691524,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,sg_d2_snv,fuel_benchtop,Chemical,0.10942035819558843,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,sg_d2_snv,fuel_handheld,Chemical,0.07833049128212788,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,sg_d2_snv,ht_raman_bio_catalysis_axp,Biological,-0.07831982198637065,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,sg_d2_snv,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,sg_d2_snv,microgel_size_lf_global,Chemical,-0.2736537536939446,86.757959,4,4,regression,high,full_grid
@@ -3905,8 +3905,8 @@ Tabular foundation,sg_rubberband_snv,bioprocess_analytes_timegate,Biological,0.2
 Tabular foundation,sg_rubberband_snv,bioprocess_analytes_tornado,Biological,0.25382984862656544,58.425774,4,12,regression,high,full_grid
 Tabular foundation,sg_rubberband_snv,bioprocess_substrates,Biological,-0.10738286056911087,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,sg_rubberband_snv,flow_microgel_synthesis,Chemical,0.39806298889748354,78.380064,4,4,regression,high,full_grid
-Tabular foundation,sg_rubberband_snv,fuel_benchtop,Chemical,0.08027649580993029,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,sg_rubberband_snv,fuel_handheld,Chemical,0.06515604403462136,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,sg_rubberband_snv,fuel_benchtop,Chemical,0.130563033983719,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,sg_rubberband_snv,fuel_handheld,Chemical,0.13132333718712721,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,sg_rubberband_snv,ht_raman_bio_catalysis_axp,Biological,0.10600611979399313,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,sg_rubberband_snv,microgel_size_lf_fingerprint,Chemical,-0.005956812489314345,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,sg_rubberband_snv,microgel_size_lf_global,Chemical,0.3523761484385092,86.757959,4,4,regression,high,full_grid
@@ -3933,8 +3933,8 @@ Tabular foundation,snv,bioprocess_analytes_timegate,Biological,0.152372960587541
 Tabular foundation,snv,bioprocess_analytes_tornado,Biological,0.2827465251020007,58.425774,4,12,regression,high,full_grid
 Tabular foundation,snv,bioprocess_substrates,Biological,0.199504028674116,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,snv,flow_microgel_synthesis,Chemical,0.36250378085180346,78.380064,4,4,regression,high,full_grid
-Tabular foundation,snv,fuel_benchtop,Chemical,0.17012864105845968,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,snv,fuel_handheld,Chemical,0.13894163748141808,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,snv,fuel_benchtop,Chemical,0.2259963249298214,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,snv,fuel_handheld,Chemical,0.20678320702430675,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,snv,ht_raman_bio_catalysis_axp,Biological,-0.0648687932358937,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,snv,microgel_size_lf_fingerprint,Chemical,0.29871047870201795,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,snv,microgel_size_lf_global,Chemical,0.3994581146632653,86.757959,4,4,regression,high,full_grid
@@ -3961,8 +3961,8 @@ Tabular foundation,stdscale,bioprocess_analytes_timegate,Biological,0.0,41.46738
 Tabular foundation,stdscale,bioprocess_analytes_tornado,Biological,-0.031087852638035488,58.425774,4,12,regression,high,full_grid
 Tabular foundation,stdscale,bioprocess_substrates,Biological,-0.053700023344245895,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,stdscale,flow_microgel_synthesis,Chemical,-0.007904664183778803,78.380064,4,4,regression,high,full_grid
-Tabular foundation,stdscale,fuel_benchtop,Chemical,-0.06760380150954373,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,stdscale,fuel_handheld,Chemical,-0.021761692909791283,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,stdscale,fuel_benchtop,Chemical,-0.07357390985403915,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,stdscale,fuel_handheld,Chemical,-0.02368605295548348,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,stdscale,ht_raman_bio_catalysis_axp,Biological,0.025714929386303827,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,stdscale,microgel_size_lf_fingerprint,Chemical,-0.02719528460828432,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,stdscale,microgel_size_lf_global,Chemical,0.035786310382587894,86.757959,4,4,regression,high,full_grid
@@ -3989,8 +3989,8 @@ Tabular foundation,wavelet_bc_snv,bioprocess_analytes_timegate,Biological,0.3106
 Tabular foundation,wavelet_bc_snv,bioprocess_analytes_tornado,Biological,0.2752796116973822,58.425774,4,12,regression,high,full_grid
 Tabular foundation,wavelet_bc_snv,bioprocess_substrates,Biological,-0.2208437486654431,42.490768,4,32,regression,middle,full_grid
 Tabular foundation,wavelet_bc_snv,flow_microgel_synthesis,Chemical,-0.15808953733281117,78.380064,4,4,regression,high,full_grid
-Tabular foundation,wavelet_bc_snv,fuel_benchtop,Chemical,0.10421638081720612,46.259593,4,48,regression,middle,full_grid
-Tabular foundation,wavelet_bc_snv,fuel_handheld,Chemical,0.11783552006975404,48.036482,4,48,regression,middle,full_grid
+Tabular foundation,wavelet_bc_snv,fuel_benchtop,Chemical,0.14837125589055694,46.259593,4,44,regression,middle,full_grid
+Tabular foundation,wavelet_bc_snv,fuel_handheld,Chemical,0.17875549703499527,48.036482,4,44,regression,middle,full_grid
 Tabular foundation,wavelet_bc_snv,ht_raman_bio_catalysis_axp,Biological,0.3914154036799292,50.895945,4,16,regression,middle,full_grid
 Tabular foundation,wavelet_bc_snv,microgel_size_lf_fingerprint,Chemical,-0.4769820871608451,62.271971,4,4,regression,middle,full_grid
 Tabular foundation,wavelet_bc_snv,microgel_size_lf_global,Chemical,-0.2564226719764169,86.757959,4,4,regression,high,full_grid
@@ -4017,8 +4017,8 @@ Tree ensembles,airpls_snv,bioprocess_analytes_timegate,Biological,0.505700137967
 Tree ensembles,airpls_snv,bioprocess_analytes_tornado,Biological,0.4537500629097213,58.425774,3,9,regression,high,full_grid
 Tree ensembles,airpls_snv,bioprocess_substrates,Biological,0.00380543455312748,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,airpls_snv,flow_microgel_synthesis,Chemical,-0.6519107516687263,78.380064,3,3,regression,high,full_grid
-Tree ensembles,airpls_snv,fuel_benchtop,Chemical,0.12002933409051879,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,airpls_snv,fuel_handheld,Chemical,0.3383391857189588,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,airpls_snv,fuel_benchtop,Chemical,0.12323238296902735,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,airpls_snv,fuel_handheld,Chemical,0.36909729351159143,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,airpls_snv,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,airpls_snv,microgel_size_lf_fingerprint,Chemical,0.1083244215348611,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,airpls_snv,microgel_size_lf_global,Chemical,0.018067485667584985,86.757959,3,3,regression,high,full_grid
@@ -4045,8 +4045,8 @@ Tree ensembles,all,bioprocess_analytes_timegate,Biological,0.6448376552477861,41
 Tree ensembles,all,bioprocess_analytes_tornado,Biological,0.4616867670582152,58.425774,3,9,regression,high,full_grid
 Tree ensembles,all,bioprocess_substrates,Biological,0.31887457486853393,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,all,flow_microgel_synthesis,Chemical,-0.4237253355136277,78.380064,3,3,regression,high,full_grid
-Tree ensembles,all,fuel_benchtop,Chemical,0.17529037492942146,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,all,fuel_handheld,Chemical,0.09668669863313777,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,all,fuel_benchtop,Chemical,0.18366365691939457,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,all,fuel_handheld,Chemical,0.10160904946692662,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,all,ht_raman_bio_catalysis_axp,Biological,0.43048442540176923,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,all,microgel_size_lf_fingerprint,Chemical,0.15360644748244098,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,all,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4073,8 +4073,8 @@ Tree ensembles,arpls_snv,bioprocess_analytes_timegate,Biological,0.4930644292210
 Tree ensembles,arpls_snv,bioprocess_analytes_tornado,Biological,0.6868290904833664,58.425774,3,9,regression,high,full_grid
 Tree ensembles,arpls_snv,bioprocess_substrates,Biological,-0.08442347990356813,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,arpls_snv,flow_microgel_synthesis,Chemical,-0.6881507723587291,78.380064,3,3,regression,high,full_grid
-Tree ensembles,arpls_snv,fuel_benchtop,Chemical,0.2982226693223034,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,arpls_snv,fuel_handheld,Chemical,0.27319328416825944,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,arpls_snv,fuel_benchtop,Chemical,0.30619865069259733,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,arpls_snv,fuel_handheld,Chemical,0.2972761371003774,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,arpls_snv,ht_raman_bio_catalysis_axp,Biological,0.1282112447075959,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,arpls_snv,microgel_size_lf_fingerprint,Chemical,0.007128310729483635,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,arpls_snv,microgel_size_lf_global,Chemical,0.029529981507512914,86.757959,3,3,regression,high,full_grid
@@ -4101,8 +4101,8 @@ Tree ensembles,bc,bioprocess_analytes_timegate,Biological,0.0,41.467388,3,9,regr
 Tree ensembles,bc,bioprocess_analytes_tornado,Biological,0.10256371456111756,58.425774,3,9,regression,high,full_grid
 Tree ensembles,bc,bioprocess_substrates,Biological,-0.10478556447608289,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,bc,flow_microgel_synthesis,Chemical,-0.39899632432664806,78.380064,3,3,regression,high,full_grid
-Tree ensembles,bc,fuel_benchtop,Chemical,0.056548392076375846,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,bc,fuel_handheld,Chemical,0.021981292255845192,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,bc,fuel_benchtop,Chemical,0.04727240437593225,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,bc,fuel_handheld,Chemical,0.023979591551831114,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,bc,ht_raman_bio_catalysis_axp,Biological,0.003011719514931231,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,bc,microgel_size_lf_fingerprint,Chemical,-0.02449469003407456,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,bc,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4129,8 +4129,8 @@ Tree ensembles,bc_sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,3,9,r
 Tree ensembles,bc_sg,bioprocess_analytes_tornado,Biological,0.12667864156504302,58.425774,3,9,regression,high,full_grid
 Tree ensembles,bc_sg,bioprocess_substrates,Biological,-0.07711057448604786,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,bc_sg,flow_microgel_synthesis,Chemical,-0.46839020175407536,78.380064,3,3,regression,high,full_grid
-Tree ensembles,bc_sg,fuel_benchtop,Chemical,0.025160978481205163,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,bc_sg,fuel_handheld,Chemical,0.007973547090372554,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,bc_sg,fuel_benchtop,Chemical,0.0009017299697089885,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,bc_sg,fuel_handheld,Chemical,0.00869841500767915,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,bc_sg,ht_raman_bio_catalysis_axp,Biological,0.10227401874426967,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,bc_sg,microgel_size_lf_fingerprint,Chemical,-0.02449469003407456,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,bc_sg,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4157,8 +4157,8 @@ Tree ensembles,bc_sg_msc,bioprocess_analytes_timegate,Biological,0.7123032443742
 Tree ensembles,bc_sg_msc,bioprocess_analytes_tornado,Biological,0.46935857681704546,58.425774,3,9,regression,high,full_grid
 Tree ensembles,bc_sg_msc,bioprocess_substrates,Biological,0.2504369012520184,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,bc_sg_msc,flow_microgel_synthesis,Chemical,-0.6881507723587291,78.380064,3,3,regression,high,full_grid
-Tree ensembles,bc_sg_msc,fuel_benchtop,Chemical,0.36728251186423716,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,bc_sg_msc,fuel_handheld,Chemical,0.48912174671020847,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,bc_sg_msc,fuel_benchtop,Chemical,0.353414876155872,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,bc_sg_msc,fuel_handheld,Chemical,0.5186934531763181,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,bc_sg_msc,ht_raman_bio_catalysis_axp,Biological,0.6286014145687071,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,bc_sg_msc,microgel_size_lf_fingerprint,Chemical,0.33527395815037747,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,bc_sg_msc,microgel_size_lf_global,Chemical,0.09408563063643356,86.757959,3,3,regression,high,full_grid
@@ -4185,8 +4185,8 @@ Tree ensembles,bc_sg_snv,bioprocess_analytes_timegate,Biological,0.6834203977806
 Tree ensembles,bc_sg_snv,bioprocess_analytes_tornado,Biological,0.3110103925013285,58.425774,3,9,regression,high,full_grid
 Tree ensembles,bc_sg_snv,bioprocess_substrates,Biological,0.287669906214105,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,bc_sg_snv,flow_microgel_synthesis,Chemical,-0.4807225794372893,78.380064,3,3,regression,high,full_grid
-Tree ensembles,bc_sg_snv,fuel_benchtop,Chemical,0.30116713517318705,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,bc_sg_snv,fuel_handheld,Chemical,0.4853145825887332,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,bc_sg_snv,fuel_benchtop,Chemical,0.2889740865875768,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,bc_sg_snv,fuel_handheld,Chemical,0.5219474013869808,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,bc_sg_snv,ht_raman_bio_catalysis_axp,Biological,0.5864334082364672,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,bc_sg_snv,microgel_size_lf_fingerprint,Chemical,0.2873059004438865,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,bc_sg_snv,microgel_size_lf_global,Chemical,0.158059217208377,86.757959,3,3,regression,high,full_grid
@@ -4213,8 +4213,8 @@ Tree ensembles,bc_snv,bioprocess_analytes_timegate,Biological,0.6152046490638242
 Tree ensembles,bc_snv,bioprocess_analytes_tornado,Biological,0.2368716427396013,58.425774,3,9,regression,high,full_grid
 Tree ensembles,bc_snv,bioprocess_substrates,Biological,0.05578181295750003,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,bc_snv,flow_microgel_synthesis,Chemical,-0.5927255545423967,78.380064,3,3,regression,high,full_grid
-Tree ensembles,bc_snv,fuel_benchtop,Chemical,0.34651137043923247,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,bc_snv,fuel_handheld,Chemical,0.4310666607399296,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,bc_snv,fuel_benchtop,Chemical,0.3581744015454589,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,bc_snv,fuel_handheld,Chemical,0.45738727935654405,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,bc_snv,ht_raman_bio_catalysis_axp,Biological,0.36417713567086535,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,bc_snv,microgel_size_lf_fingerprint,Chemical,0.2614591116572412,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,bc_snv,microgel_size_lf_global,Chemical,0.11266212314908342,86.757959,3,3,regression,high,full_grid
@@ -4241,8 +4241,8 @@ Tree ensembles,crr_snv,bioprocess_analytes_timegate,Biological,0.062469809785729
 Tree ensembles,crr_snv,bioprocess_analytes_tornado,Biological,0.0,58.425774,3,9,regression,high,full_grid
 Tree ensembles,crr_snv,bioprocess_substrates,Biological,0.03653686426217125,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,crr_snv,flow_microgel_synthesis,Chemical,-0.6881507723587291,78.380064,3,3,regression,high,full_grid
-Tree ensembles,crr_snv,fuel_benchtop,Chemical,0.03035572170183327,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,crr_snv,fuel_handheld,Chemical,0.10605915342923909,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,crr_snv,fuel_benchtop,Chemical,0.033115332765636295,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,crr_snv,fuel_handheld,Chemical,0.11102873773482581,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,crr_snv,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,crr_snv,microgel_size_lf_fingerprint,Chemical,0.09669485559990326,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,crr_snv,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4269,8 +4269,8 @@ Tree ensembles,emsc,bioprocess_analytes_timegate,Biological,0.3663627732275981,4
 Tree ensembles,emsc,bioprocess_analytes_tornado,Biological,0.3059825468676185,58.425774,3,9,regression,high,full_grid
 Tree ensembles,emsc,bioprocess_substrates,Biological,0.09791601740195233,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,emsc,flow_microgel_synthesis,Chemical,-0.6002495506284996,78.380064,3,3,regression,high,full_grid
-Tree ensembles,emsc,fuel_benchtop,Chemical,0.4068830550622826,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,emsc,fuel_handheld,Chemical,0.4203030156268421,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,emsc,fuel_benchtop,Chemical,0.42454303147322975,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,emsc,fuel_handheld,Chemical,0.4335183379007517,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,emsc,ht_raman_bio_catalysis_axp,Biological,0.25284466703830133,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,emsc,microgel_size_lf_fingerprint,Chemical,-0.02449469003407456,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,emsc,microgel_size_lf_global,Chemical,0.2149224780993563,86.757959,3,3,regression,high,full_grid
@@ -4297,8 +4297,8 @@ Tree ensembles,gcu,bioprocess_analytes_timegate,Biological,0.0,41.467388,3,9,reg
 Tree ensembles,gcu,bioprocess_analytes_tornado,Biological,0.0,58.425774,3,9,regression,high,full_grid
 Tree ensembles,gcu,bioprocess_substrates,Biological,0.5452074764577562,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,gcu,flow_microgel_synthesis,Chemical,-0.5863045348628311,78.380064,3,3,regression,high,full_grid
-Tree ensembles,gcu,fuel_benchtop,Chemical,0.11715861936225085,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,gcu,fuel_handheld,Chemical,0.11146238129915986,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,gcu,fuel_benchtop,Chemical,0.12780940294063728,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,gcu,fuel_handheld,Chemical,0.0684180487028956,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,gcu,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,gcu,microgel_size_lf_fingerprint,Chemical,0.06639967569984782,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,gcu,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4325,8 +4325,8 @@ Tree ensembles,gcu_lvse,bioprocess_analytes_timegate,Biological,0.05823014605340
 Tree ensembles,gcu_lvse,bioprocess_analytes_tornado,Biological,0.151860569291901,58.425774,3,9,regression,high,full_grid
 Tree ensembles,gcu_lvse,bioprocess_substrates,Biological,0.5573281976588963,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,gcu_lvse,flow_microgel_synthesis,Chemical,-0.1104772326425264,78.380064,3,3,regression,high,full_grid
-Tree ensembles,gcu_lvse,fuel_benchtop,Chemical,0.09652519670525354,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,gcu_lvse,fuel_handheld,Chemical,0.07648111563319254,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,gcu_lvse,fuel_benchtop,Chemical,0.0985410022407598,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,gcu_lvse,fuel_handheld,Chemical,0.053130914024088836,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,gcu_lvse,ht_raman_bio_catalysis_axp,Biological,0.4446192784479029,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,gcu_lvse,microgel_size_lf_fingerprint,Chemical,0.6421719766325921,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,gcu_lvse,microgel_size_lf_global,Chemical,0.6758868537478507,86.757959,3,3,regression,high,full_grid
@@ -4353,8 +4353,8 @@ Tree ensembles,lvse,bioprocess_analytes_timegate,Biological,0.035757912546982205
 Tree ensembles,lvse,bioprocess_analytes_tornado,Biological,0.19267015099996862,58.425774,3,9,regression,high,full_grid
 Tree ensembles,lvse,bioprocess_substrates,Biological,0.07936861487087775,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,lvse,flow_microgel_synthesis,Chemical,-0.1454019086319325,78.380064,3,3,regression,high,full_grid
-Tree ensembles,lvse,fuel_benchtop,Chemical,0.051255834051480154,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,lvse,fuel_handheld,Chemical,0.04059261484400349,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,lvse,fuel_benchtop,Chemical,0.028135314060997865,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,lvse,fuel_handheld,Chemical,0.027037365342973876,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,lvse,ht_raman_bio_catalysis_axp,Biological,0.5089381752490293,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,lvse,microgel_size_lf_fingerprint,Chemical,0.3514713002143175,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,lvse,microgel_size_lf_global,Chemical,1.0,86.757959,3,3,regression,high,full_grid
@@ -4381,8 +4381,8 @@ Tree ensembles,msc,bioprocess_analytes_timegate,Biological,0.0,41.467388,3,9,reg
 Tree ensembles,msc,bioprocess_analytes_tornado,Biological,0.29466398426173857,58.425774,3,9,regression,high,full_grid
 Tree ensembles,msc,bioprocess_substrates,Biological,0.05028970683080717,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,msc,flow_microgel_synthesis,Chemical,-0.3839914388907799,78.380064,3,3,regression,high,full_grid
-Tree ensembles,msc,fuel_benchtop,Chemical,0.2824144520654228,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,msc,fuel_handheld,Chemical,0.4071971906939004,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,msc,fuel_benchtop,Chemical,0.30808849316227943,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,msc,fuel_handheld,Chemical,0.4332131761442734,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,msc,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,msc,microgel_size_lf_fingerprint,Chemical,0.2720593195017937,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,msc,microgel_size_lf_global,Chemical,0.4852270862217866,86.757959,3,3,regression,high,full_grid
@@ -4409,8 +4409,8 @@ Tree ensembles,prep_ensemble,bioprocess_analytes_timegate,Biological,0.610495027
 Tree ensembles,prep_ensemble,bioprocess_analytes_tornado,Biological,0.24802874931990324,58.425774,3,9,regression,high,full_grid
 Tree ensembles,prep_ensemble,bioprocess_substrates,Biological,0.36514953076277634,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,prep_ensemble,flow_microgel_synthesis,Chemical,-0.23357766967290142,78.380064,3,3,regression,high,full_grid
-Tree ensembles,prep_ensemble,fuel_benchtop,Chemical,0.35429164680618164,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,prep_ensemble,fuel_handheld,Chemical,0.4066576139974895,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,prep_ensemble,fuel_benchtop,Chemical,0.38649997833401634,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,prep_ensemble,fuel_handheld,Chemical,0.43766755661483286,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,prep_ensemble,ht_raman_bio_catalysis_axp,Biological,0.23040384401767403,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,prep_ensemble,microgel_size_lf_fingerprint,Chemical,0.5053523919827826,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,prep_ensemble,microgel_size_lf_global,Chemical,0.2323193758352636,86.757959,3,3,regression,high,full_grid
@@ -4437,8 +4437,8 @@ Tree ensembles,sg,bioprocess_analytes_timegate,Biological,0.0,41.467388,3,9,regr
 Tree ensembles,sg,bioprocess_analytes_tornado,Biological,0.0,58.425774,3,9,regression,high,full_grid
 Tree ensembles,sg,bioprocess_substrates,Biological,0.00251003063986834,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,sg,flow_microgel_synthesis,Chemical,-0.0847575868729787,78.380064,3,3,regression,high,full_grid
-Tree ensembles,sg,fuel_benchtop,Chemical,0.01572299364542768,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,sg,fuel_handheld,Chemical,-0.001577607189057384,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,sg,fuel_benchtop,Chemical,-0.006012421274315407,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,sg,fuel_handheld,Chemical,-0.0017210260244262374,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,sg,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,sg,microgel_size_lf_fingerprint,Chemical,-0.02449469003407456,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,sg,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4465,8 +4465,8 @@ Tree ensembles,sg_d1_snv,bioprocess_analytes_timegate,Biological,0.6664767339441
 Tree ensembles,sg_d1_snv,bioprocess_analytes_tornado,Biological,0.478890104091854,58.425774,3,9,regression,high,full_grid
 Tree ensembles,sg_d1_snv,bioprocess_substrates,Biological,0.06026339954536248,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,sg_d1_snv,flow_microgel_synthesis,Chemical,-0.4279760213731952,78.380064,3,3,regression,high,full_grid
-Tree ensembles,sg_d1_snv,fuel_benchtop,Chemical,0.2640598876541876,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,sg_d1_snv,fuel_handheld,Chemical,0.27202479040549515,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,sg_d1_snv,fuel_benchtop,Chemical,0.25244164936904584,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,sg_d1_snv,fuel_handheld,Chemical,0.29675431680599473,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,sg_d1_snv,ht_raman_bio_catalysis_axp,Biological,0.6413824899766617,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,sg_d1_snv,microgel_size_lf_fingerprint,Chemical,-0.02449469003407456,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,sg_d1_snv,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4493,8 +4493,8 @@ Tree ensembles,sg_d2_snv,bioprocess_analytes_timegate,Biological,0.2590003335802
 Tree ensembles,sg_d2_snv,bioprocess_analytes_tornado,Biological,0.0,58.425774,3,9,regression,high,full_grid
 Tree ensembles,sg_d2_snv,bioprocess_substrates,Biological,0.013453871210116,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,sg_d2_snv,flow_microgel_synthesis,Chemical,-0.36462109850133784,78.380064,3,3,regression,high,full_grid
-Tree ensembles,sg_d2_snv,fuel_benchtop,Chemical,0.3633680831128692,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,sg_d2_snv,fuel_handheld,Chemical,0.07065373646059973,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,sg_d2_snv,fuel_benchtop,Chemical,0.3717335041883842,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,sg_d2_snv,fuel_handheld,Chemical,0.07707680341156335,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,sg_d2_snv,ht_raman_bio_catalysis_axp,Biological,0.540063731630578,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,sg_d2_snv,microgel_size_lf_fingerprint,Chemical,-0.02449469003407456,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,sg_d2_snv,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4521,8 +4521,8 @@ Tree ensembles,sg_rubberband_snv,bioprocess_analytes_timegate,Biological,0.45965
 Tree ensembles,sg_rubberband_snv,bioprocess_analytes_tornado,Biological,0.33470828337356934,58.425774,3,9,regression,high,full_grid
 Tree ensembles,sg_rubberband_snv,bioprocess_substrates,Biological,0.0911208831960653,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,sg_rubberband_snv,flow_microgel_synthesis,Chemical,-0.46142343704665034,78.380064,3,3,regression,high,full_grid
-Tree ensembles,sg_rubberband_snv,fuel_benchtop,Chemical,0.3923606921318261,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,sg_rubberband_snv,fuel_handheld,Chemical,0.3015206258401351,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,sg_rubberband_snv,fuel_benchtop,Chemical,0.3674237853559315,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,sg_rubberband_snv,fuel_handheld,Chemical,0.3196927115217778,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,sg_rubberband_snv,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,sg_rubberband_snv,microgel_size_lf_fingerprint,Chemical,-0.020202981144406967,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,sg_rubberband_snv,microgel_size_lf_global,Chemical,0.5080433079779592,86.757959,3,3,regression,high,full_grid
@@ -4549,8 +4549,8 @@ Tree ensembles,snv,bioprocess_analytes_timegate,Biological,0.054582774814682926,
 Tree ensembles,snv,bioprocess_analytes_tornado,Biological,0.13900643084712072,58.425774,3,9,regression,high,full_grid
 Tree ensembles,snv,bioprocess_substrates,Biological,0.037946786485869834,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,snv,flow_microgel_synthesis,Chemical,-0.3551010893245718,78.380064,3,3,regression,high,full_grid
-Tree ensembles,snv,fuel_benchtop,Chemical,0.31283597551371517,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,snv,fuel_handheld,Chemical,0.35709032405571856,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,snv,fuel_benchtop,Chemical,0.34127560965132564,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,snv,fuel_handheld,Chemical,0.3778592434300001,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,snv,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,snv,microgel_size_lf_fingerprint,Chemical,0.1056547996900822,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,snv,microgel_size_lf_global,Chemical,0.44206688688254653,86.757959,3,3,regression,high,full_grid
@@ -4577,8 +4577,8 @@ Tree ensembles,stdscale,bioprocess_analytes_timegate,Biological,0.0,41.467388,3,
 Tree ensembles,stdscale,bioprocess_analytes_tornado,Biological,0.0,58.425774,3,9,regression,high,full_grid
 Tree ensembles,stdscale,bioprocess_substrates,Biological,0.00031358212151665066,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,stdscale,flow_microgel_synthesis,Chemical,-0.10747237284292684,78.380064,3,3,regression,high,full_grid
-Tree ensembles,stdscale,fuel_benchtop,Chemical,0.0,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,stdscale,fuel_handheld,Chemical,0.0,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,stdscale,fuel_benchtop,Chemical,0.0,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,stdscale,fuel_handheld,Chemical,0.0,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,stdscale,ht_raman_bio_catalysis_axp,Biological,0.0,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,stdscale,microgel_size_lf_fingerprint,Chemical,0.0,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,stdscale,microgel_size_lf_global,Chemical,0.0,86.757959,3,3,regression,high,full_grid
@@ -4605,8 +4605,8 @@ Tree ensembles,wavelet_bc_snv,bioprocess_analytes_timegate,Biological,0.30100691
 Tree ensembles,wavelet_bc_snv,bioprocess_analytes_tornado,Biological,0.3369172202870972,58.425774,3,9,regression,high,full_grid
 Tree ensembles,wavelet_bc_snv,bioprocess_substrates,Biological,0.1697789794289315,42.490768,3,24,regression,middle,full_grid
 Tree ensembles,wavelet_bc_snv,flow_microgel_synthesis,Chemical,-0.5927255545423967,78.380064,3,3,regression,high,full_grid
-Tree ensembles,wavelet_bc_snv,fuel_benchtop,Chemical,0.5366604988726075,46.259593,3,36,regression,middle,full_grid
-Tree ensembles,wavelet_bc_snv,fuel_handheld,Chemical,0.4507473939500753,48.036482,3,36,regression,middle,full_grid
+Tree ensembles,wavelet_bc_snv,fuel_benchtop,Chemical,0.5508601077721585,46.259593,3,33,regression,middle,full_grid
+Tree ensembles,wavelet_bc_snv,fuel_handheld,Chemical,0.47820019480595527,48.036482,3,33,regression,middle,full_grid
 Tree ensembles,wavelet_bc_snv,ht_raman_bio_catalysis_axp,Biological,0.6520773311349283,50.895945,3,12,regression,middle,full_grid
 Tree ensembles,wavelet_bc_snv,microgel_size_lf_fingerprint,Chemical,0.22694620707755478,62.271971,3,3,regression,middle,full_grid
 Tree ensembles,wavelet_bc_snv,microgel_size_lf_global,Chemical,0.11599552980876959,86.757959,3,3,regression,high,full_grid

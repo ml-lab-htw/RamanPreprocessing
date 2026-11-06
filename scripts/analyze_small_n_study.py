@@ -416,7 +416,7 @@ def _summary_text(ctx: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest.json"))
+    ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest_all_models.json"))
     ap.add_argument("--fold-scores", nargs="*", default=None,
                     help="extract_kfold_fold_scores.py CSV(s). Default: "
                          "results/tiny_datasets/fold_scores.csv.gz.")
@@ -578,7 +578,7 @@ def main() -> None:
         frames["cd_pairs"].append(cd_pairs.assign(**stratum))
         frames["elo"].append(apk._elo_analysis(long, nboot, seed + 700).assign(**stratum))
         if args.heldout_splits > 0:
-            heldout, heldout_splits = apk._heldout_fixed_best(long, args.heldout_splits, seed + 800)
+            heldout, heldout_splits = apk._heldout_fixed_best(long, args.heldout_splits, seed + 800, hb)
             frames["heldout"].append(heldout.assign(**stratum))
             frames["heldout_splits"].append(heldout_splits.assign(**stratum))
         else:

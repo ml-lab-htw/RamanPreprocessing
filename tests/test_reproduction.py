@@ -34,8 +34,10 @@ CASES = {
                                   "results/region_and_family_checks/refit_subsample_fold_scores.csv.gz"],
                                  "results/region_and_family_checks/analysis"),
     "tiny_datasets": (["analyze_small_n_study.py"], "results/tiny_datasets/analysis"),
+    "tiny_mechanism_check": (["tiny_mechanism_check.py"], "results/tiny_datasets/mechanism_check"),
+    "native_effects": (["analyze_study1_native_effects.py"], "results/main_grid/native_effects"),
 }
-SLOW = {"tiny_datasets"}
+SLOW = {"tiny_datasets", "tiny_mechanism_check", "native_effects"}
 
 
 def assert_frames_match(new: pd.DataFrame, ref: pd.DataFrame, name: str) -> None:

@@ -30,7 +30,8 @@ def _long() -> pd.DataFrame:
                 rows.append({"model": model, "recipe": recipe, "dataset": f"D{d}",
                              "key": f"D{d}__t", "within_norm_score": rng.uniform(-1, 1),
                              "within_rank": rng.uniform(1, 3),
-                             "global_norm_score": rng.uniform(-1, 1)})
+                             "global_norm_score": rng.uniform(-1, 1),
+                             "score": rng.uniform(0.5, 1.0), "time_train_s": 1.0})
     return pd.DataFrame(rows)
 
 
@@ -46,7 +47,7 @@ def test_gain_is_nan_without_none_cell() -> None:
 
 def test_heldout_skips_splits_without_none() -> None:
     n_splits = 60
-    summary, splits = apk._heldout_fixed_best(_long(), n_splits, seed=1)
+    summary, splits = apk._heldout_fixed_best(_long(), n_splits, seed=1, higher_better=True)
 
     gappy = splits[splits["model"] == "GAPPY"]
     full = splits[splits["model"] == "FULL"]
@@ -79,3 +80,20 @@ def test_heldout_skips_splits_without_none() -> None:
     pooled = rec.loc["__mean_over_models__"]
     assert pooled["n_splits_used"] == n_splits  # FULL is defined on every split
     assert np.isfinite(pooled["heldout_gain_within_norm_mean"])
+
+
+def test_heldout_native_effect_is_mean_log_ratio_on_eval_half() -> None:
+    """Lower-is-better metric: the held-out native effect is the mean over the evaluation half's
+    targets of log(score_recipe / score_none) for the recipe chosen on the selection half."""
+    long = _long()
+    long = long[long["model"] == "FULL"]
+    summary, splits = apk._heldout_fixed_best(long, 5, seed=3, higher_better=False)
+    datasets = np.array(sorted(long["dataset"].unique()))
+    rng = np.random.default_rng(3)
+    perms = [rng.permutation(len(datasets)) for _ in range(5)]
+    piv = long.pivot_table(index="dataset", columns="recipe", values="score")
+    for s, p in enumerate(perms):
+        row = splits[splits["split"] == s].iloc[0]
+        ev = datasets[p[len(datasets) // 2:]]
+        expected = np.mean(np.log(piv.loc[ev, row["selected_recipe"]] / piv.loc[ev, "none"]))
+        assert np.isclose(row["heldout_native_effect"], expected)

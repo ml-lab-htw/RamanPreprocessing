@@ -19,7 +19,7 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from plot_style import (COLUMN_WIDTH, DPI, ESI_WIDTH, FAMILY_COLORS, FAMILY_ORDER, apply,
+from plot_style import (BETTER, COLUMN_WIDTH, DPI, ESI_WIDTH, FAMILY_COLORS, FAMILY_ORDER, apply,
                         placeholder_watermark)
 
 apply()
@@ -33,7 +33,7 @@ def _family_legend(fig, families) -> None:
     """Figure-level legend for the family colours used by the per-model markers."""
     from matplotlib.lines import Line2D
     present = [f for f in FAMILY_ORDER if f in set(families)]
-    handles = [Line2D([], [], marker="o", linestyle="", color=FAMILY_COLORS.get(f, "#cccccc"), label=f)
+    handles = [Line2D([], [], marker="o", linestyle="", color=FAMILY_COLORS[f], label=f)
                for f in present]
     fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False,
                bbox_to_anchor=(0.5, -0.02))
@@ -64,7 +64,7 @@ def main():
     for recipe in recipe_order:
         recipe_data = df[df["recipe"] == recipe]
         for _, row in recipe_data.iterrows():
-            color = FAMILY_COLORS.get(row["family"], "#cccccc")
+            color = FAMILY_COLORS[row["family"]]
             x = list(recipe_order).index(recipe)
             ax.errorbar(x, row["delta_norm"],
                        yerr=[[row["delta_norm"] - row["delta_norm_ci_lo"]], [row["delta_norm_ci_hi"] - row["delta_norm"]]],
@@ -72,7 +72,7 @@ def main():
     ax.axhline(0, color="black", linestyle="--", linewidth=0.8, alpha=0.5)
     ax.set_xticks(range(len(recipe_order)))
     ax.set_xticklabels(recipe_order, rotation=45, ha="right")
-    ax.set_ylabel("Fingerprint benefit\n(normalised score, fingerprint − global)")
+    ax.set_ylabel("region benefit\n(normalised score)")
     ax.grid(True, alpha=0.3)
     _family_legend(fig, df["family"])
     if preliminary:
@@ -97,7 +97,7 @@ def main():
             yerr = [(interaction_order - ci["interaction_norm_ci_lo"]).clip(lower=0).to_numpy(),
                     (ci["interaction_norm_ci_hi"] - interaction_order).clip(lower=0).to_numpy()]
         fig, ax = plt.subplots(figsize=(ESI_WIDTH, 2.8))
-        ax.bar(range(len(interaction_order)), interaction_order.values, color="#0072B2",
+        ax.bar(range(len(interaction_order)), interaction_order.values, color=BETTER,
                yerr=yerr, ecolor="0.35", capsize=2)
         ax.axhline(0, color="black", linestyle="--", linewidth=0.8, alpha=0.6)
         ax.set_xticks(range(len(interaction_order)))
@@ -123,7 +123,7 @@ def main():
     for ax, recipe in zip(axes, key_recipes):
         recipe_data = df[df["recipe"] == recipe].sort_values("delta_norm", ascending=False)
         for i, (_, row) in enumerate(recipe_data.iterrows()):
-            color = FAMILY_COLORS.get(row["family"], "#cccccc")
+            color = FAMILY_COLORS[row["family"]]
             ax.errorbar(i, row["delta_norm"],
                        yerr=[[row["delta_norm"] - row["delta_norm_ci_lo"]], [row["delta_norm_ci_hi"] - row["delta_norm"]]],
                        fmt="o", color=color, markersize=3.5, elinewidth=0.7)
@@ -133,7 +133,7 @@ def main():
         ax.set_title(recipe)
         ax.grid(True, alpha=0.3)
     for ax in axes[::ncols]:
-        ax.set_ylabel("Fingerprint benefit\n(normalised score, fingerprint − global)")
+        ax.set_ylabel("region benefit\n(normalised score)")
     _family_legend(fig, df["family"])
     if preliminary:
         placeholder_watermark(fig, "PRELIMINARY — PLS ONLY")
@@ -146,7 +146,7 @@ def main():
     fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, COLUMN_WIDTH))
     for family in FAMILY_ORDER:
         family_data = df[df["family"] == family]
-        color = FAMILY_COLORS.get(family, "#cccccc")
+        color = FAMILY_COLORS[family]
         ax.scatter(family_data["norm_global"], family_data["norm_fingerprint"],
                   color=color, label=family, alpha=0.6, s=12)
     # y=x diagonal

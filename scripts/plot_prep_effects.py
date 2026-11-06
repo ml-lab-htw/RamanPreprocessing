@@ -49,7 +49,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
-from matplotlib.colors import LinearSegmentedColormap, Normalize
+from matplotlib.colors import Normalize
 import numpy as np
 import pandas as pd
 import seaborn as sns
@@ -157,7 +157,7 @@ def plot_within_rank_heatmap(within: pd.DataFrame, out_dir: Path) -> None:
         # Column order: mean rank across models, best (lowest) first.
         pivot = pivot[pivot.mean().sort_values().index]
         fig, ax = plt.subplots(figsize=(0.55 * pivot.shape[1] + 2, 0.4 * pivot.shape[0] + 2))
-        sns.heatmap(pivot, annot=True, fmt=".1f", cmap="RdYlGn_r", ax=ax,
+        sns.heatmap(pivot, annot=True, fmt=".1f", cmap=plot_style.SEQUENTIAL.reversed(), ax=ax,
                     cbar_kws={"label": "Mean within-model rank (lower=better)"})
         ax.set_title(f"Within-model recipe rank -- {TASK_LABEL[task]}")
         ax.set_xlabel("Recipe")
@@ -259,9 +259,7 @@ def plot_spectral_quality_effects(effects: pd.DataFrame, out_dir: Path) -> None:
     families = plot_style.FAMILY_ORDER
     finite = effects["quality_beta_per_10db"].dropna().abs()
     limit = max(float(finite.max()), 0.01) if not finite.empty else 0.1
-    cmap = LinearSegmentedColormap.from_list(
-        "okabe_ito_diverging", [plot_style.OKABE_ITO[4], "#F7F7F7", plot_style.OKABE_ITO[5]]
-    )
+    cmap = plot_style.DIVERGING
     recipe_order = (effects.groupby("recipe")["mean_benefit_vs_none"]
                     .mean().sort_values(ascending=False).index)
     missing_names = sorted(set(recipe_order) - set(DISPLAY_NAMES))
@@ -300,13 +298,14 @@ def plot_spectral_quality_effects(effects: pd.DataFrame, out_dir: Path) -> None:
         _save(fig, out_dir / f"spectral_quality_effects_{task}.png")
 
 
-def draw_cd_diagram(avg: pd.Series, cd: float, title: str, path: Path,
-                    labels: dict[str, str] | None = None) -> None:
+def draw_cd_diagram(avg: pd.Series, cd: float, title: str | None, path: Path,
+                    labels: dict[str, str] | None = None, n_blocks: int | None = None) -> None:
     """Render one Demsar critical-difference diagram.
 
     ``avg``: mean rank per recipe (any order; sorted here). Recipes joined by a heavy bar are
     within ``cd`` of each other, i.e. not significantly different under Nemenyi. ``labels`` maps
-    recipe keys to axis labels (default: the recipe key itself). Shared by ``plot_cd_diagram``
+    recipe keys to axis labels (default: the recipe key itself); ``title=None`` draws no title
+    (the paper's captions carry it); ``n_blocks`` is printed as "N = ..." next to the CD. Shared by ``plot_cd_diagram``
     (Pipeline A) and ``plot_prep_effects_kfold.py`` (Study 1, Pipeline B).
     """
     labels = labels or {}
@@ -316,10 +315,11 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str, path: Path,
     # recipes are unreadable stretched over the full scale.
     lo = np.floor(avg.min() - 0.5)
     hi = np.ceil(avg.max() + 0.5)
-    half = (lo + hi) / 2
+    # Demsar's layout: the better-ranked half of the recipes is labelled on the left, the rest on
+    # the right (split by count, not at the middle of the axis, so both columns are equally long).
     names = list(avg.index)
-    left = [nm for nm in names if avg[nm] <= half]
-    right = [nm for nm in names if avg[nm] > half]
+    n_left = (k + 1) // 2
+    left, right = names[:n_left], names[n_left:][::-1]
     n_rows = max(len(left), len(right))
 
     # The y axis is in inches, so the label rows and the header above the rank axis keep their
@@ -327,10 +327,11 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str, path: Path,
     # recipe labels extend outside it and bbox_inches="tight" keeps them, so the saved figure is
     # ~5 in wide and is included at its natural size (7 pt text).
     pt = 1 / 72
-    row_h = 0.19
+    row_h = 0.15
     cliques = _cd_cliques(avg, cd)
     y_clique0 = 14 * pt  # above the rank numbers
-    y_cd = y_clique0 + len(cliques) * 5 * pt + 6 * pt
+    bar_gap = 3.5 * pt
+    y_cd = y_clique0 + len(cliques) * bar_gap + 6 * pt
     y_top = y_cd + 12 * pt
     y_bot = -(n_rows + 0.6) * row_h
     fig = plt.figure(figsize=(plot_style.COLUMN_WIDTH, y_top - y_bot))
@@ -358,7 +359,7 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str, path: Path,
         _limb(name, row, "R")
 
     for depth, (i, j) in enumerate(cliques):
-        yb = y_clique0 + depth * 5 * pt
+        yb = y_clique0 + depth * bar_gap
         ax.plot([avg.iloc[i] - 0.04 * (hi - lo) / k, avg.iloc[j] + 0.04 * (hi - lo) / k],
                 [yb, yb], color=plot_style.OKABE_ITO[5], lw=2.0,
                 solid_capstyle="round")
@@ -367,9 +368,11 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str, path: Path,
     ax.plot([lo + 0.3, lo + 0.3 + cd_draw], [y_cd, y_cd], color="black", lw=1.5)
     for xe in (lo + 0.3, lo + 0.3 + cd_draw):
         ax.plot([xe, xe], [y_cd - 2 * pt, y_cd + 2 * pt], color="black", lw=0.8)
-    ax.text(lo + 0.3 + cd_draw + 0.1, y_cd, f"CD = {cd:.2f}", ha="left", va="center",
+    cd_label = f"CD = {cd:.2f}" + (f", N = {n_blocks:,}" if n_blocks is not None else "")
+    ax.text(lo + 0.3 + cd_draw + 0.1, y_cd, cd_label, ha="left", va="center",
             fontsize=7)
-    ax.set_title(title, fontsize=7.5)
+    if title:
+        ax.set_title(title, fontsize=7.5)
     _save(fig, path, bbox_inches="tight")
 
 

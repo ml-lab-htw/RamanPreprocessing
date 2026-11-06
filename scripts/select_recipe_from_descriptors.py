@@ -50,11 +50,12 @@ from joblib import Parallel, delayed
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
+from recipe_rule import median_rule  # noqa: E402
 
 HIGHER_BETTER = {"roc_auc": True, "log_loss": False, "rmse": False, "balanced_accuracy": True}
 ID_V3 = ["key", "dataset_id", "target_idx", "task_type", "n_samples_used", "n_channels_used"]
 SEED = 0
-FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "fuel_",
+FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "ecoli_", "fuel_",
                    "microgel_size_"]
 APRIORI = ["rf_cls", "knn", "ridge_multi", "rf_multi", "lowrank", "lgbm_rank", "portfolio", "fs_ridge"]
 # Tabular foundation models (TabArena classes, as in Study 1 and analyze_recipe_selector.py); they
@@ -74,9 +75,32 @@ def _family(d: str) -> str:
 
 
 # ----------------------------------------------------------------------------- data
+def native_effect_tensor(c: pd.DataFrame, keys, models, recipes):
+    """Native effects against ``none`` per (target, model, recipe), (K, M, R), on the internal
+    scale of ``recipe_rule`` (log RMSE ratio; minus the balanced-accuracy difference) from the
+    fold-mean score, and the median training-time multiplier per recipe for each task type: the
+    inputs of the median rule. ``c``: repeat-0 fold rows of cell_scores.csv."""
+    cell = c.groupby(["key", "model", "recipe"]).agg(score=("score", "mean"), t=("time_train_s", "sum"),
+                                                    metric=("metric", "first"))
+    ref = cell.xs("none", level="recipe").reindex(cell.index.droplevel("recipe"))
+    hb = cell["metric"].map(HIGHER_BETTER).to_numpy(dtype=bool)
+    x, x0 = cell["score"].to_numpy(), ref["score"].to_numpy()
+    eff = np.where(hb, -(x - x0), np.log(np.where(hb, 1.0, x / x0)))
+    E = np.full((len(keys), len(models), len(recipes)), np.nan)
+    pos = [{v: i for i, v in enumerate(vals)} for vals in (keys, models, recipes)]
+    E[tuple(cell.index.get_level_values(lvl).map(p).to_numpy() for lvl, p in zip(("key", "model", "recipe"), pos))] = eff
+    ratio = pd.Series(cell["t"].to_numpy() / ref["t"].to_numpy(), index=cell.index)
+    reg_keys = set(c.loc[c["task_type"] == "regression", "key"])
+    is_reg = cell.index.get_level_values("key").isin(reg_keys)
+    cost = {"regression": ratio[is_reg].groupby(level="recipe").median(),
+            "classification": ratio[~is_reg].groupby(level="recipe").median()}
+    return E, cost
+
+
 def load_scores(path: Path, landmarks: list[str]):
     c = pd.read_csv(path, usecols=["model", "recipe", "key", "dataset", "fold", "metric", "score",
-                                   "task_type"], low_memory=False)
+                                   "task_type", "repeat", "time_train_s"], low_memory=False)
+    c = c[c["repeat"] == 0]
     hb = c["metric"].map(HIGHER_BETTER)
     assert hb.notna().all(), c.loc[hb.isna(), "metric"].unique()
     c["e"] = np.where(hb, c["score"], -c["score"])
@@ -99,7 +123,9 @@ def load_scores(path: Path, landmarks: list[str]):
     L = T[:, lm]                                             # (K, nL, R, 3)
     info = lambda A: (A.sum(axis=-1, keepdims=True) - A) / 2  # mean of the other two folds
     keymeta = c.drop_duplicates("key").set_index("key").loc[keys, ["dataset", "task_type"]]
+    Eff, cost = native_effect_tensor(c, keys, models, recipes)
     return dict(keys=keys, recipes=recipes, P=P, Pinfo=info(P), Linfo=info(L), Y=P.mean(axis=2),
+                Eff=Eff[:, pool], cost=cost,
                 landmarks=landmarks, task_type=keymeta["task_type"].to_numpy(),
                 dataset=keymeta["dataset"].to_numpy())
 
@@ -285,7 +311,13 @@ def predict(variant: tuple, D: dict, X: dict, tr: np.ndarray, te: np.ndarray) ->
     method, fs = variant
     R = D["P"].shape[1]
     if method == "fixed_best":
-        return np.broadcast_to(D["Y"][tr].mean(axis=0)[None, :, None], (len(te), R, 3)).copy()
+        # one recipe for all pool models by the median rule on the training targets' (target,
+        # pool model) pairs
+        task = "regression" if D["task_type"][tr[0]] == "regression" else "classification"
+        rows = D["Eff"][tr].reshape(-1, R)
+        rows = rows[~np.isnan(rows).all(axis=1)]
+        r = median_rule(pd.DataFrame(rows, columns=D["recipes"]).drop(columns="none"), task, D["cost"][task])
+        out = np.zeros((len(te), R, 3)); out[:, D["recipes"].index(r)] = 1; return out
     if method == "none":
         out = np.zeros((len(te), R, 3)); out[:, D["recipes"].index("none")] = 1; return out
     if method == "oracle":
@@ -376,8 +408,8 @@ def boot_ci(v: pd.Series, units: pd.Series, n=2000) -> tuple[float, float]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
-    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3.csv"))
-    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4.csv"))
+    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_swap.csv"))
+    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_swap.csv"))
     ap.add_argument("--landmarks", nargs="+", default=["RIDGE", "PLS", "KNN"])
     ap.add_argument("--groups", nargs="+", default=["regression", "classification"])
     ap.add_argument("--feature-sets", nargs="+", default=["v3", "unsup", "spectro", "sup", "mfe", "all"])

@@ -1,6 +1,9 @@
 #!/usr/bin/env python
-r"""Collect the compute consumed by the studies reported in the paper, per study and device,
-and write the paper's ``tables/compute_resources.tex``.
+r"""Collect the compute consumed by the studies reported in the paper, per study and device.
+
+Since 2026-11-03 the paper's ``tables/compute_resources.tex`` comes from
+``collect_compute_used.py`` (only the fits that enter an analysis); this script counts every fit
+that was run and by default writes its table into ``results/analysis/``, not the paper.
 
 Rewritten 2026-10-21. The previous version summed every result file found on local disk by
 result layout (flat / k-fold). That table went stale: it listed the superseded single-split

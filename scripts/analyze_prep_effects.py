@@ -90,6 +90,7 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
+from recipe_rule import median_rule  # noqa: E402
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
 
 # The generated recipe roster is intentionally broader than the primary comparison set.  Import
@@ -380,18 +381,33 @@ def _aggregate_level_ci(long: pd.DataFrame, level: str, n_bootstrap: int,
     return point.reset_index()
 
 
+def recipe_cost(long: pd.DataFrame) -> pd.Series:
+    """Median training-time multiplier against ``none`` per recipe over all (model, target) cells
+    of a stratum; the tie-break of the median rule."""
+    base = long[long["recipe"] == USED_RECIPE].set_index(["model", "key"])["time_train_s"]
+    ratio = long["time_train_s"].to_numpy() / long.set_index(["model", "key"]).index.map(base).to_numpy()
+    return long.assign(r=ratio).groupby("recipe")["r"].median()
+
+
+def median_rule_wide(wide: pd.DataFrame, higher_better: bool, cost: pd.Series | None) -> str:
+    """Median rule (``recipe_rule.median_rule``) on a targets x recipes table of raw scores."""
+    none = wide[USED_RECIPE]
+    E = (-(wide.sub(none, axis=0)) if higher_better else np.log(wide.div(none, axis=0)))
+    return median_rule(E.drop(columns=USED_RECIPE), "classification" if higher_better else "regression", cost)
+
+
 def _tiers(long: pd.DataFrame, higher_better: bool) -> pd.DataFrame:
     """Per model: used / fixed_best / oracle tiers (within-model comparison set)."""
     rows = []
+    cost = recipe_cost(long) if "time_train_s" in long.columns else None
     for model, sub in long.groupby("model"):
         wide = sub.pivot_table(index="key", columns="recipe", values="score")
         if USED_RECIPE not in wide.columns:
             continue
-        # Fixed-best = highest mean within-model normalised score, the RamanBench leaderboard
-        # criterion; mean rank breaks exact ties.
-        by_recipe = sub.groupby("recipe").agg(norm=("within_norm_score", "mean"),
-                                              rank=("within_rank", "mean"))
-        fixed_best_recipe = by_recipe.sort_values(["norm", "rank"], ascending=[False, True]).index[0]
+        # Fixed-best (the model's best recipe) = median rule on the native effects against
+        # ``none`` (``recipe_rule.median_rule``); was the highest mean
+        # within-model normalised score.
+        fixed_best_recipe = median_rule_wide(wide, higher_better, cost)
         oracle_per_key = wide.max(axis=1) if higher_better else wide.min(axis=1)
 
         used_sub = sub[sub["recipe"] == USED_RECIPE]

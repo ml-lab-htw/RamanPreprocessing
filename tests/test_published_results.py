@@ -96,10 +96,18 @@ def test_study1_coverage_is_complete():
     assert cells.groupby("task_type")["key"].nunique().to_dict() == {"classification": 14, "regression": 86}
 
 
+def test_study1_target_swap_and_global_recipe():
+    keys = set(pd.read_csv(R.FOLD_SCORES["main_grid"], usecols=["key"])["key"])
+    assert {"ecoli_fermentation__0", "ecoli_metabolites_dig4bio__1"} <= keys
+    assert not {"fuel_benchtop__1", "fuel_handheld__1"} & keys
+    glob = R.load("native_effects", "global_recipe").set_index("task_type")["recipe"]
+    assert glob.to_dict() == {"regression": "bc_sg_snv", "classification": "snv"}
+
+
 def test_study1_constant_prediction_flags():
     flags = R.load("main_grid", "collapse_flags")
-    assert len(flags) == 488
-    assert (flags["model"] == "GBM").sum() == 367
+    assert len(flags) == 436
+    assert (flags["model"] == "GBM").sum() == 321
 
 
 def _recipe_order(task: str) -> list[str]:
@@ -110,7 +118,7 @@ def _recipe_order(task: str) -> list[str]:
 
 def test_study1_recipe_orderings():
     regression = _recipe_order("regression")
-    assert regression[:2] == ["emsc", "snv"] and regression.index("none") + 1 == 20
+    assert regression[:2] == ["snv", "emsc"] and regression.index("none") + 1 == 19
     classification = _recipe_order("classification")
     assert classification[0] == "sg_rubberband_snv" and classification.index("none") + 1 == 15
 

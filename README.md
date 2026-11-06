@@ -5,7 +5,7 @@ Code, configurations and analysis outputs for the paper
 > **Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models**
 > Mario Koddenbrock, Christoph Lange, Mariano N. Cruz Bournazou, Peter Neubauer, Erik Rodner
 
-The study crosses 23 preprocessing recipes with 15 models from five families (chemometric, kernel, tree ensembles, deep learning, tabular foundation models) on 100 Raman prediction targets from 42 public datasets, and checks the result against the design of the main grid (subject-grouped folds, tuned models, physical-unit parameters), parameter tuning, tiny datasets, spectral quality, spectral regions and families of related datasets.
+The study crosses 23 preprocessing recipes with 15 models from five families (chemometric, kernel, tree ensembles, deep learning, tabular foundation models) on 100 Raman prediction targets from 44 public datasets, and checks the result against the design of the main grid (subject-grouped folds, tuned models, physical-unit parameters), parameter tuning, tiny datasets, spectral quality, spectral regions and families of related datasets.
 It is built on [RamanBench](https://github.com/ml-lab-htw/RamanBench), which provides the datasets, models, preprocessing methods and the cross-validation runner.
 
 ## Quick start
@@ -48,7 +48,7 @@ scripts/      standalone config generators, jobspec builders, runners, analyses 
 cluster/      SLURM workers and submission scripts
 results/      per-fold scores of every fit and the analysis outputs, one folder per part of the paper
   main_grid/  design_checks/  parameter_sweep/  parameter_selection/  tiny_datasets/
-  spectral_quality/  region_and_family_checks/  compute/
+  spectral_quality/  region_and_family_checks/  descriptor_selector/  compute/
 notebooks/    one notebook per part of the paper
 src/raman_preprocessing_paper/   result loaders for the notebooks and the figure pipeline
 tests/        unit tests for generators and analyses
@@ -69,7 +69,7 @@ docs/         study designs and reproduction guide
 ```bash
 pip install -e ".[dev]"
 pytest              # about 30 s
-pytest --run-slow   # also re-runs the tiny-dataset analysis and executes every notebook (about 7 min)
+pytest --run-slow   # also re-runs the tiny-dataset and native-effects analyses and executes every notebook
 ```
 
 The tests check the normalised score and rank statistics, the configs and jobspecs against the published grid, the paper's headline numbers in `results/`, that every notebook reference resolves, that every script answers `--help` without writing files, and that re-running the analyses of Studies 3c, 4a, 5 (and, with `--run-slow`, 9) on the shipped per-fold scores reproduces the published outputs.

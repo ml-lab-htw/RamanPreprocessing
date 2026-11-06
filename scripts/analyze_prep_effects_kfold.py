@@ -480,14 +480,12 @@ def _elo_analysis(long: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.DataFra
 MIN_HELDOUT_DATASETS_PER_HALF = 3
 
 
-def _select_fixed_best(sums: pd.DataFrame, datasets) -> str:
-    """Fixed-best over ``datasets``: highest mean within-model normalised score over their
-    targets, mean within-model rank breaking ties, recipe name last -- the same criterion and
-    tie order as ``analyze_prep_effects._tiers``. ``sums`` is one model's per-(recipe, dataset)
-    sums over targets (``n``, ``within_norm``, ``within_rank``)."""
-    agg = sums[sums["dataset"].isin(datasets)].groupby("recipe")[["n", "within_norm", "within_rank"]].sum()
-    agg = agg.assign(norm=agg["within_norm"] / agg["n"], rank=agg["within_rank"] / agg["n"])
-    return agg.sort_values(["norm", "rank"], ascending=[False, True], kind="stable").index[0]
+def _select_fixed_best(W: pd.DataFrame, datasets, higher_better: bool, cost: pd.Series) -> str:
+    """The model's best recipe over ``datasets`` by the median rule (``recipe_rule.median_rule``),
+    the same rule as ``analyze_prep_effects._tiers``. ``W``: one model's
+    (dataset, key) x recipe table of raw scores."""
+    sub = W[W.index.get_level_values("dataset").isin(list(datasets))]
+    return ape.median_rule_wide(sub, higher_better, cost)
 
 
 def _gain(sums: pd.DataFrame, datasets, recipe: str) -> tuple[float, float]:
@@ -507,6 +505,13 @@ def _gain(sums: pd.DataFrame, datasets, recipe: str) -> tuple[float, float]:
             sel["global_norm"] / sel["n"] - used["global_norm"] / used["n"])
 
 
+def _native_gain(sums: pd.DataFrame, datasets, recipe: str) -> float:
+    """Mean native effect of ``recipe`` against `none` over the targets of ``datasets`` (log RMSE
+    ratio, or minus the metric difference for higher-is-better metrics; negative = better)."""
+    sub = sums[sums["dataset"].isin(datasets) & (sums["recipe"] == recipe)]
+    return float(sub["native"].sum() / sub["n_native"].sum()) if sub["n_native"].sum() else np.nan
+
+
 def _frac_positive(gains: pd.Series) -> float:
     """Share of splits with a positive gain, over the splits where the gain is defined."""
     gains = gains.dropna()
@@ -523,7 +528,7 @@ def _n_splits_used(per_split: pd.DataFrame) -> dict[str, int]:
                 int(per_split["insample_eval_half_gain_within_norm"].notna().sum())}
 
 
-def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int
+def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_better: bool
                         ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Select the fixed-best recipe on a random half of the stratum's datasets, score it on the
     other half; repeated ``n_splits`` times with one seeded split sequence shared by all models.
@@ -540,9 +545,16 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int
     ``n_splits_used_<gain>`` records how many splits each gain column is based on (= ``n_splits``
     unless cells were excluded).
     """
+    # Native effect against `none` per (model, recipe, target), negative = better: log RMSE
+    # ratio (lower-is-better metrics) or minus the difference (higher-is-better metrics).
+    none = long.loc[long["recipe"] == ape.USED_RECIPE].set_index(["model", "key"])["score"]
+    ref = none.reindex(pd.MultiIndex.from_frame(long[["model", "key"]])).to_numpy()
+    x = long["score"].to_numpy()
+    long = long.assign(native=-(x - ref) if higher_better else np.log(x / ref))
     sums = (long.groupby(["model", "recipe", "dataset"])
             .agg(n=("key", "size"), within_norm=("within_norm_score", "sum"),
-                 within_rank=("within_rank", "sum"), global_norm=("global_norm_score", "sum"))
+                 within_rank=("within_rank", "sum"), global_norm=("global_norm_score", "sum"),
+                 native=("native", "sum"), n_native=("native", "count"))
             .reset_index())
     datasets = np.array(sorted(long["dataset"].unique()))
     n_d = len(datasets)
@@ -553,20 +565,25 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int
     n_distinct = len({a for a, _ in split_sets})
 
     rows, summary = [], []
+    cost = ape.recipe_cost(long)
     for model, msums in sums.groupby("model"):
-        full_best = _select_fixed_best(msums, datasets)
+        W = long[long["model"] == model].pivot_table(index=["dataset", "key"], columns="recipe",
+                                                     values="score")
+        full_best = _select_fixed_best(W, datasets, higher_better, cost)
         full_within, full_global = _gain(msums, datasets, full_best)
         per_split = []
         for s, (sel_half, eval_half) in enumerate(split_sets):
-            chosen = _select_fixed_best(msums, sel_half)
-            eval_best = _select_fixed_best(msums, eval_half)
+            chosen = _select_fixed_best(W, sel_half, higher_better, cost)
+            eval_best = _select_fixed_best(W, eval_half, higher_better, cost)
             hw, hg = _gain(msums, eval_half, chosen)
+            hn = _native_gain(msums, eval_half, chosen)
             sw, sg = _gain(msums, sel_half, chosen)
             ew, eg = _gain(msums, eval_half, eval_best)
             per_split.append({
                 "model": model, "split": s, "selected_recipe": chosen,
                 "matches_full_fixed_best": chosen == full_best,
                 "heldout_gain_within_norm": hw, "heldout_gain_global_norm": hg,
+                "heldout_native_effect": hn,
                 "insample_sel_half_gain_within_norm": sw, "insample_sel_half_gain_global_norm": sg,
                 "insample_eval_half_gain_within_norm": ew, "insample_eval_half_gain_global_norm": eg,
             })
@@ -579,6 +596,7 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int
                "full_fixed_best": full_best,
                "full_insample_gain_within_norm": full_within,
                "full_insample_gain_global_norm": full_global,
+               "full_insample_native_effect": _native_gain(msums, datasets, full_best),
                "match_rate_full_fixed_best": ps["matches_full_fixed_best"].mean(),
                "modal_selected_recipe": modal.index[0],
                "modal_selected_share": modal.iloc[0] / n_splits,
@@ -589,6 +607,9 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int
             rec[f"{col}_mean"] = ps[col].mean()
             rec[f"{col}_p2.5"] = ps[col].quantile(0.025)
             rec[f"{col}_p97.5"] = ps[col].quantile(0.975)
+        rec["heldout_native_effect_mean"] = ps["heldout_native_effect"].mean()
+        rec["heldout_native_effect_p2.5"] = ps["heldout_native_effect"].quantile(0.025)
+        rec["heldout_native_effect_p97.5"] = ps["heldout_native_effect"].quantile(0.975)
         rec["frac_heldout_gain_within_positive"] = _frac_positive(ps["heldout_gain_within_norm"])
         rec["frac_heldout_gain_global_positive"] = _frac_positive(ps["heldout_gain_global_norm"])
         rec.update(_n_splits_used(ps))
@@ -829,7 +850,8 @@ def main() -> None:
             for r in top.itertuples()))
         if args.heldout_splits > 0:
             heldout, heldout_splits = _heldout_fixed_best(long, args.heldout_splits,
-                                                          seed=boot_base + 800)
+                                                          seed=boot_base + 800,
+                                                          higher_better=higher_better)
             mismatch = heldout.merge(tiers[["model", "fixed_best_recipe"]], on="model")
             mismatch = mismatch[mismatch["full_fixed_best"] != mismatch["fixed_best_recipe"]]
             if not mismatch.empty:

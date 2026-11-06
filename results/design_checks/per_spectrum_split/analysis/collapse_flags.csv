@@ -7,23 +7,15 @@ DEEPCNN,emsc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.
 DEEPCNN,emsc,succinic_acid_species__0,succinic_acid_species,regression,rmse,3.1532963508829432,3,True,50.21283244714141
 DEEPCNN,msc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8795151693741166,3,True,10.626270487904549
 DEEPCNN,msc,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.554891295490302,3,True,66.21240736544132
-DEEPCNN,msc,fuel_handheld__1,fuel_handheld,regression,rmse,52.84526303303295,3,True,25.26734938658774
 DEEPCNN,none,succinic_acid_species__0,succinic_acid_species,regression,rmse,3.1264894015198728,3,True,41.97946234047413
-DEEPCNN,prep_ensemble,fuel_benchtop__1,fuel_benchtop,regression,rmse,52.91507174456314,3,True,52.86842951178551
 DEEPCNN,prep_ensemble,succinic_acid_species__0,succinic_acid_species,regression,rmse,3.1304211784833527,3,True,417.0252325255424
 DEEPCNN,prep_ensemble,succinic_acid_species__1,succinic_acid_species,regression,rmse,10.700352733687858,3,True,448.9136513900012
 DEEPCNN,sg,succinic_acid_species__0,succinic_acid_species,regression,rmse,3.143102462843181,3,True,37.40452431887388
-DEEPCNN,sg_d2_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,52.81434098642216,3,True,16.57545331120491
 DEEPCNN,sg_d2_snv,succinic_acid_species__1,succinic_acid_species,regression,rmse,10.6826908090539,3,True,48.55642623454332
-DEEPCNN,sg_rubberband_snv,fuel_handheld__1,fuel_handheld,regression,rmse,52.866010886212706,3,True,29.754168232902884
 DEEPCNN,sg_rubberband_snv,succinic_acid_species__0,succinic_acid_species,regression,rmse,3.14880387413887,3,True,232.90752113983035
-DEEPCNN,snv,fuel_handheld__1,fuel_handheld,regression,rmse,53.00504363335173,3,True,22.5517233684659
 DEEPCNN,wavelet_bc_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.518270897197482,3,True,496.01836847141385
-DEEPCNN,wavelet_bc_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,52.65969921591283,3,True,29.33749647811055
 GBM,airpls_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8879564444454595,3,True,8.323442738503218
 GBM,airpls_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.344942600177227,3,True,51.61362265236676
-GBM,airpls_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,2.2209253534674644
-GBM,airpls_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,3.5342261269688606
 GBM,airpls_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,6.78006144054234
 GBM,airpls_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,6.7338265758007765
 GBM,airpls_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,8.039847627282143
@@ -38,8 +30,6 @@ GBM,airpls_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012606
 GBM,airpls_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,5.511691795662045
 GBM,all,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.916349646547988,3,True,10.323277726769447
 GBM,all,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.821322855968573,3,True,121.0829844661057
-GBM,all,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,3.92251262255013
-GBM,all,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,5.570725033059716
 GBM,all,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,21.63678797148168
 GBM,all,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,30.73988244868815
 GBM,all,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,20.809234462678432
@@ -54,8 +44,6 @@ GBM,all,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061564633
 GBM,all,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,12.092910764738917
 GBM,arpls_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8882711358692624,3,True,46.24465471878648
 GBM,arpls_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.236780612976593,3,True,101.76924273185432
-GBM,arpls_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,3.717552661895752
-GBM,arpls_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,6.113734619691968
 GBM,arpls_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,28.76840996928513
 GBM,arpls_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,28.730410158634186
 GBM,arpls_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,28.14558814279735
@@ -70,8 +58,6 @@ GBM,arpls_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061
 GBM,arpls_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,13.740764886140823
 GBM,bc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8859272641219196,3,True,8.999936453998089
 GBM,bc,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.813656349617636,3,True,67.70495476387441
-GBM,bc,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,2.5981450509279966
-GBM,bc,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,4.399945691227913
 GBM,bc,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,18.310792526230216
 GBM,bc,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,18.696441875770688
 GBM,bc,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,19.175872599706054
@@ -86,8 +72,6 @@ GBM,bc,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.01260615646338
 GBM,bc,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,9.155007846653461
 GBM,bc_sg,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8859272641219196,3,True,8.945777686312795
 GBM,bc_sg,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.84349381101071,3,True,66.03263421915472
-GBM,bc_sg,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,3.103656880557537
-GBM,bc_sg,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,20.314484095200896
 GBM,bc_sg,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,18.31972943805158
 GBM,bc_sg,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,18.388972725719213
 GBM,bc_sg,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,18.187147106975317
@@ -102,8 +86,6 @@ GBM,bc_sg,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.01260615646
 GBM,bc_sg,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,9.234518621116877
 GBM,bc_sg_msc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.9183921256415296,3,True,9.341667110100389
 GBM,bc_sg_msc,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.952579590081013,3,True,82.13065565377474
-GBM,bc_sg_msc,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,4.228117635473609
-GBM,bc_sg_msc,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,4.8664820194244385
 GBM,bc_sg_msc,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,20.1548925396055
 GBM,bc_sg_msc,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,18.503329189494252
 GBM,bc_sg_msc,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,18.94816731661558
@@ -118,8 +100,6 @@ GBM,bc_sg_msc,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061
 GBM,bc_sg_msc,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,10.638861056417227
 GBM,bc_sg_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8931970461617847,3,True,10.630865020677447
 GBM,bc_sg_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.84961541427949,3,True,82.15698210708797
-GBM,bc_sg_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,2.756101807579398
-GBM,bc_sg_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,5.723645670339465
 GBM,bc_sg_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,37.789712658151984
 GBM,bc_sg_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,21.69812078587711
 GBM,bc_sg_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,21.045263970270753
@@ -134,8 +114,6 @@ GBM,bc_sg_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061
 GBM,bc_sg_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,13.045099908486009
 GBM,bc_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.913605336258925,3,True,9.429442575201392
 GBM,bc_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.905211974499169,3,True,89.83180422708392
-GBM,bc_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,2.718914257362485
-GBM,bc_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,4.744930185377598
 GBM,bc_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,20.949937243014574
 GBM,bc_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,20.27326286584139
 GBM,bc_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,18.592829823493958
@@ -150,8 +128,6 @@ GBM,bc_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061564
 GBM,bc_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,9.288267511874437
 GBM,crr_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8909919767371052,3,True,10.328080613166094
 GBM,crr_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.29789887280044,3,True,26.98317377269268
-GBM,crr_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,1.4086982291191816
-GBM,crr_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,2.319121766835451
 GBM,crr_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,2.871886618435383
 GBM,crr_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,3.2452332489192486
 GBM,crr_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,3.315232453867793
@@ -167,8 +143,6 @@ GBM,crr_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.492818746
 GBM,emsc,amino_acids_glycine__0,amino_acids_glycine,regression,rmse,0.887180166723753,3,True,8.548508452251554
 GBM,emsc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.887180166723753,3,True,3.1499314196407795
 GBM,emsc,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.912635434863846,3,True,6.4605015479028225
-GBM,emsc,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.5496990773826835
-GBM,emsc,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,1.2740267999470234
 GBM,emsc,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.9780878815799952
 GBM,emsc,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,4.62517455033958
 GBM,emsc,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.9292768239974976
@@ -182,8 +156,6 @@ GBM,emsc,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.067477920347
 GBM,emsc,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012606156463386966,3,True,3.742038380354643
 GBM,emsc,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,4.2881213035434484
 GBM,gcu,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.325881805249894,3,True,40.03605815395713
-GBM,gcu,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,1.5210448931902647
-GBM,gcu,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,3.1674036514014006
 GBM,gcu,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,18.368869667872787
 GBM,gcu,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,20.59904314763844
 GBM,gcu,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,14.597234450280666
@@ -197,8 +169,6 @@ GBM,gcu,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.0674779203475
 GBM,gcu,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012606156463386966,3,True,16.640973122790456
 GBM,gcu,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,10.123524772003293
 GBM,gcu_lvse,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.236844243416657,3,True,35.411481926217675
-GBM,gcu_lvse,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,2.4483216535300016
-GBM,gcu_lvse,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,5.013380808755755
 GBM,gcu_lvse,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,38.5967720951885
 GBM,gcu_lvse,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,26.96074841171503
 GBM,gcu_lvse,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,16.684344820678234
@@ -212,8 +182,6 @@ GBM,gcu_lvse,yeast_fermentation__1,yeast_fermentation,regression,rmse,0.06747792
 GBM,gcu_lvse,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012606156463386966,3,True,10.304889468476176
 GBM,gcu_lvse,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,8.67765780724585
 GBM,lvse,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.144528683201452,3,True,5.182980375364423
-GBM,lvse,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.4339529722929
-GBM,lvse,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,0.9197247512638568
 GBM,lvse,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,0.9868798926472663
 GBM,lvse,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,0.9529979340732098
 GBM,lvse,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,0.9152322020381688
@@ -229,8 +197,6 @@ GBM,lvse,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.492818746171
 GBM,msc,amino_acids_glycine__0,amino_acids_glycine,regression,rmse,0.887180166723753,3,True,0.720982052385807
 GBM,msc,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.887180166723753,3,True,0.7205022536218164
 GBM,msc,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.312690868409993,3,True,4.168797934427857
-GBM,msc,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.9890966210514307
-GBM,msc,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,1.2260316275060177
 GBM,msc,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.2828593645244837
 GBM,msc,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,1.295533375814557
 GBM,msc,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.234743656590581
@@ -245,8 +211,6 @@ GBM,msc,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061564633
 GBM,msc,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,0.8704015500843523
 GBM,none,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8859272641219196,3,True,1.6381209697574377
 GBM,none,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.899231951385646,3,True,4.109416853636503
-GBM,none,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.523086104542017
-GBM,none,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,1.1849336624145508
 GBM,none,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.538250369951129
 GBM,none,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,1.389987125992775
 GBM,none,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.6430769134312868
@@ -261,8 +225,6 @@ GBM,none,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012606156463
 GBM,none,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,1.5428293198347092
 GBM,prep_ensemble,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.9218598810564149,3,True,9.069701440632343
 GBM,prep_ensemble,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.787118032274165,3,True,60.15198015235365
-GBM,prep_ensemble,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,2.3762930035591125
-GBM,prep_ensemble,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,3.9684055373072624
 GBM,prep_ensemble,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,8.650724513456225
 GBM,prep_ensemble,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,9.390617733821273
 GBM,prep_ensemble,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,8.350440299138427
@@ -277,8 +239,6 @@ GBM,prep_ensemble,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.012
 GBM,prep_ensemble,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,6.160106541588903
 GBM,sg,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8859272641219196,3,True,0.8395742233842611
 GBM,sg,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.38891287906506,3,True,4.1777927950024605
-GBM,sg,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.5569027829915284
-GBM,sg,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,1.1958165783435106
 GBM,sg,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.169475806877017
 GBM,sg,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,1.1707395035773516
 GBM,sg,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.3361036945134401
@@ -293,8 +253,6 @@ GBM,sg,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.01260615646338
 GBM,sg,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,2.4841660503298044
 GBM,sg_d1_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.9162912505663948,3,True,0.7576306667178869
 GBM,sg_d1_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.83584640042212,3,True,4.47403708845377
-GBM,sg_d1_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.5871799159795045
-GBM,sg_d1_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,1.3456673417240381
 GBM,sg_d1_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.1239796783775091
 GBM,sg_d1_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,1.199859572574496
 GBM,sg_d1_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.1371792890131474
@@ -309,8 +267,6 @@ GBM,sg_d1_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061
 GBM,sg_d1_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,0.8190880473703145
 GBM,sg_d2_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.896512897226658,3,True,0.7624838240444659
 GBM,sg_d2_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.791984418581457,3,True,4.189132209867239
-GBM,sg_d2_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,4.646666057407856
-GBM,sg_d2_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,2.3041523583233356
 GBM,sg_d2_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.2341094333678484
 GBM,sg_d2_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,1.3371166978031397
 GBM,sg_d2_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.2559692803770304
@@ -325,8 +281,6 @@ GBM,sg_d2_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061
 GBM,sg_d2_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,3.676158620044589
 GBM,sg_rubberband_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.9045297621960723,3,True,3.5309508591890335
 GBM,sg_rubberband_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.294936555395617,3,True,33.3264337554574
-GBM,sg_rubberband_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,1.3089440632611513
-GBM,sg_rubberband_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,2.46606376580894
 GBM,sg_rubberband_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,8.864447312429547
 GBM,sg_rubberband_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,8.45674448274076
 GBM,sg_rubberband_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,8.167110107839108
@@ -341,8 +295,6 @@ GBM,sg_rubberband_snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0
 GBM,sg_rubberband_snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,4.787920294329524
 GBM,snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.9161666454142073,3,True,4.139428462833166
 GBM,snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.344128184888433,3,True,4.148380786180496
-GBM,snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.5196696314960717
-GBM,snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,1.1753462329506874
 GBM,snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.2046184856444597
 GBM,snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,1.8728872947394848
 GBM,snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.3203209042549133
@@ -357,8 +309,6 @@ GBM,snv,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.0126061564633
 GBM,snv,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,9.980924906209111
 GBM,stdscale,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8873581776398475,3,True,2.0684999469667673
 GBM,stdscale,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,13.514263470351585,3,True,4.576880877837539
-GBM,stdscale,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,0.5178892221301793
-GBM,stdscale,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,1.118472386151552
 GBM,stdscale,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,1.2247879840433598
 GBM,stdscale,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,1.1907460298389196
 GBM,stdscale,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,1.160525096580386
@@ -373,8 +323,6 @@ GBM,stdscale,yeast_fermentation__2,yeast_fermentation,regression,rmse,0.01260615
 GBM,stdscale,yeast_fermentation__3,yeast_fermentation,regression,rmse,0.4928187461717228,3,True,5.183032799512148
 GBM,wavelet_bc_snv,amino_acids_tryptophan__0,amino_acids_tryptophan,regression,rmse,0.8888573288085123,3,True,9.1929738689214
 GBM,wavelet_bc_snv,flow_microgel_synthesis__0,flow_microgel_synthesis,regression,rmse,12.905211974499169,3,True,72.23967402242124
-GBM,wavelet_bc_snv,fuel_benchtop__1,fuel_benchtop,regression,rmse,2.0690082113228856,3,True,2.6553365644067526
-GBM,wavelet_bc_snv,fuel_handheld__1,fuel_handheld,regression,rmse,2.0690082113228856,3,True,4.362881479784846
 GBM,wavelet_bc_snv,ralstonia_fermentations__0,ralstonia_fermentations,regression,rmse,6.908727830690549,3,True,25.927950168028474
 GBM,wavelet_bc_snv,ralstonia_fermentations__1,ralstonia_fermentations,regression,rmse,8.059469651367484,3,True,25.155119217932224
 GBM,wavelet_bc_snv,ralstonia_fermentations__2,ralstonia_fermentations,regression,rmse,1.0947952843064235,3,True,21.674227364361286

@@ -1,0 +1,3 @@
+task_type,recipe
+regression,bc_sg_snv
+classification,snv

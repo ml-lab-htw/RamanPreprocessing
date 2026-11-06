@@ -1,0 +1,37 @@
+{
+  "_comment": "Target restriction for regression_study1_100target.json, read by scripts/build_kfold_jobspecs_study1.py::dataset_targets (and through it by the main-grid analysis). Datasets listed here keep only these target indices; datasets not listed keep every target in configs/dataset_metadata.json. Target swap: fuel_benchtop__1 and fuel_handheld__1 (Motor Octane Number, 22 labelled spectra each, below the 50-spectrum floor) replaced by ecoli_fermentation__0 (Glucose, 379 spectra) and ecoli_metabolites_dig4bio__1 (Sodium Acetate, 384 spectra); the grid stays at 100 targets.",
+  "targets": {
+    "ecoli_fermentation": [
+      0
+    ],
+    "ecoli_metabolites_dig4bio": [
+      1
+    ],
+    "fuel_benchtop": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "fuel_handheld": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  }
+}

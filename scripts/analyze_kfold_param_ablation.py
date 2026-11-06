@@ -73,7 +73,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from analyze_param_ablation import (  # noqa: E402
     _variants, _effects, _aggregate, _verdicts, _json_params, _point, _default_mask,
 )
-from analyze_prep_effects import _dataset_cluster_resample, _rank_and_norm  # noqa: E402
+from analyze_prep_effects import _dataset_cluster_resample, _rank_and_norm, median_rule_wide, recipe_cost  # noqa: E402
 
 # AutoGluon/tabarena's default per-model framework name (the "<key>_c<config_index+1>_BAG_L<n>"
 # convention used for results/kfold/v1/data's directory names) does not match RamanBench's own
@@ -825,7 +825,8 @@ def _recipe_order(within: pd.DataFrame) -> pd.DataFrame:
     return agg
 
 
-def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame,
+                       cost: dict[str, pd.Series]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Does replacing a Study 1 recipe's default parameters with the Study 2 best value change
     Study 1's conclusions? For each knob group with a Study 1 recipe R, task stratum and
     selection (per-family best, per-model best; chosen on the Study 1 within-model scale at the
@@ -836,8 +837,10 @@ def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame) -
                 tuning;
       tuned   : R's scores replaced by the best variant's scores (repeat 0).
     Every recipe's within-model norm is recomputed per (model, target) after the replacement,
-    then recipes are reordered (Study 1's fixed-best criterion). Reported per model: R's
-    position among the 23 recipes, the fixed-best recipe, Spearman of the 23-recipe order
+    then recipes are reordered by mean within-model score. The model's best recipe ("fixed_best_*"
+    columns) is chosen by the median rule (``recipe_rule.median_rule``, as in Study 1) on the arm's
+    raw scores, ``cost`` per task type breaking ties. Reported per model: R's
+    position among the 23 recipes, the model's best recipe, Spearman of the 23-recipe order
     (tuned vs default), and -- second table -- the model order under R on the global scale
     (15 Study 1 models; GPU models keep their Study 1 R scores)."""
     from scipy.stats import spearmanr
@@ -897,7 +900,11 @@ def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame) -
                 o = {arm: orders[arm][orders[arm]["model"] == m].set_index("recipe") for arm in arms}
                 rho = spearmanr(o["default"]["position"], o["tuned"]["position"].reindex(o["default"].index)).statistic
                 rho_s1 = spearmanr(o["s1"]["position"], o["tuned"]["position"].reindex(o["s1"].index)).statistic
-                fb = {arm: o[arm].index[o[arm]["position"] == 1][0] for arm in arms}
+                fb = {}
+                for arm, pool in arms.items():
+                    w = pool[(pool["model"] == m) & pool["key"].isin(keys_by_model[m])].pivot_table(
+                        index="key", columns="recipe", values="score")
+                    fb[arm] = median_rule_wide(w, higher_better, cost[task])
                 recipe_rows.append({
                     "knob_group": group, "task_type": task, "selection": level, "model": m,
                     "model_family": family_of.get(m), "study1_recipe": recipe,
@@ -1271,7 +1278,10 @@ def main() -> None:
 
     best = _best_by_family(cells, variants, parameter_cols, s1, oracle, args.bootstrap)
     best.to_csv(out_dir / "kfold_param_ablation_best_by_family.csv", index=False)
-    recipe_flips, model_flips = _study1_rank_flips(s1, r0[r0["s1_within"].notna()], best)
+    s1_long = (s1_cells[s1_cells["repeat"] == 0].groupby(["task_type", "model", "key", "recipe"], as_index=False)
+               ["time_train_s"].mean())
+    cost = {t: recipe_cost(g) for t, g in s1_long.groupby("task_type")}
+    recipe_flips, model_flips = _study1_rank_flips(s1, r0[r0["s1_within"].notna()], best, cost)
     recipe_flips.to_csv(out_dir / "kfold_param_ablation_study1_rank_flips.csv", index=False)
     model_flips.to_csv(out_dir / "kfold_param_ablation_study1_model_order.csv", index=False)
     agree_cells, agree = _default_vs_study1(folds, r0, s1, s1_cells, variants)

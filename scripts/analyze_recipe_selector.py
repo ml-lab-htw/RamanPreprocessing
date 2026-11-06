@@ -76,7 +76,7 @@ SKLEARN_MODELS = ["tree", "linear", "rf", "knn"]
 # measurements cropped/preprocessed differently; the bioprocess_analytes_* sets are one study on
 # seven instruments), so a selector can recognise the sibling instead of generalising.
 # Leave-one-family-out (--holdout family) removes the whole family at once.
-FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "fuel_",
+FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "ecoli_", "fuel_",
                    "microgel_size_"]
 
 
