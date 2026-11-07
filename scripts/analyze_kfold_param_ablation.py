@@ -1013,7 +1013,11 @@ def _none_bagfold_shift(backup_root: Path, s1: pd.DataFrame, s1_cells: pd.DataFr
     if old.empty:
         return old
     if "err" in old:
-        old = old[old["err"].isna()]
+        failed = old["err"].notna()
+        if failed.all():
+            raise SystemExit(f"none of the {len(old)} backup result files loaded, e.g. {old['err'].iloc[0]} "
+                             "(unpickling needs the RamanBench/AutoGluon environment the fits ran in)")
+        old = old[~failed]
     old = old[old["framework"].isin(FRAMEWORK_TO_MODEL_KEY)].copy()
     old["model"] = old["framework"].map(FRAMEWORK_TO_MODEL_KEY)
     cur = s1_cells[(s1_cells["recipe"] == "none") & (s1_cells["repeat"] == 0)][
