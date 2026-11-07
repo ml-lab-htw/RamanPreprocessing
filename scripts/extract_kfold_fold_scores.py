@@ -3,7 +3,7 @@
 
 Why this exists: the Study 2 parameter-calibration tree is ~100k result pickles (~110-130 GB,
 mostly the linear models' stored OOF predictions) and lives complete only on the HTW cluster.
-Syncing it to a laptop is not practical (measured 2026-10-21: ~11.5 MB/s, ~3 h, would fill the
+Syncing it to a laptop is not practical (measured: ~11.5 MB/s, ~3 h, would fill the
 local disk to ~95%). The analyses only need a handful of scalars per pickle, so this script runs
 where the pickles are and writes a small CSV that ``analyze_kfold_param_ablation.py`` and
 ``analyze_param_hpo_generalization.py`` read via ``--fold-scores`` -- the same pattern as Study

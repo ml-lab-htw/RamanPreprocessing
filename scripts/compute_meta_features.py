@@ -30,7 +30,7 @@ below for why an earlier version decimated to 200 channels, and why that was rev
    ``spectral_quality_proxy_db`` (same "median robust dynamic range over first-difference MAD, in
    dB" methodology used elsewhere in this repo -- reused rather than reimplemented) plus
    ``freq_min``/``freq_max``/``freq_range``/``resolution``/``n_classes``.
-3. **Preprocessing-change probes** (``_preprocessing_change_features``, added 2026-09-29):
+3. **Preprocessing-change probes** (``_preprocessing_change_features``):
    how much do baseline correction / SG smoothing / a first derivative / SNV / MSC actually
    change THIS dataset's own spectra, measured directly on X -- no labels, no model fitting, no
    relationship to the recipe-effect grid. This is deliberately NOT "does recipe R help the

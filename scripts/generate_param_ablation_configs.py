@@ -155,7 +155,7 @@ def variants() -> list[dict]:
                                       "baseline_correction": True, "snv": True},
                     "params": {"prep_wavelet_level": level}})
 
-    # 2026-10-07 knob-coverage audit (docs/studies.md (Study 2)): three tunable preprocessing
+    # three tunable preprocessing
     # methods had no swept knob group at all. Both search_params for crr/lvse are first-class
     # (not a primary param plus a secondary tolerance like airPLS's max_iter/tol), so both are
     # swept as a full cross product, matching how sg/asls/derivative were originally built.

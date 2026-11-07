@@ -62,12 +62,12 @@ MODELS_FILE = "configs/models/cpu_only.json"
 # heterogeneous-size tractability trade-off. See docs/studies.md (Study 9).
 N_SPLITS = 3
 N_REPEATS = 10
-# Fitted repeats (above) != analysed repeats: since 2026-10-21 every study is analysed on
+# Fitted repeats (above) != analysed repeats: every study is analysed on
 # repeat 0 only. Written into the manifest so a future Study 9 reader takes it from config.
 ANALYSIS_REPEATS = (0,)
 ANALYSIS_REPEATS_NOTE = (
     "Fitted with n_repeats=10, but analysed on repeat 0 only (one 3-fold CV run, like every other st"
-    "udy; user decision 2026-10-21). Any Study 9 reader must default to these repeats (--repeats, de"
+    "udy). Any Study 9 reader must default to these repeats (--repeats, de"
     "fault [0]) and filter fold results to them before aggregating; repeats 1-9 are kept on disk for"
     " an explicit sensitivity analysis only."
 )

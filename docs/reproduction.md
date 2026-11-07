@@ -33,6 +33,10 @@ Every default input points to the published files, so a bare run reproduces the 
 | Tiny datasets, repeat variance | `fold_scores.csv.gz` and `fold_scores_repeats_1_to_9.csv.gz` | `python scripts/study9_repeat_variance.py --fold-scores <both> --out-dir <new dir>` |
 | Region and family checks (Sugar SNR and region, MSC fitting region, families) | `results/region_and_family_checks/fold_scores.csv.gz` and the three `refit_*` files | `python scripts/analyze_study5_kfold.py --refit-fold-scores <the three refit files> --out-dir <new dir>` |
 | Microgel region | `results/region_and_family_checks/microgel_region/fits/` | `python scripts/analyze_microgel_fingerprint_study.py --results-root results/region_and_family_checks/microgel_region/fits --out-dir <new dir>` |
+| Descriptor selector | `results/main_grid/fold_scores.csv.gz`, `results/descriptor_selector/meta_features_{v3,v4}_swap.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` (needs the `selector` extra) |
+| Model-aware selector | the above | `python scripts/select_recipe_model_aware.py --out-dir <new dir>`, then `model_aware_vs_family.py --per-pair <new dir>/per_pair.csv`, `model_aware_subset.py --per-pair <new dir>/per_pair.csv` and `model_aware_nested_reference.py --model-aware-dir <new dir>` |
+| Compute | `results/compute/fits.csv.gz` | `python scripts/collect_compute_used.py --out-dir <new dir>` |
+| Paper tables | the published analysis outputs | `python scripts/write_study1_paper_tables.py --out-dir <new dir>`; `write_family_recipe_table.py`, `write_param_sweep_table.py` and `write_dataset_overview_table.py` with `--out <new file>` |
 | Replicate averaging | `results/spectral_quality/replicate_averaging/scores.csv.gz` | `python scripts/analyze_replicate_averaging.py --scores <file> --out-dir <new dir>` |
 | Cross-instrument averaging | `results/spectral_quality/cross_instrument_averaging/scores.csv.gz` | `python scripts/analyze_cross_instrument_averaging.py --scores <file> --out-dir <new dir>` |
 
@@ -41,7 +45,7 @@ Run each script with `--help` for all options; the bootstrap resamples use fixed
 
 ## 3. Refitting (cluster)
 
-The fits ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs; the main grid alone took about 2,800 CPU hours and 1,500 GPU hours, and all parts together about 30,500 hours (see `notebooks/00_overview.ipynb`).
+The fits ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs; the fits that enter the analyses took about 18,700 training hours (17,100 for the CPU models, 1,600 for the GPU models), of which the main grid took about 1,500 and 1,150 (see `notebooks/00_overview.ipynb`).
 
 ### Environment
 

@@ -35,7 +35,7 @@ under ``<analysis-dir>/figures/``:
 Strata are never pooled. Recipes are labelled by their key (as in the paper text); models by
 the paper's display names (``configs/model_display_names.json``, matching the paper's tables).
 The binary stratum (3 datasets) is drawn without bootstrap whiskers in every figure that carries
-them (paper policy, 2026-10-21: three datasets cannot support an interval); its points/bars stay.
+them (paper policy: three datasets cannot support an interval); its points/bars stay.
 CD-diagram titles say "5% level", not "alpha = 0.05" (alpha is the AsLS asymmetry in the paper).
 
 Usage
@@ -128,10 +128,10 @@ def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
     ppe._save(fig, out_dir / "recipe_elo.pdf")
 
 
-# --- Study 1 headline figures on the normalised score (added 2026-10-21) --------------------
+# --- Study 1 headline figures on the normalised score --------------------
 # Replace the Pipeline-A renderers in plot_prep_effects.py for the paper's Study 1 figures.
 # Headline metric is the RamanBench-style normalised score (best = 1, median = 0); ranks are
-# secondary. No suptitles: the paper captions carry the description (commit 014bddb4).
+# secondary. No suptitles: the paper captions carry the description.
 
 PANEL_LABEL = {"regression": "Regression", "classification": "Classification"}
 AGG_LEVELS = ["target", "dataset", "domain"]
@@ -268,7 +268,7 @@ def plot_oracle_vs_used(tiers: pd.DataFrame, families: pd.Series, out_dir: Path,
 
 def _with_extra_cells(cells: pd.DataFrame, extra_paths: list[Path]) -> pd.DataFrame:
     """Append per-fold rows extracted on another cluster (analyze_prep_effects_kfold.py's
-    --extra-cell-scores, e.g. the BHT foundation-model cells), which the local cell_scores.csv
+    --extra-cell-scores), which the local cell_scores.csv
     cache does not contain. Model and task come from the result directory prefix / task name,
     mapped through the prefixes seen in the local cache."""
     if not extra_paths:
@@ -339,9 +339,7 @@ def main() -> None:
     ap.add_argument("--analysis-dir",
                     default=str(REPO_ROOT / "results" / "main_grid" / "analysis"))
     ap.add_argument("--out-dir", default=None, help="Default: <analysis-dir>/figures")
-    ap.add_argument("--extra-cell-scores", nargs="*", default=[str(
-        REPO_ROOT / "results" / "kfold" / "v1" / "analysis" / "study1_extra"
-        / "bht_foundation_model_cell_scores.csv")],
+    ap.add_argument("--extra-cell-scores", nargs="*", default=[],
                     help="Per-fold CSVs for cells not in the local cell_scores.csv cache (the same "
                          "files passed to analyze_prep_effects_kfold.py --extra-cell-scores); "
                          "used for training times in speed_vs_score.pdf. Missing files are skipped.")

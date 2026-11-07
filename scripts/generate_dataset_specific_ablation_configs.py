@@ -7,9 +7,7 @@ cross-instrument, cross-patient, cross-laboratory, or matched-sample transfer:
 those require identifiers that the standard RamanBench target interface does
 not currently expose.
 
-The generated manifest is consumed by ``cluster/opportunistic_scheduler.py``
-through ``cluster/scope_dataset_specific_ablation.json``.  Generation never
-submits jobs.
+Generation never submits jobs.
 """
 
 from __future__ import annotations

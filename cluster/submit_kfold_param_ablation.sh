@@ -21,8 +21,7 @@
 #   rollout (~89 chunks); given that rollout is still in flight, this script
 #   is meant to be run via a cron wrapper (cluster/cron_kfold_param_ablation_resume.sh,
 #   paced like Study 5's cron_kfold_phase1_resume.sh), not fired as a single
-#   ~185-array foreground burst -- see that script and cluster/CRON.md for
-#   the pacing rationale.
+#   ~185-array foreground burst.
 #
 # One SLURM array TASK per (recipe, dataset, target_idx, model, repeat, fold)
 # -- matches RamanBench/scripts/run_experiment.py's own job-identity contract,
@@ -50,12 +49,10 @@
 #   bash cluster/submit_kfold_param_ablation.sh \
 #       --jobspec-name kfold_param_ablation_v1 --max-arrays 5
 #
-# NOTE: do NOT set -u before sourcing ~/.bashrc -- see
-# cluster/submit_kfold_phase1_ablations_fast.sh's header comment / CRON.md's
-# 2026-09-01 incident log for why. Activate conda first, only enable strict
+# NOTE: do NOT set -u before sourcing ~/.bashrc. Activate conda first, only enable strict
 # mode afterward.
 #
-# BATCHING (2026-09-06): same batched-worker cutover as Study 5's script --
+# BATCHING: same batched-worker cutover as Study 5's script --
 # see cluster/submit_kfold_phase1_ablations_fast.sh's own header comment for
 # the full rationale/arithmetic. Study 2 had barely started (checkpoint at
 # chunk 4/186 under the old scheme) at cutover time, so it switches cleanly
@@ -89,7 +86,7 @@ CHUNK_SIZE=1000   # max array TASKS per chunk file; cluster MaxArraySize is 1001
 BATCH_SIZE=50     # consecutive jobspec lines processed per array task (see
                   # cluster/run_kfold_experiment_batched.sbatch).
 SBATCH_SCRIPT="cluster/run_kfold_experiment_batched.sbatch"
-MAX_CONCURRENT=20 # per-array %throttle, mirrors opportunistic_scheduler.py's default.
+MAX_CONCURRENT=20 # per-array %throttle
 MAX_ARRAYS=999    # limit arrays submitted per run (0 = no limit); for cron-based
                   # pacing, set to small number (e.g. 5) so arrays have time to start.
 DRY_RUN=0

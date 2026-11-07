@@ -1,7 +1,7 @@
 {
     "status": "design_only_not_generated",
     "study": "3c",
-    "note": "Deliberately NOT merged into configs/dataset_specific_ablation/manifest.json. That file was concurrently owned by a parallel agent's Study 5/9 work during this design pass (2026-09-22); this scaffold documents 3c's scope without touching it. A future implementation pass should decide whether 3c's cells belong inside that manifest (as a new top-level key, mirroring 'verified_regions') or stay a separate manifest -- not decided here.",
+    "note": "Deliberately NOT merged into configs/dataset_specific_ablation/manifest.json. That file was concurrently owned by a parallel agent's Study 5/9 work during this design pass; this scaffold documents 3c's scope without touching it. A future implementation pass should decide whether 3c's cells belong inside that manifest (as a new top-level key, mirroring 'verified_regions') or stay a separate manifest -- not decided here.",
     "purpose": "replicate_averaging_snr_manipulation",
     "scientific_question": "Does averaging spectra sharing a real physical replicate group (via raman_bench.splitting.infer_group_ids_from_targets) improve prediction relative to the raw ungrouped spectra, and does the effect track what Study 3a's label-free quality proxy predicts on the same datasets?",
     "group_detection_method": "raman_bench.splitting.infer_group_ids_from_targets applied to each dataset's full target matrix (not just the target under test); exact-match key excludes zero and NaN entries per that function's documented convention",

@@ -8,7 +8,7 @@
     "analysis_repeats": [
         0
     ],
-    "analysis_repeats_note": "Fitted with n_repeats=10, but analysed on repeat 0 only (one 3-fold CV run, like every other study; user decision 2026-10-21). Any Study 9 reader must default to these repeats (--repeats, default [0]) and filter fold results to them before aggregating; repeats 1-9 are kept on disk for an explicit sensitivity analysis only.",
+    "analysis_repeats_note": "Fitted with n_repeats=10, but analysed on repeat 0 only (one 3-fold CV run, like every other study). Any Study 9 reader must default to these repeats (--repeats, default [0]) and filter fold results to them before aggregating; repeats 1-9 are kept on disk for an explicit sensitivity analysis only.",
     "recipe_dir": "configs/preprocessing_ablation_dl",
     "models_file": "configs/models/cpu_only.json",
     "n_primary_recipes": 23,

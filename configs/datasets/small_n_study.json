@@ -1,5 +1,5 @@
 {
-  "_comment": "Datasets excluded from Study 1 (main preprocessing benchmark) via the n_samples cutoff, originally < 30 (2026-09-22 design decision), raised to < 50 on 2026-09-25 to match raman_bench_paper's TINY_THRESHOLD (co-author feedback -- the two papers' small-dataset thresholds should be consistent). Routed to a dedicated small-N study, not dropped from the project. See docs/studies.md.",
+  "_comment": "Datasets excluded from Study 1 (main preprocessing benchmark) via the n_samples cutoff, below 50 spectra, the small-dataset threshold of the RamanBench paper. Routed to a dedicated small-N study, not dropped from the project. See docs/studies.md.",
   "cutoff": "n_samples < 50",
   "n_excluded": 16,
   "datasets": [

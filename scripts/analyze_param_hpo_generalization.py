@@ -23,11 +23,11 @@ in turn:
 Held-out comparisons are averaged over the folds of each repeat, then over repeats, giving
 one (HPO score, default score) pair per cell. Validation is restricted to the same repeat
 because every repeat partitions the same samples: in a different repeat the held-out fold's
-test samples are test samples again, so selecting on other repeats' folds (the pre-2026-10-21
-"other 8 of 9" design, backed up in results/analysis/param_hpo_generalization_pre_leakfix_20261021)
-let the selection see the evaluation samples.
+test samples are test samples again, so selecting on other repeats' folds (an
+"other 8 of 9" design)
+would let the selection see the evaluation samples.
 
-Repeat 0 only (2026-10-21, user decision for all studies): by default (--repeats, default [0])
+Repeat 0 only: by default (--repeats, default [0])
 only the first outer CV repeat is used, so every cell is a single 3-fold CV run, matching Study 1:
 validation = the other two folds of repeat 0, n_repeats_used = 1 and n_folds_used = 3 everywhere.
 The first seven knob groups' repeats 1-2 exist on disk but are not used (pre-change outputs:
@@ -46,7 +46,7 @@ version would need a real new combinatorial sweep.
 `delta` is normalized RamanBench/TabRepo-style (analyze_prep_effects.py's _rank_and_norm):
 per (knob_group, model, key), the best variant in that knob group's pool -> 1, the median ->
 0, clipped to [0, 1], degenerate pool -> 0; the held-out-fold MEAN of each arm is normalised
-(fixed 2026-10-21, see `delta_legacy_perfold`). `delta_s1_within`/`delta_s1_global` place the
+(see `delta_legacy_perfold`). `delta_s1_within`/`delta_s1_global` place the
 same two held-out means on Study 1's normalised scale (analyze_kfold_param_ablation's Study 1
 scale). This makes deltas comparable across datasets regardless of
 each dataset's raw metric scale (RMSE units differ wildly across regression targets) --
@@ -80,12 +80,12 @@ from analyze_prep_effects import _dataset_cluster_resample  # noqa: E402
 
 N_EXPECTED_FOLDS = 3  # fallback only: repeat 0 x 3 splits (default --repeats [0]); 9 = 3x3 with all repeats
 # crr/gcu/lvse were run at n_repeats=1 (3 folds; analyze_kfold_param_ablation.NEW_PROTOCOL_GROUPS).
-# Their cells used to be skipped silently by the 9-fold requirement; since 2026-10-21 each group's
+# Their cells used to be skipped silently by the 9-fold requirement; each group's
 # expected fold count is its own design (the number of distinct repeat/fold pairs in the group),
 # so they enter with 3-fold leave-one-out selection (validation = the other 2 folds) and are
 # reported with n_folds_used = 3.
 
-# Study 8's scope (fixed 2026-10-21): the ten primary knob groups Study 2 reports. The four
+# Study 8's scope: the ten primary knob groups Study 2 reports. The four
 # *_isolated groups (airpls/arpls/derivative/wavelet without the SNV/baseline ride-along) were
 # only run on one multiclass dataset (36 cells), are never described in the paper, and used to
 # enter the multiclass headline silently; they are now opt-in via --include-isolated-groups
@@ -167,7 +167,7 @@ def _simulate_selection(per_fold: pd.DataFrame, variants: pd.DataFrame) -> pd.Da
             if len(pivot) < n_expected or default_variant not in pivot.columns:
                 continue
 
-            # Fixed 2026-10-21 (selection leak): validation = the OTHER folds of the SAME repeat
+            # validation = the OTHER folds of the SAME repeat
             # only. Each repeat is a full partition of the samples, so with 3 repeats x 3 folds the
             # held-out fold's test samples are test samples in some fold of every other repeat;
             # the previous "other 8 of 9" validation therefore scored the selection on the very
@@ -218,7 +218,7 @@ def _simulate_selection(per_fold: pd.DataFrame, variants: pd.DataFrame) -> pd.Da
                     return 0.0
                 return min(max((raw - pool_med) / pool_denom, 0.0), 1.0)
 
-            # Fixed 2026-10-21: the held-out MEAN is normalised (one value per arm, like every
+            # the held-out MEAN is normalised (one value per arm, like every
             # other normalised score in this project), not each held-out fold. The legacy
             # per-fold version (kept as delta_legacy_perfold for audit) was unbounded above --
             # a single fold scored against a pool of 9-fold means lands far outside [0, 1]
@@ -289,8 +289,7 @@ def main() -> None:
                         help="Unit weighted equally in the aggregates (the bootstrap always resamples datasets)")
     parser.add_argument("--repeats", nargs="+", type=int, default=list(DEFAULT_REPEATS),
                         help="Outer CV repeats used for the nested selection (default: %(default)s, "
-                             "repeat 0 only -- one 3-fold CV per cell, matching Study 1; user decision "
-                             "2026-10-21). Filtered directly after loading.")
+                             "repeat 0 only -- one 3-fold CV per cell, matching Study 1). Filtered directly after loading.")
     parser.add_argument("--include-isolated-groups", action="store_true",
                         help="Also simulate selection for the *_isolated knob groups "
                              "(airpls/arpls/derivative/wavelet without the SNV/baseline ride-along; "
@@ -342,7 +341,7 @@ def main() -> None:
     print(f"Simulated nested selection for {len(cells)} (knob_group, model, target) cells; "
           f"held-out folds per cell: {cells['n_folds_used'].value_counts().to_dict()}.")
 
-    # Study 1 scale (2026-10-21, same convention as analyze_kfold_param_ablation's Task A): the
+    # Study 1 scale (same convention as analyze_kfold_param_ablation's Task A): the
     # held-out-fold MEAN native score of the HPO selection and of the default, each normalised
     # against Study 1's fixed 23-recipe pool for that (model, target) / every Study 1 cell for
     # that target. With the default --repeats [0] these means are over repeat 0's three folds,

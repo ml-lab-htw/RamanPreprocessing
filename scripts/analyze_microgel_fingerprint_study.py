@@ -77,7 +77,7 @@ def normalized_region_benefit(cells: dict, n_reps: int, seed: int = 42) -> tuple
 
     Also returns the bootstrap draws (n_reps x cells, same cell order as the frame) so pooled
     quantities -- the overall mean benefit and the per-recipe interaction vs `none` -- get
-    intervals from the SAME seed resamples (added 2026-10-21; per-cell CIs unchanged).
+    intervals from the SAME seed resamples (per-cell CIs unchanged).
     """
     keys = list(cells)
     g = np.array([cells[k][0] for k in keys])  # cells x seeds

@@ -167,13 +167,12 @@ def test_study5_verdicts_use_known_labels():
 
 
 def test_compute_totals():
-    comp = R.load("compute", "compute_resources").set_index("study")
-    total = comp.loc["Total"]
-    assert total["n_fits"] == 496432
-    assert round(total["train_hours"], 1) == 27300.3
-    assert round(total["infer_hours"], 1) == 3213.6
-    studies = comp.drop(index="Total")
-    assert studies["n_fits"].sum() == total["n_fits"]
+    fits = pd.read_csv(R.RESULTS / "compute" / "fits.csv.gz")
+    assert len(fits) == 303270
+    hours = fits.groupby("device")["time_train_s"].sum() / 3600
+    assert (round(hours.sum()), round(hours["CPU"]), round(hours["GPU"])) == (18713, 17106, 1607)
+    comp = R.load("compute", "compute_by_analysis")
+    assert comp["n_fits"].sum() == len(fits)
 
 
 def test_study9_repeat_variance_uses_ten_repeats():

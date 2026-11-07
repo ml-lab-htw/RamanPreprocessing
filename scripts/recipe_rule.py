@@ -23,6 +23,15 @@ DEFAULT = "snv"
 NONE = "none"
 
 
+def nested_pick(val: pd.Series) -> str:
+    """Recipe with the best validation score (``val``: recipe -> score, lower is better).
+
+    An exact tie goes to ``none`` if it is tied, else to the alphabetically first recipe, so the
+    pick does not depend on the order of the rows."""
+    tied = val.index[val == val.min()]
+    return NONE if NONE in tied else min(tied)
+
+
 def points(internal, task: str):
     """Internal effect -> change in points, lower is better (% RMSE or -pp balanced accuracy)."""
     v = np.asarray(internal, dtype=float)

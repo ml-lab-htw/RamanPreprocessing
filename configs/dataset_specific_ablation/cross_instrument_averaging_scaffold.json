@@ -27,7 +27,7 @@
     "bioprocess_analytes_kaiser": 134,
     "bioprocess_analytes_timegate": 133
   },
-  "sample_key_method": "Same method as raman_bench.splitting.infer_group_ids_from_targets: for each spectrum, a key is the tuple of its non-zero, non-NaN target values across all 3 targets (Glucose, Acetate, MagnesiumSulfate). Two spectra (within or across datasets) sharing an identical key are treated as measurements of the same physical mixture sample. Re-verified 2026-09-23 by independently reloading all 8 datasets via raman_data.raman_data(<name>) and rebuilding key -> set-of-datasets, using raw target values (float32-precision nominal mixture-design concentrations, e.g. 4.73406982, 0.673099995, 0.00349700009 -- confirmed these are exact by-design nominal concentrations, not coincidental floating-point matches, by inspecting raw target rows directly).",
+  "sample_key_method": "Same method as raman_bench.splitting.infer_group_ids_from_targets: for each spectrum, a key is the tuple of its non-zero, non-NaN target values across all 3 targets (Glucose, Acetate, MagnesiumSulfate). Two spectra (within or across datasets) sharing an identical key are treated as measurements of the same physical mixture sample. Verified by independently reloading all 8 datasets via raman_data.raman_data(<name>) and rebuilding key -> set-of-datasets, using raw target values (float32-precision nominal mixture-design concentrations, e.g. 4.73406982, 0.673099995, 0.00349700009 -- confirmed these are exact by-design nominal concentrations, not coincidental floating-point matches, by inspecting raw target rows directly).",
   "reverified_overlap_numbers_2026_09_23": {
     "total_distinct_target_keys": 157,
     "orphan_keys_unique_to_1_dataset": 0,

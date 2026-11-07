@@ -1,4 +1,4 @@
-"""Study 2 isolated groups: a method alone vs. the same method followed by SNV (2026-10-26).
+"""Study 2 isolated groups: a method alone vs. the same method followed by SNV.
 
 The four ``*_isolated`` groups fit airPLS, arPLS, the first derivative and wavelet denoising at
 their default parameters without the SNV (and, for the wavelet, baseline) steps of the matching

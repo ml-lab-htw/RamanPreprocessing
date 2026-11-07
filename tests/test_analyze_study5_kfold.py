@@ -1,8 +1,8 @@
 """Verdict logic and ranking agreement of ``scripts/analyze_study5_kfold.py``.
 
-The synthetic cases are the ones the 2026-09-26 validation of Study 5's consistency criterion
+The synthetic cases are the ones the validation of Study 5's consistency criterion
 used (clearly consistent, mixed, single-dataset), plus the two-dataset case that decision D2
-(2026-10-24) makes descriptive.
+makes descriptive.
 """
 
 import sys

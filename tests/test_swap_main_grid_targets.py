@@ -1,4 +1,4 @@
-"""Main-grid scope after the 2026-11-06 target swap (fuel MON out, two E. coli targets in)."""
+"""Main-grid scope after the target swap (fuel MON out, two E. coli targets in)."""
 from __future__ import annotations
 
 import json

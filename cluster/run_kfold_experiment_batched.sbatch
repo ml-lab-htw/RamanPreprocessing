@@ -6,7 +6,7 @@
 #SBATCH --time=2-00:00:00
 #SBATCH --output=.logs/%A_%a_%x.log
 #SBATCH --error=.logs/%A_%a_%x.log
-# Explicit --time=2-00:00:00 (raised 2026-10-15): with no --time, SLURM falls back to the
+# Explicit --time=2-00:00:00: with no --time, SLURM falls back to the
 # Debug_node partition's DefaultTime of 1-00:00:00 (24h), which is not a hard partition cap
 # (MaxTime=UNLIMITED) -- it just wasn't being overridden. GBM task 132 on bacteria_identification
 # hit this 24h default while still mid-batch (RF task 134 hit the same wall earlier), and
@@ -15,7 +15,7 @@
 # extension. 48h gives real headroom for the slowest observed batches (ensemble preprocessing +
 # large-n datasets like bacteria_identification/wheat_lines) without masking a genuine hang --
 # raise further only if a future batch still needs more.
-# Explicit --mem=16G (found necessary 2026-10-11, Study 1 Pipeline B rollout): with no --mem,
+# Explicit --mem=16G: with no --mem,
 # SLURM falls back to this cluster's partition default, DefMemPerNode=128000 (~125GB) applied PER
 # TASK since this script requests --nodes=1 per task -- confirmed via `scontrol show config | grep
 # DefMemPerCPU` (=4) and `scontrol show partition=Debug_node` (DefMemPerNode=128000). A plain PLS
@@ -39,17 +39,12 @@
 # startup-cost overhead per fit that batching amortizes across 50 fits per
 # task. This directly cuts the number of SLURM array tasks/chunks needed,
 # which has been the recurring direct cause of `sbatch` admission congestion
-# this project has fought all week (see cluster/CRON.md's 2026-09-03/05
-# congestion entries). Empirically verified safe for wall-time budget (see
-# cluster/CRON.md's 2026-09-06 batching entry): sampled 36,909 completed
-# fast-tier fits (2026-09-03..06) had median 50s, p90 165s, p99 1188s (~20
+# on a shared cluster. Verified safe for the wall-time budget: 36,909 sampled
+# fast-tier fits had median 50s, p90 165s, p99 1188s (~20
 # min), max 7665s (~2h9m, a single rare outlier) elapsed time; medium-tier
 # (RF/GBM/XGB, Study 2 sample, n=1312) had median 12s, max 3320s (~55min).
 # Even a pessimistic batch of 50 fits all landing at the observed p99 would
-# total ~16.7h, still under this script's 24h --time budget -- see that
-# CRON.md entry for the full arithmetic and why the original task brief's "5
-# min/fit generous estimate" undersold the real tail (up to ~2h/fit) without
-# changing the conclusion that 24h remains a safe budget.
+# total ~16.7h, still under this script's 24h --time budget.
 #
 # This file is a NEW, separate script from cluster/run_kfold_experiment.sbatch
 # (which is NOT modified/removed) so that already-in-flight submissions
@@ -74,13 +69,13 @@
 #                  per-fit internal budget across all bagged folds for one
 #                  (dataset, model) cell); default 18000 if unset, matching
 #                  run_experiment.py's own DEFAULT_TIME_LIMIT (raised from 3600 to
-#                  18000 on 2026-09-18, after the largest datasets --
+#                  18000, after the largest datasets --
 #                  mlrod/wheat_lines/bacteria_identification/sugar_mixtures_low_snr --
 #                  hit TimeLimitExceeded at the 1h default once the earlier 8G OOM
 #                  ceiling was raised to 32G; raising memory alone does not help this
 #                  failure mode, only this knob does).
 #   NUM_BAG_FOLDS -- passed to run_experiment.py's --num-bag-folds (AutoGluon's internal
-#                  bagging-ensemble size per fit); default **3** as of 2026-10-11 (this
+#                  bagging-ensemble size per fit); default **3** (this
 #                  script's own fallback here, independent of run_experiment.py's own
 #                  internal default, which may differ -- always pass this explicitly).
 #                  Not part of the cache-path key, so lowering it for a fresh submission
@@ -90,22 +85,7 @@
 #                  same knob group is a real comparability caveat, not just a
 #                  cache-safety non-issue: any already-cached cell at a stale value must
 #                  be explicitly deleted and refit, never silently left mixed in.
-#                  History: lowered to 3 for Study 2's tree-ensemble backlog's not-yet-run
-#                  cells on 2026-09-27 (see docs/studies.md's
-#                  Study 2 section). Study 1 initially kept RamanBench's pre-PR-#58/#59
-#                  default of 8 (decided 2026-09-25, docs/studies.md (Study 1)'s
-#                  "Run protocol" section) specifically to match Study 2's
-#                  already-computed-at-8 coverage and avoid a confound when cross-checking
-#                  the two studies -- but that doc explicitly flagged this for revisit once
-#                  RamanBench's own default moved past PRs #58/#59, which effectively
-#                  happened with raman-bench 1.2.0 (see
-#                  docs/reproduction.md's 2026-10-11 entry). Revisited 2026-10-11:
-#                  switched Study 1 to 3 as well, both for the ~2.7x fit-cost reduction on
-#                  the GPU tier (the real bottleneck resource, 8 shared cluster GPUs) and
-#                  because bagging depth is not a convention Study 1's target venue (a
-#                  chemometrics journal) treats as standard, so there is little reason to
-#                  pay 8x the cost for it. Already-completed Study 1 cells computed at 8
-#                  were deleted and refit at 3 the same day (see docs/reproduction.md).
+#                  Every analysed fit of the main grid uses 3 (kNN 1).
 #
 # Output contract (unchanged): each individual fit still writes its own
 # results.pkl at the exact same path run_experiment.py always writes it to --
@@ -156,7 +136,7 @@ echo "RamanBench:         $(git -C "${RB_ROOT}" rev-parse --short HEAD 2>/dev/nu
 export CUDA_VISIBLE_DEVICES=""   # CPU-only worker (fast + medium tier: PLS/PCR/RIDGE/KNN/PCALDA/SVM/RF/GBM/XGB)
 
 RESULTS_DIR="${RESULTS_DIR:-${RPP_ROOT}/results/kfold/v1/data}"
-# Shared scratch cache (2026-10-01), not a per-checkout home-dir cache -- same path
+# Shared scratch cache, not a per-checkout home-dir cache -- same path
 # RamanBenchV1's own sweep points at, so raw-dataset/derived-split caches are shared
 # across sessions instead of each duplicating them. Was "${RB_ROOT}/.cache_v1" (home dir).
 CACHE_DIR="${RAMAN_BENCH_CACHE:-${HOME}/.cache/raman_bench}"
@@ -191,8 +171,8 @@ while IFS= read -r SPEC || [ -n "${SPEC}" ]; do
     # otherwise) -- must stay IDENTICAL across every job for a given model,
     # satisfied trivially by applying it uniformly here as there.
     #
-    # MAX_TRAIN_SAMPLES_DATASETS / MAX_TRAIN_SAMPLES (generalized 2026-10-04 from the
-    # original mlrod-only mechanism, 2026-09-18): mlrod is ~130k rows, and its per-fold
+    # MAX_TRAIN_SAMPLES_DATASETS / MAX_TRAIN_SAMPLES (generalized from the
+    # original mlrod-only mechanism): mlrod is ~130k rows, and its per-fold
     # AsLS baseline-correction preprocessing cost (a pure-Python per-spectrum loop, not
     # the model fit itself) made every line take hours even at an 18000s/5h time budget,
     # with every model (not just SVM) hitting TimeLimitExceeded. This subsamples any
@@ -217,7 +197,7 @@ while IFS= read -r SPEC || [ -n "${SPEC}" ]; do
     # run_experiment.py's own CacheFunctionPickle under RESULTS_DIR, fully decoupled from
     # this predictor directory. Left at its default (relative AutogluonModels/ag-<timestamp>
     # under cwd), it leaked forever: 35k+ untouched directories, 2.8T, filled $HOME's quota
-    # to 91% (2026-09-22). Point it at a per-fit scratch dir and always remove it right after
+    # to 91%. Point it at a per-fit scratch dir and always remove it right after
     # this one fit, success or failure, so nothing accumulates anywhere ever again.
     FIT_SCRATCH_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ag_scratch_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}_${I}.XXXXXX")"
 

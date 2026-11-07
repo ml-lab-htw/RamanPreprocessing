@@ -5,8 +5,8 @@ figures in the paper drift apart in palette, theme, or DPI.
 Import and call ``apply()`` once at the top of any plotting script, before creating figures.
 Not a standalone script -- nothing to run directly.
 
-Palette: Okabe & Ito (2008), the colorblind-safe 8-color qualitative palette (user preference).
-Theme: seaborn "whitegrid" / "paper" context (user preference) -- print-appropriate, not a
+Palette: Okabe & Ito (2008), the colorblind-safe 8-color qualitative palette.
+Theme: seaborn "whitegrid" / "paper" context -- print-appropriate, not a
 talk/poster/notebook context.
 """
 

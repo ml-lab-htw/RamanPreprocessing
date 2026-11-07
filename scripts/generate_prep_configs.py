@@ -124,7 +124,7 @@ RECIPES = {
         }
     },
     "gcu_lvse": {"preprocessing": {**_AUG, "gcu": True, "lvse": True}},
-    # --- standalone single-step recipes added 2026-09-22 (docs/studies.md (Study 1)) ---
+    # --- standalone single-step recipes added later ---
     # cosmic_ray_removal was previously only ever bundled inside "all"; never tested in isolation.
     "crr_snv": {"preprocessing": {**_AUG, "cosmic_ray_removal": True, "snv": True}},
     # gcu_lvse's two components split out so each step's individual effect is attributable
@@ -150,7 +150,7 @@ PRIMARY_ANALYSIS_EXCLUSIONS = ["crop_fp_sg_bc_vecnorm"]
 PRIMARY_ANALYSIS_RECIPES = {k: v for k, v in RECIPES.items() if k not in PRIMARY_ANALYSIS_EXCLUSIONS}
 
 _BASE_CONFIG = {
-    # Study 1's *active* scope: a fixed 100-target/42-dataset subset as of 2026-09-25
+    # Study 1's *active* scope: a fixed 100-target/42-dataset subset
     # (docs/studies.md (Study 1)'s addendum; see also
     # configs/datasets/study1_100target_manifest.json for the selection rationale --
     # GPU-capacity bound + RamanBench PR #56's trivial/not-learnable exclusions),
@@ -173,12 +173,7 @@ _BASE_CONFIG = {
     "ensemble": False,
     "min_samples_per_class": 9,
     "group_regression_splits": True,
-    # Explicit, not relying on RamanBenchmark's own default (also True) -- made
-    # explicit 2026-08-27 after a dataset-cache-stampede incident (see
-    # docs/reproduction.md) where a cold, concurrent load of acid_species/
-    # microgel_size targets silently fell back past the mirror to the original RWTH
-    # host (a raman_data bug, not a mirror-config gap -- see that doc section for the
-    # full root cause) -- stating this here removes any doubt about intent regardless.
+    # Explicit, not relying on RamanBenchmark's own default (also True).
     "use_mirror": True,
     "mirror_repo": "HTW-KI-Werkstatt/RamanBench",
 }

@@ -1,6 +1,6 @@
 """Held-out fixed-best check of ``scripts/analyze_prep_effects_kfold.py`` when a dataset half has
-no `none` cell for a model (as under ``--exclude-collapsed``; crashed with ``KeyError: 'none'``
-before the 2026-10-21 fix)."""
+no `none` cell for a model (as under ``--exclude-collapsed``; this once crashed with
+``KeyError: 'none'``)."""
 
 import sys
 from pathlib import Path

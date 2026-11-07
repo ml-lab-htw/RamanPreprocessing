@@ -1,0 +1,33 @@
+\begin{table*}[tbp]
+\centering
+\renewcommand{\baselinestretch}{1}\footnotesize
+\caption{\textbf{Tuning a preprocessing parameter beats its default by at most 0.18 in within-model score and by no more than 0.06 in global score, so it matters less than the choice of recipe.}
+Most best values lie at the edge of their grid ($^{\dagger}$), so these gains are lower bounds; the largest classification gains, from smoother baselines, rest largely on two large datasets whose folds in the sweep differ from the main grid's and shrink on the split-matched configurations.
+Best swept value per parameter group and task type and its gain over the main-grid default, pooled over the robustness models (\cref{sec:appendix_protocols}) on the \numStudyTwoSharedTargets{} targets shared with the main grid.
+Within, Global: gain in within-model and global score; subscripts: 95\% bootstrap intervals that re-select the best value in every resample, so the within-model lower bound cannot be negative; bold: largest gain per column.
+Split-matched: within-model gain of the best value on the configurations whose training folds match the main grid's (\cref{sec:param_validation}).
+--: the default is itself the best value; $^{\dagger}$: best value on the edge of its grid (\cref{tab:tf_defaults}).
+\acrshort{gcu} $\rho$: refits of \acrshort{gcu} on identical folds differ by 0.017 in within-model score on average (unseeded initialisation, \cref{sec:param_validation}), the same order as the gains of this row, which are therefore not interpreted.}
+\label{tab:study2_best}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllllllll@{}}
+\toprule
+ & & \multicolumn{4}{c}{Classification} & \multicolumn{4}{c}{Regression} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Parameter group & Default & Best & Within $\uparrow$ & Global $\uparrow$ & Split-matched $\uparrow$ & Best & Within $\uparrow$ & Global $\uparrow$ & Split-matched $\uparrow$ \\
+\midrule
+\acrshort{sg} smoothing $(w,o)$ & $(9,3)$ & $(21,3)$$^{\dagger}$ & $0.014_{[0,\,0.069]}$ & $0.012_{[-0.002,\,0.040]}$ & 0.001 & $(7,3)$$^{\dagger}$ & $0.003_{[0,\,0.010]}$ & $0_{[-0.002,\,0.006]}$ & 0.002 \\
+\acrshort{sg} first derivative $(w,o)$ & $(11,2)$ & $(21,2)$$^{\dagger}$ & $0.047_{[0,\,0.147]}$ & $0.014_{[-0.003,\,0.045]}$ & 0.008 & $(21,2)$$^{\dagger}$ & $\mathbf{0.183}_{[0.102,\,0.217]}$ & $0.027_{[-0.004,\,0.091]}$ & \textbf{0.153} \\
+\acrshort{asls} $(\lambda,\alpha)$ & $(10^5,\,0.01)$ & $(10^7,\,0.01)$$^{\dagger}$ & $\mathbf{0.181}_{[0.045,\,0.382]}$ & $0.031_{[0.007,\,0.057]}$ & 0.037 & $(10^4,\,0.01)$$^{\dagger}$ & $0.021_{[0.012,\,0.086]}$ & $-0.008_{[-0.010,\,0.035]}$ & 0.034 \\
+\acrshort{airpls} $\lambda$ & $10^5$ & $10^6$$^{\dagger}$ & $0.110_{[0.004,\,0.239]}$ & $0.033_{[0.012,\,0.056]}$ & 0.045 & -- & $0_{[0,\,0.069]}$ & $0_{[-0.007,\,0.034]}$ & 0.046 \\
+\acrshort{arpls} $\lambda$ & $10^5$ & $10^7$$^{\dagger}$ & $0.168_{[0.085,\,0.264]}$ & $\mathbf{0.058}_{[0.033,\,0.084]}$ & \textbf{0.101} & $10^7$$^{\dagger}$ & $0.117_{[0.056,\,0.168]}$ & $0.028_{[0.019,\,0.056]}$ & 0.059 \\
+\acrshort{emsc} $Q$ & $4$ & $2$$^{\dagger}$ & $0.027_{[0,\,0.075]}$ & $0.018_{[0,\,0.039]}$ & 0.041 & $2$$^{\dagger}$ & $0.017_{[0,\,0.060]}$ & $-0.005_{[-0.007,\,0.005]}$ & 0 \\
+Wavelet $L$ & $4$ & $3$$^{\dagger}$ & $0.046_{[0.003,\,0.097]}$ & $0.021_{[-0.007,\,0.057]}$ & 0.062 & $3$$^{\dagger}$ & $0.026_{[0,\,0.051]}$ & $-0.003_{[-0.024,\,0.013]}$ & 0.009 \\
+\acrshort{crr} $(\tau,m)$ & $(6,3)$ & $(6,5)$$^{\dagger}$ & $0_{[0,\,0.026]}$ & $0.010_{[0,\,0.018]}$ & 0.001 & $(10,5)$$^{\dagger}$ & $0.037_{[0.013,\,0.081]}$ & $0.011_{[0.004,\,0.054]}$ & 0.037 \\
+\acrshort{gcu} $\rho$ & $16$ & $64$$^{\dagger}$ & $0.035_{[0.008,\,0.110]}$ & $0.009_{[-0.001,\,0.034]}$ & 0.039 & $32$ & $0.060_{[0,\,0.104]}$ & $\mathbf{0.036}_{[0,\,0.054]}$ & 0.007 \\
+\acrshort{lvse} $(R,\kappa)$ & $(16,4)$ & $(32,8)$$^{\dagger}$ & $0.036_{[0.004,\,0.104]}$ & $0.007_{[-0.011,\,0.037]}$ & 0.035 & $(8,8)$$^{\dagger}$ & $0.032_{[0,\,0.072]}$ & $0.024_{[0,\,0.041]}$ & 0.025 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -88,7 +88,7 @@ def main():
     if interaction_file.exists():
         interaction = pd.read_csv(interaction_file)
         interaction_order = interaction.groupby("recipe")["interaction_norm"].mean().sort_values(ascending=False)
-        # Seed-bootstrap 95% intervals of the model-averaged interaction (2026-10-21), written by
+        # Seed-bootstrap 95% intervals of the model-averaged interaction, written by
         # analyze_microgel_fingerprint_study.py from the same seed resamples as the per-cell CIs.
         ci_file = results_dir / "microgel_fp_interaction_by_recipe.csv"
         yerr = None

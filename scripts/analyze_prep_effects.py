@@ -36,7 +36,7 @@ Recipe-selection tiers, low to high leakage (per model, within-model comparison 
   * "oracle": the best of that model's recipes selected INDEPENDENTLY per target, using
     that target's own score. A genuine upper bound, not an achievable protocol.
 
-Robustness (reviewer-lesson checklist, docs/studies.md (Analysis conventions)): win-rate-vs-none and within-model rank
+Robustness (docs/studies.md (Analysis conventions)): win-rate-vs-none and within-model rank
 are each computed at three aggregation levels -- target (finest grain, weights multi-target
 datasets more), dataset (average targets within a dataset first), domain (average datasets
 within a domain first, using configs/dataset_metadata.json's ``domain`` field) -- so a

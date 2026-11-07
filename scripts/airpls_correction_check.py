@@ -1,4 +1,4 @@
-"""How much does the misprinted airPLS weight update matter? (meta-review item U8, 2026-10-26)
+"""How much does the misprinted airPLS weight update matter?
 
 RamanBench's ``baseline_correction_airpls`` (v1.3.0) implements Eq. 9 of Zhang et al. (2010) as
 printed: channels below the baseline get weight exp(t * d_j / |S|) with d_j < 0, i.e. weights in

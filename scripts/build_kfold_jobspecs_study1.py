@@ -66,7 +66,7 @@ def dataset_targets(dataset_list_paths: list[str], dataset_metadata: dict,
     """[(dataset_name, target_idx, task_type), ...].
 
     A list ``<name>.json`` may have a sidecar ``<name>.targets.json`` whose ``targets`` maps a
-    dataset to the target indices it keeps (2026-11-06 swap of the fuel MON targets); datasets
+    dataset to the target indices it keeps (the swap of the fuel MON targets); datasets
     without an entry keep every target."""
     out = []
     for path in dataset_list_paths:

@@ -1,0 +1,16 @@
+group,method,chosen,count
+classification,auto_blind,blind_ridge|sup,12
+classification,auto_blind,blind_ridge|v3,1
+classification,auto_model_aware,global_lgbm|sup,4
+classification,auto_model_aware,per_family_ridge|sup,3
+classification,auto_model_aware,per_family_ridge|v3,2
+classification,auto_model_aware,per_model_ridge|v3,2
+classification,auto_model_aware,per_family_ridge|all,1
+classification,auto_model_aware,per_model_ridge|unsup,1
+regression,auto_blind,blind_ridge|sup,11
+regression,auto_blind,blind_ridge|all,1
+regression,auto_blind,blind_ridge|spectro,1
+regression,auto_model_aware,per_family_ridge|all,8
+regression,auto_model_aware,per_family_ridge|sup,3
+regression,auto_model_aware,per_model_ridge|all,1
+regression,auto_model_aware,per_model_ridge|sup,1

@@ -2,13 +2,13 @@
 """Run RamanBench's experiment runner with replicate averaging (Study 3c, option B).
 
 Averages every replicate group of a regression dataset into one row before the k-fold split
-(2026-10-23 decision). The grouped splitter keeps each replicate group in one fold, so averaging
+decision. The grouped splitter keeps each replicate group in one fold, so averaging
 over the whole dataset is the same as averaging within each fold: no spectrum from another fold
 ever enters an average. Groups come from ``raman_bench.splitting.infer_group_ids_from_targets``
 applied to the dataset's FULL target matrix, the same rule and input RamanBench's own grouped
 splitter uses.
 
-Fixed 2026-10-24: the first version grouped by the modelled target alone. That key drops zeros, so
+the first version grouped by the modelled target alone. That key drops zeros, so
 real replicates with a zero on that target stayed un-averaged, and different samples sharing one
 target value were averaged together. Measured on the 37 Study 3c-i targets: up to 6,543 per-target
 groups against 3,400 real ones, and 5.6-8.9% of rows in impure groups on 4 bioprocess_substrates

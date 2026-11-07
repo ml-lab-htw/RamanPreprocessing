@@ -8,7 +8,7 @@ computed from the same ``cell_scores.csv`` (repeat 0, three folds) and the same 
 
 Effects are per (model, target) pair. Regression: log RMSE ratio recipe / ``none``, reported as
 the relative change ``exp(.) - 1`` in % (negative = better). Classification (binary and
-multiclass, one stratum since 2026-11-02): difference in balanced accuracy, reported in
+multiclass, one stratum): difference in balanced accuracy, reported in
 percentage points (positive = better); the ``*_pct`` columns of the classification rows are
 therefore pp. Summaries:
 
@@ -74,7 +74,7 @@ from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recipe_rule import median_rule  # noqa: E402
+from recipe_rule import median_rule, nested_pick  # noqa: E402
 
 FAMILY = {
     "PLS": "Chemometric", "PCR": "Chemometric", "RIDGE": "Chemometric", "KNN": "Chemometric",
@@ -350,8 +350,8 @@ def rules_and_model_gains(cells, cfg, info, boot, out_dir, nested: pd.DataFrame 
         # recipe, per-model recipe (``transferred``) and, for reference only, the global recipe
         # chosen held out (``global_heldout``). The paper's global recipe (``global``) is the median
         # rule's choice over all models and datasets of the task type, in-sample: snv in both task
-        # types until the 2026-11-06 target swap, since then bc_sg_snv in regression (user
-        # 2026-11-06: follow the rule). ``snv`` stays as a reference column.
+        # types until the target swap, since then bc_sg_snv in regression (user
+        # follow the rule). ``snv`` stays as a reference column.
         for name, group in (("global_heldout", "all"), ("family", "family"), ("transferred", "model")):
             P[name], picks = heldout_rule(E, task, cost, group)
             P[f"{name}_related_out"] = heldout_rule(E, task, cost, group, info["related"])[0]
@@ -764,7 +764,7 @@ def load_pred_metrics(paths: list[Path], cells: pd.DataFrame) -> pd.DataFrame:
         f = pd.read_csv(pth, low_memory=False)
         f = f[f["repeat"] == 0].assign(model=lambda x: x["framework"].map(FRAMEWORK_TO_MODEL), _src=i)
         frames.append(f)
-    # Stable: the nested rule breaks validation-score ties by row order.
+    # Stable: the bootstrap draws follow the row order.
     f = pd.concat(frames).sort_values("_src", kind="stable").drop_duplicates(["model", "recipe", "key", "fold"], keep="last")
     meta = cells.drop_duplicates("key").set_index("key")[["dataset", "task_type"]]
     f = f[f["key"].isin(meta.index)].join(meta, on="key")
@@ -789,7 +789,7 @@ def nested_pairs(pm: pd.DataFrame) -> pd.DataFrame:
             x = x.set_index("recipe")
             if "none" not in x.index or x["val_score"].isna().all():
                 continue
-            pick = tr(x["val_score"], task).idxmin()  # internal scale: lower is better
+            pick = nested_pick(tr(x["val_score"], task))  # internal scale: lower is better
             pairs.append({"task_type": task, "model": m, "dataset": ds, "key": k, "fold": f, "pick": pick,
                           "nested": float(tr(x.loc[pick, "score"], task) - tr(x.loc["none", "score"], task))})
     return pd.DataFrame(pairs).groupby(["task_type", "model", "dataset", "key"], as_index=False)["nested"].mean()

@@ -14,7 +14,7 @@ repeat 0, folds 0-2. The same result tree also holds other studies' cells (Study
 variants, extra repeats of ``none``, out-of-scope datasets), so cells are selected from the
 expected list, never by globbing.
 
-Metric policy (since 2026-11-02): balanced accuracy for all classification targets,
+Metric policy: balanced accuracy for all classification targets,
 binary and multiclass alike (higher is better), RMSE for regression (lower). The two are analysed
 as separate strata (``task_type`` = classification / regression) and never pooled. The fits were
 run with ROC AUC / log loss; classification cells are re-scored by balanced accuracy from the
@@ -33,7 +33,7 @@ Outputs (``--out-dir``, default ``results/main_grid/analysis``): the same files 
 within_cell_ranks, spectral_quality_*), plus cell_scores.csv (one row per fold), coverage.csv,
 collapse_flags.csv, and protocol_summary.csv.
 
-Significance layer (added 2026-10-20), per stratum, figures via ``plot_prep_effects_kfold.py``:
+Significance layer, per stratum, figures via ``plot_prep_effects_kfold.py``:
   cd_friedman_nemenyi.csv  Friedman (tie-corrected chi2 + Iman-Davenport F) and Nemenyi CD for
                            three blockings (see ``CD_BLOCKINGS``: (model, target) primary;
                            (model, dataset) and dataset-only as non-independence robustness
@@ -81,9 +81,8 @@ from build_kfold_jobspecs_study1 import (  # noqa: E402
 )
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
 
-# Framework directory prefix -> RamanBench model key. CPU prefixes confirmed 2026-09-11
-# (analyze_kfold_param_ablation.py); GPU prefixes confirmed against the real result tree during
-# the 2026-10-11 smoke test and the 2026-10-18 production runs.
+# Framework directory prefix -> RamanBench model key. CPU prefixes confirmed
+# (analyze_kfold_param_ablation.py); GPU prefixes confirmed against the real result tree.
 FRAMEWORK_BY_MODEL = {
     "PLS": "PLS", "PCR": "PCR", "RIDGE": "Ridge", "KNN": "KNeighbors", "SVM": "SVM",
     "PCALDA": "PCA-LDA", "RF": "RandomForest", "XGB": "XGBoost", "GBM": "LightGBM",
@@ -110,7 +109,7 @@ _METRIC_BY_PROBLEM = {"binary": "roc_auc", "multiclass": "log_loss", "regression
 
 N_REPEATS, N_SPLITS = 1, 3
 # Outer CV repeats analysed (--repeats). Repeat 0 only -- one 3-fold CV run -- is the project-wide
-# setup (user decision 2026-10-21, all studies). Study 1 was fitted with n_repeats=1, so this only
+# setup. Study 1 was fitted with n_repeats=1, so this only
 # makes the existing restriction explicit; it does not change Study 1's input.
 DEFAULT_REPEATS = tuple(range(N_REPEATS))
 
@@ -165,7 +164,7 @@ def _load_cell(path: str) -> dict:
                          "does not match the Study 1 metric policy")
     error = float(result["metric_error"])
     if problem_type != "regression":
-        # One classification stratum scored by balanced accuracy (2026-11-02), recomputed from
+        # One classification stratum scored by balanced accuracy, recomputed from
         # the stored test predictions exactly as extract_kfold_fold_scores.py does.
         from extract_kfold_fold_scores import _prediction_metrics
         problem_type, metric = "classification", "balanced_accuracy"
@@ -686,8 +685,8 @@ def main() -> None:
                          "bagging protocols.")
     ap.add_argument("--repeats", nargs="+", type=int, default=list(DEFAULT_REPEATS),
                     help="Outer CV repeats whose fold results are expected and analysed "
-                         "(default: %(default)s -- repeat 0 only, the project-wide setup since "
-                         "2026-10-21; Study 1 has no other repeats). Cells are selected by path, so "
+                         "(default: %(default)s -- repeat 0 only, the project-wide setup; "
+                         "Study 1 has no other repeats). Cells are selected by path, so "
                          "other repeats in the shared tree or in --extra-cell-scores are never read.")
     ap.add_argument("--allow-incomplete", action="store_true",
                     help="Run even if expected cells are missing (otherwise abort).")
@@ -819,7 +818,7 @@ def main() -> None:
             print(f"[{task_name}] {long['dataset'].nunique()} sample series")
 
         # Seed offset by stratum name, fixed to the stratum's position in the three-stratum list
-        # used before 2026-11-02 (binary, multiclass, regression), so regression keeps its
+        # used earlier (binary, multiclass, regression), so regression keeps its
         # bootstrap draws; classification takes multiclass's.
         boot_base = 20261019 + 1000 * {"binary": 0, "multiclass": 1, "classification": 1,
                                        "regression": 2}[task_name]

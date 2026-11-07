@@ -40,15 +40,14 @@ KNOWN_GROUPS = {
     "arpls": ({"prep_arpls_lam"}, {"prep_arpls_lam": 1e5}),
     "emsc": ({"prep_emsc_poly_order"}, {"prep_emsc_poly_order": 4}),
     "wavelet": ({"prep_wavelet_level"}, {"prep_wavelet_level": 4}),
-    # Added 2026-10-07 (docs/studies.md (Study 2)'s knob-coverage audit): three tunable
+    # Added (docs/studies.md (Study 2)'s knob-coverage audit): three tunable
     # preprocessing methods had no swept knob group at all.
     "crr": ({"prep_crr_threshold", "prep_crr_kernel_size"},
             {"prep_crr_threshold": 6, "prep_crr_kernel_size": 3}),
     "gcu": ({"prep_gcu_rho"}, {"prep_gcu_rho": 16}),
     "lvse": ({"prep_lvse_n_regions", "prep_lvse_k_per_region"},
              {"prep_lvse_n_regions": 16, "prep_lvse_k_per_region": 4}),
-    # Phase 4 (2026-09-26, not yet submitted -- see manifest.json's
-    # "todo_phase4_not_submitted"): isolated single-method counterparts of the four groups
+    # Isolated single-method counterparts of the four groups
     # above whose phase-3 sweep always rides along with SNV (wavelet also baseline
     # correction). Same default parameter values as their confounded counterparts -- only
     # the confound is removed, not the swept parameter's meaning.
@@ -88,7 +87,7 @@ def _variants(config_dir: Path, prefix: str) -> pd.DataFrame:
                                if need <= keys and name.endswith("_isolated") == isolated), None)
         if isolated and group in KNOWN_GROUPS and any(
                 not np.isclose(float(params.get(k, np.nan)), v) for k, v in KNOWN_GROUPS[group][1].items()):
-            # Only the default method-alone variant was fitted for Study 2 (array 231314). The
+            # Only the default method-alone variant was fitted for Study 2. The
             # non-default *_only fits in the tree are leftovers of earlier runs with incomplete
             # coverage and are not analysed (docs/studies.md, parameter sweep).
             continue
@@ -200,7 +199,7 @@ def _add_key_norm_score(scores: pd.DataFrame) -> pd.DataFrame:
     controlling for wildly different raw-metric scales across datasets/targets (e.g. one
     dataset's RMSE living in the thousands next to another's living near 1) so deltas can be
     pooled across datasets at all. See docs/studies.md (Analysis conventions)'s parameter-calibration metric policy note
-    and the 2026-09-30 synthetic_organic_pigments_raw EMSC-artifact discussion."""
+    and the synthetic_organic_pigments_raw EMSC-artifact discussion."""
     out = []
     for key, sub in scores.groupby("key"):
         higher_better = bool(sub["direction"].iloc[0] > 0)

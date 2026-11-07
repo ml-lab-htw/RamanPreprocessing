@@ -36,8 +36,12 @@ CASES = {
     "tiny_datasets": (["analyze_small_n_study.py"], "results/tiny_datasets/analysis"),
     "tiny_mechanism_check": (["tiny_mechanism_check.py"], "results/tiny_datasets/mechanism_check"),
     "native_effects": (["analyze_study1_native_effects.py"], "results/main_grid/native_effects"),
+    "compute": (["collect_compute_used.py"], "results/compute"),
+    "descriptor_selector": (["select_recipe_from_descriptors.py"], "results/descriptor_selector/v4_bacc"),
+    "model_aware_selector": (["select_recipe_model_aware.py"], "results/descriptor_selector/model_aware_bacc"),
 }
-SLOW = {"tiny_datasets", "tiny_mechanism_check", "native_effects"}
+SLOW = {"tiny_datasets", "tiny_mechanism_check", "native_effects", "descriptor_selector", "model_aware_selector"}
+NEEDS_LIGHTGBM = {"descriptor_selector", "model_aware_selector"}
 
 
 def assert_frames_match(new: pd.DataFrame, ref: pd.DataFrame, name: str) -> None:
@@ -55,6 +59,8 @@ def assert_frames_match(new: pd.DataFrame, ref: pd.DataFrame, name: str) -> None
 @pytest.mark.parametrize("study", [pytest.param(s, marks=pytest.mark.slow) if s in SLOW else s
                                    for s in CASES])
 def test_analysis_reproduces_published_outputs(study, tmp_path, unchanged_tree):
+    if study in NEEDS_LIGHTGBM:
+        pytest.importorskip("lightgbm")
     args, published = CASES[study]
     script, *rest = args
     env = {**os.environ, "MPLBACKEND": "Agg"}
@@ -68,3 +74,17 @@ def test_analysis_reproduces_published_outputs(study, tmp_path, unchanged_tree):
     for rel in written:
         assert (ref_dir / rel).exists(), f"{rel} is not published"
         assert_frames_match(pd.read_csv(tmp_path / rel), pd.read_csv(ref_dir / rel), str(rel))
+
+
+@pytest.mark.parametrize("script,out_arg", [("write_study1_paper_tables.py", "--out-dir"),
+                                            ("write_family_recipe_table.py", "family_recipes.tex"),
+                                            ("write_param_sweep_table.py", "study2_best.tex"),
+                                            ("write_dataset_overview_table.py", "datasets.tex")])
+def test_paper_tables_reproduce(script, out_arg, tmp_path, unchanged_tree):
+    args = ["--out-dir", str(tmp_path)] if out_arg == "--out-dir" else ["--out", str(tmp_path / out_arg)]
+    subprocess.run([sys.executable, str(ROOT / "scripts" / script), *args], cwd=ROOT, check=True,
+                   capture_output=True, timeout=600)
+    written = sorted(tmp_path.glob("*.tex"))
+    assert written
+    for path in written:
+        assert path.read_text() == (ROOT / "results/paper_tables" / path.name).read_text(), path.name

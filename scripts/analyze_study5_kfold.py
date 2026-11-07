@@ -1,14 +1,14 @@
 #!/usr/bin/env python
 """Study 5 (dataset-family natural experiments) and Studies 3b / 4b / 4c on Pipeline B.
 
-Implements docs/studies.md (Study 5) (decisions D1-D4 taken 2026-10-24). All
+Implements docs/studies.md (Study 5) (decisions D1-D4). All
 four sub-studies were fitted on one grid (``cluster/jobspecs/study5_v2/study5_v2_rep0_full_scope.txt``,
 53,952 repeat-0 fits). This script reads the validated per-fold score CSV extracted on HTW, never
 the pickles.
 
 Scores are the RamanBench normalised score (best = 1, median = 0, clipped to [0, 1], degenerate
-pool = 0), within model and target. Regression RMSE and classification balanced accuracy (since
-2026-11-02; fold scores rewritten by swap_classification_metric.py) are separate strata and never
+pool = 0), within model and target. Regression RMSE and classification balanced accuracy (fold
+scores rewritten by swap_classification_metric.py) are separate strata and never
 pooled; Study 5 has no binary-classification targets. Pools:
 
   Study 5 / 3b   the 23 primary recipes of that (model, target), i.e. Study 1's within-model pool.
@@ -114,7 +114,7 @@ def load_folds(fold_scores: Path, jobspec: Path,
                refit_scores: list[Path] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Scoped fold rows (one per jobspec row) and the full CSV (for Study 1's Lange pool).
 
-    ``refit_scores``: fold-score CSVs extracted from a separate refit tree (the 2026-10-24
+    ``refit_scores``: fold-score CSVs extracted from a separate refit tree (the
     3-bag-fold refit of the older 8-bag-fold cells, ``results/kfold/study5_bag3/data`` on HTW).
     A refit row replaces the row with the same (framework, recipe, key, repeat, fold); the old
     results stay on disk in the shared tree, untouched."""
@@ -197,7 +197,7 @@ def _study1_pool(scores: pd.DataFrame, exclude_collapsed: bool) -> pd.DataFrame:
 
 def _uniform_bagging(cells: pd.DataFrame) -> pd.DataFrame:
     """Keep only (variant group, model, target) pools whose cells all used one bag-fold count,
-    as Study 1's --uniform-bagging-only. Measured on Sugar 2026-10-24: cells refitted with 3
+    as Study 1's --uniform-bagging-only. Measured on Sugar: cells refitted with 3
     instead of 8 bag folds differ by up to 17% RMSE for the linear models, so a mixed pool can
     rank a recipe on its protocol rather than its preprocessing."""
     n = cells.groupby(["vgroup", "model", "key"])["n_bag_folds"].transform("nunique")
@@ -444,7 +444,7 @@ def lange_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 # Checks and driver
 # ---------------------------------------------------------------------------------------------
 
-# Main-grid targets fitted separately from Study 5's own fits: the 2026-11-06 target swap fitted
+# Main-grid targets fitted separately from Study 5's own fits: the target swap fitted
 # ecoli_metabolites_dig4bio__1 on a second cluster for the main grid, while Study 5 keeps its fits of that
 # target (same folds; scores differ by fit noise across machines, up to 5% for XGB).
 SEPARATELY_FITTED_KEYS = ("ecoli_metabolites_dig4bio__1",)

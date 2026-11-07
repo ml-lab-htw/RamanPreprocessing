@@ -15,7 +15,7 @@ A  tuned models: every cell of the tuned models (PLS, PCR, ridge, PCA-LDA with i
 B  physical-unit preprocessing parameters: the arm's recipes on its datasets, replaced per
    (model, target) only where the arm holds every one of its recipes with all folds, so a model's
    recipes on one target are never compared across the two parameter conventions. GPU models
-   were refitted on target 0 only (user cut, 2026-10-28), so their other targets keep the defaults.
+   were refitted on target 0 only (a scope decision), so their other targets keep the defaults.
 
 A and B were run with the per-spectrum splits on the six subject-structured datasets, so they
 are applied to the per-spectrum main grid, not to the G grid: their comparison partner is

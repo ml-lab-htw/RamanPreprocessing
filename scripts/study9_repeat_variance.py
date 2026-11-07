@@ -1,4 +1,4 @@
-"""How much does analysing only the first CV run cost? (meta-review item, 2026-10-26)
+"""How much does analysing only the first CV run cost?
 
 Study 9 was fitted with ten repeats of three folds; the paper analyses repeat 0 only
 (docs/studies.md (Analysis conventions)). This script recomputes Study 9's recipe ordering

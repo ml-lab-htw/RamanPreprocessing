@@ -29,11 +29,11 @@ classification,global,Deep learning,3,14,1.5388182398512917
 classification,global,Kernel methods,0,14,11.587805797971251
 classification,global,Tabular foundation,10,14,0.0
 classification,global,Tree ensembles,0,14,5.613709345738221
-classification,nested,Chemometric,0,14,4.3707583007262185
-classification,nested,Deep learning,5,14,1.286896715112057
+classification,nested,Chemometric,0,14,4.3569385107870255
+classification,nested,Deep learning,4,14,1.2341540990782995
 classification,nested,Kernel methods,0,14,5.876685059138037
-classification,nested,Tabular foundation,9,14,0.0
-classification,nested,Tree ensembles,0,14,4.456970863685755
+classification,nested,Tabular foundation,10,14,0.0
+classification,nested,Tree ensembles,0,14,4.443834415101827
 classification,oracle,Chemometric,1,14,4.313585432728822
 classification,oracle,Deep learning,3,14,1.7082592165000798
 classification,oracle,Kernel methods,0,14,6.193840088923719

@@ -17,11 +17,11 @@ three RMSEs are computed:
   rmse_averaged       averaged arm, per averaged spectrum (one row per group)
 
 Groups are rebuilt exactly as the wrapper builds them: ``infer_group_ids_from_targets`` on the
-dataset's full target matrix (``--grouping full_matrix``, the wrapper since its 2026-10-24 fix) or
+dataset's full target matrix (``--grouping full_matrix``, the wrapper after its fix) or
 on the modelled target alone (``--grouping target``, the first averaged run in
 ``results/replicate_averaging/averaged/``), computed over all rows (the wrapper averages before the
 runner drops unlabelled rows), then restricted to the labelled rows. The raw arm's
-``y_test_idx`` indexes the labelled rows positionally. Both facts were verified on 2026-10-24: the
+``y_test_idx`` indexes the labelled rows positionally. Both facts were verified: the
 stored ``y_test`` matches those positions, and the raw arm's group count equals the averaged arm's
 row count with identical target values. The script re-checks both for every cell and records a
 failure in ``err``.
@@ -109,7 +109,7 @@ def _groups(key: str, cache_dir: str) -> tuple[np.ndarray, np.ndarray, np.ndarra
     runner's row order.
 
     The wrapper groups by the modelled target alone; the 3c design (and RamanBench's own grouped
-    splitter) groups by an exact match on the dataset's full target matrix. Measured 2026-10-24:
+    splitter) groups by an exact match on the dataset's full target matrix. Measured:
     per-target groups are often finer (zero-valued entries stay singletons, so real replicates go
     un-averaged) and, on 4 bioprocess_substrates targets, merge 5.6-8.9% of rows from different
     full-matrix groups. Both are returned so the analysis can report the averaging dose and

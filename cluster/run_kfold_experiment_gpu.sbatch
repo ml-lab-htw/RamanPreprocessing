@@ -14,8 +14,7 @@
 # worker cannot run. See run_kfold_experiment.sbatch's header comment for the full jobspec/env
 # contract this mirrors.
 #
-# Cluster has only 8 GPUs total (kiwinode01/02, gpu:4 each, confirmed via `scontrol show node`
-# 2026-09-25) -- keep any array's throttle <= 8 (or lower, if sharing with other users/jobs).
+# The cluster had 8 GPUs in total -- keep any array's throttle <= 8 (or lower, if sharing with other users/jobs).
 
 echo "SLURM Job ID:   $SLURM_JOB_ID  (array $SLURM_ARRAY_JOB_ID task $SLURM_ARRAY_TASK_ID)"
 echo "SLURM Nodes:    $SLURM_NODELIST"
@@ -45,7 +44,7 @@ conda activate prep_effects
 [ -f "${RPP_ROOT}/.env" ] && { set -a; source "${RPP_ROOT}/.env"; set +a; }
 which python
 # GPU compute nodes (kiwinode01/02) ship with NO system C toolchain at all (confirmed
-# 2026-10-11: /usr/bin/gcc on these nodes can't even find /usr/include/stdlib.h -- the
+# /usr/bin/gcc on these nodes can't even find /usr/include/stdlib.h -- the
 # login node has full headers, which is why this was never caught before). KUMO-TABULAR's
 # Triton kernel JIT-compiles a small CUDA-utils C extension at fit time and needs a real
 # compiler to do it. Point Triton (which honors the CC env var directly, see
@@ -66,7 +65,7 @@ RB_ROOT="${RPP_ROOT}/../RamanBench"
 echo "RamanBench:         $(git -C "${RB_ROOT}" rev-parse --short HEAD 2>/dev/null)"
 
 RESULTS_DIR="${RESULTS_DIR:-${RPP_ROOT}/results/kfold/v1/data}"
-# Shared scratch cache (2026-10-01), not a per-checkout home-dir cache -- same path
+# Shared scratch cache, not a per-checkout home-dir cache -- same path
 # RamanBenchV1's own sweep points at, so raw-dataset/derived-split caches are shared
 # across sessions instead of each duplicating them. Was "${RB_ROOT}/.cache_v1" (home dir).
 CACHE_DIR="${RAMAN_BENCH_CACHE:-${HOME}/.cache/raman_bench}"
@@ -90,7 +89,7 @@ cd "${RB_ROOT}"
 # (ExhaustedSearchSpaceError on PCR's finite grid) -- applied uniformly here for consistency,
 # though DL/foundation models don't hit that specific failure mode.
 #
-# MAX_TRAIN_SAMPLES_MODELS / MAX_TRAIN_SAMPLES_DATASETS / MAX_TRAIN_SAMPLES (2026-10-16):
+# MAX_TRAIN_SAMPLES_MODELS / MAX_TRAIN_SAMPLES_DATASETS / MAX_TRAIN_SAMPLES:
 # per-model row-cap mechanism, same --max-train-samples flag and fixed-random_state=0
 # subsampling as run_kfold_experiment_batched.sbatch's CPU-tier mechanism and the same
 # per-model-cap convention RamanBench's own protocol.json::model_max_train_samples_overrides
@@ -103,7 +102,7 @@ cd "${RB_ROOT}"
 # behavior. Added after KUMO-TABULAR's row_embedding layer OOM'd on an 80GiB GPU on
 # bacteria_identification/mlrod (wanted 100-167GiB in one allocation -- a real
 # architecture memory-scaling issue, not fragmentation) during the Study 1 GPU-split gap-fill
-# (job 225101, 2026-10-16). Override MAX_TRAIN_SAMPLES_MODELS/_DATASETS/MAX_TRAIN_SAMPLES via
+# (observed in production). Override MAX_TRAIN_SAMPLES_MODELS/_DATASETS/MAX_TRAIN_SAMPLES via
 # --export at submission time only to change this default, not to add a cap per-run.
 MAX_TRAIN_SAMPLES_ARGS=()
 for GAP_MODEL in ${MAX_TRAIN_SAMPLES_MODELS-KUMO-TABULAR}; do

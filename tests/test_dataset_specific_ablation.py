@@ -30,7 +30,7 @@ def test_unsafe_or_unavailable_studies_are_blocked() -> None:
 def test_generated_suite_uses_cpu_models_and_metric_policy(tmp_path: Path) -> None:
     manifest = generator.generate()
     # Recipe count is intentionally read from PRIMARY_ANALYSIS_RECIPES, not hardcoded: it grew
-    # 20 -> 23 on 2026-09-22 (crr_snv, gcu, lvse added to align with Study 1's recipe grid; see
+    # 20 -> 23 (crr_snv, gcu, lvse added to align with Study 1's recipe grid; see
     # docs/studies.md (Study 1)).
     assert manifest["n_primary_recipes"] == len(generator.PRIMARY_ANALYSIS_RECIPES)
     assert manifest["n_variants"] == 3 * len(generator.PRIMARY_ANALYSIS_RECIPES) + 5

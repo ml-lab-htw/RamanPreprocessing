@@ -7,7 +7,7 @@ Standalone script: run directly, no orchestrator needed --
     python scripts/plot_kfold_param_ablation.py
 
 For each knob group (airpls, arpls, asls, emsc, sg, wavelet, derivative, crr, gcu, lvse --
-all ten present as of 2026-10-09), produces four figures, each answering a distinct question rather than repeating the same
+all ten present), produces four figures, each answering a distinct question rather than repeating the same
 view with a different color:
 
   1. ``<knob>_sensitivity.png`` -- THE headline figure. Mean effect +/- 95% dataset-clustered

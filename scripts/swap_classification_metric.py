@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 r"""Score every classification fit by balanced accuracy in a fold-score or cell-score file.
 
-Since 2026-11-02 (user decision) binary and multiclass targets form one classification stratum,
+Binary and multiclass targets form one classification stratum,
 scored by balanced accuracy (higher is better); ROC AUC and log loss are no longer used in the
 analyses. The fits stored ROC AUC (binary) or log loss (multiclass), so this script swaps in the
 balanced accuracy recomputed from the stored predictions by

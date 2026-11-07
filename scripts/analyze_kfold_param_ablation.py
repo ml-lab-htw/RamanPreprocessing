@@ -14,7 +14,7 @@ one pre-aggregated ``metrics.csv`` per recipe run.
 Binding rules (docs/studies.md), carried over from the flat-layout
 script:
   - classification and regression are never pooled;
-  - balanced accuracy (all classification targets, one stratum since 2026-11-02; pass fold
+  - balanced accuracy (all classification targets, one stratum; pass fold
     scores rewritten by ``swap_classification_metric.py``) and raw RMSE (regression) are the
     headline metrics, read from each row's ``problem_type``/``metric`` fields (cross-checked
     against ``configs/dataset_metadata.json``'s ``n_classes``). Unswapped ROC AUC / log loss
@@ -24,7 +24,7 @@ script:
   - an oracle/best-swept-value comparison is a validation check on the fixed defaults, not a
     per-dataset tuning recommendation (see ``_verdicts`` in analyze_param_ablation.py).
 
-Reframed 2026-10-21 (user decision): the move/flat/family-dependent decision rule is DROPPED.
+The move/flat/family-dependent decision rule is DROPPED.
 Study 2 answers "were Study 1's fixed preprocessing parameters a reasonable choice, and would
 tuning them change Study 1's conclusions?". Primary outputs:
   kfold_param_ablation_best_by_family.csv   per knob group x task stratum x {overall, family,
@@ -37,12 +37,12 @@ tuning them change Study 1's conclusions?". Primary outputs:
       position among Study 1's 23 recipes, the fixed-best recipe, or the model order.
   kfold_param_ablation_default_vs_study1*.csv, _none_bagfold_shift.csv, _protocol.csv
       protocol compatibility (split identity, bag folds, time limits).
-Audit only (pre-2026-10-21 framing, unchanged): effects, aggregates, verdict, rank_flips
+Audit only (earlier framing, unchanged): effects, aggregates, verdict, rank_flips
 (sign flip of the method-vs-none advantage across swept values, within-knob+none pool),
 method_vs_none, coverage. Study 8 (analyze_param_hpo_generalization.py) is the out-of-sample
 check of per-dataset tuning.
 
-Repeats (2026-10-21, user decision for all studies): only repeat 0 -- one 3-fold CV run, as in
+Repeats: only repeat 0 -- one 3-fold CV run, as in
 Study 1 -- is analysed by default (--repeats, default [0]). The filter is applied to every fold
 result, including the shared `none` baseline, directly after loading. The first seven knob groups'
 repeats 1-2 exist on disk and are deliberately unused; pass --repeats 0 1 2 for an audit.
@@ -79,7 +79,7 @@ from analyze_prep_effects import _dataset_cluster_resample, _rank_and_norm, medi
 # convention used for results/kfold/v1/data's directory names) does not match RamanBench's own
 # short model keys for every model. This maps the k-fold pipeline's actual "nine CPU models"
 # roster (docs/studies.md, Study 2 scope) -- confirmed against the
-# real directory names on the cluster on 2026-09-11, not guessed. Fails loudly on an
+# real directory names on the cluster, not guessed. Fails loudly on an
 # unrecognized prefix rather than silently mislabeling a model's family.
 FRAMEWORK_TO_MODEL_KEY = {
     "PLS": "PLS",
@@ -101,7 +101,7 @@ _RUN_DIR_RE = re.compile(r"^(?P<framework>.+)_c\d+_BAG_L\d+__recipe_(?P<variant>
 # the reason no longer applies; --exclude-datasets remains available for sensitivity checks.
 DEFAULT_EXCLUDED_DATASETS: list[str] = []
 
-# Outer CV repeats analysed by default (user decision 2026-10-21, all studies): the first run
+# Outer CV repeats analysed by default: the first run
 # only -- repeat 0, one 3-fold CV, matching Study 1's n_repeats=1 x n_splits=3. The first seven
 # knob groups (sg/asls/derivative/airpls/arpls/emsc/wavelet) were fitted with 3 repeats; their
 # repeats 1-2 stay on disk but are excluded unless --repeats asks for them. See
@@ -142,7 +142,7 @@ def _metric_policy_from_result(problem_type: str) -> tuple[str, str, float]:
     problem_type rather than a second, possibly-stale dataset_metadata.json lookup."""
     if problem_type == "regression":
         return "regression", "rmse", -1.0
-    if problem_type == "classification":  # swap_classification_metric.py output (2026-11-02)
+    if problem_type == "classification":  # swap_classification_metric.py output
         return "classification", "balanced_accuracy", 1.0
     if problem_type == "binary":
         return "binary", "roc_auc", 1.0
@@ -188,7 +188,7 @@ def _iter_result_files(data_root: Path, variant: str, strict: bool = True):
     frameworks instead: `results/kfold/v1/data` is the shared per-fold cache root for every
     model/study on the cluster (not just this one), and `recipe_none` in particular is written
     by every model in the full project roster (e.g. DEEPCNN/REZERONET/RAMANPFN and the rest of
-    the 21-model grid), confirmed 2026-10-09 after a full 10-knob-group resync pulled those
+    the 21-model grid), confirmed after a full 10-knob-group resync pulled those
     sibling studies' `none` baselines into the same directory tree. Those extra models are out
     of scope for this CPU-only calibration and must not abort the whole run."""
     unrecognized: set[str] = set()
@@ -303,7 +303,7 @@ def _none_from_folds(folds: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------------------------
-# Study 1 scale (added 2026-10-21)
+# Study 1 scale
 # ---------------------------------------------------------------------------------------------
 # Study 2 now answers "were Study 1's fixed parameters reasonable, and would tuning them change
 # Study 1's conclusions?" -- so its gains must be on Study 1's normalised-score scale. Each Study 2
@@ -317,7 +317,7 @@ def _none_from_folds(folds: pd.DataFrame) -> pd.DataFrame:
 # kfold_param_ablation_default_vs_study1.csv).
 #
 # Knob group -> the Study 1 recipe whose fixed parameters equal that group's default variant
-# (checked 2026-10-21 against RamanBench edf28f8's mixin defaults, which Study 1's recipe configs
+# (checked against RamanBench's mixin defaults, which Study 1's recipe configs
 # rely on: every default in analyze_param_ablation.KNOWN_GROUPS matches). The *_isolated groups
 # have no Study 1 counterpart (single method without SNV/BC) and are placed on the scale only.
 STUDY1_RECIPE_BY_GROUP = {
@@ -468,7 +468,7 @@ def _load_scores(data_root: Path, variants: pd.DataFrame, dataset_metadata: dict
 
 
 # Knob groups computed under the reduced protocol (n_repeats=1, num_bag_folds=3; see
-# docs/studies.md (Study 2)'s 2026-10-07 knob-coverage audit) -- "none" itself was computed under
+# docs/studies.md, Parameter sweep) -- "none" itself was computed under
 # the OLD protocol (3 repeats for 6 models, mostly num_bag_folds=8) and is not being recomputed
 # ("old results stay as-is" per the project's own decision). Comparing a new-protocol variant's
 # score against a "none" average pooled over 3 repeats would silently mix repeat counts on the
@@ -529,11 +529,7 @@ def _add_norm_vs_none(frame: pd.DataFrame, none: pd.DataFrame) -> tuple[pd.DataF
     swung `mean_advantage_vs_none` for lvse/regression to ~-7.1e13. Normalizing first means that
     outlier clips to `_rank_and_norm`'s `max(norm, 0.0)` floor instead of contaminating the pool,
     exactly like `synthetic_organic_pigments_raw`'s EMSC RMSE outlier already does for
-    `_effects()`'s own normalized delta. This made the narrower
-    `--exclude-model-group-dataset`/`DEFAULT_EXCLUDED_MODEL_GROUP_DATASETS` carve-out added on
-    2026-10-09 (commit 4c3d047d) unnecessary; removed the same day once this fix was verified to
-    produce a bounded result for those two cells (see docs/studies.md (Study 2)'s 2026-10-09
-    section).
+    `_effects()`'s own normalized delta.
 
     Returns (frame with a new `norm_score_vs_none` column, none with new `norm_none_score` and
     `norm_none_score_repeat0` columns) -- deliberately NOT named `norm_score`/`norm_none`, to
@@ -751,7 +747,7 @@ def _study1_reference(s1: pd.DataFrame, oracle: pd.DataFrame, models: list[str],
 
 def _best_by_family(cells: pd.DataFrame, variants: pd.DataFrame, parameter_cols: list[str],
                     s1: pd.DataFrame, oracle: pd.DataFrame, n_boot: int) -> pd.DataFrame:
-    """Primary Study 2 summary (2026-10-21 reframing): per knob group x task stratum x
+    """Primary Study 2 summary: per knob group x task stratum x
     {overall, family, model} x aggregation unit -- default value, best swept value (on Study 1's
     within-model scale), its gain over the default on the Study 1 within-model, Study 1 global
     and within-knob scales with dataset-clustered CIs, how many best-variant cells beat Study
@@ -1008,7 +1004,7 @@ def _default_vs_study1(folds: pd.DataFrame, r0: pd.DataFrame, s1: pd.DataFrame,
 
 def _none_bagfold_shift(backup_root: Path, s1: pd.DataFrame, s1_cells: pd.DataFrame,
                         dataset_metadata: dict) -> pd.DataFrame:
-    """Shared `none` cells, repeat 0: the pre-2026-10-19 copies (mostly 8 bag children, kept in
+    """Shared `none` cells, repeat 0: the earlier copies (mostly 8 bag children, kept in
     results/kfold/v1/bagfold_old_backup_20261019) vs the current Study 1 files (3), same splits,
     placed on Study 1's within-model scale. Read-only; evidence for the bag-fold-count question."""
     from extract_kfold_fold_scores import extract_one, list_result_files
@@ -1045,8 +1041,7 @@ def _none_bagfold_shift(backup_root: Path, s1: pd.DataFrame, s1_cells: pd.DataFr
 
 def _method_vs_none(effects: pd.DataFrame, none: pd.DataFrame, n_boot: int) -> pd.DataFrame:
     """Does each preprocessing METHOD (knob_group), at its own default parameter value,
-    meaningfully beat no-preprocessing at all -- folded into Study 2 per a co-author's
-    2026-09-25 review, rather than standing up a separate 'Study 0'. Distinct question from
+    meaningfully beat no-preprocessing at all. Distinct question from
     _effects()'s delta (does a swept parameter VALUE beat that method's own default): this
     compares the default-parameter score directly against the matched `none` baseline,
     paired per (model, target), with the same dataset-clustered bootstrap CI convention
@@ -1122,7 +1117,7 @@ def main() -> None:
                              "oracle_vs_used.csv) defining the Study 1 scale.")
     parser.add_argument("--bagfold-backup-root", default=str(
         REPO_ROOT / "results" / "kfold" / "v1" / "bagfold_old_backup_20261019"),
-                        help="Read-only: pre-2026-10-19 none copies for the bag-fold shift check "
+                        help="Read-only: earlier none copies for the bag-fold shift check "
                              "(skipped if missing).")
     parser.add_argument("--train-sizes", nargs="*", default=[
         str(REPO_ROOT / "results" / "parameter_sweep" / "train_sizes.csv.gz"),
@@ -1130,7 +1125,7 @@ def main() -> None:
                         help="CSV(s) with rel_path,num_samples (training rows per fold result) used as "
                              "the split-identity fingerprint where --fold-scores lacks num_samples.")
     parser.add_argument("--skip-audit", action="store_true",
-                        help="Do not recompute/write the pre-2026-10-21 audit outputs (aggregates, "
+                        help="Do not recompute/write the earlier audit outputs (aggregates, "
                              "verdict, rank_flips, method_vs_none); existing files in --out-dir are left "
                              "untouched. Their bootstrap is the slow part (hours) and their inputs are "
                              "unchanged by the Study 1-scale work. effects/coverage/protocol are still written.")
@@ -1142,7 +1137,7 @@ def main() -> None:
                         help="Outer CV repeats to analyse (default: %(default)s). Applied to every "
                              "fold result -- swept variants AND the shared none baseline -- right "
                              "after loading, before any aggregation. Repeat 0 only is the project-wide "
-                             "setup (user decision 2026-10-21): one 3-fold CV run, matching Study 1; "
+                             "setup: one 3-fold CV run, matching Study 1; "
                              "repeats 1-2 of the first seven groups exist but are not used.")
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--workers", type=int, default=4)
@@ -1200,7 +1195,7 @@ def main() -> None:
               "domain-weighted aggregates: %s" %
               (len(missing_domains), ", ".join(map(str, sorted(missing_domains)))))
 
-    # ---- audit outputs (pre-2026-10-21 framing, kept unchanged) ----
+    # ---- audit outputs (earlier framing, kept unchanged) ----
     if not args.skip_audit:
         aggregates = _aggregate(effects, parameter_cols, args.bootstrap)
         verdicts = _verdicts(aggregates, parameter_cols)
@@ -1228,7 +1223,7 @@ def main() -> None:
     coverage.to_csv(out_dir / "kfold_param_ablation_coverage.csv", index=False)
     protocol.to_csv(out_dir / "kfold_param_ablation_protocol.csv", index=False)
 
-    # ---- Study 1 scale (primary, 2026-10-21) ----
+    # ---- Study 1 scale (primary) ----
     study1_dir = Path(args.study1_dir)
     s1 = pd.read_csv(study1_dir / "within_cell_ranks.csv")
     s1_cells = pd.read_csv(study1_dir / "cell_scores.csv", low_memory=False)
@@ -1298,7 +1293,7 @@ def main() -> None:
 
     # ---- summary text ----
     lines = [
-        "Study 2 (reframed 2026-10-21): were Study 1's fixed preprocessing parameters a reasonable "
+        "Study 2: were Study 1's fixed preprocessing parameters a reasonable "
         "choice, and would tuning them change Study 1's conclusions? No move/flat decision rule.",
         "PRIMARY: kfold_param_ablation_best_by_family.csv (best swept value per knob group x task "
         "type x family/model, gain over the default on Study 1's normalised scale, dataset-clustered "

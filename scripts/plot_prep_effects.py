@@ -6,7 +6,7 @@ Standalone script: run directly, no orchestrator needed --
 
 Reads the CSVs written by ``scripts/analyze_prep_effects.py`` (run that first) and renders
 figures answering this study's core question -- which preprocessing recipe helps which model,
-under which conditions -- plus the reviewer-lesson robustness check (docs/studies.md (Analysis conventions)): rankings split
+under which conditions -- plus the robustness check (docs/studies.md (Analysis conventions)): rankings split
 by task type, robustness across aggregation levels, oracle-vs-used comparison.
 
 Not yet registered in ``PlotPipeline``: that pattern assumes one ``--config <benchmark.json>``
@@ -168,7 +168,7 @@ def plot_within_rank_heatmap(within: pd.DataFrame, out_dir: Path) -> None:
 
 def plot_aggregation_robustness(within: pd.DataFrame, out_dir: Path) -> None:
     """Win-rate vs 'none' at target/dataset/domain levels -- does the recipe ranking hold
-    up across aggregation grains (reviewer-lesson robustness check)."""
+    up across aggregation grains (robustness check)."""
     df = within[within["recipe"] != "none"]
     fig, axes = plt.subplots(1, 2, figsize=(15, 7), sharex=True)
     for ax, task in zip(axes, TASK_ORDER):
@@ -382,8 +382,7 @@ def plot_cd_diagram(cells: pd.DataFrame, out_dir: Path) -> None:
     Blocks are (model, target) cells with all recipes present; per-block values are the
     within-model ranks from ``analyze_prep_effects.py``. Friedman tests whether recipes
     differ at all; recipes joined by a heavy bar are *not* significantly different under
-    the Nemenyi post-hoc at alpha = 0.05. Split by task type -- never pooled (docs/studies.md (Analysis conventions)
-    reviewer lesson).
+    the Nemenyi post-hoc at alpha = 0.05. Split by task type -- never pooled (docs/studies.md, Analysis conventions).
     """
     for task in TASK_ORDER:
         sub = cells[cells["task_type"] == task]

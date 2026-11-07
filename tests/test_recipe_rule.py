@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from recipe_rule import median_rule  # noqa: E402
+from recipe_rule import median_rule, nested_pick  # noqa: E402
 
 COST = pd.Series({"snv": 1.0, "msc": 1.1, "emsc": 3.0, "prep_ensemble": 9.0})
 
@@ -65,3 +65,10 @@ def test_heldout_rule_never_sees_the_scored_dataset():
     eff_all, pick_all = ne.heldout_rule(E, "regression", COST, "all")
     assert pick_all.equals(pick)
     assert np.isclose(eff.iloc[0], np.log1p(-0.01))
+
+
+def test_nested_pick_prefers_none_then_the_first_name_whatever_the_row_order() -> None:
+    assert nested_pick(pd.Series({"snv": 0.1, "none": 0.1, "emsc": 0.1})) == "none"
+    assert nested_pick(pd.Series({"snv": 0.1, "emsc": 0.1, "none": 0.2})) == "emsc"
+    assert nested_pick(pd.Series({"emsc": 0.1, "snv": 0.1, "none": 0.2})) == "emsc"
+    assert nested_pick(pd.Series({"snv": 0.05, "emsc": 0.1, "none": float("nan")})) == "snv"

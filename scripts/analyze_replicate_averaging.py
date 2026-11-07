@@ -26,9 +26,9 @@ with a dataset-clustered 95% bootstrap CI. The 10 primary-tier datasets of
 ``ht_raman_bio_catalysis_axp`` (marginal tier: 84% singleton groups) is reported separately and
 never pooled.
 
-Grouping: the averaged arm of record (``results/replicate_averaging/averaged_fullmatrix/``, array
-231258) averages replicate groups defined by the dataset's full target matrix, as designed. The
-first averaged run (``averaged/``, array 231112) grouped by the modelled target alone, which left
+Grouping: the averaged arm of record (``results/replicate_averaging/averaged_fullmatrix/``)
+averages replicate groups defined by the dataset's full target matrix, as designed. The
+first averaged run (``averaged/``) grouped by the modelled target alone, which left
 many real replicates un-averaged and averaged different samples on 4 ``bioprocess_substrates``
 targets. It is kept for audit only; extract it with ``--grouping target`` if it is ever analysed.
 Every cell still carries ``dose`` (spectra per averaged unit) and ``impure_share`` (0 for the

@@ -1,4 +1,4 @@
-"""Study 1 recipe ordering with and without the SERS datasets (meta-review item, 2026-10-26).
+"""Study 1 recipe ordering with and without the SERS datasets.
 
 Within-model normalised scores are computed per (model, target) pool, so dropping whole datasets
 leaves every remaining cell's score unchanged; the check only re-averages them. Writes the mean

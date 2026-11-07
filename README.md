@@ -48,7 +48,7 @@ scripts/      standalone config generators, jobspec builders, runners, analyses 
 cluster/      SLURM workers and submission scripts
 results/      per-fold scores of every fit and the analysis outputs, one folder per part of the paper
   main_grid/  design_checks/  parameter_sweep/  parameter_selection/  tiny_datasets/
-  spectral_quality/  region_and_family_checks/  descriptor_selector/  compute/
+  spectral_quality/  region_and_family_checks/  descriptor_selector/  compute/  paper_tables/
 notebooks/    one notebook per part of the paper
 src/raman_preprocessing_paper/   result loaders for the notebooks and the figure pipeline
 tests/        unit tests for generators and analyses
