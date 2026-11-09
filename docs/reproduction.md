@@ -51,7 +51,7 @@ The fits ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs
 
 ```bash
 git clone https://github.com/ml-lab-htw/RamanBench.git
-cd RamanBench && git checkout v1.3.0     # the k-fold studies also had the kNN fix of RamanBench PR #152 applied
+cd RamanBench && git checkout v1.4.1     # first release with the kNN fix (PR #152) the k-fold fits used
 cd .. && git clone https://github.com/ml-lab-htw/RamanPreprocessing.git
 
 conda create -n prep_effects python=3.11 && conda activate prep_effects

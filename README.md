@@ -60,7 +60,7 @@ docs/         study designs and reproduction guide
 * **Tables and figures:** run the notebooks, or redraw all figures with
   `python -c "from raman_preprocessing_paper.plotting import PlotPipeline; PlotPipeline().run_all()"`.
 * **Analyses:** the per-fold scores of every fit are included, so each `scripts/analyze_*.py` can be re-run without refitting.
-* **Fits:** install the `experiments` extra (RamanBench 1.3.0) and submit the jobspecs to a SLURM cluster.
+* **Fits:** install the `experiments` extra (RamanBench 1.4.1) and submit the jobspecs to a SLURM cluster.
 
 [`docs/reproduction.md`](docs/reproduction.md) gives the commands for all three levels.
 
