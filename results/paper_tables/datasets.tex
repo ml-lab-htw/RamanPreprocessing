@@ -3,7 +3,7 @@
 \caption{\textbf{The main grid's 44 datasets and 100 targets, grouped by source and ordered by application domain.}
 Descriptions of the datasets, their acquisition and their targets are in the cited publications and in RamanBench~\citep{koddenbrock2026ramanbench}.
 Datasets: variants of one source (instruments, substrates, spectral regions or provider preprocessing), each a separate dataset; Targets: analysed targets (one per classification dataset); Spectra: before the class filter and subsampling; Features and Range: over the variants.
-$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra; $^{c}$~preprocessed by the provider; $^{d}$~split by subject.}
+$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra; $^{c}$~preprocessed by the provider (Amino Acid LC: solvent and fluorescence background removal and \acrshort{sg} smoothing; Pathogenic Bacteria: fifth-order polynomial baseline, cropping to 382--1792~cm$^{-1}$ and min-max normalisation; Cancer Cell Metabolite: \acrshort{asls} baseline and min-max scaling; Microgel Size: linear-fit or rubber-band baseline, in some variants min-max or \acrshort{snv} normalisation); $^{d}$~split by subject.}
 \label{tab:datasets}
 \small
 \begin{tabular}{@{}lcrrrrcl@{}}

@@ -75,6 +75,7 @@ from scipy import stats
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from recipe_rule import median_rule, nested_pick  # noqa: E402
+from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
 
 FAMILY = {
     "PLS": "Chemometric", "PCR": "Chemometric", "RIDGE": "Chemometric", "KNN": "Chemometric",
@@ -200,6 +201,7 @@ def _target_row(boot: Boot, df: pd.DataFrame, col: str, task: str = "regression"
 def load(analysis_dir: Path, cells_path: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     cells = pd.read_csv(cells_path or analysis_dir / "cell_scores.csv", low_memory=False)
     cells = cells[cells["repeat"] == 0]
+    cells = drop_degenerate(cells, analysis_dir / "degenerate_pools.csv")  # all-tied pools, as in the analysis
     cells["family"] = cells["model"].map(FAMILY)
     cfg = (cells.groupby(["task_type", "metric", "dataset", "key", "model", "recipe"], as_index=False)
            .agg(score=("score", "mean"), t_train=("time_train_s", "sum")))
@@ -409,7 +411,9 @@ def variance_decomposition(cells: pd.DataFrame, flags: pd.DataFrame) -> pd.DataF
     that target (whole models, so the model x recipe grid stays balanced); ``all_but_svm_gbm`` drops
     the two models that account for most flags everywhere. ``noise_share_interaction`` =
     df_mr * MS_e / SS_mr = 1/F, the share of the interaction sum of squares that fold noise alone
-    would produce in expectation (capped at 1)."""
+    would produce in expectation (capped at 1). ``share_noise`` = share_interaction x that
+    fraction is the part of the interaction share drawn as fold noise in Fig. 3b,
+    ``share_interaction_net`` the rest."""
     rows = []
     subsets = {"all": None, "all_but_svm": [m for m in FAMILY if m != "SVM"],
                "all_but_svm_gbm": [m for m in FAMILY if m not in ("SVM", "GBM")],
@@ -446,7 +450,8 @@ def variance_decomposition(cells: pd.DataFrame, flags: pd.DataFrame) -> pd.DataF
             rows.append({"task_type": task, "key": key, "dataset": d["dataset"].iloc[0], "subset": sname,
                          "n_models": M, "share_model": ss_m / tot, "share_recipe": ss_r / tot,
                          "share_interaction": ss_mr / tot, "f_interaction": f_mr,
-                         "noise_share_interaction": min(1.0, 1.0 / f_mr) if f_mr > 0 else 1.0,
+                         "noise_share_interaction": (noise := min(1.0, 1.0 / f_mr) if f_mr > 0 else 1.0),
+                         "share_noise": ss_mr / tot * noise, "share_interaction_net": ss_mr / tot * (1 - noise),
                          "p_interaction": float(stats.f.sf(f_mr, df_mr, df_e)),
                          "f_recipe": f_r, "p_recipe": float(stats.f.sf(f_r, df_r, df_rf))})
     return pd.DataFrame(rows)
@@ -460,6 +465,8 @@ def variance_summary(dec: pd.DataFrame) -> pd.DataFrame:
                      "mean_share_model": g.share_model.mean(), "mean_share_recipe": g.share_recipe.mean(),
                      "mean_share_interaction": g.share_interaction.mean(),
                      "mean_noise_share_interaction": g.noise_share_interaction.mean(),
+                     "mean_share_noise": g.share_noise.mean(),
+                     "mean_share_interaction_net": g.share_interaction_net.mean(),
                      "median_noise_share_interaction": g.noise_share_interaction.median(),
                      "dsw_share_model": dw.share_model, "dsw_share_recipe": dw.share_recipe,
                      "dsw_share_interaction": dw.share_interaction,
@@ -616,6 +623,7 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
     s9 = s9[(s9["repeat"] == 0) & (s9["task_type"] == "regression")]
     collapsed = s9.groupby("model")["constant_prediction"].all()
     s9 = s9[~s9["model"].isin(collapsed[collapsed].index)]
+    s9 = drop_degenerate(s9, study9_cells.parent / "degenerate_pools.csv")  # e.g. the SVM's all-tied acid titrations
     models = sorted(s9["model"].unique())
     nested9 = None
     if study9_val is not None:
@@ -623,6 +631,8 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
         v = v[v["repeat"] == 0].assign(model=lambda x: x["framework"].map(FRAMEWORK_TO_MODEL))
         meta = s9.drop_duplicates("key").set_index("key")[["dataset", "task_type"]]
         v = v[v["key"].isin(meta.index) & v["recipe"].isin(s9["recipe"].unique())].join(meta, on="key")
+        v = v[pd.MultiIndex.from_frame(v[["model", "key"]]).isin(
+            pd.MultiIndex.from_frame(s9[["model", "key"]].drop_duplicates()))]
         nested9 = nested_pairs(v[v["model"].isin(models)])
     fams = json.loads((REPO_ROOT / "configs/dataset_specific_ablation/manifest.json").read_text())["families"]
     related9 = {d: f for f, v in fams.items() for d in v["datasets"]}
@@ -768,6 +778,9 @@ def load_pred_metrics(paths: list[Path], cells: pd.DataFrame) -> pd.DataFrame:
     f = pd.concat(frames).sort_values("_src", kind="stable").drop_duplicates(["model", "recipe", "key", "fold"], keep="last")
     meta = cells.drop_duplicates("key").set_index("key")[["dataset", "task_type"]]
     f = f[f["key"].isin(meta.index)].join(meta, on="key")
+    # Only the (model, target) pools of the analysis (all-tied pools are not in ``cells``).
+    pools = pd.MultiIndex.from_frame(cells[["model", "key"]].drop_duplicates())
+    f = f[pd.MultiIndex.from_frame(f[["model", "key"]]).isin(pools)]
     # The extracts can hold more recipes than the analysis (the balanced-accuracy extraction covers
     # every recipe of a tree, parameter-sweep variants included); keep the analysis's recipes only.
     f = f[f["recipe"].isin(cells["recipe"].unique())]

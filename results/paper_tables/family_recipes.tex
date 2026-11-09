@@ -3,8 +3,8 @@
 \footnotesize
 \caption{\textbf{In regression the family recipe beats the global recipe in every family but the deep networks, choosing per task by cross-validation beats both in every family, and for the deep networks and the foundation models no fixed recipe lowers the error by more than about 4\%.}
 Rules as in \cref{sec:outcomes}.
-Global recipe: \texttt{bc\_sg\_snv} for every model, the median rule's choice over all models and datasets.
-Family recipe: the median rule over the family's models, scored on each dataset after being chosen on the other datasets (on all datasets it is the recipe shown).
+Global recipe: \texttt{bc\_sg\_snv} for every model, chosen over all models and datasets.
+Family recipe: chosen over the family's models, scored on each dataset after being chosen on all other datasets (leave one dataset out, so variants of the same sample set stay in the choosing set; on all datasets it is the recipe shown).
 Per-task \acrshort{cv}: chosen per target inside each training fold.
 Oracle: best recipe per (model, target), chosen in-sample, the ceiling.
 $\Delta$\acrshort{rmse}: relative change in \acrshort{rmse} against no preprocessing in \%, median over the (model, target) pairs (negative = better; bold: best usable rule and any within one point of it).
@@ -20,12 +20,12 @@ Models whose own choice differs: \acrshort{knn} \texttt{bc\_sg\_snv}, \acrshort{
 Family (models) & $\Delta$\acrshort{rmse} & Worse & Recipe & $\Delta$\acrshort{rmse} & Worse & $\Delta$\acrshort{rmse} & Worse & $\Delta$\acrshort{rmse} & Stable \\
 \midrule
 Chemometric (4) & $-$10.2 & 107\,/\,344 & \texttt{snv} & $-$12.4 & 89\,/\,344 & \textbf{$-$15.7} & 64\,/\,344 & $-$21.9 & 13\,/\,13 \\
-\acrshort{svm} (1) & $-$4.3 & 15\,/\,86 & \texttt{all} & $-$14.4 & 11\,/\,86 & \textbf{$-$23.8} & 2\,/\,86 & $-$23.9 & 13\,/\,13 \\
-Tree ensembles (3) & $-$19.5 & 25\,/\,258 & \texttt{prep\_ensemble} & $-$21.4 & 20\,/\,258 & \textbf{$-$28.6} & 14\,/\,258 & $-$32.7 & 10\,/\,13 \\
+\acrshort{svm} (1) & $-$4.4 & 15\,/\,84 & \texttt{all} & $-$14.9 & 11\,/\,84 & \textbf{$-$24.1} & 2\,/\,84 & $-$24.1 & 13\,/\,13 \\
+Tree ensembles (3) & $-$20.3 & 25\,/\,246 & \texttt{prep\_ensemble} & $-$22.4 & 20\,/\,246 & \textbf{$-$30.1} & 14\,/\,246 & $-$34.5 & 10\,/\,13 \\
 Deep networks (2) & $-$3.9 & 62\,/\,172 & \texttt{sg\_rubberband\_snv} & $-$1.2 & 66\,/\,172 & \textbf{$-$9.1} & 33\,/\,172 & $-$18.0 & 4\,/\,13 \\
 Foundation models (4) & $-$1.4 & 157\,/\,344 & \texttt{snv} & \textbf{$-$4.2} & 94\,/\,344 & \textbf{$-$4.8} & 124\,/\,344 & $-$13.6 & 13\,/\,13 \\
 \midrule
-All models (14) & $-$7.9 & 366\,/\,1204 & \emph{per family} & $-$8.8 & 280\,/\,1204 & \textbf{$-$13.0} & 237\,/\,1204 & $-$20.6 &  \\
+All models (14) & $-$8.2 & 366\,/\,1190 & \emph{per family} & $-$9.1 & 280\,/\,1190 & \textbf{$-$13.2} & 237\,/\,1190 & $-$20.9 &  \\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -2,12 +2,12 @@
 r"""Main-text figures of the main-grid results that rest on ``analyze_study1_native_effects.py``.
 
 Reads ``<analysis-dir>/native/*.csv`` and the normalised-score outputs of the same analysis run
-(``heldout_fixed_best.csv``) and writes PDF (and PNG with ``--png``) into ``--out-dir``:
+(``heldout_fixed_best_family.csv``) and writes PDF (and PNG with ``--png``) into ``--out-dir``:
 
   effect_map.pdf               recipe x model family change against none, regression (% RMSE)
                                and classification (pp balanced accuracy), median over (model, target) pairs, with all-model intervals and cost
   model_vs_recipe.pdf          error above each task's best configuration per model; variance
-                               shares of model, recipe and their interaction
+                               shares of model, recipe, their interaction and fold noise
   evidence_ladder.pdf          regression effect by unit of analysis; recipes ranked above none
                                by blocking and test
   sensitivity_vs_heldout.pdf   in-sample fixed-best gain against the gain on held-out datasets
@@ -211,16 +211,19 @@ def model_vs_recipe(nat: Path, out: Path, png: bool) -> None:
             ("regression", "foundation", "Regression\nFMs, N = 4"), ("classification", "all", "Classification\nall, N = 15"),
             ("classification", "foundation", "Classification\nFMs, N = 4")]
     ax2 = fig.add_axes([0.72, 0.16, 0.26, 0.72])
-    cols, names = [BLACK, BETTER, SKY], ["model", "recipe", "model × recipe"]
+    # Fold noise: the part of the model x recipe sum of squares that fold-to-fold noise alone
+    # would produce (df_mr * MS_e), split out of the interaction.
+    cols = [BLACK, BETTER, SKY, NEUTRAL]
+    names = ["model", "recipe", "model × recipe", "fold noise"]
     for i, (task, sub, lab) in enumerate(rows):
         v = var[(var.task_type == task) & (var.subset == sub)].iloc[0]
-        vals = [v.mean_share_model, v.mean_share_recipe, v.mean_share_interaction]
+        vals = [v.mean_share_model, v.mean_share_recipe, v.mean_share_interaction_net, v.mean_share_noise]
         left = 0.0
         for x, c, n in zip(vals, cols, names):
             ax2.barh(i, x, left=left, color=c, height=0.62, lw=0, label=n if i == 0 else None)
             if x >= 0.08:
                 ax2.text(left + x / 2, i, f"{100 * x:.0f}", ha="center", va="center", fontsize=6,
-                         color="white" if c != SKY else "#1a1a1a")
+                         color="#1a1a1a" if c in (SKY, NEUTRAL) else "white")
             left += x + 0.006
     ax2.set_yticks(range(len(rows)))
     ax2.set_yticklabels([r[2] for r in rows], fontsize=6)
@@ -230,7 +233,7 @@ def model_vs_recipe(nat: Path, out: Path, png: bool) -> None:
     ax2.set_xticklabels(["0", "50", "100%"], fontsize=6.5)
     ax2.grid(False)
     ax2.set_title("(b) Variance shares per task", fontsize=7.5, loc="left")
-    ax2.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.4, -0.06), ncol=3, frameon=False,
+    ax2.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.4, -0.06), ncol=2, frameon=False,
                handlelength=1.0, columnspacing=0.8)
     _clean(ax2)
     _save(fig, out, "model_vs_recipe", png)
@@ -265,7 +268,9 @@ def evidence_ladder(nat: Path, out: Path, png: bool) -> None:
 
 
 def sensitivity_vs_heldout(analysis_dir: Path, nat: Path, out: Path, png: bool) -> None:
-    ho = pd.read_csv(analysis_dir / "heldout_fixed_best.csv")
+    # Halves of whole dataset families; the per-dataset split is
+    # heldout_fixed_best.csv.
+    ho = pd.read_csv(analysis_dir / "heldout_fixed_best_family.csv")
     gains = pd.read_csv(nat / "model_gains.csv")
     fam = {m: f for m, f in zip(gains.model, gains.family) if not m.startswith("[")}
     fig, axes = plt.subplots(1, 3, figsize=(plot_style.TEXT_WIDTH, 3.0), gridspec_kw={"wspace": 0.75})

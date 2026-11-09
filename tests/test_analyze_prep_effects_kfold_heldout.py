@@ -97,3 +97,26 @@ def test_heldout_native_effect_is_mean_log_ratio_on_eval_half() -> None:
         ev = datasets[p[len(datasets) // 2:]]
         expected = np.mean(np.log(piv.loc[ev, row["selected_recipe"]] / piv.loc[ev, "none"]))
         assert np.isclose(row["heldout_native_effect"], expected)
+
+
+def test_family_splits_keep_families_together() -> None:
+    """With ``unit_of``, D0 and D1 (one family) always land on the same side: model GAPPY lacks
+    `none` exactly on that family, so every split loses either its selection half or its
+    evaluation half, never both and never neither."""
+    fam = {"D0": "F0", "D1": "F0", "D2": "F1", "D3": "F1"}
+    summary, splits = apk._heldout_fixed_best(_long(), 20, seed=1, higher_better=True,
+                                              unit_of=fam.get)
+    gappy = splits[splits["model"] == "GAPPY"]
+    sel_nan = gappy["insample_sel_half_gain_within_norm"].isna()
+    eval_nan = gappy["heldout_gain_within_norm"].isna()
+    assert (sel_nan ^ eval_nan).all()
+    assert (summary["n_units"] == 2).all()
+
+
+def test_family_blocking_averages_within_family() -> None:
+    """The family blocking has one row per dataset family (FAMILY_PREFIXES), not per dataset."""
+    rows = [{"model": "M", "key": f"{d}__t", "dataset": d, "recipe": r, "within_rank": rank}
+            for d in ["fuel_benchtop", "fuel_handheld", "alzheimer"]
+            for r, rank in [("none", 2.0), ("a", 1.0)]]
+    ranks = apk._block_ranks(pd.DataFrame(rows), "family")
+    assert sorted(ranks.index) == ["alzheimer", "fuel"]

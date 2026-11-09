@@ -25,6 +25,12 @@ fold is flagged when its test predictions are constant (one predicted class, or 
 regression); a (model, recipe, target) cell is flagged when any fold is. Flagged cells are written
 to ``collapse_flags.csv`` and kept by default (``--exclude-collapsed`` drops them).
 
+All-tied pools: a (model, target) whose recipe scores are all identical after tie snapping (LightGBM
+predicting the training mean under every recipe when its minimum leaf size exceeds the bagged
+training splits) carries no information about recipes. Such pools are listed in
+``degenerate_pools.csv`` and dropped from every analysis, the same rule as the tiny-dataset study
+(``--keep-degenerate-pools`` keeps them).
+
 Bag folds: the per-cell number of fitted bag folds (``n_bag_folds``; 3 for every model, 1 for
 kNN) is recorded in ``cell_scores.csv`` and summarized in ``protocol_summary.csv``.
 
@@ -35,9 +41,9 @@ collapse_flags.csv, and protocol_summary.csv.
 
 Significance layer, per stratum, figures via ``plot_prep_effects_kfold.py``:
   cd_friedman_nemenyi.csv  Friedman (tie-corrected chi2 + Iman-Davenport F) and Nemenyi CD for
-                           three blockings (see ``CD_BLOCKINGS``: (model, target) primary;
-                           (model, dataset) and dataset-only as non-independence robustness
-                           checks), the recipes the CD separates from ``none`` and the top group.
+                           four blockings (see ``CD_BLOCKINGS``: (model, target) primary;
+                           (model, dataset), dataset-only and dataset-family as
+                           non-independence robustness checks), the recipes the CD separates from ``none`` and the top group.
   cd_average_ranks.csv     mean rank per recipe and blocking, separation from ``none``.
   cd_recipe_pairs.csv      every recipe pair, rank difference, separated or not.
   recipe_elo.csv           Bradley-Terry Elo (``none`` = 1000, 400/ln10 scale) from pairwise recipe
@@ -51,6 +57,8 @@ Significance layer, per stratum, figures via ``plot_prep_effects_kfold.py``:
                            ``n_splits_used*`` count the splits a gain is defined on (fewer than
                            ``n_splits`` only when --exclude-collapsed leaves a half without a
                            ``none`` cell for a model; those splits are skipped, not zeroed).
+  heldout_fixed_best_family.csv  the same with whole dataset families split (``_family``), so
+                           no family sits on both sides; plus ..._family_splits.csv.
 
 Usage
 -----
@@ -80,6 +88,7 @@ from build_kfold_jobspecs_study1 import (  # noqa: E402
     CLASSIFICATION_ONLY_MODELS, DEFAULT_DATASET_LISTS, dataset_targets,
 )
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
+from select_recipe_from_descriptors import _family  # noqa: E402
 
 # Framework directory prefix -> RamanBench model key. CPU prefixes confirmed
 # (analyze_kfold_param_ablation.py); GPU prefixes confirmed against the real result tree.
@@ -247,6 +256,20 @@ def _coverage(expected: pd.DataFrame, cells: pd.DataFrame) -> pd.DataFrame:
     return cov
 
 
+def degenerate_pools(per_cell: pd.DataFrame) -> pd.DataFrame:
+    """(model, key) pools whose recipe scores are all identical (after tie snapping)."""
+    g = per_cell.groupby(["model", "key", "dataset", "task_type"])
+    out = g.agg(n_recipes=("recipe", "size"), n_distinct_scores=("score", "nunique"),
+                score=("score", "first")).reset_index()
+    return out[out["n_distinct_scores"] == 1].drop(columns="n_distinct_scores")
+
+
+def drop_degenerate(cells: pd.DataFrame, pools: Path) -> pd.DataFrame:
+    """Rows of ``cells`` outside the all-tied (model, key) pools listed in ``pools``."""
+    deg = pd.read_csv(pools, usecols=["model", "key"])
+    return cells[~cells.set_index(["model", "key"]).index.isin(deg.set_index(["model", "key"]).index)]
+
+
 def _snap_near_ties(per_cell: pd.DataFrame, rtol: float) -> pd.DataFrame:
     """Within each target, give scores that differ by at most ``rtol`` (relative) one shared value.
 
@@ -289,7 +312,9 @@ def _model_families(path: Path, models: list[str]) -> dict[str, str]:
 #                  re-ranked. Blocks are then the only (approximately) independent units; the
 #                  first two blockings still share targets across models and targets within a
 #                  dataset, so their n overstates the number of independent observations.
-CD_BLOCKINGS = ("model_target", "model_dataset", "dataset")
+# "family": datasets sharing a FAMILY_PREFIXES prefix (same lab/sample source, e.g. the seven
+# bioprocess instruments) form one block.
+CD_BLOCKINGS = ("model_target", "model_dataset", "dataset", "family")
 PRIMARY_BLOCKING = "model_target"
 
 
@@ -302,6 +327,9 @@ def _block_ranks(long: pd.DataFrame, blocking: str) -> pd.DataFrame:
                 .unstack("recipe"))
     elif blocking == "dataset":
         vals = long.groupby(["dataset", "recipe"])["within_rank"].mean().unstack("recipe")
+    elif blocking == "family":
+        vals = (long.assign(family=long["dataset"].map(_family))
+                .groupby(["family", "recipe"])["within_rank"].mean().unstack("recipe"))
     else:
         raise ValueError(blocking)
     return vals.dropna(axis=0, how="any").rank(axis=1, method="average")
@@ -527,10 +555,14 @@ def _n_splits_used(per_split: pd.DataFrame) -> dict[str, int]:
                 int(per_split["insample_eval_half_gain_within_norm"].notna().sum())}
 
 
-def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_better: bool
-                        ) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_better: bool,
+                        unit_of=None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Select the fixed-best recipe on a random half of the stratum's datasets, score it on the
     other half; repeated ``n_splits`` times with one seeded split sequence shared by all models.
+
+    ``unit_of`` (dataset -> unit, e.g. ``_family``) splits whole units instead of datasets, so
+    datasets of one family never sit on both sides; the halves then
+    hold half the units, and their dataset counts vary per split.
 
     Per split and model this records the held-out gain over `none` (selected on A, scored on B),
     the in-sample gain on the selection half (selected on A, scored on A), and the in-sample
@@ -557,10 +589,18 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_bet
             .reset_index())
     datasets = np.array(sorted(long["dataset"].unique()))
     n_d = len(datasets)
-    n_sel = n_d // 2
+    unit = np.array([unit_of(d) for d in datasets]) if unit_of else datasets
+    units = np.array(sorted(set(unit)))
+    n_u = len(units)
     rng = np.random.default_rng(seed)
-    splits = [rng.permutation(n_d) for _ in range(n_splits)]
-    split_sets = [(frozenset(datasets[p[:n_sel]]), frozenset(datasets[p[n_sel:]])) for p in splits]
+    splits = [rng.permutation(n_u) for _ in range(n_splits)]
+    split_sets = []
+    for p in splits:
+        first = set(units[p[:n_u // 2]])
+        in_first = np.array([u in first for u in unit])
+        split_sets.append((frozenset(datasets[in_first]), frozenset(datasets[~in_first])))
+    # dataset count of the selection half (fixed for dataset splits, the mean for unit splits)
+    n_sel = round(float(np.mean([len(a) for a, _ in split_sets])), 1) if unit_of else n_d // 2
     n_distinct = len({a for a, _ in split_sets})
 
     rows, summary = [], []
@@ -589,7 +629,7 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_bet
         ps = pd.DataFrame(per_split)
         rows.append(ps)
         modal = ps["selected_recipe"].value_counts()
-        rec = {"model": model, "n_datasets": n_d, "n_select_datasets": n_sel,
+        rec = {"model": model, "n_datasets": n_d, "n_units": n_u, "n_select_datasets": n_sel,
                "n_eval_datasets": n_d - n_sel, "n_splits": n_splits,
                "n_distinct_splits": n_distinct,
                "full_fixed_best": full_best,
@@ -618,7 +658,8 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_bet
     summary = pd.DataFrame(summary)
     # Stratum-level row: per split, the mean over models; intervals over splits.
     by_split = splits_df.groupby("split")[[c for c in splits_df.columns if "gain" in c]].mean()
-    pooled = {"model": "__mean_over_models__", "n_datasets": n_d, "n_select_datasets": n_sel,
+    pooled = {"model": "__mean_over_models__", "n_datasets": n_d, "n_units": n_u,
+              "n_select_datasets": n_sel,
               "n_eval_datasets": n_d - n_sel, "n_splits": n_splits,
               "n_distinct_splits": n_distinct,
               "full_insample_gain_within_norm": summary["full_insample_gain_within_norm"].mean(),
@@ -632,13 +673,13 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_bet
     pooled["frac_heldout_gain_global_positive"] = _frac_positive(by_split["heldout_gain_global_norm"])
     pooled.update(_n_splits_used(by_split))
     summary = pd.concat([summary, pd.DataFrame([pooled])], ignore_index=True)
-    summary["few_datasets_flag"] = (n_d - n_sel < MIN_HELDOUT_DATASETS_PER_HALF
-                                    or n_sel < MIN_HELDOUT_DATASETS_PER_HALF)
+    summary["few_datasets_flag"] = (n_u - n_u // 2 < MIN_HELDOUT_DATASETS_PER_HALF
+                                    or n_u // 2 < MIN_HELDOUT_DATASETS_PER_HALF)
     return summary, splits_df
 
 
 def _write_significance(out_dir: Path, cd_summary, cd_ranks, cd_pairs, elo, heldout,
-                        heldout_splits) -> None:
+                        heldout_splits, heldout_family, heldout_family_splits) -> None:
     lead = ["task_type", "metric"]
 
     def write(frames, name):
@@ -652,6 +693,8 @@ def _write_significance(out_dir: Path, cd_summary, cd_ranks, cd_pairs, elo, held
     write(elo, "recipe_elo.csv")
     write(heldout, "heldout_fixed_best.csv")
     write(heldout_splits, "heldout_fixed_best_splits.csv")
+    write(heldout_family, "heldout_fixed_best_family.csv")
+    write(heldout_family_splits, "heldout_fixed_best_family_splits.csv")
 
 
 def main() -> None:
@@ -679,6 +722,8 @@ def main() -> None:
     ap.add_argument("--exclude-collapsed", action="store_true",
                     help="Drop (model, recipe, target) cells with constant test predictions "
                          "in any fold instead of only flagging them.")
+    ap.add_argument("--keep-degenerate-pools", action="store_true",
+                    help="Keep (model, target) pools whose recipe scores are all tied (dropped by default).")
     ap.add_argument("--uniform-bagging-only", action="store_true",
                     help="Sensitivity check: keep only (model, target) groups whose cells were all "
                          "fitted with the same number of bag folds, so no recipe comparison mixes "
@@ -778,6 +823,14 @@ def main() -> None:
           f"({'excluded' if args.exclude_collapsed else 'kept, flagged'})")
     if not flags.empty:
         print(flags.groupby(["model", "task_type"]).size().to_string())
+    deg = degenerate_pools(per_cell)
+    deg.to_csv(out_dir / "degenerate_pools.csv", index=False)
+    print(f"All-tied (model, target) pools: {len(deg)} "
+          f"({'kept' if args.keep_degenerate_pools else 'dropped'})")
+    if not deg.empty:
+        print(deg.groupby(["model", "task_type"]).size().to_string())
+    if not args.keep_degenerate_pools:
+        per_cell = per_cell[~per_cell.set_index(["model", "key"]).index.isin(deg.set_index(["model", "key"]).index)]
     if args.exclude_collapsed:
         per_cell = per_cell[~per_cell["constant_prediction"]]
     per_cell["mcc"] = np.nan  # ape's frames carry this column; the collapse check above replaces it
@@ -786,6 +839,7 @@ def main() -> None:
     quality_frames, quality_dataset_frames, cell_rank_frames = [], [], []
     cd_summary_frames, cd_rank_frames, cd_pair_frames = [], [], []
     elo_frames, heldout_frames, heldout_split_frames = [], [], []
+    heldout_family_frames, heldout_family_split_frames = [], []
     elo_bootstrap = args.bootstrap if args.elo_bootstrap is None else args.elo_bootstrap
     for task_idx, (task_name, metric, higher_better) in enumerate(STRATA):
         long = per_cell[per_cell["task_type"] == task_name].drop(columns=["task_type", "metric"])
@@ -867,6 +921,10 @@ def main() -> None:
                       f"eval-half {row.n_splits_used_insample_eval_half} of {row.n_splits}")
             heldout_frames.append(heldout.assign(**stratum))
             heldout_split_frames.append(heldout_splits.assign(**stratum))
+            fam, fam_splits = _heldout_fixed_best(long, args.heldout_splits, seed=boot_base + 850,
+                                                  higher_better=higher_better, unit_of=_family)
+            heldout_family_frames.append(fam.assign(**stratum))
+            heldout_family_split_frames.append(fam_splits.assign(**stratum))
 
         rec_target = recipe_frames[-len(ape.AGG_LEVELS)]
         print(f"[{task_name}] win-rate vs '{ape.USED_RECIPE}' by recipe (target level, all models):")
@@ -898,7 +956,8 @@ def main() -> None:
      .to_csv(out_dir / "spectral_quality_tertiles.csv", index=False))
 
     _write_significance(out_dir, cd_summary_frames, cd_rank_frames, cd_pair_frames, elo_frames,
-                        heldout_frames, heldout_split_frames)
+                        heldout_frames, heldout_split_frames, heldout_family_frames,
+                        heldout_family_split_frames)
 
     print("\nUsed / fixed-best / oracle (within-model rank of 23, lower = better):")
     for _, row in tiers_all.iterrows():

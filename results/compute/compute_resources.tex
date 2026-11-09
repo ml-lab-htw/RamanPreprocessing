@@ -3,7 +3,8 @@
 \caption{\textbf{The parameter sweep takes most of the 18{,}713 training hours (65\%), and the main grid about 14\%.}
 Only fits whose results enter a reported analysis are counted: the analysed repeat, refits in place of the fits they replaced, and each fit once, under the first analysis that uses it.
 A fit is one training run of a (model, recipe or parameter variant, target, fold or seed) configuration; hours are summed wall-clock training times (all bag folds), without queueing, data loading or failed attempts.
-Targets: (dataset, target) pairs; Total: distinct pairs over all analyses.}
+Dataset families includes the Sugar region and \acrshort{msc} fitting-region checks, fitted in the same run.
+Targets: (dataset, target) pairs; Total: distinct pairs over all analyses; hours are rounded per row, so the rows can sum to one hour less or more than the total.}
 \label{tab:compute_resources}
 \small
 \begin{tabular}{lrrrrr}

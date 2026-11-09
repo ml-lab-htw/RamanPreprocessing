@@ -98,9 +98,11 @@ def main() -> None:
     args = ap.parse_args()
 
     full, sm, grids = _overall(args.analysis_dir), _overall(args.split_matched_dir), _grids(args.analysis_dir)
-    best_col = {(t, c): max(full.loc[(g, t), c] for g, *_ in GROUPS if (g, t) in full.index)
+    # GCU refits are not reproducible (unseeded NMF init), so its row competes for no bold .
+    ranked = [g for g, *_ in GROUPS if g != "gcu"]
+    best_col = {(t, c): max(full.loc[(g, t), c] for g in ranked if (g, t) in full.index)
                 for t in TASKS for c in ["gain_s1_within", "gain_s1_global"]}
-    best_sm = {t: max(sm.loc[(g, t), "gain_s1_within"] for g, *_ in GROUPS if (g, t) in sm.index) for t in TASKS}
+    best_sm = {t: max(sm.loc[(g, t), "gain_s1_within"] for g in ranked if (g, t) in sm.index) for t in TASKS}
 
     max_within = max(best_col[(t, "gain_s1_within")] for t in TASKS)
     max_global = max(best_col[(t, "gain_s1_global")] for t in TASKS)
@@ -116,13 +118,13 @@ def main() -> None:
                 edge = any(len(grids[g][k]) > 2 and params[k] in (grids[g][k][0], grids[g][k][-1]) for k in keys)
                 value = f"${_value(params, keys)}$" + (r"$^{\dagger}$" if edge else "")
             sm_val = "0" if s.best_is_default else f"{s.gain_s1_within:.3f}"
-            if not s.best_is_default and s.gain_s1_within == best_sm[t]:
+            if g != "gcu" and not s.best_is_default and s.gain_s1_within == best_sm[t]:
                 sm_val = rf"\textbf{{{sm_val}}}"
             cells += [value,
                       _ci(r.gain_s1_within, r.gain_s1_within_ci_lo, r.gain_s1_within_ci_hi,
-                          r.gain_s1_within == best_col[(t, "gain_s1_within")]),
+                          g != "gcu" and r.gain_s1_within == best_col[(t, "gain_s1_within")]),
                       _ci(r.gain_s1_global, r.gain_s1_global_ci_lo, r.gain_s1_global_ci_hi,
-                          r.gain_s1_global == best_col[(t, "gain_s1_global")]),
+                          g != "gcu" and r.gain_s1_global == best_col[(t, "gain_s1_global")]),
                       sm_val]
         rows.append(" & ".join(cells) + r" \\")
 
@@ -132,8 +134,8 @@ def main() -> None:
            rf"\caption{{\textbf{{Tuning a preprocessing parameter beats its default by at most {max_within:.2f} in within-model score and by no more than {max_global:.2f} in global score, so it matters less than the choice of recipe.}}",
            r"Most best values lie at the edge of their grid ($^{\dagger}$), so these gains are lower bounds; the largest classification gains, from smoother baselines, rest largely on two large datasets whose folds in the sweep differ from the main grid's and shrink on the split-matched configurations.",
            r"Best swept value per parameter group and task type and its gain over the main-grid default, pooled over the robustness models (\cref{sec:appendix_protocols}) on the \numStudyTwoSharedTargets{} targets shared with the main grid.",
-           r"Within, Global: gain in within-model and global score; subscripts: 95\% bootstrap intervals that re-select the best value in every resample, so the within-model lower bound cannot be negative; bold: largest gain per column.",
-           r"Split-matched: within-model gain of the best value on the configurations whose training folds match the main grid's (\cref{sec:param_validation}).",
+           r"Within, Global: gain in within-model and global score; subscripts: 95\% bootstrap intervals that re-select the best value in every resample, so the within-model lower bound cannot be negative; bold: largest gain per column, \acrshort{gcu} excluded.",
+           r"Split-matched: within-model gain of the best value re-selected on the configurations whose training folds match the main grid's (\cref{sec:param_validation}), which can differ from the full set's best value and gain where the full set's best value is the default.",
            r"--: the default is itself the best value; $^{\dagger}$: best value on the edge of its grid (\cref{tab:tf_defaults}).",
            r"\acrshort{gcu} $\rho$: refits of \acrshort{gcu} on identical folds differ by 0.017 in within-model score on average (unseeded initialisation, \cref{sec:param_validation}), the same order as the gains of this row, which are therefore not interpreted.}",
            r"\label{tab:study2_best}", r"\setlength{\tabcolsep}{3pt}", r"\resizebox{\linewidth}{!}{%",

@@ -47,8 +47,8 @@ def test_version_and_urls_agree_between_pyproject_and_citation():
 def test_raman_bench_pin_matches_the_documented_release():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     pins = [d for d in project["optional-dependencies"]["experiments"] if d.startswith("raman-bench")]
-    assert pins == ["raman-bench[full]==1.3.0"]
-    assert "1.3.0" in (ROOT / "docs" / "reproduction.md").read_text()
+    assert pins == ["raman-bench[full]==1.4.1"]
+    assert "1.4.1" in (ROOT / "docs" / "reproduction.md").read_text()
 
 
 def test_package_imports_without_the_experiment_stack():

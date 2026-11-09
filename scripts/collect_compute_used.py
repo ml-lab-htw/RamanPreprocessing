@@ -46,7 +46,8 @@ def report(df: pd.DataFrame, out: Path, out_table: Path) -> None:
         rf"\caption{{\textbf{{The parameter sweep takes most of the {tot['train']:,.0f} training hours ({share('Parameter sweep'):.0f}\%), and the main grid about {share('Main grid'):.0f}\%.}}".replace(",", "{,}", 1),
         r"Only fits whose results enter a reported analysis are counted: the analysed repeat, refits in place of the fits they replaced, and each fit once, under the first analysis that uses it.",
         r"A fit is one training run of a (model, recipe or parameter variant, target, fold or seed) configuration; hours are summed wall-clock training times (all bag folds), without queueing, data loading or failed attempts.",
-        r"Targets: (dataset, target) pairs; Total: distinct pairs over all analyses.}",
+        r"Dataset families includes the Sugar region and \acrshort{msc} fitting-region checks, fitted in the same run.",
+        r"Targets: (dataset, target) pairs; Total: distinct pairs over all analyses; hours are rounded per row, so the rows can sum to one hour less or more than the total.}",
         r"\label{tab:compute_resources}", r"\small", r"\begin{tabular}{lrrrrr}", r"\toprule",
         r"Analysis & Models & Targets & Fits & CPU hours & GPU hours \\", r"\midrule"]
     # One row per analysis, CPU and GPU training hours in separate columns.

@@ -24,6 +24,7 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
+from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
 from analyze_study1_native_effects import load_pred_metrics, tr  # noqa: E402
 from recipe_rule import nested_pick  # noqa: E402
 from select_recipe_from_descriptors import boot_ci  # noqa: E402
@@ -56,14 +57,18 @@ def main() -> None:
     ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
     ap.add_argument("--pred-metrics", nargs="+",
                     default=[str(REPO_ROOT / "results/main_grid/prediction_metrics.csv.gz")])
+    ap.add_argument("--degenerate-pools", default=str(REPO_ROOT / "results/main_grid/analysis/degenerate_pools.csv"),
+                    help="All-tied (model, target) pools, left out as in the main analyses")
     ap.add_argument("--model-metadata", default=str(REPO_ROOT / "configs/models/model_metadata.json"))
     ap.add_argument("--model-aware-dir", default=str(REPO_ROOT / "results/descriptor_selector/model_aware_bacc"))
     ap.add_argument("--bootstrap", type=int, default=2000)
     args = ap.parse_args()
 
     out_dir = Path(args.model_aware_dir)
-    D = load_tensor(Path(args.cell_scores), Path(args.model_metadata))
-    cells = pd.read_csv(args.cell_scores, usecols=["key", "dataset", "task_type", "recipe"], low_memory=False)
+    pools = Path(args.degenerate_pools)
+    D = load_tensor(Path(args.cell_scores), Path(args.model_metadata), pools)
+    cells = drop_degenerate(pd.read_csv(args.cell_scores, usecols=["model", "key", "dataset", "task_type", "recipe"],
+                                        low_memory=False), pools)
     pm = load_pred_metrics([Path(p) for p in args.pred_metrics], cells)
     print(f"prediction metrics: {len(pm):,} fold rows", flush=True)
     nested = nested_scores(D, pm)

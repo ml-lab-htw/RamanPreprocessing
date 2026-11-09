@@ -273,20 +273,25 @@ def _transform(name: str, X: np.ndarray) -> np.ndarray:
     raise ValueError(name)
 
 
-def _probe_features(X: np.ndarray, y: np.ndarray, regression: bool) -> dict:
+def _probe_features(X: np.ndarray, y: np.ndarray, regression: bool, groups: np.ndarray | None = None) -> dict:
+    """``groups`` (replicate or subject ids) makes the probes' 3-fold CV grouped, as the benchmark's
+    folds are (``compute_fold_descriptors.py``); ``None`` keeps the
+    shuffled per-spectrum folds of the original v4 run."""
     from sklearn.cross_decomposition import PLSRegression
     from sklearn.decomposition import PCA
     from sklearn.linear_model import LogisticRegression
-    from sklearn.model_selection import KFold, StratifiedKFold, cross_val_score
+    from sklearn.model_selection import GroupKFold, KFold, StratifiedGroupKFold, StratifiedKFold, cross_val_score
     from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
 
     idx = _subsample(len(X), PROBE_ROWS)
     X, y = X[idx], y[idx]
+    groups = None if groups is None else groups[idx]
     n_pc = max(2, min(30, int(len(X) * 2 / 3) - 1, X.shape[1]))
     if regression:
-        cv = KFold(3, shuffle=True, random_state=PROBE_SEED)
+        cv = (KFold(3, shuffle=True, random_state=PROBE_SEED) if groups is None
+              else GroupKFold(3, shuffle=True, random_state=PROBE_SEED))
         probes = {"pls": lambda: make_pipeline(StandardScaler(), PLSRegression(
                       n_components=max(1, min(10, n_pc)), scale=False)),
                   "knn": lambda: make_pipeline(StandardScaler(), PCA(n_pc, random_state=SEED),
@@ -294,8 +299,12 @@ def _probe_features(X: np.ndarray, y: np.ndarray, regression: bool) -> dict:
         scoring = "r2"
     else:
         _, counts = np.unique(y, return_counts=True)
-        cv = (StratifiedKFold(3, shuffle=True, random_state=PROBE_SEED) if counts.min() >= 3
-              else KFold(3, shuffle=True, random_state=PROBE_SEED))
+        if groups is not None:
+            cv = StratifiedGroupKFold(3, shuffle=True, random_state=PROBE_SEED)
+        elif counts.min() >= 3:
+            cv = StratifiedKFold(3, shuffle=True, random_state=PROBE_SEED)
+        else:
+            cv = KFold(3, shuffle=True, random_state=PROBE_SEED)
         probes = {"logreg": lambda: make_pipeline(StandardScaler(), PCA(n_pc, random_state=SEED),
                                                   LogisticRegression(C=1.0, max_iter=3000)),
                   "knn": lambda: make_pipeline(StandardScaler(), PCA(n_pc, random_state=SEED),
@@ -313,7 +322,8 @@ def _probe_features(X: np.ndarray, y: np.ndarray, regression: bool) -> dict:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 try:
-                    scores[p][t] = float(np.mean(cross_val_score(make(), Xt, y, cv=cv, scoring=scoring)))
+                    scores[p][t] = float(np.mean(cross_val_score(make(), Xt, y, cv=cv, scoring=scoring,
+                                                                 groups=groups)))
                 except Exception as exc:  # noqa: BLE001
                     print(f"    [warn] probe {p}/{t}: {exc!r}", flush=True)
     f = {}

@@ -33,14 +33,16 @@ Every default input points to the published files, so a bare run reproduces the 
 | Tiny datasets, repeat variance | `fold_scores.csv.gz` and `fold_scores_repeats_1_to_9.csv.gz` | `python scripts/study9_repeat_variance.py --fold-scores <both> --out-dir <new dir>` |
 | Region and family checks (Sugar SNR and region, MSC fitting region, families) | `results/region_and_family_checks/fold_scores.csv.gz` and the three `refit_*` files | `python scripts/analyze_study5_kfold.py --refit-fold-scores <the three refit files> --out-dir <new dir>` |
 | Microgel region | `results/region_and_family_checks/microgel_region/fits/` | `python scripts/analyze_microgel_fingerprint_study.py --results-root results/region_and_family_checks/microgel_region/fits --out-dir <new dir>` |
-| Descriptor selector | `results/main_grid/fold_scores.csv.gz`, `results/descriptor_selector/meta_features_{v3,v4}_swap.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` (needs the `selector` extra) |
+| Descriptor selector | `results/main_grid/fold_scores.csv.gz` and `analysis/degenerate_pools.csv`, `results/descriptor_selector/meta_features_{v3,v4}_swap.csv` and `fold_descriptors.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` (needs the `selector` extra) |
 | Model-aware selector | the above | `python scripts/select_recipe_model_aware.py --out-dir <new dir>`, then `model_aware_vs_family.py --per-pair <new dir>/per_pair.csv`, `model_aware_subset.py --per-pair <new dir>/per_pair.csv` and `model_aware_nested_reference.py --model-aware-dir <new dir>` |
+| airPLS form, tree ensembles | `results/design_checks/airpls_reference_trees/fold_scores.csv.gz`, `results/main_grid/prediction_metrics.csv.gz` | `python scripts/airpls_reference_trees.py --out-dir <new dir>` |
 | Compute | `results/compute/fits.csv.gz` | `python scripts/collect_compute_used.py --out-dir <new dir>` |
 | Paper tables | the published analysis outputs | `python scripts/write_study1_paper_tables.py --out-dir <new dir>`; `write_family_recipe_table.py`, `write_param_sweep_table.py` and `write_dataset_overview_table.py` with `--out <new file>` |
 | Replicate averaging | `results/spectral_quality/replicate_averaging/scores.csv.gz` | `python scripts/analyze_replicate_averaging.py --scores <file> --out-dir <new dir>` |
 | Cross-instrument averaging | `results/spectral_quality/cross_instrument_averaging/scores.csv.gz` | `python scripts/analyze_cross_instrument_averaging.py --scores <file> --out-dir <new dir>` |
 
 Run each script with `--help` for all options; the bootstrap resamples use fixed seeds.
+The descriptor-selector outputs (`results/descriptor_selector/`) were computed on Linux (x86-64, scikit-learn 1.7.2, LightGBM 4.6.0). On macOS (arm64) the same code and inputs give the same results for most selectors, but the random-forest, kNN and LightGBM selectors can pick a different recipe where candidates nearly tie, which moves their mean scores by up to about 0.015 (the model-aware selectors by up to 0.003); the conclusions do not change.
 `tests/test_reproduction.py` reruns several of these analyses and compares every CSV with the published one.
 
 ## 3. Refitting (cluster)

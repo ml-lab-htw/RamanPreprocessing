@@ -77,6 +77,7 @@ Degenerate (model, target) pools -- all 23 recipes tie: 52 (dropped from the rec
   Friedman (model_target, n=55): p=2.5e-11, CD=4.68; best all (7.90), none 13.22 (position 17); separated better than none: all;crr_snv; worse: -
   Friedman (model_dataset, n=55): p=2.5e-11, CD=4.68; best all (7.90), none 13.22 (position 17); separated better than none: all;crr_snv; worse: -
   Friedman (dataset, n=4): p=0.25, CD=17.34; best all (5.00), none 13.50 (position 15); separated better than none: -; worse: -
+  Friedman (family, n=4): p=0.25, CD=17.34; best all (5.00), none 13.50 (position 15); separated better than none: -; worse: -
 
 -- Used (none) / Study 9 fixed-best / oracle, global normalised score; gain = fixed-best minus none (within-model normalised score) --
   DEEPCNN fixed-best all                gain within +0.631  global +0.353  | used 0.000 fixed 0.353 oracle 0.507
@@ -194,6 +195,7 @@ Degenerate (model, target) pools -- all 23 recipes tie: 52 (dropped from the rec
   Friedman (model_target, n=471): p=3.5e-119, CD=1.60; best airpls_snv (9.54), none 13.78 (position 21); separated better than none: airpls_snv;emsc;bc_snv;bc_sg_snv;bc_sg_msc;wavelet_bc_snv;prep_ensemble;snv;sg_rubberband_snv;msc;arpls_snv; worse: -
   Friedman (model_dataset, n=152): p=8.3e-56, CD=2.81; best bc_snv (8.90), none 13.88 (position 18); separated better than none: bc_snv;emsc;bc_sg_snv;wavelet_bc_snv;bc_sg_msc;prep_ensemble;airpls_snv;snv;sg_rubberband_snv; worse: -
   Friedman (dataset, n=12): p=1.7e-07, CD=10.01; best bc_snv (6.96), none 15.75 (position 20); separated better than none: -; worse: -
+  Friedman (family, n=12): p=1.7e-07, CD=10.01; best bc_snv (6.96), none 15.75 (position 20); separated better than none: -; worse: -
 
 -- Used (none) / Study 9 fixed-best / oracle, global normalised score; gain = fixed-best minus none (within-model normalised score) --
   DEEPCNN fixed-best none               gain within +0.000 [-0.184, +0.087]  global +0.000 [-0.076, +0.077]  | used 0.187 fixed 0.187 oracle 0.410
@@ -256,6 +258,9 @@ Degenerate (model, target) pools -- all 23 recipes tie: 52 (dropped from the rec
   TABPFN-V3.5           snv                n= 86  sel-default +0.193 [+0.073, +0.328]  sel-none +0.347 [+0.204, +0.511]  default-none +0.153 [+0.012, +0.261]  worse than default 47% (tied 0%), worse than none 31%
   XGB                   prep_ensemble      n= 86  sel-default +0.137 [-0.005, +0.263]  sel-none +0.518 [+0.395, +0.630]  default-none +0.381 [+0.284, +0.472]  worse than default 38% (tied 0%), worse than none 9%
   __mean_over_models__                     n=1116  sel-default +0.233 [+0.145, +0.332]  sel-none +0.474 [+0.397, +0.558]  default-none +0.241 [+0.137, +0.318]  worse than default 35% (tied 3%), worse than none 19%
+
+-- Per-dataset selection by per-task CV: sel-none +0.221 [+0.127, +0.336], sel-default +0.096 [+0.005, +0.194], worse than none 28% --
+  Study 1 reference: sel-none +0.408 [+0.310, +0.505], worse than none 21%
 
 -- Study 1 (86 targets) vs Study 9: Spearman of the 23-recipe ordering, Study 1 fixed-best's position and gain over none in Study 9 --
   DEEPCNN               rho -0.47 [-0.58, -0.09]  S9 best none (S1 pos 20); none S1 20 / S9 1  S1 fixed-best sg_d1_snv -> S9 position 10/23, gain vs none -0.180 [-0.347, +0.014]

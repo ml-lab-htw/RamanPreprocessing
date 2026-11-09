@@ -48,6 +48,12 @@ Outputs (``--out-dir``, default ``results/tiny_datasets/analysis``):
                                models and stratum; Study 1 cell_scores.csv): the n >= 50 reference.
     per_dataset_selection_summary.csv  per (stratum, model) and pooled: mean normalised-score gain,
                                % of (model, target) worse / tied / better, dataset-bootstrap CIs.
+    per_dataset_selection_nested{,_summary,_study1_reference}.csv  the same three with per-task CV:
+                               each fold's recipe is the one with the best bagged validation score
+                               inside that fold's training data (``--val-scores``; Study 1:
+                               ``--study1-val``), ties to `none`, then alphabetical
+                               (``recipe_rule.nested_pick``). Regression only: the Study 9 extract
+                               has no validation balanced accuracy.
     study1_vs_study9.csv       per (stratum, model) and pooled: Spearman / Kendall agreement of the
                                23-recipe ordering (mean within-model normalised score) between
                                Study 1 and Study 9; Study 1's fixed-best recipe's position and gain
@@ -187,14 +193,18 @@ def _pick(val_mean: pd.Series, preferred: list[str], rtol: float) -> str:
 
 
 def _per_dataset_selection(folds: pd.DataFrame, long: pd.DataFrame, fixed_default: dict,
-                           higher_better: bool, rtol: float) -> pd.DataFrame:
+                           higher_better: bool, rtol: float, nested: bool = False) -> pd.DataFrame:
     """For each (model, target): hold out each fold of repeat 0 in turn, pick the recipe with the
     best mean score on the other two folds, score it on the held-out fold. The arm's score is the
     mean over the three held-out folds -- the same three folds every recipe's own cell score is
     the mean of -- so the Study 1 fixed-best and `none` arms' held-out means are exactly their
     cell scores. All arms are normalised against the model's within-model pool (its 23 recipe
     cell scores on that target), as in Study 8: best = 1, median = 0, clipped, degenerate = 0.
-    Selection only sees the two validation folds; the pool is a scale reference only."""
+    Selection only sees the two validation folds; the pool is a scale reference only.
+
+    ``nested``: pick per held-out fold by that fold's own ``val_score`` column (per-task CV: the
+    bagged out-of-fold validation score inside the fold's training data), exact ties to `none`,
+    then alphabetical, as ``recipe_rule.nested_pick``."""
     sign = 1.0 if higher_better else -1.0
     pools = {k: g.set_index("recipe")["score"] for k, g in long.groupby(["model", "key"])}
     rows = []
@@ -209,8 +219,17 @@ def _per_dataset_selection(folds: pd.DataFrame, long: pd.DataFrame, fixed_defaul
         if default not in piv or USED not in piv or len(piv) < 2:
             continue
         oriented = sign * piv
+        if nested:
+            val = sign * sub.pivot_table(index=["repeat", "fold"], columns="recipe",
+                                         values="val_score")[piv.columns]
+            assert val.notna().all().all(), (model, key, "missing val_score")
         sel_scores, picks = [], []
         for held in oriented.index:
+            if nested:
+                pick = _pick(val.loc[held], [USED], 0.0)
+                picks.append(pick)
+                sel_scores.append(piv.loc[held, pick])
+                continue
             same_repeat = [i for i in oriented.index if i[0] == held[0] and i != held]
             pick = _pick(oriented.loc[same_repeat].mean(axis=0), [default, USED], rtol)
             picks.append(pick)
@@ -280,7 +299,7 @@ def _selection_summary(sel: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Dat
 
 def _study1_selection_reference(s1_cells: pd.DataFrame, task: str, models: list[str],
                                 higher_better: bool, rtol: float, s1_fixed: dict,
-                                n_bootstrap: int, seed: int) -> pd.DataFrame:
+                                n_bootstrap: int, seed: int, nested: bool = False) -> pd.DataFrame:
     """The same per-target selection on Study 1's own folds (n >= 50), same models and stratum,
     same tie snapping and degenerate-pool rule: the large-n reference the Study 9 numbers are
     read against. Caveat: Study 1's fixed-best was chosen on these very targets (in-sample over
@@ -296,7 +315,7 @@ def _study1_selection_reference(s1_cells: pd.DataFrame, task: str, models: list[
     per_cell = apk._snap_near_ties(per_cell, rtol)
     deg = _degenerate_pools(per_cell).set_index(["model", "key"]).index
     per_cell = per_cell[~per_cell.set_index(["model", "key"]).index.isin(deg)]
-    sel = _per_dataset_selection(folds, per_cell, s1_fixed, higher_better, rtol)
+    sel = _per_dataset_selection(folds, per_cell, s1_fixed, higher_better, rtol, nested)
     out = _selection_summary(sel, n_bootstrap, seed)
     return out.assign(n_degenerate_pools_dropped=len(deg))
 
@@ -442,6 +461,14 @@ def main() -> None:
                     help="Drop (model, recipe, target) cells with a constant-prediction fold.")
     ap.add_argument("--allow-incomplete", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--val-scores", default=None,
+                    help="Study 9 fold extract with val_score (joined on rel_path), e.g. "
+                         "results/kfold/bacc/study9_data_all_val_all_models.csv: adds the "
+                         "per-task CV variant of the per-dataset selection (regression).")
+    ap.add_argument("--study1-val", nargs="*", default=[],
+                    help="Study 1 prediction-metrics extracts with val_score (as "
+                         "analyze_study1_native_effects.py --pred-metrics), for the per-task CV "
+                         "variant of the Study 1 reference.")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -537,12 +564,21 @@ def main() -> None:
     s1_within = s1_within[s1_within["agg_level"] == "target"]
     s1_cells_path = s1_dir / "cell_scores.csv"
     s1_cells = pd.read_csv(s1_cells_path) if s1_cells_path.is_file() else None
+    if args.val_scores:
+        v = pd.read_csv(args.val_scores, usecols=["rel_path", "val_score"]).drop_duplicates("rel_path")
+        cells = cells.drop(columns="val_score", errors="ignore").merge(v, on="rel_path", how="left")
+    if args.study1_val and s1_cells is not None:
+        from analyze_study1_native_effects import load_pred_metrics
+        pm = load_pred_metrics([Path(x) for x in args.study1_val], s1_cells[s1_cells["repeat"] == 0])
+        s1_cells = s1_cells.merge(pm[["model", "recipe", "key", "fold", "val_score"]],
+                                  on=["model", "recipe", "key", "fold"], how="left")
     if s1_cells is None:
         say(f"(no {s1_cells_path}: Study 1 per-target selection reference skipped)")
 
     frames = {k: [] for k in ["cell_ranks", "within", "recipe", "tiers", "cd_summary", "cd_ranks",
                               "cd_pairs", "elo", "heldout", "heldout_splits", "selection",
-                              "selection_summary", "selection_s1", "s1s9", "s1s9_recipes"]}
+                              "selection_summary", "selection_s1", "s1s9", "s1s9_recipes",
+                              "nested", "nested_summary", "nested_s1"]}
     for task_idx, (task, metric, hb) in enumerate(STRATA):
         long = per_cell[per_cell["task_type"] == task].drop(columns=["task_type", "metric"])
         if long.empty:
@@ -662,6 +698,25 @@ def main() -> None:
                         f"{row['pct_worse_vs_default']:.0f}% (tied {row['pct_tied_vs_default']:.0f}%),"
                         f" worse than none {row['pct_worse_vs_none']:.0f}%")
 
+        # --- (3b) per-dataset selection by per-task CV (regression) ---------------------------
+        if args.val_scores and task == "regression":
+            nst = _per_dataset_selection(fold_rows, long, s1_fixed, hb, args.tie_rtol, nested=True)
+            nst_sum = _selection_summary(nst, nboot, seed + 600)
+            frames["nested"].append(nst.assign(**stratum))
+            frames["nested_summary"].append(nst_sum.assign(**stratum))
+            pooled = nst_sum[nst_sum["model"] == POOLED].iloc[0]
+            say(f"\n-- Per-dataset selection by per-task CV: sel-none {_ci(pooled, 'gain_vs_none')}, "
+                f"sel-default {_ci(pooled, 'gain_vs_default')}, worse than none "
+                f"{pooled['pct_worse_vs_none']:.0f}% --")
+            if args.study1_val and s1_cells is not None:
+                ref = _study1_selection_reference(s1_cells, task, sorted(long["model"].unique()), hb,
+                                                  args.tie_rtol, s1_fixed, args.bootstrap, seed + 650,
+                                                  nested=True)
+                frames["nested_s1"].append(ref.assign(**stratum))
+                pooled = ref[ref["model"] == POOLED].iloc[0]
+                say(f"  Study 1 reference: sel-none {_ci(pooled, 'gain_vs_none')}, worse than none "
+                    f"{pooled['pct_worse_vs_none']:.0f}%")
+
         # --- (4) Study 1 vs Study 9 -----------------------------------------------------------
         s1w = s1_within[s1_within["task_type"] == task][["model", "recipe", "within_norm_score",
                                                           "within_rank"]]
@@ -703,6 +758,9 @@ def main() -> None:
     write("selection", "per_dataset_selection.csv")
     write("selection_summary", "per_dataset_selection_summary.csv")
     write("selection_s1", "per_dataset_selection_study1_reference.csv")
+    write("nested", "per_dataset_selection_nested.csv")
+    write("nested_summary", "per_dataset_selection_nested_summary.csv")
+    write("nested_s1", "per_dataset_selection_nested_study1_reference.csv")
     write("s1s9", "study1_vs_study9.csv")
     write("s1s9_recipes", "study1_vs_study9_recipes.csv")
     (out_dir / "summary.txt").write_text(_summary_text({"lines": lines, "repeats": sorted(set(repeats))}))

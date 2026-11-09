@@ -54,9 +54,9 @@ from joblib import Parallel, delayed
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
-from analyze_prep_effects_kfold import _model_families  # noqa: E402
+from analyze_prep_effects_kfold import _model_families, drop_degenerate  # noqa: E402
 from recipe_rule import median_rule  # noqa: E402
-from select_recipe_from_descriptors import HIGHER_BETTER, SEED, native_effect_tensor, _family, _prep, _ridge, boot_ci, load_features  # noqa: E402
+from select_recipe_from_descriptors import HIGHER_BETTER, SEED, native_effect_tensor, _family, _prep, _ridge, boot_ci, fold_features, load_features  # noqa: E402
 
 ROUTERS = ["per_model_ridge", "per_family_ridge", "global_lgbm"]
 SPARSE_BUDGETS = (3, 5, 10)
@@ -88,11 +88,11 @@ def _sparse_ridge(Xtr, Ytr, Xte, budget: int):
     return _ridge(Xtr[:, S], Ytr, Xte[:, S]), S
 
 
-def load_tensor(path: Path, model_metadata: Path) -> dict:
+def load_tensor(path: Path, model_metadata: Path, pools: Path) -> dict:
     """Within-model scores T (K, M, R, 3), normalised per (model, target, fold)."""
     c = pd.read_csv(path, usecols=["model", "recipe", "key", "dataset", "fold", "metric", "score",
                                    "task_type", "repeat", "time_train_s"], low_memory=False)
-    c = c[c["repeat"] == 0]
+    c = drop_degenerate(c[c["repeat"] == 0], pools)
     hb = c["metric"].map(HIGHER_BETTER)
     assert hb.notna().all(), c.loc[hb.isna(), "metric"].unique()
     c["e"] = np.where(hb, c["score"], -c["score"])
@@ -343,6 +343,8 @@ def main() -> None:
     ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
     ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_swap.csv"))
     ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_swap.csv"))
+    ap.add_argument("--degenerate-pools", default=str(REPO_ROOT / "results/main_grid/analysis/degenerate_pools.csv"),
+                    help="All-tied (model, target) pools, left out as in the main analyses")
     ap.add_argument("--model-metadata", default=str(REPO_ROOT / "configs/models/model_metadata.json"))
     ap.add_argument("--groups", nargs="+", default=["regression", "classification"])
     ap.add_argument("--feature-sets", nargs="+", default=["v3", "unsup", "spectro", "sup", "all"])
@@ -356,13 +358,25 @@ def main() -> None:
     ap.add_argument("--raw-only", action="store_true",
                     help="Drop the targets whose provider had already preprocessed the spectra")
     ap.add_argument("--sample-series", default=str(REPO_ROOT / "configs/datasets/sample_series.json"))
+    ap.add_argument("--fold-descriptors", default=str(REPO_ROOT / "results/descriptor_selector/fold_descriptors.csv"),
+                    help="compute_fold_descriptors.py output: the label-using descriptors per outer "
+                         "fold from its training rows. The whole evaluation then runs once per outer "
+                         "fold f, on fold f's descriptors and fold f's within-model scores, and every "
+                         "(target, model, method) is averaged over the three folds.")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    D = load_tensor(Path(args.cell_scores), Path(args.model_metadata))
-    X = load_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4))
-    X = {k: v for k, v in X.items() if k in args.feature_sets}
+    D = load_tensor(Path(args.cell_scores), Path(args.model_metadata), Path(args.degenerate_pools))
+    if args.fold_descriptors:
+        XF = [{k: v for k, v in x.items() if k in args.feature_sets}
+              for x in fold_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4), Path(args.fold_descriptors))]
+        runs = [(f, dict(D, Y=D["T"][..., f]), XF[f]) for f in range(3)]
+        X = XF[0]
+    else:
+        X = load_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4))
+        X = {k: v for k, v in X.items() if k in args.feature_sets}
+        runs = [(None, D, X)]
     print("feature sets:", {k: v.shape[1] for k, v in X.items()}, "| families:", D["families"], flush=True)
     group = np.where(D["task_type"] == "regression", "regression", "classification")
     units = np.array([_family(d) for d in D["dataset"]])
@@ -385,18 +399,25 @@ def main() -> None:
         autos["auto_sparse"] = sparse
 
     rows, sup_rows = [], []
-    for g in args.groups:
-        idx = np.flatnonzero((group == g) & keep)
-        us = np.unique(units[idx])
-        print(f"[{g}] {len(idx)} targets, {len(us)} families, {len(variants)} variants + "
-              f"{len(autos)} nested",
-              flush=True)
-        res = Parallel(n_jobs=args.workers, verbose=5)(
-            delayed(outer_fold)(u, idx, units, variants, autos, D, X) for u in us)
-        rows += [dict(r, group=g) for o, _ in res for r in o]
-        sup_rows += [dict(r, group=g) for _, sp in res for r in sp]
+    for fold, Dr, Xr in runs:
+        for g in args.groups:
+            idx = np.flatnonzero((group == g) & keep)
+            us = np.unique(units[idx])
+            print(f"[{g}] fold {fold}: {len(idx)} targets, {len(us)} families, {len(variants)} variants + "
+                  f"{len(autos)} nested", flush=True)
+            res = Parallel(n_jobs=args.workers, verbose=5)(
+                delayed(outer_fold)(u, idx, units, variants, autos, Dr, Xr) for u in us)
+            rows += [dict(r, group=g, fold=fold) for o, _ in res for r in o]
+            sup_rows += [dict(r, group=g, fold=fold) for _, sp in res for r in sp]
 
     per = pd.DataFrame(rows)
+    if args.fold_descriptors:
+        per.to_csv(out_dir / "per_pair_fold.csv", index=False)
+        per = (per.groupby(["group", "key", "unit", "model", "model_family", "method", "features"],
+                           sort=False, as_index=False)
+               .agg(score=("score", "mean"), none_score=("none_score", "mean"),
+                    chosen=("chosen", lambda x: "/".join(x)), recipe=("recipe", lambda x: "/".join(x))))
+        assert (per.groupby(["group", "key", "model", "method", "features"]).size() == 1).all()
     per.to_csv(out_dir / "per_pair.csv", index=False)
     if sup_rows:
         sup = pd.DataFrame(sup_rows)

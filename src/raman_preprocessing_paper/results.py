@@ -27,6 +27,7 @@ ANALYSIS_DIRS = {
     "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "analysis",
     "tuned_models": RESULTS / "design_checks" / "tuned_models" / "analysis",
     "physical_units": RESULTS / "design_checks" / "physical_units" / "analysis",
+    "airpls_reference_trees": RESULTS / "design_checks" / "airpls_reference_trees" / "analysis",
     # Robustness checks
     "parameter_sweep": RESULTS / "parameter_sweep" / "analysis",
     "parameter_sweep_split_matched": RESULTS / "parameter_sweep" / "split_matched",
@@ -47,6 +48,7 @@ FOLD_SCORES = {
     "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "fold_scores.csv.gz",
     "tuned_models": RESULTS / "design_checks" / "tuned_models" / "arm_fold_scores.csv.gz",
     "physical_units": RESULTS / "design_checks" / "physical_units" / "arm_fold_scores.csv.gz",
+    "airpls_reference_trees": RESULTS / "design_checks" / "airpls_reference_trees" / "fold_scores.csv.gz",
     "parameter_sweep": RESULTS / "parameter_sweep" / "fold_scores.csv.gz",
     "parameter_sweep_method_alone": RESULTS / "parameter_sweep" / "method_alone_fold_scores.csv.gz",
     "tiny_datasets": RESULTS / "tiny_datasets" / "fold_scores.csv.gz",

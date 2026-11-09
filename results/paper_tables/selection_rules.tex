@@ -1,7 +1,7 @@
 \begin{table*}[tbp]
 \centering
 \footnotesize
-\caption{\textbf{Choosing the recipe per task by cross-validation gains more than any fixed recipe, in regression about 1.7 times as much as the global recipe, and it is worse than \texttt{none} on fewer model--task pairs.}
+\caption{\textbf{Choosing the recipe per task by cross-validation gains more than any fixed recipe, in regression about 1.6 times as much as the global recipe, and it is worse than \texttt{none} on fewer model--task pairs.}
 The choice on two folds gains a little more in regression, but the models that choose it were trained partly on the spectra of the fold it is scored on.
 Change against \texttt{none}, pooled over models, in \acrshort{rmse} (negative = better) and balanced accuracy (positive = better); rules as in \cref{sec:outcomes}.
 Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval; Worse: share of pairs worse than \texttt{none} (\%); related datasets: instrument, substrate and acquisition variants of one sample set, held out together.}
@@ -13,14 +13,16 @@ Med.: median over (model, target) pairs; Mean: mean over targets with 95\% boots
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
 Rule & Med. & Mean & Worse & Med. & Mean & Worse \\
 \midrule
-Global recipe (\texttt{bc\_sg\_snv} / \texttt{snv}) & $-8$ & $-12_{[-19,\,-6]}$ & 30 & $+1.3$ & $+4.8_{[+2.1,\,+7.9]}$ & 28 \\
-Family recipe, chosen on the other datasets & $-9$ & $-16_{[-22,\,-10]}$ & 23 & $+1.1$ & $+5.0_{[+2.2,\,+8.1]}$ & 31 \\
-Family recipe, related datasets also held out & $-7$ & $-14_{[-21,\,-9]}$ & 25 & $+1.1$ & $+4.8_{[+2.1,\,+7.8]}$ & 31 \\
-Per-model recipe, chosen on the other datasets & $-8$ & $-14_{[-21,\,-8]}$ & 27 & $+1.1$ & $+4.9_{[+1.9,\,+7.9]}$ & 33 \\
-Per-model recipe, related datasets also held out & $-6$ & $-11_{[-18,\,-6]}$ & 31 & $+1.1$ & $+4.8_{[+1.9,\,+7.8]}$ & 33 \\
-Model's best recipe, in-sample & $-9$ & $-16_{[-22,\,-10]}$ & 24 & $+1.4$ & $+5.5_{[+3.0,\,+8.5]}$ & 30 \\
+Global recipe (\texttt{bc\_sg\_snv} / \texttt{snv}) & $-8$ & $-12_{[-19,\,-5]}$ & 31 & $+1.3$ & $+4.8_{[+2.1,\,+7.9]}$ & 28 \\
+Family recipe, chosen on the other datasets & $-9$ & $-16_{[-22,\,-11]}$ & 24 & $+1.1$ & $+5.0_{[+2.2,\,+8.1]}$ & 31 \\
+Family recipe, related datasets also held out & $-7$ & $-14_{[-20,\,-9]}$ & 26 & $+1.1$ & $+4.8_{[+2.1,\,+7.8]}$ & 31 \\
+Per-model recipe, chosen on the other datasets & $-8$ & $-14_{[-20,\,-8]}$ & 28 & $+1.1$ & $+4.9_{[+1.9,\,+7.9]}$ & 33 \\
+Per-model recipe, related datasets also held out & $-6$ & $-11_{[-17,\,-5]}$ & 32 & $+1.1$ & $+4.8_{[+1.9,\,+7.8]}$ & 33 \\
 Per-task \acrshort{cv} & $-13$ & $-22_{[-27,\,-17]}$ & 20 & $+2.1$ & $+7.1_{[+4.3,\,+10.3]}$ & 19 \\
-Per task, chosen on two folds, scored on the third & $-17$ & $-24_{[-30,\,-20]}$ & 17 & $+2.1$ & $+7.2_{[+4.4,\,+10.4]}$ & 21 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Optimistic: chosen in-sample or on folds whose models were trained on the scored spectra}} \\
+Model's best recipe, in-sample & $-9$ & $-16_{[-22,\,-10]}$ & 24 & $+1.4$ & $+5.5_{[+3.0,\,+8.5]}$ & 30 \\
+Per task, chosen on two folds, scored on the third & $-17$ & $-25_{[-30,\,-20]}$ & 17 & $+2.1$ & $+7.2_{[+4.4,\,+10.4]}$ & 21 \\
 Oracle, in-sample & $-21$ & $-29_{[-35,\,-24]}$ & 1 & $+4.7$ & $+9.0_{[+6.4,\,+11.8]}$ & 1 \\
 \bottomrule
 \end{tabular}

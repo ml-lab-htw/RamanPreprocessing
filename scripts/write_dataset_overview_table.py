@@ -70,6 +70,14 @@ GROUP_NAMES = {
 }
 DOMAINS = [("MaterialScience", "Materials science"), ("Biological", "Biology"),
            ("Medical", "Medicine"), ("Chemical", "Chemistry")]
+# Provider preprocessing per source (docs/dataset_provenance_audit.md, Microgel: the variant names
+# of the RWTH loader); footnote c of the table.
+PROVIDER_STEPS = {
+    "microgel_size": r"Microgel Size: linear-fit or rubber-band baseline, in some variants min-max or \acrshort{snv} normalisation",
+    "amino_acids": r"Amino Acid LC: solvent and fluorescence background removal and \acrshort{sg} smoothing",
+    "cancer_cell": r"Cancer Cell Metabolite: \acrshort{asls} baseline and min-max scaling",
+    "bacteria_identification": r"Pathogenic Bacteria: fifth-order polynomial baseline, cropping to 382--1792~cm$^{-1}$ and min-max normalisation",
+}
 SUBSAMPLED = {"mlrod", "wheat_lines", "bacteria_identification"}   # 30,000 spectra, see Methods
 # Classification datasets with subject identifiers, split by subject (grouped stratified k-fold).
 SUBJECT_GROUPED = {"alzheimer", "parkinson", "covid19_salvia", "comfile_stroke",
@@ -113,6 +121,8 @@ def build(cells: pd.DataFrame, meta: dict, processed: set[str]) -> str:
 
     rows_by_domain: dict[str, list[tuple[str, str]]] = defaultdict(list)
     partly_processed = False
+    processed_groups = {g for g, ds in groups.items() if set(ds) & processed}
+    assert processed_groups == set(PROVIDER_STEPS), (processed_groups, set(PROVIDER_STEPS))
     for g, ds in groups.items():
         m = [meta[d] for d in ds]
         assert len({x["domain"] for x in m}) == 1 and len({x["task_type"] for x in m}) == 1, g
@@ -148,7 +158,8 @@ def build(cells: pd.DataFrame, meta: dict, processed: set[str]) -> str:
         r"Descriptions of the datasets, their acquisition and their targets are in the cited publications and in RamanBench~\citep{koddenbrock2026ramanbench}.",
         r"Datasets: variants of one source (instruments, substrates, spectral regions or provider preprocessing), each a separate dataset; Targets: analysed targets (one per classification dataset); Spectra: before the class filter and subsampling; Features and Range: over the variants.",
         r"$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra; $^{c}$~preprocessed by the provider"
-        + (r" ($^{c'}$: some variants)" if partly_processed else "") + r"; $^{d}$~split by subject.}",
+        + (r" ($^{c'}$: some variants)" if partly_processed else "") + " ("
+        + "; ".join(PROVIDER_STEPS[g] for g in sorted(PROVIDER_STEPS)) + r"); $^{d}$~split by subject.}",
         r"\label{tab:datasets}",
         r"\small",
         r"\begin{tabular}{@{}lcrrrrcl@{}}",

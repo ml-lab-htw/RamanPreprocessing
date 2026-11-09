@@ -855,9 +855,7 @@ SVM,sugar_mixtures_low_snr,sugar_mixtures_low_snr__0,7840.0,500,-0.0665465181134
 SVM,sugar_mixtures_low_snr,sugar_mixtures_low_snr__1,7840.0,500,-0.085818036952221,0.3505233800083491,-0.0794449126859018
 SVM,sugar_mixtures_low_snr,sugar_mixtures_low_snr__2,7840.0,500,-0.069121028313114,0.0921133539488114,-0.227229877113007
 SVM,sugar_mixtures_low_snr,sugar_mixtures_low_snr__3,7840.0,500,-0.083482058581179,0.217114647930769,-0.1254651942036294
-SVM,yeast_fermentation,yeast_fermentation__0,58.0,50,0.0,0.0,0.0
 SVM,yeast_fermentation,yeast_fermentation__1,58.0,50,0.0017716372094418,0.0036529992025595,-0.001022637479504
-SVM,yeast_fermentation,yeast_fermentation__2,58.0,50,0.0,0.0,0.0
 SVM,yeast_fermentation,yeast_fermentation__3,58.0,50,0.6926397210464885,0.6522073871033112,-0.0163675035801775
 TABICLV2,adenine_colloidal_gold,adenine_colloidal_gold__0,225.0,200,-0.0974928807454178,-0.1753933024345229,-0.1508199515030095
 TABICLV2,adenine_colloidal_silver,adenine_colloidal_silver__0,585.0,500,-0.0271954063727559,-0.0353191548938969,-0.0506123718971285

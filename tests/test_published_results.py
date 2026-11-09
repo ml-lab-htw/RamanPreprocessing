@@ -92,7 +92,9 @@ def test_study1_coverage_is_complete():
     assert cov["n_folds_expected"].sum() == cov["n_folds_present"].sum() == 97566
     assert cov["n_missing"].sum() == 0
     cells = R.load("main_grid", "within_cell_ranks", usecols=["key", "task_type"])
-    assert len(cells) == 32522
+    pools = R.load("main_grid", "degenerate_pools")
+    assert len(pools) == 14 and set(pools["model"]) == {"GBM", "SVM"}  # all-tied, left out
+    assert len(cells) == 32522 - 23 * len(pools)
     assert cells.groupby("task_type")["key"].nunique().to_dict() == {"classification": 14, "regression": 86}
 
 

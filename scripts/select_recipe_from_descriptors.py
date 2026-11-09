@@ -97,10 +97,12 @@ def native_effect_tensor(c: pd.DataFrame, keys, models, recipes):
     return E, cost
 
 
-def load_scores(path: Path, landmarks: list[str]):
+def load_scores(path: Path, landmarks: list[str], pools: Path):
     c = pd.read_csv(path, usecols=["model", "recipe", "key", "dataset", "fold", "metric", "score",
                                    "task_type", "repeat", "time_train_s"], low_memory=False)
     c = c[c["repeat"] == 0]
+    tied = pd.read_csv(pools, usecols=["model", "key"]).set_index(["model", "key"]).index
+    c = c[~c.set_index(["model", "key"]).index.isin(tied)]  # all-tied pools, as in the main analyses
     hb = c["metric"].map(HIGHER_BETTER)
     assert hb.notna().all(), c.loc[hb.isna(), "metric"].unique()
     c["e"] = np.where(hb, c["score"], -c["score"])
@@ -130,14 +132,45 @@ def load_scores(path: Path, landmarks: list[str]):
                 dataset=keymeta["dataset"].to_numpy())
 
 
+LABEL_FREE_PREFIXES = ("raman_", "change_", "meta_", "ax_", "sp_", "c22")
+
+
 def load_features(keys: list[str], v3: Path, v4: Path) -> dict[str, pd.DataFrame]:
-    a = pd.read_csv(v3).set_index("key")
+    return features_from_frames(keys, pd.read_csv(v3), pd.read_csv(v4))
+
+
+def fold_features(keys: list[str], v3: Path, v4: Path, fold_desc: Path) -> list[dict[str, pd.DataFrame]]:
+    """``load_features`` once per outer fold, with every label-using descriptor (v3 pymfe, v4
+    ``mfe2_*`` and ``sup_*``) replaced by its value on that fold's training rows
+    (``compute_fold_descriptors.py``); the label-free ones
+    (``LABEL_FREE_PREFIXES``) stay per target."""
+    a, b, fd = pd.read_csv(v3), pd.read_csv(v4), pd.read_csv(fold_desc)
+    ids = set(ID_V3) | {"dataset_id", "target_idx", "task_type"}
+    out = []
+    for f in range(3):
+        x = fd[fd["fold"] == f].set_index("key")
+        missing_keys = sorted(set(keys) - set(x.index))
+        assert not missing_keys, f"fold {f}: no fold descriptors for {missing_keys}"
+        frames = []
+        for frame in (a, b):
+            frame = frame.set_index("key").copy()
+            lab = [c for c in frame.columns if c not in ids and not c.startswith(LABEL_FREE_PREFIXES)]
+            missing = sorted(set(lab) - set(x.columns))
+            assert not missing, f"fold {f}: label-using descriptors without a fold value: {missing[:10]}"
+            frame[lab] = x.reindex(frame.index)[lab].to_numpy()
+            frames.append(frame.reset_index())
+        out.append(features_from_frames(keys, *frames))
+    return out
+
+
+def features_from_frames(keys: list[str], a: pd.DataFrame, b: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    a = a.set_index("key")
     a = a.drop(columns=[c for c in ID_V3 if c in a.columns])
-    b = pd.read_csv(v4).set_index("key")
+    b = b.set_index("key")
     b = b.drop(columns=[c for c in ["dataset_id", "target_idx", "task_type"] if c in b.columns])
     allf = a.join(b, how="outer").reindex(keys).apply(pd.to_numeric, errors="coerce")
     cols = allf.columns
-    unsup = [c for c in cols if c.startswith(("raman_", "change_", "meta_", "ax_", "sp_", "c22"))]
+    unsup = [c for c in cols if c.startswith(LABEL_FREE_PREFIXES)]
     sets = {
         "v3": allf[[c for c in a.columns]],
         "unsup": allf[unsup],                                  # label-free, truly a priori
@@ -324,6 +357,18 @@ def predict(variant: tuple, D: dict, X: dict, tr: np.ndarray, te: np.ndarray) ->
         return D["P"][te]
     if method == "self_select":
         return D["Pinfo"][te]
+    if fs and isinstance(X[fs], list):
+        # Fold mode (--fold-descriptors): per outer fold, train on that fold's descriptors and
+        # pool scores of the training targets and predict the held-out target's pick for it.
+        assert method in APRIORI or method.startswith("fm_"), f"{method} has no fold mode"
+        S = np.empty((len(te), R, 3))
+        for f, Xf in enumerate(X[fs]):
+            Xa = Xf.to_numpy(dtype=float)
+            if not np.isfinite(Xa[tr]).any(axis=0).any():
+                S[:, :, f] = predict(("fixed_best", None), D, X, tr, te)[:, :, f]
+            else:
+                S[:, :, f] = apriori_scores(method, Xa[tr], D["P"][tr, :, f], Xa[te], D.get("num_gpus", 0))
+        return S
     Xa = X[fs].to_numpy(dtype=float) if fs else None
     if Xa is not None and not np.isfinite(Xa[tr]).any(axis=0).any():
         return predict(("fixed_best", None), D, X, tr, te)  # no usable feature: the prior
@@ -408,6 +453,8 @@ def boot_ci(v: pd.Series, units: pd.Series, n=2000) -> tuple[float, float]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
+    ap.add_argument("--degenerate-pools", default=str(REPO_ROOT / "results/main_grid/analysis/degenerate_pools.csv"),
+                    help="All-tied (model, target) pools, left out as in the main analyses")
     ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_swap.csv"))
     ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_swap.csv"))
     ap.add_argument("--landmarks", nargs="+", default=["RIDGE", "PLS", "KNN"])
@@ -425,15 +472,25 @@ def main() -> None:
                     help="Drop the targets whose provider had already preprocessed the spectra "
                          "(source_processed in --sample-series) from training and evaluation")
     ap.add_argument("--sample-series", default=str(REPO_ROOT / "configs/datasets/sample_series.json"))
+    ap.add_argument("--fold-descriptors", default=str(REPO_ROOT / "results/descriptor_selector/fold_descriptors.csv"),
+                    help="compute_fold_descriptors.py output: the label-using descriptors per outer "
+                         "fold from its training rows; each fold's pick then uses that fold's "
+                         "descriptors. The landmark variants with "
+                         "descriptors have no fold mode and are left out.")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    D = load_scores(Path(args.cell_scores), args.landmarks)
+    D = load_scores(Path(args.cell_scores), args.landmarks, Path(args.degenerate_pools))
     D["num_gpus"] = args.num_gpus
-    X = load_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4))
-    X = {k: v for k, v in X.items() if k in args.feature_sets}
-    print("feature sets:", {k: v.shape[1] for k, v in X.items()}, flush=True)
+    if args.fold_descriptors:
+        XF = fold_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4), Path(args.fold_descriptors))
+        X = {k: [x[k] for x in XF] for k in XF[0] if k in args.feature_sets}
+        print("fold mode; feature sets:", {k: v[0].shape[1] for k, v in X.items()}, flush=True)
+    else:
+        X = load_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4))
+        X = {k: v for k, v in X.items() if k in args.feature_sets}
+        print("feature sets:", {k: v.shape[1] for k, v in X.items()}, flush=True)
     group = np.where(D["task_type"] == "regression", "regression", "classification")
     units_all = np.array([_family(d) for d in D["dataset"]])
     keep = np.ones(len(D["keys"]), dtype=bool)
@@ -445,11 +502,12 @@ def main() -> None:
     refs = [(m, None) for m in ["oracle", "self_select", "fixed_best", "none", "lm_argmax"]
             + [f"lm_{m}" for m in args.landmarks]]
     apri = [(m, fs) for m in APRIORI for fs in X]
-    lmv = [("lm_long_ridge", None), ("lm_long_rf", None)] + [("lm_long_rf_meta", fs) for fs in X]
+    meta_fs = [] if args.fold_descriptors else list(X)
+    lmv = [("lm_long_ridge", None), ("lm_long_rf", None)] + [("lm_long_rf_meta", fs) for fs in meta_fs]
     variants = refs + apri + lmv
     autos = {"auto_apriori": apri,
              "auto_landmark": [("lm_argmax", None), ("lm_long_ridge", None), ("lm_long_rf", None)]
-                              + [("lm_long_rf_meta", fs) for fs in ("spectro", "sup") if fs in X]}
+                              + [("lm_long_rf_meta", fs) for fs in ("spectro", "sup") if fs in meta_fs]}
     budget = [("random", None), ("fixed_best", None), ("ridge_multi", "all" if "all" in X else next(iter(X))),
               ("auto_apriori", None), ("lm_long_rf", None), ("auto_landmark", None)]
     if args.preset == "fm":

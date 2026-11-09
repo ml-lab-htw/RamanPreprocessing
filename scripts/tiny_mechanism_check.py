@@ -33,6 +33,7 @@ from scipy.stats import spearmanr
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
 from analyze_study1_native_effects import variance_decomposition  # noqa: E402
 
 GROUP_ORDER = {0: 0, 50: 1, 100: 2, 200: 3, 500: 4}  # n_lo of Figure 5; 0 = tiny datasets
@@ -106,10 +107,12 @@ def size_contrast(pairs: pd.DataFrame, rule: str, cut: int, n_boot: int, seed: i
                 iqr_by_group=";".join(f"{v:.1f}" for v in spread))
 
 
-def load_cells(path: Path, models: list[str]) -> pd.DataFrame:
+def load_cells(path: Path, models: list[str], pools: Path) -> pd.DataFrame:
+    """Regression fold rows of ``models``, without the all-tied pools listed in ``pools``."""
     c = pd.read_csv(path, low_memory=False, usecols=["model", "recipe", "dataset", "key", "repeat", "fold",
                                                      "task_type", "score"])
-    return c[(c.task_type == "regression") & (c.repeat == 0) & c.model.isin(models)]
+    c = c[(c.task_type == "regression") & (c.repeat == 0) & c.model.isin(models)]
+    return drop_degenerate(c, pools)
 
 
 def response_cube(cells: pd.DataFrame, models: list[str], recipes: list[str]) -> tuple[np.ndarray, np.ndarray]:
@@ -199,8 +202,8 @@ def main() -> None:
     contrast.to_csv(args.out_dir / "size_contrast.csv", index=False)
     print(contrast.round(2).to_string(index=False), flush=True)
 
-    tiny = load_cells(args.study9_dir / "cell_scores.csv.gz", models)
-    grid = load_cells(args.study1_dir / "fold_scores.csv.gz", models)
+    tiny = load_cells(args.study9_dir / "cell_scores.csv.gz", models, args.study9_dir / "degenerate_pools.csv")
+    grid = load_cells(args.study1_dir / "fold_scores.csv.gz", models, args.study1_dir / "analysis/degenerate_pools.csv")
     print("variance shares ...", flush=True)
     var = pd.DataFrame(variance_rows(tiny, pd.read_csv(args.study9_dir / "collapse_flags.csv"), "tiny", n)
                        + variance_rows(grid, pd.read_csv(args.study1_dir / "analysis/collapse_flags.csv"), "main grid", n))
