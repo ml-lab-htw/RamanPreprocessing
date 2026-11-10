@@ -1,0 +1,18 @@
+task_type,dataset,provider_steps,recipe,median_change,n_models,n_models_within_0_1,median_change_not_preprocessed
+regression,amino_acids_glycine,"solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",bc,-0.05707511702761625,14,4,-1.6792849159999013
+regression,amino_acids_glycine,"solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",sg,8.997088873918813e-06,14,9,-0.000988277669772275
+regression,amino_acids_glycine,"solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",bc_sg,0.12628775901473155,14,4,-2.135765900068809
+regression,amino_acids_tryptophan,"solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",bc,0.18692776829896118,14,2,-1.6792849159999013
+regression,amino_acids_tryptophan,"solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",sg,0.0,14,8,-0.000988277669772275
+regression,amino_acids_tryptophan,"solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",bc_sg,0.4467445053889407,14,2,-2.135765900068809
+regression,microgel_size_lf_fingerprint,"linear-fit baseline, crop to 850-1800 cm^-1",bc,2.1955909861408385,14,2,-1.6792849159999013
+regression,microgel_size_lf_global,linear-fit baseline,bc,1.3312481915086383,14,3,-1.6792849159999013
+regression,microgel_size_mm_lf_fingerprint,"linear-fit baseline, min-max normalisation, crop to 850-1800 cm^-1",bc,0.6085863107548883,14,0,-1.6792849159999013
+regression,microgel_size_mm_lf_global,"linear-fit baseline, min-max normalisation",bc,0.1516779241894528,14,4,-1.6792849159999013
+regression,microgel_size_mm_rb_fingerprint,"rubber-band baseline, min-max normalisation, crop to 850-1800 cm^-1",bc,-0.7493682302959492,14,1,-1.6792849159999013
+regression,microgel_size_rb_fingerprint,"rubber-band baseline, crop to 850-1800 cm^-1",bc,0.42510534017383694,14,1,-1.6792849159999013
+regression,microgel_size_snv_lf_global,"linear-fit baseline, SNV",bc,2.2174265817997862,14,2,-1.6792849159999013
+regression,microgel_size_snv_lf_global,"linear-fit baseline, SNV",snv,-0.0002798534900372296,14,11,-8.539548911630574
+classification,bacteria_identification,"fifth-order polynomial baseline, crop to 382-1792 cm^-1, min-max normalisation",bc,-5.335794811347339,15,0,0.22111663902708578
+classification,cancer_cell_cooh,"AsLS baseline (lambda 1e5, p 0.01), min-max normalisation to [0, 1]",bc,0.14410856935367367,15,2,0.22111663902708578
+classification,cancer_cell_nh2,"AsLS baseline (lambda 1e5, p 0.01), min-max normalisation to [0, 1]",bc,-0.0,15,3,0.22111663902708578

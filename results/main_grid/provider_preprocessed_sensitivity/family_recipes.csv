@@ -1,0 +1,6 @@
+family,all,not_preprocessed
+Chemometric,snv,snv
+Kernel methods,all,all
+Tree ensembles,prep_ensemble,wavelet_bc_snv
+Deep learning,sg_rubberband_snv,sg_rubberband_snv
+Tabular foundation,snv,snv

@@ -1,0 +1,112 @@
+{
+  "_description": "Main-grid datasets whose spectra the provider had already preprocessed (same list as sample_series.json -> source_processed), the provider's steps with their source, and the single-step grid recipes that repeat one of those steps (bc: a second baseline correction, sg: a second smoothing, snv: SNV on SNV-normalised spectra). Read by scripts/provider_preprocessed_sensitivity_study1.py. Microgel variant keys: lf = linear-fit baseline, rb = rubber-band baseline, mm = min-max normalisation, snv = SNV normalisation; fingerprint = 850-1800 cm^-1 crop of the 100-3425 cm^-1 global range (Koronaki et al. 2024, AIChE J. 70:e18494, arXiv:2403.08376, Sec. 'Partial Least Squares Regression of Spectral Intensities'); the raman_data loader's 'low-frequency (cropped)' reading of lf is wrong. tiny_datasets: the provider-preprocessed regression datasets of the tiny-dataset suite (Study 9), used to mark them in the selection-by-size figure.",
+  "datasets": {
+    "microgel_size_lf_global": {
+      "steps": "linear-fit baseline",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "koronaki2024nonlinear"
+    },
+    "microgel_size_lf_fingerprint": {
+      "steps": "linear-fit baseline, crop to 850-1800 cm^-1",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "koronaki2024nonlinear"
+    },
+    "microgel_size_rb_fingerprint": {
+      "steps": "rubber-band baseline, crop to 850-1800 cm^-1",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "koronaki2024nonlinear"
+    },
+    "microgel_size_mm_lf_global": {
+      "steps": "linear-fit baseline, min-max normalisation",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "koronaki2024nonlinear"
+    },
+    "microgel_size_mm_lf_fingerprint": {
+      "steps": "linear-fit baseline, min-max normalisation, crop to 850-1800 cm^-1",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "koronaki2024nonlinear"
+    },
+    "microgel_size_mm_rb_fingerprint": {
+      "steps": "rubber-band baseline, min-max normalisation, crop to 850-1800 cm^-1",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "koronaki2024nonlinear"
+    },
+    "microgel_size_snv_lf_global": {
+      "steps": "linear-fit baseline, SNV",
+      "repeated_by": [
+        "bc",
+        "snv"
+      ],
+      "source": "koronaki2024nonlinear"
+    },
+    "amino_acids_glycine": {
+      "steps": "solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",
+      "repeated_by": [
+        "bc",
+        "sg",
+        "bc_sg"
+      ],
+      "source": "Rini and Hiramatsu 2020, arXiv:2011.07470; Kaggle sergioalejandrod/raman-spectroscopy"
+    },
+    "amino_acids_tryptophan": {
+      "steps": "solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",
+      "repeated_by": [
+        "bc",
+        "sg",
+        "bc_sg"
+      ],
+      "source": "Rini and Hiramatsu 2020, arXiv:2011.07470; Kaggle sergioalejandrod/raman-spectroscopy"
+    },
+    "cancer_cell_cooh": {
+      "steps": "AsLS baseline (lambda 1e5, p 0.01), min-max normalisation to [0, 1]",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "Erzina et al. 2020, doi:10.1016/j.snb.2020.127660; Kaggle andriitrelin/cells-raman-spectra"
+    },
+    "cancer_cell_nh2": {
+      "steps": "AsLS baseline (lambda 1e5, p 0.01), min-max normalisation to [0, 1]",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "Erzina et al. 2020, doi:10.1016/j.snb.2020.127660; Kaggle andriitrelin/cells-raman-spectra"
+    },
+    "bacteria_identification": {
+      "steps": "fifth-order polynomial baseline, crop to 382-1792 cm^-1, min-max normalisation",
+      "repeated_by": [
+        "bc"
+      ],
+      "source": "Ho et al. 2019, doi:10.1038/s41467-019-12898-9; github.com/csho33/bacteria-ID"
+    }
+  },
+  "tiny_datasets": {
+    "kaiser_ecoli_fermentation": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data HuggingFaceLoader embedded_preprocessing; ESI protocol of the tiny datasets"
+    },
+    "kaiser_ecoli_fermentation_supernatant": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data HuggingFaceLoader embedded_preprocessing; ESI protocol of the tiny datasets"
+    },
+    "tg_ecoli_fermentation": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data HuggingFaceLoader embedded_preprocessing; ESI protocol of the tiny datasets"
+    },
+    "tg_ecoli_fermentation_supernatant": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data HuggingFaceLoader embedded_preprocessing; ESI protocol of the tiny datasets"
+    }
+  }
+}

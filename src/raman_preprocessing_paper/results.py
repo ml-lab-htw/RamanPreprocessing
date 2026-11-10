@@ -23,6 +23,7 @@ ANALYSIS_DIRS = {
     "main_grid_exclude_collapsed": RESULTS / "main_grid" / "analysis_exclude_collapsed",
     "native_effects": RESULTS / "main_grid" / "native_effects",
     "sers_sensitivity": RESULTS / "main_grid" / "sers_sensitivity",
+    "provider_preprocessed_sensitivity": RESULTS / "main_grid" / "provider_preprocessed_sensitivity",
     # Design checks of the main grid (ESI)
     "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "analysis",
     "tuned_models": RESULTS / "design_checks" / "tuned_models" / "analysis",

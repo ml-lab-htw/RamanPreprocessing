@@ -142,6 +142,18 @@ def test_study1_sers_sensitivity():
     assert (s.loc["classification", "none_place_all"], s.loc["classification", "none_place_non_sers"]) == (15, 16)
 
 
+
+def test_study1_provider_preprocessed_sensitivity():
+    s = R.load("provider_preprocessed_sensitivity", "summary").set_index("task_type")
+    assert round(s.loc["regression", "spearman_all_vs_not_preprocessed"], 2) == 0.97
+    assert round(s.loc["classification", "spearman_all_vs_not_preprocessed"], 2) == 0.93
+    assert (s.loc["regression", "none_place_all"], s.loc["regression", "none_place_not_preprocessed"]) == (19, 20)
+    assert (s.loc["classification", "none_place_all"], s.loc["classification", "none_place_not_preprocessed"]) == (15, 17)
+    assert set(s["global_recipe_all"]) == set(s["global_recipe_not_preprocessed"]) == {"bc_sg_snv", "snv"}
+    rep = R.load("provider_preprocessed_sensitivity", "repeated_steps").set_index(["dataset", "recipe"])
+    assert abs(rep.loc[("microgel_size_snv_lf_global", "snv"), "median_change"]) < 0.05
+    assert round(rep.loc[("bacteria_identification", "bc"), "median_change"], 1) == -5.3
+
 def test_study1_heldout_check_is_out_of_sample():
     held = R.load("main_grid", "heldout_fixed_best")
     splits = R.load("main_grid", "heldout_fixed_best_splits")
