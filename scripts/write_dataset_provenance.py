@@ -41,7 +41,8 @@ SCORE_FILES = {
         RESULTS / "region_and_family_checks/microgel_region/fits/microgel_fp_none/metrics/regression_metrics.csv"],
 }
 SMALL_DATA_MANIFEST = REPO_ROOT / "configs/small_n_study/manifest_bench_v1.json"
-# The family and region checks read only the manifest's datasets (their score file holds more).
+# The family and region checks read only the manifest's datasets, without its excluded families
+# (their score file holds more).
 FAMILY_MANIFEST = REPO_ROOT / "configs/dataset_specific_ablation/manifest.json"
 CROSS_INSTRUMENT_RUNNER = REPO_ROOT / "scripts/run_cross_instrument_averaged.py"
 ORDER = ["main_grid", "parameter_sweep, parameter_selection", "spectral_quality/replicate_averaging",
@@ -82,8 +83,11 @@ def folders_by_dataset() -> dict[str, list[str]]:
     for dataset in _cross_instrument_datasets():
         used.setdefault(dataset, set()).add("spectral_quality/cross_instrument_averaging")
     fam = json.loads(FAMILY_MANIFEST.read_text())
+    # Families of provider-preprocessed datasets are not analysed (manifest key excluded_families).
+    excluded = {d for f in fam.get("excluded_families", {}).get("families", [])
+                for d in fam["families"][f]["datasets"]}
     for dataset in ({e["dataset_id"] for e in fam["selection_table"]}
-                    | {d for r in fam["verified_regions"].values() for d in r["datasets"]}):
+                    | {d for r in fam["verified_regions"].values() for d in r["datasets"]}) - excluded:
         used.setdefault(dataset, set()).add("region_and_family_checks")
     for e in json.loads(SMALL_DATA_MANIFEST.read_text())["selection_table"]:
         used.setdefault(e["dataset_id"], set()).add("small_data")

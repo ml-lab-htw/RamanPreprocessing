@@ -9,26 +9,10 @@ GBM,airpls_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.0041158014588
 GBM,airpls_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,airpls_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,airpls_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,airpls_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,airpls_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,airpls_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,airpls_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,airpls_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,airpls_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,airpls_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,airpls_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,airpls_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,airpls_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,airpls_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,airpls_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,airpls_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,airpls_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,airpls_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,airpls_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,airpls_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,airpls_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,airpls_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,airpls_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,all,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,all,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,all,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,0.006835051665562267
@@ -39,26 +23,10 @@ GBM,all,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,3
 GBM,all,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,all,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,all,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,all,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,all,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,all,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,all,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,all,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,all,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,all,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,all,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,all,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,4.02732049599132
 GBM,all,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,11.736505306831424
 GBM,all,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,3.091071769103557
 GBM,all,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,all,acid_titrations,Tree ensembles,10.668109629433696
-GBM,all,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,all,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,all,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,all,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,all,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,all,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,all,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,all,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,all,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,arpls_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,arpls_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,arpls_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -69,26 +37,10 @@ GBM,arpls_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.00411580145880
 GBM,arpls_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,arpls_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,arpls_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,arpls_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,arpls_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,arpls_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,arpls_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,arpls_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,arpls_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,arpls_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,arpls_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,arpls_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,arpls_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,arpls_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,arpls_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,arpls_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,arpls_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,arpls_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,arpls_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,arpls_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,arpls_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,arpls_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,arpls_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,arpls_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,arpls_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,bc,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,bc,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,bc,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,0.006835051665562267
@@ -99,26 +51,10 @@ GBM,bc,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,3,
 GBM,bc,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,bc,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,bc,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,bc,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,bc,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,bc,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,4.02732049599132
 GBM,bc,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,11.736505306831424
 GBM,bc,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,3.091071769103557
 GBM,bc,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,bc,acid_titrations,Tree ensembles,10.668109629433696
-GBM,bc,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,bc,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,bc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,bc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,bc,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,bc,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,bc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,bc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,bc,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,bc_sg,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,bc_sg,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,bc_sg,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,0.006835051665562267
@@ -129,26 +65,10 @@ GBM,bc_sg,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533
 GBM,bc_sg,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,bc_sg,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,bc_sg,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,bc_sg,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_sg,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_sg,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_sg,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,bc_sg,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_sg,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_sg,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_sg,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,bc_sg,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,4.02732049599132
 GBM,bc_sg,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,11.736505306831424
 GBM,bc_sg,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,3.091071769103557
 GBM,bc_sg,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,bc_sg,acid_titrations,Tree ensembles,10.668109629433696
-GBM,bc_sg,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,bc_sg,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,bc_sg,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,bc_sg,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,bc_sg,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,bc_sg,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,bc_sg,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,bc_sg,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,bc_sg_msc,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,bc_sg_msc,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,bc_sg_msc,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,0.006835051665562267
@@ -159,26 +79,10 @@ GBM,bc_sg_msc,formic_acid_species__2,formic_acid_species,2,rmse,0.00411580145880
 GBM,bc_sg_msc,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,bc_sg_msc,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,bc_sg_msc,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,bc_sg_msc,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_sg_msc,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_sg_msc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_sg_msc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,bc_sg_msc,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_sg_msc,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_sg_msc,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_sg_msc,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,bc_sg_msc,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,4.02732049599132
 GBM,bc_sg_msc,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,11.736505306831424
 GBM,bc_sg_msc,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,3.091071769103557
 GBM,bc_sg_msc,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,bc_sg_msc,acid_titrations,Tree ensembles,10.668109629433696
-GBM,bc_sg_msc,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,bc_sg_msc,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,bc_sg_msc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,bc_sg_msc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,bc_sg_msc,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,bc_sg_msc,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,bc_sg_msc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,bc_sg_msc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,bc_sg_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,bc_sg_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,bc_sg_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -189,26 +93,10 @@ GBM,bc_sg_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.00411580145880
 GBM,bc_sg_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,bc_sg_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,bc_sg_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,bc_sg_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_sg_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_sg_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_sg_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,bc_sg_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_sg_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_sg_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_sg_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,bc_sg_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,bc_sg_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,bc_sg_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,bc_sg_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,bc_sg_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,bc_sg_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,bc_sg_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,bc_sg_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,bc_sg_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,bc_sg_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,bc_sg_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,bc_sg_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,bc_sg_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,bc_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,bc_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,bc_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -219,26 +107,10 @@ GBM,bc_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.00411580145880953
 GBM,bc_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,bc_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,bc_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,bc_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,bc_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,bc_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,bc_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,bc_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,bc_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,bc_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,bc_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,bc_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,bc_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,bc_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,bc_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,bc_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,bc_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,bc_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,bc_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,bc_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,bc_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,crr_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,crr_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,crr_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -249,26 +121,10 @@ GBM,crr_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.0041158014588095
 GBM,crr_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,crr_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,crr_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,crr_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,crr_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,crr_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,crr_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,crr_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,crr_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,crr_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,crr_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,crr_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,crr_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,crr_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,crr_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,crr_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,crr_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,crr_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,crr_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,crr_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,crr_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,crr_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,crr_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,crr_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,emsc,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,emsc,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,emsc,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,0.006835051665562267
@@ -279,26 +135,10 @@ GBM,emsc,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,
 GBM,emsc,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,emsc,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,emsc,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,emsc,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,emsc,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,emsc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,emsc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,emsc,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,emsc,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,emsc,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,emsc,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,emsc,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,4.02732049599132
 GBM,emsc,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,11.736505306831424
 GBM,emsc,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,3.091071769103557
 GBM,emsc,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,emsc,acid_titrations,Tree ensembles,10.668109629433696
-GBM,emsc,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,emsc,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,emsc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,emsc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,emsc,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,emsc,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,emsc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,emsc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,emsc,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,gcu,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,gcu,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,gcu,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,0.006835051665562267
@@ -309,26 +149,10 @@ GBM,gcu,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,3
 GBM,gcu,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,gcu,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,gcu,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,gcu,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,gcu,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,gcu,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,gcu,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,gcu,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,gcu,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,gcu,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,gcu,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,gcu,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,4.02732049599132
 GBM,gcu,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,11.736505306831424
 GBM,gcu,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,3.091071769103557
 GBM,gcu,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,gcu,acid_titrations,Tree ensembles,10.668109629433696
-GBM,gcu,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,gcu,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,gcu,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,gcu,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,gcu,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,gcu,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,gcu,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,gcu,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,gcu_lvse,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,gcu_lvse,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,gcu_lvse,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,0.006835051665562267
@@ -339,26 +163,10 @@ GBM,gcu_lvse,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809
 GBM,gcu_lvse,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,gcu_lvse,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,gcu_lvse,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,gcu_lvse,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,gcu_lvse,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,gcu_lvse,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,gcu_lvse,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,gcu_lvse,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,gcu_lvse,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,gcu_lvse,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,gcu_lvse,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,gcu_lvse,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,4.02732049599132
 GBM,gcu_lvse,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,11.736505306831424
 GBM,gcu_lvse,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,3.091071769103557
 GBM,gcu_lvse,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,gcu_lvse,acid_titrations,Tree ensembles,10.668109629433696
-GBM,gcu_lvse,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,gcu_lvse,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,gcu_lvse,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,gcu_lvse,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,gcu_lvse,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,gcu_lvse,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,gcu_lvse,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,gcu_lvse,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,lvse,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,lvse,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,lvse,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,0.006835051665562267
@@ -369,26 +177,10 @@ GBM,lvse,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,
 GBM,lvse,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,lvse,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,lvse,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,lvse,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,lvse,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,lvse,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,lvse,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,lvse,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,lvse,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,lvse,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,lvse,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,lvse,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,4.02732049599132
 GBM,lvse,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,11.736505306831424
 GBM,lvse,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,3.091071769103557
 GBM,lvse,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,lvse,acid_titrations,Tree ensembles,10.668109629433696
-GBM,lvse,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,lvse,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,lvse,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,lvse,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,lvse,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,lvse,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,lvse,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,lvse,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,msc,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,msc,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,msc,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,0.006835051665562267
@@ -399,26 +191,10 @@ GBM,msc,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,3
 GBM,msc,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,msc,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,msc,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,msc,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,msc,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,msc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,msc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,msc,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,msc,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,msc,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,msc,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,msc,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,4.02732049599132
 GBM,msc,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,11.736505306831424
 GBM,msc,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,3.091071769103557
 GBM,msc,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,msc,acid_titrations,Tree ensembles,10.668109629433696
-GBM,msc,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,msc,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,msc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,msc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,msc,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,msc,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,msc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,msc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,none,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,none,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,none,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,0.006835051665562267
@@ -429,26 +205,10 @@ GBM,none,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,
 GBM,none,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,none,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,none,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,none,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,none,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,none,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,none,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,none,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,none,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,none,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,none,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,none,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,4.02732049599132
 GBM,none,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,11.736505306831424
 GBM,none,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,3.091071769103557
 GBM,none,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,none,acid_titrations,Tree ensembles,10.668109629433696
-GBM,none,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,none,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,none,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,none,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,none,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,none,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,none,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,none,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,prep_ensemble,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,prep_ensemble,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,prep_ensemble,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,0.006835051665562267
@@ -459,26 +219,10 @@ GBM,prep_ensemble,formic_acid_species__2,formic_acid_species,2,rmse,0.0041158014
 GBM,prep_ensemble,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,prep_ensemble,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,prep_ensemble,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,prep_ensemble,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,prep_ensemble,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,prep_ensemble,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,prep_ensemble,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,prep_ensemble,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,prep_ensemble,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,prep_ensemble,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,prep_ensemble,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,prep_ensemble,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,4.02732049599132
 GBM,prep_ensemble,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,11.736505306831424
 GBM,prep_ensemble,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,3.091071769103557
 GBM,prep_ensemble,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,prep_ensemble,acid_titrations,Tree ensembles,10.668109629433696
-GBM,prep_ensemble,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,prep_ensemble,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,prep_ensemble,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,prep_ensemble,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,prep_ensemble,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,prep_ensemble,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,prep_ensemble,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,prep_ensemble,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,sg,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,sg,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,sg,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,0.006835051665562267
@@ -489,26 +233,10 @@ GBM,sg,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,3,
 GBM,sg,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,sg,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,sg,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,sg,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,sg,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,sg,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,4.02732049599132
 GBM,sg,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,11.736505306831424
 GBM,sg,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,3.091071769103557
 GBM,sg,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,sg,acid_titrations,Tree ensembles,10.668109629433696
-GBM,sg,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,sg,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,sg,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,sg,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,sg,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,sg,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,sg,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,sg,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,sg_d1_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,sg_d1_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,sg_d1_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -519,26 +247,10 @@ GBM,sg_d1_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.00411580145880
 GBM,sg_d1_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,sg_d1_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,sg_d1_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,sg_d1_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg_d1_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg_d1_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg_d1_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,sg_d1_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg_d1_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg_d1_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg_d1_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,sg_d1_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,sg_d1_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,sg_d1_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,sg_d1_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,sg_d1_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,sg_d1_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,sg_d1_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,sg_d1_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,sg_d1_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,sg_d1_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,sg_d1_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,sg_d1_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,sg_d2_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,sg_d2_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,sg_d2_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -549,26 +261,10 @@ GBM,sg_d2_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.00411580145880
 GBM,sg_d2_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,sg_d2_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,sg_d2_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,sg_d2_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg_d2_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg_d2_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg_d2_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,sg_d2_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg_d2_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg_d2_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg_d2_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,sg_d2_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,sg_d2_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,sg_d2_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,sg_d2_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,sg_d2_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,sg_d2_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,sg_d2_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,sg_d2_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,sg_d2_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,sg_d2_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,sg_d2_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,sg_d2_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,sg_rubberband_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,sg_rubberband_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,sg_rubberband_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -579,26 +275,10 @@ GBM,sg_rubberband_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.004115
 GBM,sg_rubberband_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,sg_rubberband_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,sg_rubberband_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,sg_rubberband_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,sg_rubberband_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,sg_rubberband_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,sg_rubberband_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,sg_rubberband_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,sg_rubberband_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,sg_rubberband_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,sg_rubberband_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,sg_rubberband_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,sg_rubberband_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,sg_rubberband_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,sg_rubberband_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,sg_rubberband_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,sg_rubberband_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -609,26 +289,10 @@ GBM,snv,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809533,3
 GBM,snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,stdscale,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,stdscale,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,stdscale,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,0.006835051665562267
@@ -639,26 +303,10 @@ GBM,stdscale,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801458809
 GBM,stdscale,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,stdscale,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,stdscale,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,stdscale,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,stdscale,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,stdscale,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,stdscale,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,stdscale,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,stdscale,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,stdscale,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,stdscale,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,stdscale,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,4.02732049599132
 GBM,stdscale,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,11.736505306831424
 GBM,stdscale,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,3.091071769103557
 GBM,stdscale,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,stdscale,acid_titrations,Tree ensembles,10.668109629433696
-GBM,stdscale,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,stdscale,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,stdscale,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,stdscale,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,stdscale,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,stdscale,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,stdscale,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,stdscale,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
 GBM,wavelet_bc_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0035446719819117,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,0.0035446719819117
 GBM,wavelet_bc_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0035310296953692,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,0.0035310296953692
 GBM,wavelet_bc_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.006835051665562267,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,0.006835051665562267
@@ -669,190 +317,10 @@ GBM,wavelet_bc_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.004115801
 GBM,wavelet_bc_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030145433353405333,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,0.0030145433353405333
 GBM,wavelet_bc_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015078087016892332,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,0.0015078087016892332
 GBM,wavelet_bc_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0013375156069179,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,0.0013375156069179
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation_supernatant__0,kaiser_ecoli_fermentation_supernatant,0,rmse,5.694029471682012,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,5.694029471682012
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation_supernatant__1,kaiser_ecoli_fermentation_supernatant,1,rmse,19.183797225193484,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,19.183797225193484
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7592058273280025,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,1.7592058273280025
-GBM,wavelet_bc_snv,kaiser_ecoli_fermentation_supernatant__3,kaiser_ecoli_fermentation_supernatant,3,rmse,0.18778503005644978,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,0.18778503005644978
 GBM,wavelet_bc_snv,levulinic_acid_species__0,levulinic_acid_species,0,rmse,4.02732049599132,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,4.02732049599132
 GBM,wavelet_bc_snv,levulinic_acid_species__1,levulinic_acid_species,1,rmse,11.736505306831424,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,11.736505306831424
 GBM,wavelet_bc_snv,succinic_acid_species__0,succinic_acid_species,0,rmse,3.091071769103557,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,3.091071769103557
 GBM,wavelet_bc_snv,succinic_acid_species__1,succinic_acid_species,1,rmse,10.668109629433696,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Tree ensembles,10.668109629433696
-GBM,wavelet_bc_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,6.148157484579024,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,6.148157484579024
-GBM,wavelet_bc_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,20.69189360995373,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,20.69189360995373
-GBM,wavelet_bc_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8116791807000834,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,1.8116791807000834
-GBM,wavelet_bc_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17670537198230643,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,0.17670537198230643
-GBM,wavelet_bc_snv,tg_ecoli_fermentation_supernatant__0,tg_ecoli_fermentation_supernatant,0,rmse,5.688115537096556,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,5.688115537096556
-GBM,wavelet_bc_snv,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,18.258668533893683,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,18.258668533893683
-GBM,wavelet_bc_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.896883742758986,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,1.896883742758986
-GBM,wavelet_bc_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.18732170470520737,3,True,3,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Tree ensembles,0.18732170470520737
-KNN,airpls_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.5935307874760898,3,True,1,3600.0,fixed,,airpls_snv,ecoli_instrument_matrix,Chemometric,1.5935307874760898
-KNN,airpls_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.1982016559360896,3,True,1,3600.0,fixed,,airpls_snv,ecoli_instrument_matrix,Chemometric,0.1982016559360896
-KNN,airpls_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6264029082588358,3,True,1,3600.0,fixed,,airpls_snv,ecoli_instrument_matrix,Chemometric,1.6264029082588358
-KNN,airpls_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,airpls_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,airpls_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,airpls_snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,airpls_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1877335893587769,3,True,1,3600.0,fixed,,airpls_snv,ecoli_instrument_matrix,Chemometric,0.1877335893587769
-KNN,all,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20553210128917376,3,True,1,3600.0,fixed,,all,ecoli_instrument_matrix,Chemometric,0.20553210128917376
-KNN,all,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.7663025834363077,3,True,1,3600.0,fixed,,all,ecoli_instrument_matrix,Chemometric,1.7663025834363077
-KNN,all,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18374476719028673,3,True,1,3600.0,fixed,,all,ecoli_instrument_matrix,Chemometric,0.18374476719028673
-KNN,all,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,all,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,all,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1903465070418412,3,True,1,3600.0,fixed,,all,ecoli_instrument_matrix,Chemometric,0.1903465070418412
-KNN,arpls_snv,kaiser_ecoli_fermentation__0,kaiser_ecoli_fermentation,0,rmse,5.30244385551378,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,5.30244385551378
-KNN,arpls_snv,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,18.975094573366036,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,18.975094573366036
-KNN,arpls_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.5131284057581185,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,1.5131284057581185
-KNN,arpls_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20582012513116532,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,0.20582012513116532
-KNN,arpls_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.9921066983204103,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,1.9921066983204103
-KNN,arpls_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.64246970234386,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,4.64246970234386
-KNN,arpls_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,14.842704288047239,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,14.842704288047239
-KNN,arpls_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.5800622928023573,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,1.5800622928023573
-KNN,arpls_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,arpls_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,arpls_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19266688445653493,3,True,1,3600.0,fixed,,arpls_snv,ecoli_instrument_matrix,Chemometric,0.19266688445653493
-KNN,bc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4756567536830978,3,True,1,3600.0,fixed,,bc,ecoli_instrument_matrix,Chemometric,1.4756567536830978
-KNN,bc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.19865801093292898,3,True,1,3600.0,fixed,,bc,ecoli_instrument_matrix,Chemometric,0.19865801093292898
-KNN,bc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8225286689241642,3,True,1,3600.0,fixed,,bc,ecoli_instrument_matrix,Chemometric,1.8225286689241642
-KNN,bc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18558960986728915,3,True,1,3600.0,fixed,,bc,ecoli_instrument_matrix,Chemometric,0.18558960986728915
-KNN,bc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.79409029748704,3,True,1,3600.0,fixed,,bc,ecoli_instrument_matrix,Chemometric,1.79409029748704
-KNN,bc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19374135885916954,3,True,1,3600.0,fixed,,bc,ecoli_instrument_matrix,Chemometric,0.19374135885916954
-KNN,bc_sg,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.5441847693490418,3,True,1,3600.0,fixed,,bc_sg,ecoli_instrument_matrix,Chemometric,1.5441847693490418
-KNN,bc_sg,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.19865801093292898,3,True,1,3600.0,fixed,,bc_sg,ecoli_instrument_matrix,Chemometric,0.19865801093292898
-KNN,bc_sg,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8225286689241642,3,True,1,3600.0,fixed,,bc_sg,ecoli_instrument_matrix,Chemometric,1.8225286689241642
-KNN,bc_sg,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18499966852325414,3,True,1,3600.0,fixed,,bc_sg,ecoli_instrument_matrix,Chemometric,0.18499966852325414
-KNN,bc_sg,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.79409029748704,3,True,1,3600.0,fixed,,bc_sg,ecoli_instrument_matrix,Chemometric,1.79409029748704
-KNN,bc_sg,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19374135885916954,3,True,1,3600.0,fixed,,bc_sg,ecoli_instrument_matrix,Chemometric,0.19374135885916954
-KNN,bc_sg_msc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.507911111645198,3,True,1,3600.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Chemometric,1.507911111645198
-KNN,bc_sg_msc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20358887843133985,3,True,1,3600.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Chemometric,0.20358887843133985
-KNN,bc_sg_msc,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,2.0502987538423096,3,True,1,3600.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Chemometric,2.0502987538423096
-KNN,bc_sg_msc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.7663025834363077,3,True,1,3600.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Chemometric,1.7663025834363077
-KNN,bc_sg_msc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18438641530922298,3,True,1,3600.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Chemometric,0.18438641530922298
-KNN,bc_sg_msc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,bc_sg_msc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1896110425887012,3,True,1,3600.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Chemometric,0.1896110425887012
-KNN,bc_sg_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.507911111645198,3,True,1,3600.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Chemometric,1.507911111645198
-KNN,bc_sg_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20358887843133985,3,True,1,3600.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Chemometric,0.20358887843133985
-KNN,bc_sg_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,2.0502987538423096,3,True,1,3600.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Chemometric,2.0502987538423096
-KNN,bc_sg_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6264029082588358,3,True,1,3600.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Chemometric,1.6264029082588358
-KNN,bc_sg_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,bc_sg_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,bc_sg_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1896110425887012,3,True,1,3600.0,fixed,,bc_sg_snv,ecoli_instrument_matrix,Chemometric,0.1896110425887012
-KNN,bc_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20578256719993016,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,0.20578256719993016
-KNN,bc_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,2.0502987538423096,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,2.0502987538423096
-KNN,bc_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.64246970234386,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,4.64246970234386
-KNN,bc_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,14.842704288047239,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,14.842704288047239
-KNN,bc_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6264029082588358,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,1.6264029082588358
-KNN,bc_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,bc_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,bc_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1896110425887012,3,True,1,3600.0,fixed,,bc_snv,ecoli_instrument_matrix,Chemometric,0.1896110425887012
-KNN,crr_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4947166892908434,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,1.4947166892908434
-KNN,crr_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.2013203564812144,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,0.2013203564812144
-KNN,crr_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.91271414281133,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,1.91271414281133
-KNN,crr_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,5.168876572794077,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,5.168876572794077
-KNN,crr_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,16.07846936997134,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,16.07846936997134
-KNN,crr_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.7663025834363077,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,1.7663025834363077
-KNN,crr_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17306294361141575,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,0.17306294361141575
-KNN,crr_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,crr_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19266688445653493,3,True,1,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Chemometric,0.19266688445653493
-KNN,emsc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4369726643616607,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,1.4369726643616607
-KNN,emsc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20212724142661442,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,0.20212724142661442
-KNN,emsc,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,5.049614900172161,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,5.049614900172161
-KNN,emsc,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,16.734063689614647,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,16.734063689614647
-KNN,emsc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.5800622928023573,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,1.5800622928023573
-KNN,emsc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,emsc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,emsc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19266688445653493,3,True,1,3600.0,fixed,,emsc,ecoli_instrument_matrix,Chemometric,0.19266688445653493
-KNN,gcu,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.5063050154758704,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,1.5063050154758704
-KNN,gcu,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.19470949412907376,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,0.19470949412907376
-KNN,gcu,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.988205660594148,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,4.988205660594148
-KNN,gcu,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,17.188983449245942,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,17.188983449245942
-KNN,gcu,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.9825651340305843,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,1.9825651340305843
-KNN,gcu,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17980020505842934,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,0.17980020505842934
-KNN,gcu,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.8428090651271736,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,1.8428090651271736
-KNN,gcu,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.20765578850924135,3,True,1,18000.0,fixed,,gcu,ecoli_instrument_matrix,Chemometric,0.20765578850924135
-KNN,gcu_lvse,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.5063050154758704,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,1.5063050154758704
-KNN,gcu_lvse,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.19470949412907376,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,0.19470949412907376
-KNN,gcu_lvse,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.988205660594148,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,4.988205660594148
-KNN,gcu_lvse,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,17.188983449245942,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,17.188983449245942
-KNN,gcu_lvse,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.9825651340305843,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,1.9825651340305843
-KNN,gcu_lvse,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18066980628233073,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,0.18066980628233073
-KNN,gcu_lvse,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.8428090651271736,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,1.8428090651271736
-KNN,gcu_lvse,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.20765578850924135,3,True,1,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Chemometric,0.20765578850924135
-KNN,lvse,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4958406141769316,3,True,1,18000.0,fixed,,lvse,ecoli_instrument_matrix,Chemometric,1.4958406141769316
-KNN,lvse,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.194981634297549,3,True,1,18000.0,fixed,,lvse,ecoli_instrument_matrix,Chemometric,0.194981634297549
-KNN,lvse,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8881743516271081,3,True,1,18000.0,fixed,,lvse,ecoli_instrument_matrix,Chemometric,1.8881743516271081
-KNN,lvse,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18558960986728915,3,True,1,18000.0,fixed,,lvse,ecoli_instrument_matrix,Chemometric,0.18558960986728915
-KNN,lvse,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.8171739982856245,3,True,1,18000.0,fixed,,lvse,ecoli_instrument_matrix,Chemometric,1.8171739982856245
-KNN,lvse,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1940724748243622,3,True,1,18000.0,fixed,,lvse,ecoli_instrument_matrix,Chemometric,0.1940724748243622
-KNN,msc,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4947166892908434,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,1.4947166892908434
-KNN,msc,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.2013203564812144,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,0.2013203564812144
-KNN,msc,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.91271414281133,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,1.91271414281133
-KNN,msc,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.989852080691772,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,4.989852080691772
-KNN,msc,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,15.480304774990573,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,15.480304774990573
-KNN,msc,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.7663025834363077,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,1.7663025834363077
-KNN,msc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18438641530922298,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,0.18438641530922298
-KNN,msc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,msc,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1896110425887012,3,True,1,3600.0,fixed,,msc,ecoli_instrument_matrix,Chemometric,0.1896110425887012
-KNN,none,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.492931095282363,3,True,1,3600.0,fixed,,none,ecoli_instrument_matrix,Chemometric,1.492931095282363
-KNN,none,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.194981634297549,3,True,1,3600.0,fixed,,none,ecoli_instrument_matrix,Chemometric,0.194981634297549
-KNN,none,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8225286689241642,3,True,1,3600.0,fixed,,none,ecoli_instrument_matrix,Chemometric,1.8225286689241642
-KNN,none,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18387766990147925,3,True,1,3600.0,fixed,,none,ecoli_instrument_matrix,Chemometric,0.18387766990147925
-KNN,none,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.79409029748704,3,True,1,3600.0,fixed,,none,ecoli_instrument_matrix,Chemometric,1.79409029748704
-KNN,none,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19374135885916954,3,True,1,3600.0,fixed,,none,ecoli_instrument_matrix,Chemometric,0.19374135885916954
-KNN,prep_ensemble,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.492931095282363,3,True,1,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Chemometric,1.492931095282363
-KNN,prep_ensemble,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.194981634297549,3,True,1,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Chemometric,0.194981634297549
-KNN,prep_ensemble,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8225286689241642,3,True,1,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Chemometric,1.8225286689241642
-KNN,prep_ensemble,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.79409029748704,3,True,1,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Chemometric,1.79409029748704
-KNN,prep_ensemble,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19374135885916954,3,True,1,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Chemometric,0.19374135885916954
-KNN,sg,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.492931095282363,3,True,1,3600.0,fixed,,sg,ecoli_instrument_matrix,Chemometric,1.492931095282363
-KNN,sg,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.194981634297549,3,True,1,3600.0,fixed,,sg,ecoli_instrument_matrix,Chemometric,0.194981634297549
-KNN,sg,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8225286689241642,3,True,1,3600.0,fixed,,sg,ecoli_instrument_matrix,Chemometric,1.8225286689241642
-KNN,sg,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18421113061092576,3,True,1,3600.0,fixed,,sg,ecoli_instrument_matrix,Chemometric,0.18421113061092576
-KNN,sg,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.79409029748704,3,True,1,3600.0,fixed,,sg,ecoli_instrument_matrix,Chemometric,1.79409029748704
-KNN,sg,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.19374135885916954,3,True,1,3600.0,fixed,,sg,ecoli_instrument_matrix,Chemometric,0.19374135885916954
-KNN,sg_d1_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7894202059842252,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,1.7894202059842252
-KNN,sg_d1_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.1852027331610384,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,0.1852027331610384
-KNN,sg_d1_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.9369638299511651,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,1.9369638299511651
-KNN,sg_d1_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.904362116538846,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,4.904362116538846
-KNN,sg_d1_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,17.407214178049546,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,17.407214178049546
-KNN,sg_d1_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.5800622928023573,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,1.5800622928023573
-KNN,sg_d1_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,sg_d1_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7075209149784258,3,True,1,3600.0,fixed,,sg_d1_snv,ecoli_instrument_matrix,Chemometric,1.7075209149784258
-KNN,sg_d2_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.868277860259668,3,True,1,3600.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Chemometric,1.868277860259668
-KNN,sg_d2_snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.5035570216404075,3,True,1,3600.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Chemometric,4.5035570216404075
-KNN,sg_d2_snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,16.091189093075364,3,True,1,3600.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Chemometric,16.091189093075364
-KNN,sg_d2_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6264029082588358,3,True,1,3600.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Chemometric,1.6264029082588358
-KNN,sg_d2_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,sg_d2_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.5987945381419515,3,True,1,3600.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Chemometric,1.5987945381419515
-KNN,sg_rubberband_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4954130070045188,3,True,1,3600.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Chemometric,1.4954130070045188
-KNN,sg_rubberband_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20735159941342793,3,True,1,3600.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Chemometric,0.20735159941342793
-KNN,sg_rubberband_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,2.0248769462776117,3,True,1,3600.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Chemometric,2.0248769462776117
-KNN,sg_rubberband_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6264029082588358,3,True,1,3600.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Chemometric,1.6264029082588358
-KNN,sg_rubberband_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,sg_rubberband_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,sg_rubberband_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1896110425887012,3,True,1,3600.0,fixed,,sg_rubberband_snv,ecoli_instrument_matrix,Chemometric,0.1896110425887012
-KNN,snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4947166892908434,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,1.4947166892908434
-KNN,snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.2013203564812144,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,0.2013203564812144
-KNN,snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.91271414281133,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,1.91271414281133
-KNN,snv,tg_ecoli_fermentation__0,tg_ecoli_fermentation,0,rmse,4.64246970234386,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,4.64246970234386
-KNN,snv,tg_ecoli_fermentation__1,tg_ecoli_fermentation,1,rmse,14.842704288047239,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,14.842704288047239
-KNN,snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6264029082588358,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,1.6264029082588358
-KNN,snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1896110425887012,3,True,1,3600.0,fixed,,snv,ecoli_instrument_matrix,Chemometric,0.1896110425887012
-KNN,stdscale,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.4958406141769316,3,True,1,3600.0,fixed,,stdscale,ecoli_instrument_matrix,Chemometric,1.4958406141769316
-KNN,stdscale,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.194981634297549,3,True,1,3600.0,fixed,,stdscale,ecoli_instrument_matrix,Chemometric,0.194981634297549
-KNN,stdscale,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8881743516271081,3,True,1,3600.0,fixed,,stdscale,ecoli_instrument_matrix,Chemometric,1.8881743516271081
-KNN,stdscale,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18558960986728915,3,True,1,3600.0,fixed,,stdscale,ecoli_instrument_matrix,Chemometric,0.18558960986728915
-KNN,stdscale,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.8171739982856245,3,True,1,3600.0,fixed,,stdscale,ecoli_instrument_matrix,Chemometric,1.8171739982856245
-KNN,stdscale,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1940724748243622,3,True,1,3600.0,fixed,,stdscale,ecoli_instrument_matrix,Chemometric,0.1940724748243622
-KNN,wavelet_bc_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.507911111645198,3,True,1,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Chemometric,1.507911111645198
-KNN,wavelet_bc_snv,kaiser_ecoli_fermentation__3,kaiser_ecoli_fermentation,3,rmse,0.20644584937068813,3,True,1,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Chemometric,0.20644584937068813
-KNN,wavelet_bc_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,2.0502987538423096,3,True,1,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Chemometric,2.0502987538423096
-KNN,wavelet_bc_snv,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6264029082588358,3,True,1,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Chemometric,1.6264029082588358
-KNN,wavelet_bc_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1829989737097992,3,True,1,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Chemometric,0.1829989737097992
-KNN,wavelet_bc_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.7998607639261293,3,True,1,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Chemometric,1.7998607639261293
-KNN,wavelet_bc_snv,tg_ecoli_fermentation_supernatant__3,tg_ecoli_fermentation_supernatant,3,rmse,0.1896110425887012,3,True,1,18000.0,fixed,,wavelet_bc_snv,ecoli_instrument_matrix,Chemometric,0.1896110425887012
 SVM,airpls_snv,acetic_acid_species__0,acetic_acid_species,0,rmse,0.0033587620824282335,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Kernel methods,0.0033587620824282335
 SVM,airpls_snv,acetic_acid_species__1,acetic_acid_species,1,rmse,0.0033500098655127666,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Kernel methods,0.0033500098655127666
 SVM,airpls_snv,citric_acid_species__0,citric_acid_species,0,rmse,0.008633091060853967,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Kernel methods,0.008633091060853967
@@ -1032,7 +500,6 @@ SVM,sg_d1_snv,citric_acid_species__1,citric_acid_species,1,rmse,0.00386806686908
 SVM,sg_d1_snv,formic_acid_species__0,formic_acid_species,0,rmse,0.006037034720724766,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.006037034720724766
 SVM,sg_d1_snv,formic_acid_species__1,formic_acid_species,1,rmse,0.0028721097357441334,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0028721097357441334
 SVM,sg_d1_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.004773167398904834,3,True,3,18000.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.004773167398904834
-SVM,sg_d1_snv,head_neck_cancer__0,head_neck_cancer,0,balanced_accuracy,0.28787878787878785,3,True,3,18000.0,fixed,,sg_d1_snv,head_neck_multiview,Kernel methods,0.28787878787878785
 SVM,sg_d1_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030961970202674333,3,True,3,3600.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0030961970202674333
 SVM,sg_d1_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015010408101820332,3,True,3,3600.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0015010408101820332
 SVM,sg_d1_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0018185921256955668,3,True,3,3600.0,fixed,,sg_d1_snv,acid_titrations,Kernel methods,0.0018185921256955668
@@ -1043,7 +510,6 @@ SVM,sg_d2_snv,citric_acid_species__1,citric_acid_species,1,rmse,0.00386806686908
 SVM,sg_d2_snv,formic_acid_species__0,formic_acid_species,0,rmse,0.006037034720724766,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.006037034720724766
 SVM,sg_d2_snv,formic_acid_species__1,formic_acid_species,1,rmse,0.0028721097357441334,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0028721097357441334
 SVM,sg_d2_snv,formic_acid_species__2,formic_acid_species,2,rmse,0.004773167398904834,3,True,3,18000.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.004773167398904834
-SVM,sg_d2_snv,head_neck_cancer__0,head_neck_cancer,0,balanced_accuracy,0.26515151515151514,3,True,3,18000.0,fixed,,sg_d2_snv,head_neck_multiview,Kernel methods,0.26515151515151514
 SVM,sg_d2_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.0030961970202674333,3,True,3,3600.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0030961970202674333
 SVM,sg_d2_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015010408101820332,3,True,3,3600.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0015010408101820332
 SVM,sg_d2_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0018185921256955668,3,True,3,3600.0,fixed,,sg_d2_snv,acid_titrations,Kernel methods,0.0018185921256955668
@@ -1088,28 +554,3 @@ SVM,wavelet_bc_snv,itaconic_acid_species__0,itaconic_acid_species,0,rmse,0.00309
 SVM,wavelet_bc_snv,itaconic_acid_species__1,itaconic_acid_species,1,rmse,0.0015010408101820332,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Kernel methods,0.0015010408101820332
 SVM,wavelet_bc_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0018185921256955668,3,True,3,18000.0,fixed,,wavelet_bc_snv,acid_titrations,Kernel methods,0.0018185921256955668
 XGB,airpls_snv,itaconic_acid_species__2,itaconic_acid_species,2,rmse,0.0009793878787811331,3,True,3,18000.0,fixed,,airpls_snv,acid_titrations,Tree ensembles,0.0009793878787811331
-XGB,airpls_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.1789577338947458,3,True,3,18000.0,fixed,,airpls_snv,ecoli_instrument_matrix,Tree ensembles,0.1789577338947458
-XGB,bc_sg,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.4323311079191567,3,True,3,18000.0,fixed,,bc_sg,ecoli_instrument_matrix,Tree ensembles,1.4323311079191567
-XGB,bc_sg_msc,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7476299273830849,3,True,3,18000.0,fixed,,bc_sg_msc,ecoli_instrument_matrix,Tree ensembles,1.7476299273830849
-XGB,bc_snv,kaiser_ecoli_fermentation_supernatant__2,kaiser_ecoli_fermentation_supernatant,2,rmse,1.7646660375848555,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,1.7646660375848555
-XGB,bc_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.1507853422244203,3,True,3,18000.0,fixed,,bc_snv,ecoli_instrument_matrix,Tree ensembles,1.1507853422244203
-XGB,crr_snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.1507853422244203,3,True,3,18000.0,fixed,,crr_snv,ecoli_instrument_matrix,Tree ensembles,1.1507853422244203
-XGB,gcu,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.9045279547220053,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,1.9045279547220053
-XGB,gcu,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18395982692999666,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,0.18395982692999666
-XGB,gcu,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,17.58334330506976,3,True,3,18000.0,fixed,,gcu,ecoli_instrument_matrix,Tree ensembles,17.58334330506976
-XGB,gcu_lvse,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.9045279547220053,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,1.9045279547220053
-XGB,gcu_lvse,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18395982692999666,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,0.18395982692999666
-XGB,gcu_lvse,tg_ecoli_fermentation_supernatant__1,tg_ecoli_fermentation_supernatant,1,rmse,17.59385853370066,3,True,3,18000.0,fixed,,gcu_lvse,ecoli_instrument_matrix,Tree ensembles,17.59385853370066
-XGB,lvse,kaiser_ecoli_fermentation__1,kaiser_ecoli_fermentation,1,rmse,19.48558106557792,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,19.48558106557792
-XGB,lvse,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.8997871048904045,3,True,3,18000.0,fixed,,lvse,ecoli_instrument_matrix,Tree ensembles,1.8997871048904045
-XGB,msc,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17732717178331703,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,0.17732717178331703
-XGB,msc,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.1714088477291558,3,True,3,18000.0,fixed,,msc,ecoli_instrument_matrix,Tree ensembles,1.1714088477291558
-XGB,none,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.4509400510408763,3,True,3,18000.0,fixed,,none,ecoli_instrument_matrix,Tree ensembles,1.4509400510408763
-XGB,prep_ensemble,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17680065914838572,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,0.17680065914838572
-XGB,prep_ensemble,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.1507853422244203,3,True,3,18000.0,fixed,,prep_ensemble,ecoli_instrument_matrix,Tree ensembles,1.1507853422244203
-XGB,sg,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.6042970911926442,3,True,3,18000.0,fixed,,sg,ecoli_instrument_matrix,Tree ensembles,1.6042970911926442
-XGB,sg_d2_snv,kaiser_ecoli_fermentation__2,kaiser_ecoli_fermentation,2,rmse,1.7344268753666128,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,1.7344268753666128
-XGB,sg_d2_snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.18911295403181638,3,True,3,18000.0,fixed,,sg_d2_snv,ecoli_instrument_matrix,Tree ensembles,0.18911295403181638
-XGB,snv,tg_ecoli_fermentation__3,tg_ecoli_fermentation,3,rmse,0.17680065914838572,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,0.17680065914838572
-XGB,snv,tg_ecoli_fermentation_supernatant__2,tg_ecoli_fermentation_supernatant,2,rmse,1.1507853422244203,3,True,3,18000.0,fixed,,snv,ecoli_instrument_matrix,Tree ensembles,1.1507853422244203
-XGB,stdscale,tg_ecoli_fermentation__2,tg_ecoli_fermentation,2,rmse,1.4509400510408763,3,True,3,18000.0,fixed,,stdscale,ecoli_instrument_matrix,Tree ensembles,1.4509400510408763

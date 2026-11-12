@@ -157,7 +157,7 @@ def test_study1_heldout_check_is_out_of_sample():
 def test_study5_checks_pass():
     checks = json.loads((R.ANALYSIS_DIRS["region_and_family_checks"] / "checks.json").read_text())
     assert all(v["status"] == "pass" for v in checks.values() if "status" in v)
-    assert checks["1_coverage"]["cells"] == 17984
+    assert checks["1_coverage"]["cells"] == 14212
     assert checks["3_study1_agreement"]["n_compared"] == 6141
     assert checks["3_study1_agreement"]["n_mismatch"] == 0
 
@@ -167,15 +167,15 @@ def test_study5_verdicts_use_known_labels():
     assert set(fam["verdict"].dropna()) <= {
         "consistent-helps", "consistent-hurts", "inconsistent",
         "descriptive (2 datasets)", "not-applicable (single dataset)"}
-    assert (fam["verdict"] == "consistent-helps").sum() == 72
+    assert (fam["verdict"] == "consistent-helps").sum() == 45
     assert (fam["verdict"] == "consistent-hurts").sum() == 1
 
 
 def test_compute_totals():
     fits = pd.read_csv(R.RESULTS / "compute" / "fits.csv.gz")
-    assert len(fits) == 273138
+    assert len(fits) == 261891
     hours = fits.groupby("device")["time_train_s"].sum() / 3600
-    assert (round(hours.sum()), round(hours["CPU"]), round(hours["GPU"])) == (17748, 16340, 1409)
+    assert (round(hours.sum()), round(hours["CPU"]), round(hours["GPU"])) == (17726, 16317, 1409)
     comp = R.load("compute", "compute_by_analysis")
     assert comp["n_fits"].sum() == len(fits)
 

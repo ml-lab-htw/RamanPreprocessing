@@ -138,6 +138,19 @@ def load_folds(fold_scores: Path, jobspec: Path,
     return folds, scores
 
 
+def drop_excluded_families(folds: pd.DataFrame, manifest: dict) -> pd.DataFrame:
+    """Drop the fold rows of the families listed under the manifest's ``excluded_families``.
+
+    These are the families whose datasets exist only as provider-preprocessed spectra, which the
+    benchmark excludes. Their fits are not analysed and, in ``results/compute``, not counted."""
+    excluded = manifest.get("excluded_families", {}).get("families", [])
+    unknown = sorted(set(excluded) - set(manifest["families"]))
+    if unknown:
+        raise ValueError(f"excluded_families not in the manifest's families: {unknown}")
+    datasets = {d for f in excluded for d in manifest["families"][f]["datasets"]}
+    return folds[~folds["dataset"].isin(datasets)].reset_index(drop=True)
+
+
 def _variant_info(manifest: dict) -> pd.DataFrame:
     rows = []
     for v in manifest["variants"]:
@@ -556,6 +569,10 @@ def main() -> None:
     model_meta = json.loads(Path(args.model_metadata).read_text())
     folds, scores = load_folds(Path(args.fold_scores), Path(args.jobspec),
                                [Path(p) for p in args.refit_fold_scores])
+    n_all = len(folds)
+    folds = drop_excluded_families(folds, manifest)
+    print(f"excluded families {manifest.get('excluded_families', {}).get('families', [])}: "
+          f"{n_all - len(folds):,} of {n_all:,} fold rows dropped")
     print("fold rows by source:", folds["source"].value_counts().to_dict())
     cells = build_cells(folds, manifest, {m: model_meta[m]["family"] for m in MODEL_TO_FRAMEWORK})
     out_dir = Path(args.out_dir)

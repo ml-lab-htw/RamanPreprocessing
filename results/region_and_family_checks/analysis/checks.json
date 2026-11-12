@@ -1,8 +1,8 @@
 {
  "1_coverage": {
   "status": "pass",
-  "scoped_rows": 53952,
-  "cells": 17984
+  "scoped_rows": 42636,
+  "cells": 14212
  },
  "2_strata_separate": {
   "status": "pass",
@@ -107,9 +107,9 @@
  },
  "6_sensitivity": {
   "status": "pass",
-  "n_collapsed_cells": 1114,
-  "n_fragile_verdicts": 1,
-  "n_fragile_collapse": 1,
+  "n_collapsed_cells": 555,
+  "n_fragile_verdicts": 0,
+  "n_fragile_collapse": 0,
   "n_fragile_bagging": 0
  }
 }

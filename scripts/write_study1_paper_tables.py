@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import sys
@@ -118,7 +119,7 @@ def recipe_table(analysis: Path, unit: str) -> str:
         r"\begin{table*}[tbp]",
         r"\centering",
         r"\renewcommand{\baselinestretch}{1}\footnotesize",
-        r"\caption{\textbf{In regression nine recipes score clearly above no preprocessing and six share the top; in classification only \texttt{sg\_rubberband\_snv} does, by a narrow margin; in neither task type does one recipe stand out as best.}",
+        r"\caption{\textbf{In regression nine recipes score clearly above no preprocessing, led by five with overlapping intervals; in classification no recipe's interval lies entirely above that of no preprocessing; in neither task type does one recipe stand out as best.}",
         r"Recipes ending in \acrshort{snv} lead in both task types; training times relative to \texttt{none} are in \cref{fig:effect_map}.",
         r"Score: mean within-model normalised score (\cref{sec:outcomes}); $^{*}$: not separated from the best-ranked recipe by the Nemenyi test; $\Delta$: change against \texttt{none}, mean over targets; Med.: median over (model, target) pairs; $\pm$: share of pairs at least 5\% or 2\,pp better / worse than \texttt{none}; subscripts: 95\% bootstrap intervals; rows sorted by regression score.}",
         r"\label{tab:study1_recipe_ranks}",
@@ -201,6 +202,12 @@ def tier_table(analysis: Path, task: str, unit: str) -> str:
     u = f"dataset families ({n_sel_ds:.0f} datasets on average)"
     # Held-out lower percentiles printed as 0.00: say which are slightly positive, not exactly zero.
     p25 = o.set_index("model")["heldout_gain_global_norm_p2.5"]
+    # The headline lists come from the data (a hand-written list went stale once).
+    stable = [names[m] for m in models if p25[m] > 0]
+    gain_lo = o.set_index("model")["gain_global_norm_ci_low"]
+    insample_clear = [names[m] for m in models if gain_lo[m] > 0]
+    def _join(xs: list[str]) -> str:
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
     shown_zero = p25[p25.round(2).abs() == 0]
     pos = [f"{names[m]} ({v:.3f})" for m, v in shown_zero.items() if v > 0]
     near_zero = (" A held-out lower percentile printed as 0.00 is exactly zero except for "
@@ -209,7 +216,9 @@ def tier_table(analysis: Path, task: str, unit: str) -> str:
         runner = (f"$^{{\\dagger}}$Runner-up within one point of the chosen recipe in median change against no preprocessing in \\% \\acrshort{{rmse}}: {runner_text}.\n" if runner_text
                   else "No model's best recipe has a runner-up within one point.\n")
         caption = [
-            r"\caption{\textbf{In regression a fixed recipe improves on no preprocessing for most models, but on datasets not used to choose it the gain in global score stays clearly positive only for \acrshort{rf}, \acrshort{gbm} and TabICLv2.}",
+            (r"\caption{\textbf{In regression a fixed recipe improves on no preprocessing for most models, but on datasets not used to choose it the gain in global score stays clearly positive only for "
+             + _join(stable) + ".}" if stable else
+             r"\caption{\textbf{In regression a fixed recipe improves on no preprocessing for most models, but on datasets not used to choose it no model keeps a clearly positive gain in global score.}"),
             r"Choosing the recipe per target (oracle) would gain much more, but this tier is chosen with hindsight and measures the room for adaptation, not a usable rule.",
             r"Used: \texttt{none}; model's best (the recipe chosen for the model on all datasets, in-sample) and oracle as in \cref{sec:outcomes}; Within, Global: within-model and global normalised scores; Gain: model's best minus used global score, negative where the median change in the model's own metric and the global score disagree.",
             f"Held-out: gain when the recipe is chosen on {sel} random {u} and scored on the other {ev} families (mean over 200 splits; subscripts: 2.5th--97.5th percentiles); other subscripts: 95\\% bootstrap intervals, which need not contain the point estimate.{near_zero}",
@@ -220,8 +229,12 @@ def tier_table(analysis: Path, task: str, unit: str) -> str:
         runner = (f"$^{{\\dagger}}$Runner-up within one point of the chosen recipe in median change against no preprocessing in percentage points of balanced accuracy: {runner_text}" if runner_text
                   else "No model's best recipe has a runner-up within one point")
         caption = [
-            r"\caption{\textbf{In classification a fixed recipe raises the global score of most models in-sample, but on datasets not used to choose it only ridge keeps a clear gain.}",
-            r"With \numStudyOneClsDatasets{} datasets the in-sample gain intervals of all models but ridge and the \acrshort{svm} reach zero.",
+            (r"\caption{\textbf{In classification a fixed recipe raises the global score of most models in-sample, but on datasets not used to choose it "
+             + (f"only {_join(stable)} keep" + ("s" if len(stable) == 1 else "") + " a clearly positive gain.}" if stable
+                else "no model keeps a clearly positive gain.}")),
+            (r"With \numStudyOneClsDatasets{} datasets the in-sample gain intervals of all models but "
+             + _join(insample_clear) + " reach zero." if insample_clear else
+             r"With \numStudyOneClsDatasets{} datasets the in-sample gain interval of every model reaches zero."),
             f"Columns and markers as in \\cref{{tab:oracle_vs_used_regression}}, with {sel} of {n_units} dataset families ({n_sel_ds:.1f} datasets on average) on the selection side of the held-out check.{near_zero}",
             runner.rstrip(".") + ".}",
         ]
@@ -284,11 +297,14 @@ def native_model_table(analysis: Path) -> str:
                                     _tt(fb), med("fixed_best"), _pci(r, "fixed_best_", f),
                                     med("per_task"), med("oracle")]) + r" \\")
         out.append((task, rf"{unit}; global recipe {_tt(glob[task])}", rows))
+    reg_nested = g[g["task_type"] == "regression"].set_index("model")["nested_median_pct"]
     lines = [r"\begin{table*}[tbp]", r"\centering",
              r"\renewcommand{\baselinestretch}{1}\footnotesize",
-             r"\caption{\textbf{Preprocessing helps the classical models far more than the strongest \acrshortpl{tfm}: chosen per task by cross-validation, a recipe lowers the regression error by a median of 33\% for \acrshort{rf} and 21\% for \acrshort{pls}, but by less than 4\% for Kumo and RamanPFN.}",
+             (r"\caption{\textbf{Preprocessing helps the classical models far more than the strongest \acrshortpl{tfm}: chosen per task by cross-validation, a recipe lowers the regression error by a median of "
+              + f"{-reg_nested['RF']:.0f}\\% for \\acrshort{{rf}} and {-reg_nested['PLS']:.0f}\\% for \\acrshort{{pls}}, "
+              + f"but by at most {math.ceil(max(-reg_nested['KUMO-TABULAR'], -reg_nested['RAMANPFN'])):.0f}\\% for Kumo and RamanPFN.}}"),
              r"In classification the \acrshort{svm} gains most and the deep networks and \acrshortpl{tfm} least; in regression the family recipe, chosen on the other datasets, keeps nearly all of the gain of each model's best recipe chosen in-sample.",
-             r"Change against \texttt{none} per model in \acrshort{rmse} (\%, negative = better) or balanced accuracy (percentage points, positive = better) under the rules of \cref{sec:outcomes}: global recipe = chosen over all models and datasets of the task type; model's best = the recipe chosen for the model on all datasets, in-sample; family recipe and per-model recipe = chosen over the family's or the model's pairs on the other datasets; per-task \acrshort{cv} = chosen per target by the bagged validation score inside each training fold, never using the test fold; two folds = chosen on two folds of a target and scored on the third, whose models were trained partly on the third fold's spectra; oracle = best recipe per (model, target), in-sample.",
+             r"Change against \texttt{none} per model in \acrshort{rmse} (\%, negative = better) or balanced accuracy (percentage points, positive = better) under the rules of \cref{sec:outcomes}: global recipe = chosen over all models and datasets of the task type; model's best = the recipe chosen for the model on all datasets, in-sample; family recipe and per-model recipe = chosen over the family's or the model's pairs on the other datasets; per-task \acrshort{cv} = chosen per target by the bagged validation score inside each training fold, never using the test fold; two folds = chosen on two folds of a target and scored on the third; oracle = best recipe per (model, target), in-sample.",
              r"Model's best, two folds and oracle are optimistic: chosen in-sample or on folds whose models were trained on the scored spectra.",
              r"Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval.}",
              r"\label{tab:native_model_gains}", r"\setlength{\tabcolsep}{3pt}", r"\resizebox{\linewidth}{!}{%",
@@ -417,10 +433,15 @@ def calibration_table(analysis: Path) -> str:
         rows.append(" & ".join(cells) + r" \\")
     rho_raw = c["rank_bacc_dsw_pp"].corr(c["rank_raw_dsw_pct"], method="spearman")
     rho_ts = c["rank_bacc_dsw_pp"].corr(c["rank_ts_dsw_pct"], method="spearman")
+    leaders = [c.loc[c[col].idxmin(), "recipe"] for col in ("rank_bacc_dsw_pp", "rank_raw_dsw_pct", "rank_ts_dsw_pct")]
     return "\n".join([
         r"\begin{table*}[tbp]", r"\centering",
         r"\footnotesize",
-        rf"\caption{{\textbf{{Measured in log loss, which also scores the predicted probabilities, the classification recipes keep roughly their balanced-accuracy order (Spearman {rho_raw:.2f}), and \texttt{{sg\_rubberband\_snv}} is first under all three metrics.}}",
+        rf"\caption{{\textbf{{Measured in log loss, which also scores the predicted probabilities, the classification recipes keep roughly their balanced-accuracy order (Spearman {rho_raw:.2f}), "
+        + (rf"and {_tt(leaders[0])} is first under all three metrics.}}" if len(set(leaders)) == 1 else
+           rf"but the first recipe differs: {_tt(leaders[0])} in balanced accuracy and {_tt(leaders[1])} in log loss, with and without temperature scaling.}}"
+           if leaders[1] == leaders[2] else
+           rf"but the first recipe differs: {_tt(leaders[0])} in balanced accuracy, {_tt(leaders[1])} in log loss and {_tt(leaders[2])} after temperature scaling.}}"),
         f"Temperature scaling, which removes the miscalibration of the models with softmax scores, makes most log-loss effects larger but changes the order little (Spearman {rho_ts:.2f}).",
         r"Change against \texttt{none}, pooled over models (balanced accuracy: positive = better; log loss: negative = better); temperature-scaled: log loss after dividing each fit's log-probabilities by one temperature, fitted on its out-of-fold training predictions.",
         r"Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval; Rk.: rank of the mean among the \numOtherRecipes{} recipes.}",

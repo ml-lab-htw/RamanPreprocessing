@@ -1,7 +1,7 @@
 \begin{table*}[tbp]
 \centering
 \footnotesize
-\caption{\textbf{Measured in log loss, which also scores the predicted probabilities, the classification recipes keep roughly their balanced-accuracy order (Spearman 0.87), and \texttt{sg\_rubberband\_snv} is first under all three metrics.}
+\caption{\textbf{Measured in log loss, which also scores the predicted probabilities, the classification recipes keep roughly their balanced-accuracy order (Spearman 0.87), but the first recipe differs: \texttt{sg\_rubberband\_snv} in balanced accuracy and \texttt{sg\_d1\_snv} in log loss, with and without temperature scaling.}
 Temperature scaling, which removes the miscalibration of the models with softmax scores, makes most log-loss effects larger but changes the order little (Spearman 0.71).
 Change against \texttt{none}, pooled over models (balanced accuracy: positive = better; log loss: negative = better); temperature-scaled: log loss after dividing each fit's log-probabilities by one temperature, fitted on its out-of-fold training predictions.
 Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval; Rk.: rank of the mean among the \numOtherRecipes{} recipes.}

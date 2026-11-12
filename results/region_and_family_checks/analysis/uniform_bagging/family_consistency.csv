@@ -65,50 +65,6 @@ bioprocess_instruments,sg_rubberband_snv,rmse,0.2977218442468895,0.1200588901083
 bioprocess_instruments,snv,rmse,0.19892498772475922,0.05337067014373635,0.32448577314371646,0.4375,8,24,192,0.0,consistent-helps
 bioprocess_instruments,stdscale,rmse,0.017593344834048633,0.0037427824227462296,0.037095434675843426,0.125,8,24,192,0.0,consistent-helps
 bioprocess_instruments,wavelet_bc_snv,rmse,0.2645823801384005,0.14251060423391276,0.37372397152659614,0.6927083333333334,8,24,192,0.0,consistent-helps
-cancer_cell_functionalizations,airpls_snv,balanced_accuracy,0.22034702783702675,0.1734476326876467,0.29128456591420643,0.6666666666666666,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,all,balanced_accuracy,0.29680188073574454,0.22506526944054894,0.35215164868430787,0.8148148148148148,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,arpls_snv,balanced_accuracy,0.12568733275021798,-0.0017435870881586256,0.2537670081531722,0.37037037037037035,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,bc,balanced_accuracy,0.008270805498186781,-0.0352094421562419,0.06002185865080225,0.037037037037037035,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,bc_sg,balanced_accuracy,0.005476496419235738,-0.03643189618697465,0.052861385444681865,0.037037037037037035,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,bc_sg_msc,balanced_accuracy,0.45516410851543726,0.35029509485884064,0.6428457987549182,0.9629629629629629,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,bc_sg_snv,balanced_accuracy,0.3954120521272702,0.3022976800881714,0.5320416866381747,0.8888888888888888,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,bc_snv,balanced_accuracy,0.39091054309830753,0.2549602702929073,0.5671106060588421,0.7407407407407407,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,crr_snv,balanced_accuracy,0.3494475775419343,0.1970276725800527,0.4331794024032976,0.9259259259259259,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,emsc,balanced_accuracy,0.30989091986432804,0.287043545192944,0.32845862176349466,0.7037037037037037,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,gcu,balanced_accuracy,-0.012143965395658216,-0.03643189618697465,0.0,0.0,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,gcu_lvse,balanced_accuracy,-0.012143965395658216,-0.03643189618697465,0.0,0.0,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,lvse,balanced_accuracy,-0.012143965395658216,-0.03643189618697465,0.0,0.0,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,msc,balanced_accuracy,0.4317540934342972,0.3592932513714298,0.5073864676530437,0.8148148148148148,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,prep_ensemble,balanced_accuracy,0.131924439926611,0.06996538947474862,0.21452124728542002,0.2962962962962963,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,sg,balanced_accuracy,0.024893071641378817,-0.03643189618697465,0.1111111111111111,0.037037037037037035,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,sg_d1_snv,balanced_accuracy,0.7138332459728854,0.589012450552882,0.8256162274302729,0.9629629629629629,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,sg_d2_snv,balanced_accuracy,0.47288888569998305,0.3233344580528177,0.5850252188085592,0.7777777777777778,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,sg_rubberband_snv,balanced_accuracy,0.3094155574360958,0.21754518585464153,0.36070944556051704,0.7777777777777778,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,snv,balanced_accuracy,0.2879322207093919,0.21625070048356007,0.36024170292791263,0.8148148148148148,3,3,27,0.0,consistent-helps
-cancer_cell_functionalizations,stdscale,balanced_accuracy,0.0,0.0,0.0,0.0,3,3,27,0.0,inconsistent
-cancer_cell_functionalizations,wavelet_bc_snv,balanced_accuracy,0.010874947899433385,-0.021801095117059178,0.036709999313536995,0.14814814814814814,3,3,27,0.0,inconsistent
-ecoli_instrument_matrix,airpls_snv,rmse,0.2130054312155281,0.10300208931915744,0.3448265241459566,0.5390625,4,16,128,0.1796875,consistent-helps
-ecoli_instrument_matrix,all,rmse,0.13863636004904276,0.020870198847803258,0.24787466990026014,0.46875,4,16,128,0.1640625,consistent-helps
-ecoli_instrument_matrix,arpls_snv,rmse,0.12067488873575154,0.08144659065767232,0.14895753502364706,0.4765625,4,16,128,0.2109375,consistent-helps
-ecoli_instrument_matrix,bc,rmse,0.032034114491501495,-0.018310911476123203,0.06092212401222491,0.2578125,4,16,128,0.171875,inconsistent
-ecoli_instrument_matrix,bc_sg,rmse,0.01585441434633009,-0.02567183810326173,0.058606609414313025,0.2109375,4,16,128,0.1796875,inconsistent
-ecoli_instrument_matrix,bc_sg_msc,rmse,0.07160514089435402,-0.0208914116489132,0.2152379887804366,0.3984375,4,16,128,0.1875,inconsistent
-ecoli_instrument_matrix,bc_sg_snv,rmse,0.11526009031724282,0.04206839510438272,0.2156048164051388,0.515625,4,16,128,0.1796875,consistent-helps
-ecoli_instrument_matrix,bc_snv,rmse,0.12846129278073667,0.07426412442240693,0.21089773501462675,0.4921875,4,16,128,0.203125,consistent-helps
-ecoli_instrument_matrix,crr_snv,rmse,0.05139038967806066,0.02988181435562966,0.07289896500049167,0.3515625,4,16,128,0.203125,consistent-helps
-ecoli_instrument_matrix,emsc,rmse,0.1136520024646466,1.924140568645115e-05,0.26402004627311115,0.4140625,4,16,128,0.1875,consistent-helps
-ecoli_instrument_matrix,gcu,rmse,0.01609184582309594,0.001060345756793769,0.04335197824159689,0.2109375,4,16,128,0.2109375,consistent-helps
-ecoli_instrument_matrix,gcu_lvse,rmse,0.005632647744737565,-0.049998913857861475,0.0696805384325003,0.21875,4,16,128,0.2109375,inconsistent
-ecoli_instrument_matrix,lvse,rmse,0.008468759877270578,-0.054726403065834185,0.11339124849813413,0.1875,4,16,128,0.1875,inconsistent
-ecoli_instrument_matrix,msc,rmse,0.028866567560387423,-0.02171710316958397,0.079082958503933,0.28125,4,16,128,0.2109375,inconsistent
-ecoli_instrument_matrix,prep_ensemble,rmse,0.05081985614163682,0.021208437291538255,0.07767785359921976,0.265625,4,16,128,0.1796875,consistent-helps
-ecoli_instrument_matrix,sg,rmse,0.011145981773132804,-0.020833249721610495,0.05435757664055518,0.1484375,4,16,128,0.1796875,inconsistent
-ecoli_instrument_matrix,sg_d1_snv,rmse,0.11826062707641405,0.009309273910389163,0.25368860309414765,0.4765625,4,16,128,0.1875,consistent-helps
-ecoli_instrument_matrix,sg_d2_snv,rmse,0.22597772975079555,0.06231159263566309,0.4043683072395038,0.46875,4,16,128,0.1875,consistent-helps
-ecoli_instrument_matrix,sg_rubberband_snv,rmse,0.10668821545602623,0.018592209133182967,0.22012717749140218,0.4453125,4,16,128,0.1796875,consistent-helps
-ecoli_instrument_matrix,snv,rmse,0.08164145712026866,0.02977141722349875,0.13351149701703854,0.3828125,4,16,128,0.2109375,consistent-helps
-ecoli_instrument_matrix,stdscale,rmse,-0.022103394533000236,-0.0808368892601688,0.03663010019416833,0.0703125,4,16,128,0.1796875,inconsistent
-ecoli_instrument_matrix,wavelet_bc_snv,rmse,0.10797387387902158,0.029752757364267808,0.20661758191914134,0.4296875,4,16,128,0.1796875,consistent-helps
 ecoli_metabolite_variants,airpls_snv,rmse,0.05807794023738336,,,0.3,2,5,40,0.0,descriptive (2 datasets)
 ecoli_metabolite_variants,all,rmse,0.41915162615682644,,,0.775,2,5,40,0.0,descriptive (2 datasets)
 ecoli_metabolite_variants,arpls_snv,rmse,0.04095961202926222,,,0.275,2,5,40,0.0,descriptive (2 datasets)
@@ -153,28 +109,6 @@ hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,0.6389186950472641
 hair_dyes_source_pipeline,snv,balanced_accuracy,0.2708923025604296,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
 hair_dyes_source_pipeline,stdscale,balanced_accuracy,0.017401875024097225,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
 hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,0.5030384764026261,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,airpls_snv,balanced_accuracy,0.10262239361795639,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,all,balanced_accuracy,0.4700524329603961,,,0.8888888888888888,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,arpls_snv,balanced_accuracy,0.23457280599212227,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc,balanced_accuracy,0.152871770061413,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_sg,balanced_accuracy,0.062267453730030176,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_sg_msc,balanced_accuracy,0.1005175031534093,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_sg_snv,balanced_accuracy,0.11695398127567531,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,bc_snv,balanced_accuracy,0.07126028662485474,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,crr_snv,balanced_accuracy,-0.007794257007459344,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,emsc,balanced_accuracy,0.30416226420564185,,,0.5555555555555556,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,gcu,balanced_accuracy,0.19058858000292805,,,0.3333333333333333,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,gcu_lvse,balanced_accuracy,0.26276805250182833,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,lvse,balanced_accuracy,0.19496070499951113,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,msc,balanced_accuracy,0.28770963749623824,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,prep_ensemble,balanced_accuracy,0.07807095876586144,,,0.4444444444444444,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,sg,balanced_accuracy,0.18005438038619295,,,0.2222222222222222,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,sg_d1_snv,balanced_accuracy,0.15562489040916982,,,0.4444444444444444,1,1,9,0.1111111111111111,not-applicable (single dataset)
-head_neck_multiview,sg_d2_snv,balanced_accuracy,0.15982615875982237,,,0.2222222222222222,1,1,9,0.1111111111111111,not-applicable (single dataset)
-head_neck_multiview,sg_rubberband_snv,balanced_accuracy,0.2611590600220175,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,snv,balanced_accuracy,0.20556573649030815,,,0.6666666666666666,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,stdscale,balanced_accuracy,-0.02937015812644607,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
-head_neck_multiview,wavelet_bc_snv,balanced_accuracy,0.05339473362082861,,,0.1111111111111111,1,1,9,0.0,not-applicable (single dataset)
 medical_sers_serum,airpls_snv,balanced_accuracy,0.11494740034548624,,,0.5555555555555556,2,2,18,0.0,descriptive (2 datasets)
 medical_sers_serum,all,balanced_accuracy,0.2613738004226069,,,0.6666666666666666,2,2,18,0.0,descriptive (2 datasets)
 medical_sers_serum,arpls_snv,balanced_accuracy,-0.03307258143089663,,,0.4444444444444444,2,2,18,0.0,descriptive (2 datasets)

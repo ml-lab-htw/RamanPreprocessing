@@ -127,6 +127,12 @@ FAMILIES: dict[str, dict] = {
 }
 
 
+# Families left out of the family check; analyze_study5_kfold.drop_excluded_families drops their folds.
+EXCLUDED_FAMILIES = {
+    "families": ["ecoli_instrument_matrix", "cancer_cell_functionalizations", "head_neck_multiview"],
+    "reason": 'Their datasets are removed from the benchmark as provider-preprocessed, so they are left out of the family check too.',
+}
+
 # Catalogue candidates that cannot enter this checkout's runnable suite yet.
 BLOCKED_CANDIDATES = {
     "gasoline_instrument_pair": {
@@ -373,6 +379,7 @@ def generate() -> dict:
         "n_primary_recipes": len(PRIMARY_ANALYSIS_RECIPES),
         "selection_table": selection_table,
         "families": FAMILIES,
+        "excluded_families": EXCLUDED_FAMILIES,
         "blocked_candidates": BLOCKED_CANDIDATES,
         "verified_regions": VERIFIED_REGIONS,
         "variants": manifest_variants,

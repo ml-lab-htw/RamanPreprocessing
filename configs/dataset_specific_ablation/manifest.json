@@ -433,6 +433,14 @@
             "later_requirement": "raw nanoparticle background/reference spectra for subtraction ablation"
         }
     },
+    "excluded_families": {
+        "families": [
+            "ecoli_instrument_matrix",
+            "cancer_cell_functionalizations",
+            "head_neck_multiview"
+        ],
+        "reason": "Their datasets are removed from the benchmark as provider-preprocessed, so they are left out of the family check too."
+    },
     "blocked_candidates": {
         "gasoline_instrument_pair": {
             "reason": "same-sample benchtop/handheld datasets are absent from current dataset metadata",

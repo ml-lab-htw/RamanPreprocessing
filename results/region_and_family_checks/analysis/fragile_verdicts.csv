@@ -1,2 +1,1 @@
 family,recipe,metric,verdict,mean_benefit_vs_none,n_datasets,verdict_excl,mean_benefit_vs_none_excl,n_datasets_excl,verdict_unif,mean_benefit_vs_none_unif,n_datasets_unif
-ecoli_instrument_matrix,sg_d1_snv,rmse,consistent-helps,0.11826062707641405,4,inconsistent,0.11669190979705263,4,consistent-helps,0.11826062707641405,4

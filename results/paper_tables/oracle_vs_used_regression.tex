@@ -1,7 +1,7 @@
 \begin{table*}[tbp]
 \centering
 \renewcommand{\baselinestretch}{1}\footnotesize
-\caption{\textbf{In regression a fixed recipe improves on no preprocessing for most models, but on datasets not used to choose it the gain in global score stays clearly positive only for \acrshort{rf}, \acrshort{gbm} and TabICLv2.}
+\caption{\textbf{In regression a fixed recipe improves on no preprocessing for most models, but on datasets not used to choose it the gain in global score stays clearly positive only for \acrshort{pls}, \acrshort{rf}, \acrshort{gbm}, \acrshort{xgb} and TabICLv2.}
 Choosing the recipe per target (oracle) would gain much more, but this tier is chosen with hindsight and measures the room for adaptation, not a usable rule.
 Used: \texttt{none}; model's best (the recipe chosen for the model on all datasets, in-sample) and oracle as in \cref{sec:outcomes}; Within, Global: within-model and global normalised scores; Gain: model's best minus used global score, negative where the median change in the model's own metric and the global score disagree.
 Held-out: gain when the recipe is chosen on six random dataset families (13 datasets on average) and scored on the other six families (mean over 200 splits; subscripts: 2.5th--97.5th percentiles); other subscripts: 95\% bootstrap intervals, which need not contain the point estimate.

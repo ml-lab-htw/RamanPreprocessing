@@ -1,8 +1,8 @@
 \begin{table*}[tbp]
 \centering
 \renewcommand{\baselinestretch}{1}\footnotesize
-\caption{\textbf{In classification a fixed recipe raises the global score of most models in-sample, but on datasets not used to choose it only ridge keeps a clear gain.}
-With \numStudyOneClsDatasets{} datasets the in-sample gain intervals of all models but ridge and the \acrshort{svm} reach zero.
+\caption{\textbf{In classification a fixed recipe raises the global score of most models in-sample, but on datasets not used to choose it no model keeps a clearly positive gain.}
+With \numStudyOneClsDatasets{} datasets the in-sample gain interval of every model reaches zero.
 Columns and markers as in \cref{tab:oracle_vs_used_regression}, with six of 13 dataset families (6.0 datasets on average) on the selection side of the held-out check.
 $^{\dagger}$Runner-up within one point of the chosen recipe in median change against no preprocessing in percentage points of balanced accuracy: \texttt{sg\_d2\_snv} for \acrshort{pls}, \texttt{all} for \acrshort{pcr} and \acrshort{svm}, \texttt{sg\_d1\_snv} for ridge, \texttt{sg\_rubberband\_snv} for \acrshort{pcalda}, \texttt{prep\_ensemble} for \acrshort{gbm}, \texttt{bc\_sg\_msc} for \acrshort{xgb}, \texttt{bc\_sg\_snv} for DeepCNN, \texttt{sg} for ReZeroNet, \texttt{gcu\_lvse} for TabPFN-3.5, TabICLv2 and Kumo, \texttt{airpls\_snv} for RamanPFN.}
 \label{tab:oracle_vs_used_classification}

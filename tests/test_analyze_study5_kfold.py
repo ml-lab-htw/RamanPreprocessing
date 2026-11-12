@@ -113,3 +113,25 @@ def test_refit_scores_replace_matching_rows(tmp_path):
     assert by_fold.loc[1, "score"] == 0.5 and by_fold.loc[1, "n_bag_folds"] == 3
     assert by_fold.loc[0, "score"] == 1.0 and by_fold.loc[0, "source"] == "main"
     assert len(folds) == 3
+
+
+def test_drop_excluded_families_removes_only_their_datasets():
+    manifest = {"families": {"keep": {"datasets": ["a", "b"]}, "drop": {"datasets": ["c"]}},
+                "excluded_families": {"families": ["drop"]}}
+    folds = pd.DataFrame({"dataset": ["a", "b", "c", "c", "lange"], "score": range(5)})
+    out = s5.drop_excluded_families(folds, manifest)
+    assert out["dataset"].tolist() == ["a", "b", "lange"]
+    with pytest.raises(ValueError):
+        s5.drop_excluded_families(folds, {**manifest, "excluded_families": {"families": ["nope"]}})
+
+
+def test_manifest_excludes_the_provider_preprocessed_families():
+    """The families left out are exactly those whose datasets the benchmark's provider filter
+    removes (configs/datasets/benchmark_funnel.json)."""
+    import json
+    manifest = json.loads((REPO_ROOT / "configs/dataset_specific_ablation/manifest.json").read_text())
+    excluded = manifest["excluded_families"]["families"]
+    funnel = json.loads((REPO_ROOT / "configs/datasets/benchmark_funnel.json").read_text())
+    provider = set(funnel["provider_preprocessed"])
+    for family, spec in manifest["families"].items():
+        assert (family in excluded) == (set(spec["datasets"]) <= provider), family
