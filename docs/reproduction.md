@@ -13,6 +13,7 @@ python -c "from raman_preprocessing_paper.plotting import PlotPipeline; PlotPipe
 ```
 
 `PlotPipeline().run_all()` redraws all figures into the `figures/` folder of each analysis directory.
+The illustration of the two normalised scores uses synthetic values and is drawn on its own: `python scripts/plot_normalised_scores.py --out figures/normalised_scores.pdf`.
 
 ## 2. Re-running the analyses from the per-fold scores (hours, workstation)
 
