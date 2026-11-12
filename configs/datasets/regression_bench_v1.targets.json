@@ -1,0 +1,31 @@
+{
+  "_comment": "Target restriction of regression_bench_v1.json (build_kfold_jobspecs_study1.dataset_targets): the main benchmark is results/benchmark_funnel/benchmark.json (scripts/build_benchmark_funnel.py); the two fuel datasets lose the motor octane number (target 1, 22 labelled spectra), which is in the small-data ablation.",
+  "targets": {
+    "fuel_benchtop": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "fuel_handheld": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  }
+}

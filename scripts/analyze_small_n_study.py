@@ -1,27 +1,26 @@
 #!/usr/bin/env python
-r"""Study 9 (tiny datasets, n < 50): is per-dataset recipe selection less reliable at small n?
+r"""Small-data ablation (targets with fewer than 50 labelled spectra): is per-target recipe
+selection less reliable at small n?
 
-Thin Study 9 front end to ``scripts/analyze_prep_effects_kfold.py`` (Study 1, Pipeline B). The
-normalised score, tie snapping, tiers (used / fixed-best / oracle), dataset-clustered bootstrap,
-Friedman/Nemenyi, Elo and the held-out fixed-best check are imported from that script and from
-``analyze_prep_effects.py`` unchanged; only the scope (read from the Study 9 manifest), the loading
-of the HTW-extracted fold scores, and three Study-9-specific analyses are new.
+Thin front end to ``scripts/analyze_prep_effects_kfold.py`` (main grid). The normalised score, tie
+snapping, tiers (used / fixed-best / oracle), dataset-clustered bootstrap, Friedman/Nemenyi, Elo and
+the held-out fixed-best check are imported from that script and from ``analyze_prep_effects.py``
+unchanged; only the scope (read from the manifest), the loading of the fold scores, and three
+analyses of their own are new. Code and file names keep the study's working name, Study 9.
 
-Scope (all from ``--config``, default ``configs/small_n_study/manifest.json``): the manifest's
-``selection_table`` (16 datasets, 41 targets), ``models_file`` (9 CPU models; PCA-LDA on binary
-targets only), the 23 ``PRIMARY_ANALYSIS_RECIPES``, ``n_splits`` folds, and the outer CV repeats in
-``analysis_repeats`` (``[0]``: the project-wide single-run policy, docs/studies.md (Analysis conventions);
-Study 9 was fitted with 10 repeats, repeats 1-9 are never read). ``--repeats`` overrides.
+Scope (all from ``--config``, default ``configs/small_n_study/manifest_bench_v1.json``): the
+manifest's ``selection_table`` (10 datasets, 15 regression targets: the ``tiny`` step of
+``scripts/build_benchmark_funnel.py``; a ``targets`` list restricts a dataset's targets),
+``models_file`` (the main grid's models; PCA-LDA on classification only), the 23
+``PRIMARY_ANALYSIS_RECIPES``, ``n_splits`` folds, and the outer CV repeats in ``analysis_repeats``
+(``[0]``: one 3-fold CV run, as every study; ``--repeats`` overrides).
 
-Input: per-fold rows from ``scripts/extract_kfold_fold_scores.py`` run on HTW against
-``results/kfold/study9/data`` (``--fold-scores``; default: the newest
-``results/tiny_datasets/fold_scores.csv.gz``). If ``--results-root`` exists
-locally, cells not in the CSVs are parsed from the pickles there instead.
+Input: per-fold rows from ``scripts/extract_kfold_fold_scores.py`` (``--fold-scores``; default: the
+three fold-score files in ``results/small_data/``). If ``--results-root`` exists locally, cells not
+in the CSVs are parsed from the pickles there instead.
 
-Metric policy and strata: RMSE (regression) and balanced accuracy (classification; the four
-datasets are binary; fold scores rewritten by swap_classification_metric.py), analysed separately,
-never pooled. The classification stratum has 4 targets (4 datasets): every classification number is a point estimate (no bootstrap,
-regardless of ``--bootstrap``) and is anecdotal.
+Metric policy: RMSE (regression). The manifest's classification policy (balanced accuracy, no
+bootstrap) applies only to manifests that list classification targets; this one lists none.
 
 Degenerate pools: a (model, target) whose 23 recipe scores are all identical (after the 1e-6
 relative tie snapping) carries no information about recipes -- every recipe gets normalised score 0
@@ -31,7 +30,7 @@ predicts the training mean on every target under every recipe. Such pools are li
 ``degenerate_pools.csv`` and dropped from the recipe analysis (``--keep-degenerate-pools`` keeps them).
 Constant-prediction folds are flagged per cell exactly as in Study 1 (``collapse_flags.csv``, kept).
 
-Outputs (``--out-dir``, default ``results/tiny_datasets/analysis``):
+Outputs (``--out-dir``, default ``results/small_data/analysis``):
   Same names and columns as Study 1 (so ``plot_prep_effects_kfold.py``'s renderers apply):
     coverage.csv, cell_scores.csv, collapse_flags.csv, within_cell_ranks.csv, recipe_summary.csv,
     within_model_summary.csv, global_summary.csv, oracle_vs_used.csv, cd_friedman_nemenyi.csv,
@@ -63,9 +62,8 @@ Outputs (``--out-dir``, default ``results/tiny_datasets/analysis``):
 
 Usage
 -----
-    python scripts/analyze_small_n_study.py --config configs/small_n_study/manifest.json
-    python scripts/analyze_small_n_study.py --config configs/small_n_study/manifest.json \
-        --bootstrap 0 --heldout-splits 0      # fast pass
+    python scripts/analyze_small_n_study.py --out-dir <new dir>
+    python scripts/analyze_small_n_study.py --out-dir <new dir> --bootstrap 0 --heldout-splits 0   # fast pass
 """
 
 from __future__ import annotations
@@ -91,7 +89,10 @@ NO_BOOTSTRAP_STRATA = {"classification"}  # 4 targets / 4 datasets: point estima
 USED = ape.USED_RECIPE
 # The published comparison with the main grid was computed against the per-spectrum split.
 DEFAULT_STUDY1_DIR = REPO_ROOT / "results" / "main_grid" / "analysis"
-DEFAULT_OUT = REPO_ROOT / "results" / "tiny_datasets" / "analysis"
+SMALL = REPO_ROOT / "results" / "small_data"
+DEFAULT_OUT = SMALL / "analysis"
+DEFAULT_FOLD_SCORES = [SMALL / "fold_scores.csv.gz", SMALL / "fold_scores_added_target.csv.gz",
+                       SMALL / "fold_scores_octane_number.csv.gz"]
 POOLED = "__mean_over_models__"
 
 
@@ -101,7 +102,9 @@ POOLED = "__mean_over_models__"
 
 def _expected_cells(manifest: dict, models: list[str], dataset_metadata: dict,
                     repeats: list[int]) -> pd.DataFrame:
-    """Every (model, recipe, target, repeat, fold) the manifest defines, with its result path."""
+    """Every (model, recipe, target, repeat, fold) the manifest defines, with its result path.
+    ``n_targets`` is the dataset's target count (checked against dataset_metadata.json); an entry's
+    ``targets`` list, if given, selects a subset of them."""
     rows = []
     n_splits = int(manifest["n_splits"])
     for entry in manifest["selection_table"]:
@@ -116,7 +119,9 @@ def _expected_cells(manifest: dict, models: list[str], dataset_metadata: dict,
                 continue
             framework = apk.FRAMEWORK_BY_MODEL[model]
             for recipe in PRIMARY_ANALYSIS_RECIPES:
-                for target_idx in range(int(entry["n_targets"])):
+                # An entry's optional "targets" restricts it to those target indices (the
+                # small-data ablation is defined per target, results/benchmark_funnel/tiny.json).
+                for target_idx in entry.get("targets", range(int(entry["n_targets"]))):
                     key = f"{dataset}__{target_idx}"
                     for repeat in sorted(set(repeats)):
                         for fold in range(n_splits):
@@ -435,10 +440,10 @@ def _summary_text(ctx: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest_all_models.json"))
+    ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest_bench_v1.json"))
     ap.add_argument("--fold-scores", nargs="*", default=None,
-                    help="extract_kfold_fold_scores.py CSV(s). Default: "
-                         "results/tiny_datasets/fold_scores.csv.gz.")
+                    help="extract_kfold_fold_scores.py CSV(s). Default: the three fold-score files "
+                         "in results/small_data/.")
     ap.add_argument("--results-root", default=str(REPO_ROOT / "results" / "kfold" / "study9" / "data"),
                     help="Local Study 9 pickle tree, used for cells missing from --fold-scores "
                          "if it exists.")
@@ -461,11 +466,11 @@ def main() -> None:
                     help="Drop (model, recipe, target) cells with a constant-prediction fold.")
     ap.add_argument("--allow-incomplete", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--val-scores", default=None,
-                    help="Study 9 fold extract with val_score (joined on rel_path), e.g. "
-                         "results/kfold/bacc/study9_data_all_val_all_models.csv: adds the "
-                         "per-task CV variant of the per-dataset selection (regression).")
-    ap.add_argument("--study1-val", nargs="*", default=[],
+    ap.add_argument("--val-scores", default=str(SMALL / "validation_scores.csv.gz"),
+                    help="Fold extract with val_score (joined on rel_path): adds the per-task CV "
+                         "variant of the per-dataset selection (regression).")
+    ap.add_argument("--study1-val", nargs="*",
+                    default=[str(REPO_ROOT / "results" / "main_grid" / "prediction_metrics.csv.gz")],
                     help="Study 1 prediction-metrics extracts with val_score (as "
                          "analyze_study1_native_effects.py --pred-metrics), for the per-task CV "
                          "variant of the Study 1 reference.")
@@ -490,8 +495,7 @@ def main() -> None:
     expected = _expected_cells(manifest, models, dataset_metadata, repeats)
     fold_scores = args.fold_scores
     if fold_scores is None:
-        default = REPO_ROOT / "results" / "tiny_datasets" / "fold_scores.csv.gz"
-        fold_scores = [str(default)] if default.is_file() else []
+        fold_scores = [str(p) for p in DEFAULT_FOLD_SCORES if p.is_file()]
     cells = (_load_extracted(expected, [Path(p) for p in fold_scores]) if fold_scores
              else expected.iloc[:0].assign(score=np.nan))
     data_root = Path(args.results_root)

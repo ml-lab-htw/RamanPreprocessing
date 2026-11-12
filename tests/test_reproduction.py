@@ -2,7 +2,7 @@
 
 Each analysis writes into a temporary directory, and every CSV it writes is compared with the
 published file of the same name (numbers to a relative tolerance of 1e-9, text exactly).
-The tiny-dataset analysis takes about six minutes and runs only with ``--run-slow``.
+The analyses marked slow (several minutes each) run only with ``--run-slow``.
 """
 
 from __future__ import annotations
@@ -33,14 +33,14 @@ CASES = {
                                   "results/region_and_family_checks/refit_subject_grouped_fold_scores.csv.gz",
                                   "results/region_and_family_checks/refit_subsample_fold_scores.csv.gz"],
                                  "results/region_and_family_checks/analysis"),
-    "tiny_datasets": (["analyze_small_n_study.py"], "results/tiny_datasets/analysis"),
-    "tiny_mechanism_check": (["tiny_mechanism_check.py"], "results/tiny_datasets/mechanism_check"),
+    "small_data": (["analyze_small_n_study.py"], "results/small_data/analysis"),
+    "small_data_mechanism": (["tiny_mechanism_check.py"], "results/small_data/mechanism_check"),
     "native_effects": (["analyze_study1_native_effects.py"], "results/main_grid/native_effects"),
     "compute": (["collect_compute_used.py"], "results/compute"),
     "descriptor_selector": (["select_recipe_from_descriptors.py"], "results/descriptor_selector/v4_bacc"),
     "model_aware_selector": (["select_recipe_model_aware.py"], "results/descriptor_selector/model_aware_bacc"),
 }
-SLOW = {"tiny_datasets", "tiny_mechanism_check", "native_effects", "descriptor_selector", "model_aware_selector"}
+SLOW = {"small_data", "small_data_mechanism", "native_effects", "descriptor_selector", "model_aware_selector"}
 NEEDS_LIGHTGBM = {"descriptor_selector", "model_aware_selector"}
 
 

@@ -43,7 +43,7 @@ def report(df: pd.DataFrame, out: Path, out_table: Path) -> None:
     share = lambda m: 100 * by_a.loc[by_a["analysis"] == m, "train_h"].sum() / tot["train"]  # noqa: E731
     lines = [
         r"\begin{table}[tbp]", r"\centering",
-        rf"\caption{{\textbf{{The parameter sweep takes most of the {tot['train']:,.0f} training hours ({share('Parameter sweep'):.0f}\%), and the main grid about {share('Main grid'):.0f}\%.}}".replace(",", "{,}", 1),
+        rf"\caption{{\textbf{{The parameter sweep takes most of the {tot['train']:,.0f} training hours ({share('Parameter sweep'):.0f}\%), and the benchmark about {share('Benchmark'):.0f}\%.}}".replace(",", "{,}", 1),
         r"Only fits whose results enter a reported analysis are counted: the analysed repeat, refits in place of the fits they replaced, and each fit once, under the first analysis that uses it.",
         r"A fit is one training run of a (model, recipe or parameter variant, target, fold or seed) configuration; hours are summed wall-clock training times (all bag folds), without queueing, data loading or failed attempts.",
         r"Dataset families includes the Sugar region and \acrshort{msc} fitting-region checks, fitted in the same run.",

@@ -22,19 +22,20 @@ Every default input points to the published files, so a bare run reproduces the 
 | Part of the paper | Per-fold input | Analysis command |
 |---|---|---|
 | Main grid (normalised scores, rank tests, tiers, spectral-quality proxy) | `results/main_grid/fold_scores.csv.gz` | `python scripts/analyze_prep_effects_kfold.py --results-root <empty dir> --extra-cell-scores results/main_grid/fold_scores.csv.gz --out-dir <new dir>` |
-| Main grid in native units | the above, `prediction_metrics.csv.gz`, `subject_grouped_fold_scores.csv.gz`, the per-spectrum and tiny-dataset scores | `python scripts/analyze_study1_native_effects.py --out-dir <new dir>` |
+| Benchmark funnel | `configs/datasets/benchmark_funnel.json`, `configs/datasets/ramanbench_v1/` | `python scripts/build_benchmark_funnel.py --out-dir <new dir>` (needs `raman-data`; it loads the datasets whose labels are incomplete to count labelled spectra) |
+| Main grid in native units | the above, `prediction_metrics.csv.gz`, `subject_grouped_fold_scores.csv.gz`, the per-spectrum and small-data scores | `python scripts/analyze_study1_native_effects.py --out-dir <new dir>` |
 | Family recipes, chemometric versus foundation models | the above | `python scripts/family_recipes_by_median.py --out <new CSV>`, `python scripts/chemometric_vs_foundation.py --native-dir <copy of native_effects/>` |
 | Per-spectrum folds | `results/design_checks/per_spectrum_split/fold_scores.csv.gz` | as for the main grid |
 | Tuned models, physical units | `results/design_checks/{tuned_models,physical_units}/arm_fold_scores.csv.gz` | `python scripts/build_revision_cell_scores.py --arm A` (or `B`) `--fold-scores <arm CSV> --out <grid CSV>`, then as for the main grid with `--extra-cell-scores <grid CSV>` |
 | Parameter sweep | `results/parameter_sweep/fold_scores.csv.gz`, `method_alone_fold_scores.csv.gz` | `python scripts/analyze_kfold_param_ablation.py --skip-audit --out-dir <new dir>` (`--split-matched-only` for `split_matched/`) |
 | Parameter selection | `results/parameter_sweep/fold_scores.csv.gz` | `python scripts/analyze_param_hpo_generalization.py --out-dir <new dir>` |
-| Tiny datasets | `results/tiny_datasets/fold_scores.csv.gz` | `python scripts/analyze_small_n_study.py --out-dir <new dir>` |
-| Tiny datasets, mechanism check | `results/main_grid/native_effects/`, the two score files and collapse flags | `python scripts/tiny_mechanism_check.py --out-dir <new dir>` |
-| Tiny datasets, repeat variance | `fold_scores.csv.gz` and `fold_scores_repeats_1_to_9.csv.gz` | `python scripts/study9_repeat_variance.py --fold-scores <both> --out-dir <new dir>` |
+| Small-data ablation | the three `fold_scores*.csv.gz` files and `validation_scores.csv.gz` in `results/small_data/`, `configs/small_n_study/manifest_bench_v1.json` | `python scripts/analyze_small_n_study.py --out-dir <new dir>` |
+| Small data, mechanism check | `results/main_grid/native_effects/`, the main grid's and the small-data analysis and collapse flags | `python scripts/tiny_mechanism_check.py --out-dir <new dir>` |
 | Region and family checks (Sugar SNR and region, MSC fitting region, families) | `results/region_and_family_checks/fold_scores.csv.gz` and the three `refit_*` files | `python scripts/analyze_study5_kfold.py --refit-fold-scores <the three refit files> --out-dir <new dir>` |
 | Microgel region | `results/region_and_family_checks/microgel_region/fits/` | `python scripts/analyze_microgel_fingerprint_study.py --results-root results/region_and_family_checks/microgel_region/fits --out-dir <new dir>` |
-| Descriptor selector | `results/main_grid/fold_scores.csv.gz` and `analysis/degenerate_pools.csv`, `results/descriptor_selector/meta_features_{v3,v4}_swap.csv` and `fold_descriptors.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` (needs the `selector` extra) |
-| Model-aware selector | the above | `python scripts/select_recipe_model_aware.py --out-dir <new dir>`, then `model_aware_vs_family.py --per-pair <new dir>/per_pair.csv`, `model_aware_subset.py --per-pair <new dir>/per_pair.csv` and `model_aware_nested_reference.py --model-aware-dir <new dir>` |
+| Descriptor selector | `results/main_grid/fold_scores.csv.gz` and `analysis/degenerate_pools.csv`, `results/descriptor_selector/meta_features_{v3,v4}_benchmark.csv` and `fold_descriptors.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` (needs the `selector` extra) |
+| Model-aware selector | the above | `python scripts/select_recipe_model_aware.py --out-dir <new dir>`, then `model_aware_vs_family.py --per-pair <new dir>/per_pair.csv` (with `--pool` for the summary over both task types), `model_aware_subset.py --per-pair <new dir>/per_pair.csv` and `model_aware_nested_reference.py --model-aware-dir <new dir>` |
+| airPLS printed versus reference form | `results/parameter_sweep/airpls_check/{,swapped_targets/,benchmark_targets/}scores.csv` | `python scripts/airpls_check_summary.py --old <first> --new <second> <third> --out <new CSV>` |
 | airPLS form, tree ensembles | `results/design_checks/airpls_reference_trees/fold_scores.csv.gz`, `results/main_grid/prediction_metrics.csv.gz` | `python scripts/airpls_reference_trees.py --out-dir <new dir>` |
 | Compute | `results/compute/fits.csv.gz` | `python scripts/collect_compute_used.py --out-dir <new dir>` |
 | Paper tables | the published analysis outputs | `python scripts/write_study1_paper_tables.py --out-dir <new dir>`; `write_family_recipe_table.py`, `write_param_sweep_table.py` and `write_dataset_overview_table.py` with `--out <new file>` |
@@ -47,7 +48,7 @@ The descriptor-selector outputs (`results/descriptor_selector/`) were computed o
 
 ## 3. Refitting (cluster)
 
-The fits ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs; the fits that enter the analyses took about 18,700 training hours (17,100 for the CPU models, 1,600 for the GPU models), of which the main grid took about 1,500 and 1,150 (see `notebooks/00_overview.ipynb`).
+The fits ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs; the fits that enter the analyses took about 17,700 training hours (16,300 for the CPU models, 1,400 for the GPU models), of which the benchmark took about 1,200 and 1,100 (see `notebooks/00_overview.ipynb`).
 
 ### Environment
 
@@ -78,10 +79,13 @@ The builders regenerate the jobspecs of each part:
 python scripts/build_kfold_jobspecs_study1.py --out-cpu jobspecs/main_grid_cpu.txt --out-gpu jobspecs/main_grid_gpu.txt
 python scripts/build_kfold_jobspecs_param_ablation.py --n-repeats 1 --n-splits 3 --out jobspecs/parameter_sweep.txt
 python scripts/build_kfold_jobspecs.py --n-repeats 1 --n-splits 3 --out jobspecs/region_and_family_checks.txt
-python scripts/build_kfold_jobspecs_param_ablation.py --manifest configs/small_n_study/manifest.json \
-    --recipe-dir configs/preprocessing_ablation_dl --models configs/models/cpu_only.json \
-    --n-repeats 10 --n-splits 3 --out jobspecs/tiny_datasets.txt
+python scripts/build_kfold_jobspecs_param_ablation.py --manifest configs/small_n_study/manifest_bench_v1.json \
+    --recipe-dir configs/preprocessing_ablation_dl --models configs/models/study1_active.json \
+    --n-repeats 1 --n-splits 3 --out jobspecs/small_data.txt
 ```
+
+The main-grid builder reads `configs/datasets/{classification,regression}_bench_v1.json` and the target restriction in `regression_bench_v1.targets.json`.
+The small-data jobspec lists every target of the ten datasets; keep the lines of the targets in the manifest's `targets` lists (on the two gasoline datasets only target 1, the octane number).
 
 The jobspec of the region and family checks that was actually fitted is included as `cluster/jobspecs/study5_v2/study5_v2_rep0_full_scope.txt`, because `scripts/analyze_study5_kfold.py` reads it to define the expected cells.
 The config generators (`scripts/generate_*_configs.py`) rewrite the files under `configs/` when run; the committed configs are their exact output.

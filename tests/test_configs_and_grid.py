@@ -60,29 +60,27 @@ def test_recipe_configs_carry_no_machine_specific_paths():
 
 # --- Study 1 scope ------------------------------------------------------------------------------
 
-def test_study1_dataset_lists_match_metadata_and_manifest(metadata):
-    regression = _json("datasets/regression_study1_100target.json")
-    classification = _json("datasets/classification_study1_100target.json")
-    assert len(set(regression) | set(classification)) == len(regression) + len(classification) == 44
+def test_benchmark_dataset_lists_match_metadata(metadata):
+    regression = _json("datasets/regression_bench_v1.json")
+    classification = _json("datasets/classification_bench_v1.json")
+    assert (len(regression), len(classification)) == (26, 13)
+    assert len(set(regression) | set(classification)) == 39
     assert all(metadata[d]["task_type"] == "Regression" for d in regression)
     assert all(metadata[d]["task_type"] == "Classification" for d in classification)
     assert all(metadata[d]["n_samples"] >= 50 for d in regression + classification)
-
-    manifest = _json("datasets/study1_100target_manifest.json")
-    strata = manifest["strata"]
-    assert sum(s["n_targets"] for s in strata.values()) == manifest["total_targets"] == 100
-    # The strata describe the original selection; the target swap added these two datasets after it.
-    swapped_in = {"ecoli_fermentation", "ecoli_metabolites_dig4bio"}
-    assert {d for s in strata.values() for d in s["datasets"]} | swapped_in == set(regression) | set(classification)
+    # The sidecar drops the octane number (22 labelled spectra) of the two gasoline datasets.
+    targets = _json("datasets/regression_bench_v1.targets.json")["targets"]
+    assert set(targets) == {"fuel_benchtop", "fuel_handheld"}
+    assert all(1 not in t and len(t) == 11 for t in targets.values())
 
 
 def test_published_study1_grid_matches_the_configured_scope(study1_cells, metadata):
-    regression = set(_json("datasets/regression_study1_100target.json"))
-    classification = set(_json("datasets/classification_study1_100target.json"))
+    regression = set(_json("datasets/regression_bench_v1.json"))
+    classification = set(_json("datasets/classification_bench_v1.json"))
     roster = _json("models/study1_active.json")
 
     assert set(study1_cells["dataset"]) == regression | classification
-    assert study1_cells["key"].nunique() == 100
+    assert study1_cells["key"].nunique() == 104
     assert set(study1_cells["model"]) == set(roster) and len(roster) == 15
     assert set(study1_cells["recipe"]) == set(PRIMARY_ANALYSIS_RECIPES)
 
@@ -137,15 +135,16 @@ def test_study2_scope(metadata):
     assert not datasets & set(manifest["excluded_datasets"])
 
 
-def test_study9_scope_is_tiny_and_disjoint_from_study1(metadata):
-    manifest = _json("small_n_study/manifest.json")
-    datasets = [e["dataset_id"] for e in manifest["selection_table"]]
-    assert len(datasets) == manifest["n_datasets"] == 16
-    assert sum(e["n_targets"] for e in manifest["selection_table"]) == manifest["n_targets"] == 41
-    assert all(metadata[d]["n_samples"] < 50 for d in datasets)
-    study1 = set(_json("datasets/regression_study1_100target.json")) | set(
-        _json("datasets/classification_study1_100target.json"))
-    assert not set(datasets) & study1
+def test_small_data_scope_is_disjoint_from_the_benchmark(metadata, study1_cells):
+    manifest = _json("small_n_study/manifest_bench_v1.json")
+    keys = {f"{e['dataset_id']}__{i}" for e in manifest["selection_table"]
+            for i in e.get("targets", range(e["n_targets"]))}
+    assert (len({e["dataset_id"] for e in manifest["selection_table"]}), len(keys)) == (10, 15)
+    assert (manifest["n_datasets"], manifest["n_targets"]) == (10, 15)
+    assert not keys & set(study1_cells["key"])
+    # Below 50 spectra, except the octane number of the two gasoline datasets (22 labelled spectra).
+    assert all(metadata[e["dataset_id"]]["n_samples"] < 50 for e in manifest["selection_table"]
+               if not e["dataset_id"].startswith("fuel_"))
     assert manifest["analysis_repeats"] == [0]
 
 

@@ -13,17 +13,17 @@ Med.: median over (model, target) pairs; Mean: mean over targets with 95\% boots
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
 Rule & Med. & Mean & Worse & Med. & Mean & Worse \\
 \midrule
-Global recipe (\texttt{bc\_sg\_snv} / \texttt{snv}) & $-8$ & $-12_{[-19,\,-5]}$ & 31 & $+1.3$ & $+4.8_{[+2.1,\,+7.9]}$ & 28 \\
-Family recipe, chosen on the other datasets & $-9$ & $-16_{[-22,\,-11]}$ & 24 & $+1.1$ & $+5.0_{[+2.2,\,+8.1]}$ & 31 \\
-Family recipe, related datasets also held out & $-7$ & $-14_{[-20,\,-9]}$ & 26 & $+1.1$ & $+4.8_{[+2.1,\,+7.8]}$ & 31 \\
-Per-model recipe, chosen on the other datasets & $-8$ & $-14_{[-20,\,-8]}$ & 28 & $+1.1$ & $+4.9_{[+1.9,\,+7.9]}$ & 33 \\
-Per-model recipe, related datasets also held out & $-6$ & $-11_{[-17,\,-5]}$ & 32 & $+1.1$ & $+4.8_{[+1.9,\,+7.8]}$ & 33 \\
-Per-task \acrshort{cv} & $-13$ & $-22_{[-27,\,-17]}$ & 20 & $+2.1$ & $+7.1_{[+4.3,\,+10.3]}$ & 19 \\
+Global recipe (\texttt{bc\_sg\_snv} / \texttt{snv}) & $-10$ & $-13_{[-20,\,-6]}$ & 27 & $+1.2$ & $+4.2_{[+1.6,\,+7.5]}$ & 30 \\
+Family recipe, chosen on the other datasets & $-11$ & $-17_{[-23,\,-11]}$ & 23 & $+1.2$ & $+4.4_{[+1.9,\,+7.7]}$ & 29 \\
+Family recipe, related datasets also held out & $-11$ & $-16_{[-22,\,-10]}$ & 22 & $+1.2$ & $+4.5_{[+1.9,\,+7.5]}$ & 29 \\
+Per-model recipe, chosen on the other datasets & $-10$ & $-14_{[-21,\,-8]}$ & 26 & $+1.2$ & $+4.5_{[+1.8,\,+7.8]}$ & 33 \\
+Per-model recipe, related datasets also held out & $-9$ & $-13_{[-18,\,-7]}$ & 28 & $+1.2$ & $+4.5_{[+1.9,\,+7.7]}$ & 32 \\
+Per-task \acrshort{cv} & $-16$ & $-23_{[-28,\,-19]}$ & 17 & $+1.8$ & $+6.1_{[+3.2,\,+9.7]}$ & 17 \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Optimistic: chosen in-sample or on folds whose models were trained on the scored spectra}} \\
-Model's best recipe, in-sample & $-9$ & $-16_{[-22,\,-10]}$ & 24 & $+1.4$ & $+5.5_{[+3.0,\,+8.5]}$ & 30 \\
-Per task, chosen on two folds, scored on the third & $-17$ & $-25_{[-30,\,-20]}$ & 17 & $+2.1$ & $+7.2_{[+4.4,\,+10.4]}$ & 21 \\
-Oracle, in-sample & $-21$ & $-29_{[-35,\,-24]}$ & 1 & $+4.7$ & $+9.0_{[+6.4,\,+11.8]}$ & 1 \\
+Model's best recipe, in-sample & $-11$ & $-16_{[-22,\,-10]}$ & 23 & $+1.3$ & $+5.0_{[+2.4,\,+8.3]}$ & 30 \\
+Per task, chosen on two folds, scored on the third & $-20$ & $-26_{[-32,\,-22]}$ & 15 & $+1.5$ & $+6.1_{[+3.2,\,+9.3]}$ & 26 \\
+Oracle, in-sample & $-24$ & $-32_{[-38,\,-27]}$ & 1 & $+3.9$ & $+8.0_{[+5.3,\,+11.2]}$ & 2 \\
 \bottomrule
 \end{tabular}
 \end{table*}

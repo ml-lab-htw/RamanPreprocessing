@@ -1,0 +1,44 @@
+{
+  "_description": "Targets of the main benchmark (RamanBench v1 target list minus provider-preprocessed, trivial, not learnable and fewer than 50 labelled spectra) that the earlier main grid had not fitted. Fitted separately with the main-grid protocol; their fold scores are part of the main grid's score files.",
+  "classification": {
+    "chlorinated_samples": [
+      0
+    ],
+    "cspp_serum_metabolites": [
+      0
+    ],
+    "locust_phase_hemolymph": [
+      0
+    ]
+  },
+  "regression": {
+    "adenine_solid_gold": [
+      0
+    ],
+    "bioprocess_analytes_tec5": [
+      0,
+      1,
+      2
+    ],
+    "ecoli_fermentation": [
+      1
+    ],
+    "ecoli_metabolites": [
+      0,
+      1
+    ],
+    "ecoli_metabolites_dig4bio": [
+      0,
+      2
+    ],
+    "microgel_size_raw_global": [
+      0
+    ],
+    "sugar_mixtures_high_snr": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

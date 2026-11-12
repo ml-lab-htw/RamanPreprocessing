@@ -77,7 +77,7 @@ SKLEARN_MODELS = ["tree", "linear", "rf", "knn"]
 # seven instruments), so a selector can recognise the sibling instead of generalising.
 # Leave-one-family-out (--holdout family) removes the whole family at once.
 FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "ecoli_", "fuel_",
-                   "microgel_size_"]
+                   "microgel_size_", "sugar_mixtures_"]
 
 
 def _family(dataset_id: str) -> str:

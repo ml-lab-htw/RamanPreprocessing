@@ -11,8 +11,9 @@ contract ``cluster/run_kfold_experiment_batched.sbatch`` / ``cluster/run_kfold_e
 expect, matching RamanBench's own ``run_experiment.py`` job-identity contract ("one process = one
 (model, dataset, target, repeat, fold, config-index) experiment").
 
-Dataset/target scope: ``configs/datasets/{classification,regression}_study1_100target.json`` (42
-datasets, 100 targets), ``task_type``/``n_targets`` from ``configs/dataset_metadata.json``.
+Dataset/target scope: ``configs/datasets/{classification,regression}_bench_v1.json`` (+ the
+``.targets.json`` sidecar; 39 datasets, 104 targets, the benchmark built by
+``scripts/build_benchmark_funnel.py``), ``task_type``/``n_targets`` from ``configs/dataset_metadata.json``.
 Recipe scope: ``scripts/generate_prep_configs.py::PRIMARY_ANALYSIS_RECIPES`` (23 recipes), each
 read from ``configs/preprocessing_ablation_dl/<recipe>.json`` -- ``run_experiment.py``'s
 ``_load_recipe_config`` only reads the top-level ``preprocessing``/``preprocessing_params`` keys
@@ -51,8 +52,8 @@ GPU_MODELS = {"DEEPCNN", "REZERONET", "TABICLV2", "RAMANPFN", "TABPFN-V3.5", "KU
 CLASSIFICATION_ONLY_MODELS = {"PCALDA"}
 
 DEFAULT_DATASET_LISTS = [
-    "configs/datasets/classification_study1_100target.json",
-    "configs/datasets/regression_study1_100target.json",
+    "configs/datasets/classification_bench_v1.json",
+    "configs/datasets/regression_bench_v1.json",
 ]
 
 

@@ -5,7 +5,7 @@ Code, configurations and analysis outputs for the paper
 > **Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models**
 > Mario Koddenbrock, Christoph Lange, Mariano N. Cruz Bournazou, Peter Neubauer, Erik Rodner
 
-The study crosses 23 preprocessing recipes with 15 models from five families (chemometric, kernel, tree ensembles, deep learning, tabular foundation models) on 100 Raman prediction targets from 44 public datasets, and checks the result against the design of the main grid (subject-grouped folds, tuned models, physical-unit parameters), parameter tuning, tiny datasets, spectral quality, spectral regions and families of related datasets.
+The study crosses 23 preprocessing recipes with 15 models from five families (chemometric, kernel, tree ensembles, deep learning, tabular foundation models) on 104 Raman prediction targets from 39 public datasets, the targets of RamanBench v1 that remain after removing provider-preprocessed, trivial and not-learnable targets and those with fewer than 50 labelled spectra. It checks the result against the design of the main grid (subject-grouped folds, tuned models, physical-unit parameters), parameter tuning, small data (the 15 targets with fewer than 50 labelled spectra), spectral quality, spectral regions and families of related datasets.
 It is built on [RamanBench](https://github.com/ml-lab-htw/RamanBench), which provides the datasets, models, preprocessing methods and the cross-validation runner.
 
 ## Quick start
@@ -31,7 +31,7 @@ One notebook per part of the paper; folder and notebook names follow the paper's
 | [`03_spectral_quality`](notebooks/03_spectral_quality.ipynb) | Preprocessing benefit and spectral quality | Does recipe benefit depend on spectral quality? Does averaging spectra help? |
 | [`04_region_checks`](notebooks/04_region_checks.ipynb) | Spectral regions | Do source-defined spectral regions help? |
 | [`05_dataset_families`](notebooks/05_dataset_families.ipynb) | Related datasets | Are recipe effects consistent across instruments and substrates? |
-| [`06_tiny_datasets`](notebooks/06_tiny_datasets.ipynb) | Recipe selection on tiny datasets | Does per-target recipe selection still work below 50 spectra? |
+| [`06_small_data`](notebooks/06_small_data.ipynb) | Small-data ablation | Does per-target recipe selection still work below 50 labelled spectra? |
 
 [`docs/studies.md`](docs/studies.md) describes the design of each part and the shared analysis conventions, and lists the script and output folder behind every result; [`results/README.md`](results/README.md) maps every results folder to the paper.
 
@@ -43,11 +43,12 @@ configs/      dataset lists, model rosters, dataset metadata and one JSON per pr
   param_ablation/              parameter-sweep variants and manifest
   dataset_specific_ablation/   region and family checks (Sugar SNR and region, MSC fitting region, dataset families)
   microgel_fp_study/           Microgel region check
-  small_n_study/               tiny-dataset study
+  small_n_study/               small-data ablation
+  datasets/                    benchmark scope, the RamanBench v1 target list and the funnel config
 scripts/      standalone config generators, jobspec builders, runners, analyses and plots (each has --help)
 cluster/      SLURM workers and submission scripts
 results/      per-fold scores of every fit and the analysis outputs, one folder per part of the paper
-  main_grid/  design_checks/  parameter_sweep/  parameter_selection/  tiny_datasets/
+  benchmark_funnel/  main_grid/  design_checks/  parameter_sweep/  parameter_selection/  small_data/
   spectral_quality/  region_and_family_checks/  descriptor_selector/  compute/  paper_tables/
 notebooks/    one notebook per part of the paper
 src/raman_preprocessing_paper/   result loaders for the notebooks and the figure pipeline
@@ -69,10 +70,10 @@ docs/         study designs and reproduction guide
 ```bash
 pip install -e ".[dev]"
 pytest              # about 30 s
-pytest --run-slow   # also re-runs the tiny-dataset and native-effects analyses and executes every notebook
+pytest --run-slow   # also re-runs the small-data, native-effects and selector analyses and executes every notebook
 ```
 
-The tests check the normalised score and rank statistics, the configs and jobspecs against the published grid, the paper's headline numbers in `results/`, that every notebook reference resolves, that every script answers `--help` without writing files, and that re-running the analyses of Studies 3c, 4a, 5 (and, with `--run-slow`, 9) on the shipped per-fold scores reproduces the published outputs.
+The tests check the normalised score and rank statistics, the configs and jobspecs against the published grid, the paper's headline numbers in `results/`, that every notebook reference resolves, that every script answers `--help` without writing files, and that re-running the analyses on the shipped per-fold scores reproduces the published outputs and the paper's tables.
 
 ## Data
 

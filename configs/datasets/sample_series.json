@@ -13,7 +13,12 @@
             "bioprocess_analytes_mettler_toledo",
             "bioprocess_analytes_timegate",
             "bioprocess_analytes_tornado",
-            "bioprocess_substrates"
+            "bioprocess_substrates",
+            "bioprocess_analytes_tec5"
+        ],
+        "sugar_mixtures": [
+            "sugar_mixtures_high_snr",
+            "sugar_mixtures_low_snr"
         ],
         "microgel_size": [
             "microgel_size_lf_fingerprint",

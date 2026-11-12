@@ -30,7 +30,7 @@ Study-9-specific figures. Written to ``<analysis-dir>/figures/``:
 
 Usage
 -----
-    python scripts/plot_small_n_study.py --config configs/small_n_study/manifest.json
+    python scripts/plot_small_n_study.py --config configs/small_n_study/manifest_bench_v1.json
 """
 
 from __future__ import annotations
@@ -213,11 +213,11 @@ def plot_study1_vs_study9(recipes: pd.DataFrame, agree: pd.DataFrame, families: 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest.json"),
-                    help="Study 9 manifest (accepted for the --config convention; the figures only "
+    ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest_bench_v1.json"),
+                    help="Small-data manifest (accepted for the --config convention; the figures only "
                          "read --analysis-dir).")
     ap.add_argument("--analysis-dir",
-                    default=str(REPO_ROOT / "results" / "tiny_datasets" / "analysis"))
+                    default=str(REPO_ROOT / "results" / "small_data" / "analysis"))
     ap.add_argument("--out-dir", default=None, help="Default: <analysis-dir>/figures")
     ap.add_argument("--mark-preliminary", action="store_true")
     args = ap.parse_args()

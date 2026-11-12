@@ -12,8 +12,8 @@ models under one shared 3-fold split, and records (a) how far the two corrected 
 Runs where raman_data and raman_bench are installed (the cluster env):
 
     python scripts/airpls_correction_check.py \
-        --dataset-lists configs/datasets/regression_study1_100target.json \
-                        configs/datasets/classification_study1_100target.json \
+        --dataset-lists configs/datasets/regression_bench_v1.json \
+                        configs/datasets/classification_bench_v1.json \
         --max-spectra 3000 --out results/parameter_sweep/airpls_check
 """
 import argparse
@@ -98,8 +98,9 @@ def _load(name, cache_dir):
     from types import SimpleNamespace
 
     from raman_bench.benchmark import RamanBenchmark
-    shim = SimpleNamespace(use_mirror=True, mirror_repo="HTW-KI-Werkstatt/RamanBench",
-                           cache_dir_raw=str(Path(cache_dir) / "datasets_mirror"))
+    # fallback_to_source/mirror_revision: read by the RamanBench loader; mirror only, a failed load raises
+    shim = SimpleNamespace(use_mirror=True, mirror_repo="HTW-KI-Werkstatt/RamanBench", mirror_revision=None,
+                           fallback_to_source=False, cache_dir_raw=str(Path(cache_dir) / "datasets_mirror"))
     shim._load_from_mirror = lambda n: RamanBenchmark._load_from_mirror(shim, n)
     return RamanBenchmark._load_raman_dataset(shim, name)
 

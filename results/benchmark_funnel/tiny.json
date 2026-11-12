@@ -1,0 +1,40 @@
+{
+ "classification": {},
+ "regression": {
+  "acetic_acid_species": [
+   0,
+   1
+  ],
+  "ait_glucose_blood_sers": [
+   0
+  ],
+  "citric_acid_species": [
+   1
+  ],
+  "formic_acid_species": [
+   0,
+   1,
+   2
+  ],
+  "fuel_benchtop": [
+   1
+  ],
+  "fuel_handheld": [
+   1
+  ],
+  "itaconic_acid_species": [
+   0,
+   1
+  ],
+  "levulinic_acid_species": [
+   0,
+   1
+  ],
+  "microgel_synthesis": [
+   0
+  ],
+  "streptococcus_thermophilus_fermentation_kaiser": [
+   1
+  ]
+ }
+}

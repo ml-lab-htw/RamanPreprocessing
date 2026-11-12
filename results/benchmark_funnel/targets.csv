@@ -1,0 +1,163 @@
+dataset,target_idx,target_name,task_type,n_spectra,n_labelled,step
+alzheimer,0,target,classification,1151,1151,
+cancer_cell_(cooh)2,0,target,classification,627,627,provider_preprocessed
+cancer_cell_cooh,0,target,classification,633,633,provider_preprocessed
+cancer_cell_nh2,0,target,classification,632,632,provider_preprocessed
+chlorinated_samples,0,target,classification,230,230,
+comfile_stroke,0,target,classification,4020,4020,
+covid19_salvia,0,target,classification,2501,2501,
+diabetes_skin_ear_lobe,0,target,classification,20,20,provider_preprocessed
+diabetes_skin_inner_arm,0,target,classification,20,20,provider_preprocessed
+diabetes_skin_thumbnail,0,target,classification,20,20,provider_preprocessed
+diabetes_skin_vein,0,target,classification,20,20,provider_preprocessed
+hair_dyes_sers,0,target,classification,1713,1713,trivial
+head_neck_cancer,0,target,classification,111,111,provider_preprocessed
+locust_phase_hemolymph,0,target,classification,5000,5000,
+microplastics_weathered,0,target,classification,97,97,trivial
+parkinson,0,target,classification,1476,1476,
+pharmaceutical_ingredients,0,target,classification,3510,3510,trivial
+wheat_lines,0,target,classification,53134,53134,
+serum_alzheimer_disease,0,target,classification,3417,3417,
+serum_prostate_cancer,0,target,classification,12601,12601,
+rruff_mineral_raw,0,target,classification,5244,5244,
+mlrod,0,target,classification,130061,130061,
+bacteria_identification,0,target,classification,78500,78500,provider_preprocessed
+cspp_serum_metabolites,0,target,classification,150,150,
+marine_pathogens,0,target,classification,1138,1138,provider_preprocessed
+marine_pathogens_binary,0,target,classification,261,261,provider_preprocessed
+synthetic_organic_pigments_raw,0,target,classification,325,325,
+amino_acids_glycine,0,target,regression,90,90,provider_preprocessed
+amino_acids_leucine,0,target,regression,90,90,provider_preprocessed
+amino_acids_phenylalanine,0,target,regression,90,90,provider_preprocessed
+amino_acids_tryptophan,0,target,regression,90,90,provider_preprocessed
+bioprocess_substrates,0,Glucose,regression,6960,6472,
+bioprocess_substrates,1,Glycerol,regression,6960,6688,
+bioprocess_substrates,2,Acetate,regression,6960,6462,
+bioprocess_substrates,3,EnPump,regression,6960,6894,
+bioprocess_substrates,4,Nitrate,regression,6960,6830,
+bioprocess_substrates,5,Yeast_Extract,regression,6960,6884,
+bioprocess_substrates,6,total_phosphate,regression,6960,6960,
+bioprocess_substrates,7,total_sulfate,regression,6960,6960,
+ecoli_fermentation,0,Glucose,regression,379,373,
+ecoli_fermentation,1,Acetate,regression,379,379,
+ecoli_metabolites,0,Glucose,regression,1920,1920,
+ecoli_metabolites,1,Sodium_Acetate,regression,1920,1920,
+ecoli_metabolites_dig4bio,0,Glucose (g/L),regression,384,384,
+ecoli_metabolites_dig4bio,1,Sodium Acetate (g/L),regression,384,384,
+ecoli_metabolites_dig4bio,2,Magnesium Acetate (g/L),regression,384,384,
+ht_raman_bio_catalysis_axp,0,Adenosin,regression,344,344,
+ht_raman_bio_catalysis_axp,1,ADP,regression,344,344,
+ht_raman_bio_catalysis_axp,2,AMP,regression,344,344,
+ht_raman_bio_catalysis_axp,3,ATP,regression,344,344,
+fuel_benchtop,0,Research Octane Number,regression,179,179,
+fuel_benchtop,1,Motor Octane Number,regression,179,22,tiny
+fuel_benchtop,2,Ethanol Content (%),regression,179,164,
+fuel_benchtop,3,Ethyl Tert-Butyl Ether (ETBE),regression,179,164,
+fuel_benchtop,4,Methyl Tert-Butyl Ether (MTBE),regression,179,164,
+fuel_benchtop,5,Density at 15°C,regression,179,164,
+fuel_benchtop,6,Water Content,regression,179,164,
+fuel_benchtop,7,Oxygenates Content,regression,179,164,
+fuel_benchtop,8,Oxygen Content,regression,179,164,
+fuel_benchtop,9,Olefins Content,regression,179,164,
+fuel_benchtop,10,Aromatics Content,regression,179,164,
+fuel_benchtop,11,Benzene Content,regression,179,164,
+fuel_handheld,0,Research Octane Number,regression,179,179,
+fuel_handheld,1,Motor Octane Number,regression,179,22,tiny
+fuel_handheld,2,Ethanol Content (%),regression,179,164,
+fuel_handheld,3,Ethyl Tert-Butyl Ether (ETBE),regression,179,164,
+fuel_handheld,4,Methyl Tert-Butyl Ether (MTBE),regression,179,164,
+fuel_handheld,5,Density at 15°C,regression,179,164,
+fuel_handheld,6,Water Content,regression,179,164,
+fuel_handheld,7,Oxygenates Content,regression,179,164,
+fuel_handheld,8,Oxygen Content,regression,179,164,
+fuel_handheld,9,Olefins Content,regression,179,164,
+fuel_handheld,10,Aromatics Content,regression,179,164,
+fuel_handheld,11,Benzene Content,regression,179,164,
+yeast_fermentation,0,Glucose [mol / L],regression,58,58,
+yeast_fermentation,1,Fructose [mol / L],regression,58,58,
+yeast_fermentation,2,Glycerol [mol / L],regression,58,58,
+yeast_fermentation,3,Ethanol [mol / L],regression,58,58,
+ralstonia_fermentations,0,Cell Dry Weight [g/L],regression,82,81,
+ralstonia_fermentations,1,Fructose HPLC [g/L],regression,82,80,
+ralstonia_fermentations,2,Hhx [g/L],regression,82,79,
+ralstonia_fermentations,3,HB [g/L],regression,82,78,
+ralstonia_fermentations,4,Residual CDW [g/L],regression,82,78,
+ralstonia_fermentations,5,Urea kit [g/L],regression,82,77,
+bioprocess_analytes_anton_532,0,Glucose,regression,270,270,
+bioprocess_analytes_anton_532,1,Acetate,regression,270,270,
+bioprocess_analytes_anton_532,2,MagnesiumSulfate,regression,270,270,
+bioprocess_analytes_anton_785,0,Glucose,regression,270,270,
+bioprocess_analytes_anton_785,1,Acetate,regression,270,270,
+bioprocess_analytes_anton_785,2,MagnesiumSulfate,regression,270,270,
+bioprocess_analytes_kaiser,0,Glucose,regression,134,134,
+bioprocess_analytes_kaiser,1,Acetate,regression,134,134,
+bioprocess_analytes_kaiser,2,MagnesiumSulfate,regression,134,134,
+bioprocess_analytes_metrohm,0,Glucose,regression,399,399,
+bioprocess_analytes_metrohm,1,Acetate,regression,399,399,
+bioprocess_analytes_metrohm,2,MagnesiumSulfate,regression,399,399,
+bioprocess_analytes_mettler_toledo,0,Glucose,regression,275,275,
+bioprocess_analytes_mettler_toledo,1,Acetate,regression,275,275,
+bioprocess_analytes_mettler_toledo,2,MagnesiumSulfate,regression,275,275,
+bioprocess_analytes_tec5,0,Glucose,regression,395,395,
+bioprocess_analytes_tec5,1,Acetate,regression,395,395,
+bioprocess_analytes_tec5,2,MagnesiumSulfate,regression,395,395,
+bioprocess_analytes_timegate,0,Glucose,regression,133,133,
+bioprocess_analytes_timegate,1,Acetate,regression,133,133,
+bioprocess_analytes_timegate,2,MagnesiumSulfate,regression,133,133,
+bioprocess_analytes_tornado,0,Glucose,regression,385,385,
+bioprocess_analytes_tornado,1,Acetate,regression,385,385,
+bioprocess_analytes_tornado,2,MagnesiumSulfate,regression,385,385,
+streptococcus_thermophilus_fermentation_kaiser,0,Lactose,regression,14,14,not_learnable
+streptococcus_thermophilus_fermentation_kaiser,1,Galactose,regression,14,14,tiny
+streptococcus_thermophilus_fermentation_kaiser,2,Lactate,regression,14,14,not_learnable
+streptococcus_thermophilus_fermentation_kaiser,3,OD600,regression,14,14,not_learnable
+streptococcus_thermophilus_fermentation_timegate,0,Lactose,regression,14,14,not_learnable
+streptococcus_thermophilus_fermentation_timegate,1,Galactose,regression,14,14,not_learnable
+streptococcus_thermophilus_fermentation_timegate,2,Lactate,regression,14,14,not_learnable
+streptococcus_thermophilus_fermentation_timegate,3,OD600,regression,14,14,not_learnable
+kaiser_ecoli_fermentation_supernatant,0,time_h,regression,14,14,provider_preprocessed
+kaiser_ecoli_fermentation_supernatant,1,OD600,regression,14,14,provider_preprocessed
+kaiser_ecoli_fermentation_supernatant,2,Glucose,regression,14,10,provider_preprocessed
+kaiser_ecoli_fermentation_supernatant,3,Acetate,regression,14,11,provider_preprocessed
+kaiser_ecoli_fermentation,0,time_h,regression,14,14,provider_preprocessed
+kaiser_ecoli_fermentation,1,OD600,regression,14,14,provider_preprocessed
+kaiser_ecoli_fermentation,2,Glucose,regression,14,10,provider_preprocessed
+kaiser_ecoli_fermentation,3,Acetate,regression,14,11,provider_preprocessed
+tg_ecoli_fermentation_supernatant,0,time_h,regression,13,13,provider_preprocessed
+tg_ecoli_fermentation_supernatant,1,OD600,regression,13,13,provider_preprocessed
+tg_ecoli_fermentation_supernatant,2,Glucose,regression,13,9,provider_preprocessed
+tg_ecoli_fermentation_supernatant,3,Acetate,regression,13,10,provider_preprocessed
+tg_ecoli_fermentation,0,time_h,regression,12,12,provider_preprocessed
+tg_ecoli_fermentation,1,OD600,regression,12,12,provider_preprocessed
+tg_ecoli_fermentation,2,Glucose,regression,12,8,provider_preprocessed
+tg_ecoli_fermentation,3,Acetate,regression,12,9,provider_preprocessed
+sugar_mixtures_low_snr,0,Sucrose,regression,7840,7840,
+sugar_mixtures_low_snr,1,Fructose,regression,7840,7840,
+sugar_mixtures_low_snr,2,Maltose,regression,7840,7840,
+sugar_mixtures_low_snr,3,Glucose,regression,7840,7840,
+sugar_mixtures_high_snr,0,Sucrose,regression,1960,1960,
+sugar_mixtures_high_snr,1,Fructose,regression,1960,1960,
+sugar_mixtures_high_snr,2,Maltose,regression,1960,1960,
+sugar_mixtures_high_snr,3,Glucose,regression,1960,1960,
+adenine_colloidal_gold,0,target,regression,225,225,
+adenine_solid_gold,0,target,regression,810,810,
+adenine_colloidal_silver,0,target,regression,630,630,
+adenine_solid_silver,0,target,regression,1851,1851,
+flow_microgel_synthesis,0,target,regression,86,86,
+microgel_synthesis,0,target,regression,14,14,tiny
+succinic_acid_species,0,pH,regression,70,70,
+succinic_acid_species,1,Mass of NaOH,regression,70,70,
+levulinic_acid_species,0,pH,regression,36,36,tiny
+levulinic_acid_species,1,Mass of NaOH,regression,36,36,tiny
+formic_acid_species,0,Formic acid (FA),regression,24,24,tiny
+formic_acid_species,1,Formiate (FA-),regression,24,24,tiny
+formic_acid_species,2,water,regression,24,24,tiny
+citric_acid_species,0,Citric acid (CA),regression,45,45,trivial
+citric_acid_species,1,Citrate 1 (CA-),regression,45,45,tiny
+itaconic_acid_species,0,Itaconic acid (IA),regression,21,21,tiny
+itaconic_acid_species,1,Itaconate 1 (IA-),regression,21,21,tiny
+itaconic_acid_species,2,Itaconate 2 (IA2-),regression,21,21,trivial
+acetic_acid_species,0,Acetic Acid (AA),regression,42,42,tiny
+acetic_acid_species,1,Acetate (AA-),regression,42,42,tiny
+microgel_size_raw_global,0,target,regression,235,235,
+ait_glucose_blood_sers,0,target,regression,35,35,tiny

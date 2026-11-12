@@ -56,7 +56,7 @@ HIGHER_BETTER = {"roc_auc": True, "log_loss": False, "rmse": False, "balanced_ac
 ID_V3 = ["key", "dataset_id", "target_idx", "task_type", "n_samples_used", "n_channels_used"]
 SEED = 0
 FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "ecoli_", "fuel_",
-                   "microgel_size_"]
+                   "microgel_size_", "sugar_mixtures_"]
 APRIORI = ["rf_cls", "knn", "ridge_multi", "rf_multi", "lowrank", "lgbm_rank", "portfolio", "fs_ridge"]
 # Tabular foundation models (TabArena classes, as in Study 1 and analyze_recipe_selector.py); they
 # need a CUDA GPU (Kumo's Triton kernels), so run them on a GPU machine with ``--preset fm``.
@@ -455,8 +455,8 @@ def main() -> None:
     ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
     ap.add_argument("--degenerate-pools", default=str(REPO_ROOT / "results/main_grid/analysis/degenerate_pools.csv"),
                     help="All-tied (model, target) pools, left out as in the main analyses")
-    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_swap.csv"))
-    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_swap.csv"))
+    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_benchmark.csv"))
+    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_benchmark.csv"))
     ap.add_argument("--landmarks", nargs="+", default=["RIDGE", "PLS", "KNN"])
     ap.add_argument("--groups", nargs="+", default=["regression", "classification"])
     ap.add_argument("--feature-sets", nargs="+", default=["v3", "unsup", "spectro", "sup", "mfe", "all"])

@@ -1,0 +1,280 @@
+{
+  "status": "completed: small-data ablation of the main benchmark (results/benchmark_funnel/tiny.json); repeat 0 is analysed",
+  "scientific_question": "Do the recipe choices of the main benchmark hold for targets with fewer than 50 labelled spectra?",
+  "pipeline": "B",
+  "n_splits": 3,
+  "n_repeats": 10,
+  "n_fits_per_cell": 30,
+  "analysis_repeats": [
+    0
+  ],
+  "analysis_repeats_note": "Fitted with n_repeats=10, but analysed on repeat 0 only (one 3-fold CV run, like every other study). Any Study 9 reader must default to these repeats (--repeats, default [0]) and filter fold results to them before aggregating; repeats 1-9 are kept on disk for an explicit sensitivity analysis only.",
+  "recipe_dir": "configs/preprocessing_ablation_dl",
+  "models_file": "configs/models/study1_active.json",
+  "n_primary_recipes": 23,
+  "n_datasets": 10,
+  "n_targets": 15,
+  "metric_policy": {
+    "binary_classification": {
+      "condition": "n_classes == 2",
+      "metric": "roc_auc",
+      "higher_is_better": true
+    },
+    "multiclass_classification": {
+      "condition": "n_classes > 2",
+      "metric": "log_loss",
+      "higher_is_better": false
+    },
+    "regression": {
+      "condition": "task_type == Regression",
+      "metric": "rmse",
+      "higher_is_better": false
+    },
+    "subtype_source": "configs/dataset_metadata.json:n_classes",
+    "pool_metric_strata": false
+  },
+  "selection_table": [
+    {
+      "dataset_id": "acetic_acid_species",
+      "n_samples": 42,
+      "n_features": 11084,
+      "n_targets": 2,
+      "targets": [
+        0,
+        1
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "ait_glucose_blood_sers",
+      "n_samples": 35,
+      "n_features": 1999,
+      "n_targets": 1,
+      "targets": [
+        0
+      ],
+      "task_type": "Regression",
+      "domain": "Medical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "citric_acid_species",
+      "n_samples": 45,
+      "n_features": 11084,
+      "n_targets": 2,
+      "targets": [
+        1
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "formic_acid_species",
+      "n_samples": 24,
+      "n_features": 11084,
+      "n_targets": 3,
+      "targets": [
+        0,
+        1,
+        2
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "fuel_benchtop",
+      "n_samples": 179,
+      "n_features": 961,
+      "n_targets": 12,
+      "targets": [
+        1
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "fuel_handheld",
+      "n_samples": 179,
+      "n_features": 1901,
+      "n_targets": 12,
+      "targets": [
+        1
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "itaconic_acid_species",
+      "n_samples": 21,
+      "n_features": 11689,
+      "n_targets": 3,
+      "targets": [
+        0,
+        1
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "levulinic_acid_species",
+      "n_samples": 36,
+      "n_features": 11084,
+      "n_targets": 2,
+      "targets": [
+        0,
+        1
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "microgel_synthesis",
+      "n_samples": 14,
+      "n_features": 11084,
+      "n_targets": 1,
+      "targets": [
+        0
+      ],
+      "task_type": "Regression",
+      "domain": "Chemical",
+      "n_classes": null
+    },
+    {
+      "dataset_id": "streptococcus_thermophilus_fermentation_kaiser",
+      "n_samples": 14,
+      "n_features": 1501,
+      "n_targets": 4,
+      "targets": [
+        1
+      ],
+      "task_type": "Regression",
+      "domain": "Biological",
+      "n_classes": null
+    }
+  ],
+  "variants": [
+    {
+      "name": "none",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "sg",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "bc",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "msc",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "stdscale",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "bc_sg",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "bc_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "bc_sg_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "bc_sg_msc",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "all",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "airpls_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "arpls_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "emsc",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "sg_rubberband_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "wavelet_bc_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "sg_d1_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "sg_d2_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "gcu_lvse",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "crr_snv",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "gcu",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "lvse",
+      "phase": 1,
+      "group": "primary"
+    },
+    {
+      "name": "prep_ensemble",
+      "phase": 1,
+      "group": "primary"
+    }
+  ]
+}

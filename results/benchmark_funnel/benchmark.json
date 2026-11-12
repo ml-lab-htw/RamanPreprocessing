@@ -1,0 +1,188 @@
+{
+ "classification": {
+  "alzheimer": [
+   0
+  ],
+  "chlorinated_samples": [
+   0
+  ],
+  "comfile_stroke": [
+   0
+  ],
+  "covid19_salvia": [
+   0
+  ],
+  "cspp_serum_metabolites": [
+   0
+  ],
+  "locust_phase_hemolymph": [
+   0
+  ],
+  "mlrod": [
+   0
+  ],
+  "parkinson": [
+   0
+  ],
+  "rruff_mineral_raw": [
+   0
+  ],
+  "serum_alzheimer_disease": [
+   0
+  ],
+  "serum_prostate_cancer": [
+   0
+  ],
+  "synthetic_organic_pigments_raw": [
+   0
+  ],
+  "wheat_lines": [
+   0
+  ]
+ },
+ "regression": {
+  "adenine_colloidal_gold": [
+   0
+  ],
+  "adenine_colloidal_silver": [
+   0
+  ],
+  "adenine_solid_gold": [
+   0
+  ],
+  "adenine_solid_silver": [
+   0
+  ],
+  "bioprocess_analytes_anton_532": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_analytes_anton_785": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_analytes_kaiser": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_analytes_metrohm": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_analytes_mettler_toledo": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_analytes_tec5": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_analytes_timegate": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_analytes_tornado": [
+   0,
+   1,
+   2
+  ],
+  "bioprocess_substrates": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "ecoli_fermentation": [
+   0,
+   1
+  ],
+  "ecoli_metabolites": [
+   0,
+   1
+  ],
+  "ecoli_metabolites_dig4bio": [
+   0,
+   1,
+   2
+  ],
+  "flow_microgel_synthesis": [
+   0
+  ],
+  "fuel_benchtop": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "fuel_handheld": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ht_raman_bio_catalysis_axp": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "microgel_size_raw_global": [
+   0
+  ],
+  "ralstonia_fermentations": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "succinic_acid_species": [
+   0,
+   1
+  ],
+  "sugar_mixtures_high_snr": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "sugar_mixtures_low_snr": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "yeast_fermentation": [
+   0,
+   1,
+   2,
+   3
+  ]
+ }
+}

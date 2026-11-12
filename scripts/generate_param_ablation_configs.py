@@ -41,6 +41,15 @@ EXCLUDED_DATASETS = {
     "diabetes_skin_vein",
     "microplastics_weathered",
 }
+# Metadata entries added after the subset was drawn (add_dataset_metadata.py, for the benchmark and
+# its small-data ablation). They are left out of the candidate pool so that the per-cell
+# smallest/median/largest picks, and with them the fitted subset, stay as drawn.
+ADDED_AFTER_SELECTION = {
+    "ait_glucose_blood_sers",
+    "chlorinated_samples",
+    "cspp_serum_metabolites",
+    "locust_phase_hemolymph",
+}
 
 BASE_CONFIG = {
     "datasets_regression": "../datasets/param_ablation_regression.json",
@@ -69,7 +78,7 @@ def select_subset(metadata: dict[str, dict]) -> tuple[list[str], list[dict]]:
     """Select smallest/median/largest dataset per present domain/task cell."""
     selected: list[str] = []
     table: list[dict] = []
-    cells = sorted({(v["domain"], v["task_type"]) for v in metadata.values()})
+    cells = sorted({(v["domain"], v["task_type"]) for k, v in metadata.items() if k not in ADDED_AFTER_SELECTION})
     for domain, task_type in cells:
         candidates = sorted(
             (
@@ -78,6 +87,7 @@ def select_subset(metadata: dict[str, dict]) -> tuple[list[str], list[dict]]:
                 if stats["domain"] == domain
                 and stats["task_type"] == task_type
                 and name not in EXCLUDED_DATASETS
+                and name not in ADDED_AFTER_SELECTION
             ),
             key=lambda item: (item[1]["n_samples"], item[0]),
         )

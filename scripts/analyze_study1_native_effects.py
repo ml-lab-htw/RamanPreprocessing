@@ -614,10 +614,9 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
     """Per-task cross-fitted selection and plain SNV, regression, on Study 9's tiny datasets and on
     the main grid with the same models. Models whose every configuration is constant are dropped.
     With ``nested_main`` (``nested_pairs`` of the main grid) and ``study9_val`` (Study 9 fold
-    extract with ``val_score``), also the nested per-task pick. ``transferred_related_out`` holds
-    out datasets that share samples together: on the tiny datasets the families of
-    ``configs/dataset_specific_ablation/manifest.json`` (Kaiser/time-gated E. coli and S.
-    thermophilus variants), on the main grid ``related_main`` (``sample_series.json``). ``global``
+    extract with ``val_score``), also the nested per-task pick. ``*_related_out`` holds
+    out datasets that share samples together, on both suites by ``related_main``
+    (``sample_series.json``; among the small-data targets the two fuel instruments). ``global``
     applies ``g_main``, the main grid's global regression recipe (``global_recipe``), to both."""
     s9 = pd.read_csv(study9_cells)
     s9 = s9[(s9["repeat"] == 0) & (s9["task_type"] == "regression")]
@@ -634,8 +633,6 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
         v = v[pd.MultiIndex.from_frame(v[["model", "key"]]).isin(
             pd.MultiIndex.from_frame(s9[["model", "key"]].drop_duplicates()))]
         nested9 = nested_pairs(v[v["model"].isin(models)])
-    fams = json.loads((REPO_ROOT / "configs/dataset_specific_ablation/manifest.json").read_text())["families"]
-    related9 = {d: f for f, v in fams.items() for d in v["datasets"]}
     rows = []
     for label, c in [("n<50 (Study 9)", s9), ("n>=50 (main grid)",
                                                 cells_main[cells_main["model"].isin(models)])]:
@@ -646,10 +643,9 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
         cost = recipe_cost(cfg, "regression")
         sel = sel.set_index(["model", "dataset", "key"]).join(E["snv"].rename("snv")).reset_index()
         idx = pd.MultiIndex.from_frame(sel[["model", "dataset", "key"]])
-        rel = related9 if label.startswith("n<50") else related_main
         for name, group in (("global_heldout", "all"), ("family", "family"), ("transferred", "model")):
             sel[name] = heldout_rule(E, "regression", cost, group)[0].reindex(idx).to_numpy()
-            sel[f"{name}_related_out"] = heldout_rule(E, "regression", cost, group, rel)[0].reindex(idx).to_numpy()
+            sel[f"{name}_related_out"] = heldout_rule(E, "regression", cost, group, related_main)[0].reindex(idx).to_numpy()
         sel["global"] = E[g_main].reindex(idx).to_numpy()  # the main grid's global recipe
         nst = nested9 if label.startswith("n<50") else nested_main
         rules = ["snv", "global", "global_heldout", "family", "family_related_out", "transferred",
@@ -766,6 +762,17 @@ FRAMEWORK_TO_MODEL = {"DeepCNN": "DEEPCNN", "KNeighbors": "KNN", "RamanPFN": "RA
                       "PCA-LDA": "PCALDA", "PCR": "PCR", "PLS": "PLS", "Ridge": "RIDGE", "SVM": "SVM"}
 
 
+def pred_metrics_paths(paths: list[Path]) -> list[Path]:
+    """The ``--pred-metrics`` files to read. An empty list switches the outputs that need them off
+    (per-task CV, size bins, calibration check, GBMs without tied pools); a missing file is an error, since skipping those
+    outputs silently would leave stale CSVs of an earlier run in the output directory."""
+    missing = [str(p) for p in paths if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"--pred-metrics file(s) not found: {missing}; pass --pred-metrics "
+                                "without values to skip the outputs that need them")
+    return paths
+
+
 def load_pred_metrics(paths: list[Path], cells: pd.DataFrame) -> pd.DataFrame:
     """Fold rows of the prediction-metrics extracts, later files replacing earlier ones per
     (model, recipe, key, fold), restricted to the configurations of ``cells``."""
@@ -854,7 +861,7 @@ def main() -> None:
     ap.add_argument("--analysis-dir", type=Path,
                     default=REPO_ROOT / "results/main_grid/analysis")
     ap.add_argument("--study9-cells", type=Path,
-                    default=REPO_ROOT / "results/tiny_datasets/analysis/cell_scores.csv.gz")
+                    default=REPO_ROOT / "results/small_data/analysis/cell_scores.csv.gz")
     ap.add_argument("--per-spectrum-cells", type=Path,
                     default=REPO_ROOT / "results/design_checks/per_spectrum_split/fold_scores.csv.gz")
     ap.add_argument("--grouped-fold-scores", type=Path,
@@ -863,8 +870,8 @@ def main() -> None:
                     default=[REPO_ROOT / "results/main_grid/prediction_metrics.csv.gz"],
                     help="extract_kfold_fold_scores.py --prediction-metrics outputs, later files "
                          "replacing earlier ones (main grid, then the subject-grouped refit, ...)")
-    ap.add_argument("--study9-val", type=Path, default=REPO_ROOT / "results/tiny_datasets/validation_scores.csv.gz",
-                    help="Study 9 fold extract with val_score (extract_kfold_fold_scores.py, repeat 0); "
+    ap.add_argument("--study9-val", type=Path, default=REPO_ROOT / "results/small_data/validation_scores.csv.gz",
+                    help="Small-data fold extract with val_score (extract_kfold_fold_scores.py, repeat 0); "
                          "adds the nested rule to tiny_selection.csv")
     ap.add_argument("--cells", type=Path, default=REPO_ROOT / "results/main_grid/fold_scores.csv.gz",
                     help="Per-fold scores of the analysis run (default: <analysis-dir>/cell_scores.csv)")
@@ -886,7 +893,7 @@ def main() -> None:
     recipe_effects(cfg, boot).to_csv(out / "recipe_effects.csv", index=False)
     family_recipe_effects(cfg, boot).to_csv(out / "family_recipe_effects.csv", index=False)
     pm = nested = None
-    if args.pred_metrics and all(p.exists() for p in args.pred_metrics):
+    if pred_metrics_paths(args.pred_metrics):
         pm = load_pred_metrics(args.pred_metrics, cells)
         nested = nested_pairs(pm)
     rules, gains = rules_and_model_gains(cells, cfg, info, boot, out, nested)

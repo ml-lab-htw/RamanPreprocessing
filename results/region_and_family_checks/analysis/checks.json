@@ -14,15 +14,75 @@
  },
  "3_study1_agreement": {
   "status": "pass",
-  "n_compared": 6762,
+  "n_compared": 6141,
   "separately_fitted_keys": {
    "ecoli_metabolites_dig4bio__1": {
     "n_compared": 184,
     "n_differ": 63,
     "max_rel_diff": 0.04991479262190056
+   },
+   "adenine_solid_gold__0": {
+    "n_compared": 184,
+    "n_differ": 76,
+    "max_rel_diff": 0.3239154436783546
+   },
+   "bioprocess_analytes_tec5__0": {
+    "n_compared": 184,
+    "n_differ": 57,
+    "max_rel_diff": 0.0185051489242416
+   },
+   "bioprocess_analytes_tec5__1": {
+    "n_compared": 184,
+    "n_differ": 66,
+    "max_rel_diff": 0.07324450445183761
+   },
+   "bioprocess_analytes_tec5__2": {
+    "n_compared": 184,
+    "n_differ": 63,
+    "max_rel_diff": 0.03256488223927772
+   },
+   "ecoli_metabolites__0": {
+    "n_compared": 184,
+    "n_differ": 68,
+    "max_rel_diff": 0.053437503809704245
+   },
+   "ecoli_metabolites__1": {
+    "n_compared": 184,
+    "n_differ": 72,
+    "max_rel_diff": 0.05294929521108354
+   },
+   "ecoli_metabolites_dig4bio__0": {
+    "n_compared": 184,
+    "n_differ": 66,
+    "max_rel_diff": 0.048604509091651295
+   },
+   "ecoli_metabolites_dig4bio__2": {
+    "n_compared": 184,
+    "n_differ": 60,
+    "max_rel_diff": 0.036694127187348616
+   },
+   "sugar_mixtures_high_snr__0": {
+    "n_compared": 184,
+    "n_differ": 63,
+    "max_rel_diff": 0.03562113135387902
+   },
+   "sugar_mixtures_high_snr__1": {
+    "n_compared": 184,
+    "n_differ": 70,
+    "max_rel_diff": 0.03754758331906639
+   },
+   "sugar_mixtures_high_snr__2": {
+    "n_compared": 184,
+    "n_differ": 70,
+    "max_rel_diff": 0.0570807186249922
+   },
+   "sugar_mixtures_high_snr__3": {
+    "n_compared": 184,
+    "n_differ": 71,
+    "max_rel_diff": 0.06267034474037832
    }
   },
-  "n_targets": 36,
+  "n_targets": 33,
   "n_mismatch": 0,
   "max_rel_diff": 3.786834404720112e-16,
   "mismatch_examples": []

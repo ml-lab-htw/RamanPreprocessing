@@ -33,7 +33,7 @@ from recipe_rule import TIE_PTS  # noqa: E402
 
 FAMILIES = [("Chemometric", "Chemometric"), ("Kernel methods", r"\acrshort{svm}"),
             ("Tree ensembles", "Tree ensembles"), ("Deep learning", "Deep networks"),
-            ("Tabular foundation", "Foundation models")]
+            ("Tabular foundation", r"\acrshortpl{tfm}")]
 RULES = ["global", "family", "nested", "oracle"]
 MODEL_TEX = {"KNN": r"\acrshort{knn}", "RIDGE": "ridge", "GBM": r"\acrshort{gbm}", "DEEPCNN": "DeepCNN",
              "TABICLV2": "TabICLv2", "PLS": r"\acrshort{pls}", "PCR": r"\acrshort{pcr}", "RF": r"\acrshort{rf}",
@@ -73,9 +73,10 @@ def main() -> None:
             out += [num(deploy[r], bold=deploy[r] <= best + TIE_PTS), f"{int((g[r] > 1e-12).sum())}\\,/\\,{len(g)}"]
         return out + [num(med(g["oracle"]))]
 
-    rows, others = [], []
+    rows, others, deploy = [], [], {}
     for fam, label in FAMILIES:
         g, f = P[P["fam"] == fam], fr.loc[fam]
+        deploy[fam] = {r: med(g[r]) for r in ("global", "family", "nested")}
         n = g["model"].nunique()
         c = cells(g)
         rows.append(" & ".join([f"{label} ({n})", *c[:2], tt(f["recipe"]), *c[2:], f["held_out"].replace("/", r"\,/\,")]) + r" \\")
@@ -91,11 +92,24 @@ def main() -> None:
     n_fam = {int(h.split("/")[1]) for h in fr["held_out"]}
     assert len(n_fam) == 1, n_fam
     n_fam = n_fam.pop()
+    # The caption's headline, from the numbers (negative = better).
+    prose = {"Chemometric": "the chemometric models", "Kernel methods": r"the \acrshort{svm}",
+             "Tree ensembles": "the tree ensembles", "Deep learning": "the deep networks",
+             "Tabular foundation": r"the \acrshortpl{tfm}"}
+    fam_wins = [prose[f] for f, _ in FAMILIES if deploy[f]["family"] < deploy[f]["global"]]
+    assert fam_wins, "the family recipe beats the global recipe in no family"
+    fam_wins = fam_wins[0] if len(fam_wins) == 1 else ", ".join(fam_wins[:-1]) + " and " + fam_wins[-1]
+    if not all(d["nested"] < min(d["global"], d["family"]) for d in deploy.values()):
+        raise SystemExit(f"per-task CV does not beat both fixed rules in every family: {deploy}")
+    small = max(-min(deploy[f]["global"], deploy[f]["family"]) for f in ("Deep learning", "Tabular foundation"))
+    headline = (rf"In regression the family recipe beats the global recipe for {fam_wins}, choosing per task by "
+                rf"cross-validation beats both in every family, and for the deep networks and the \acrshortpl{{tfm}} "
+                rf"no fixed recipe lowers the error by more than about {round(small):d}\%.")
     tex = [
         r"\begin{table*}[tbp]",
         r"\centering",
         r"\footnotesize",
-        r"\caption{\textbf{In regression the family recipe beats the global recipe in every family but the deep networks, choosing per task by cross-validation beats both in every family, and for the deep networks and the foundation models no fixed recipe lowers the error by more than about 4\%.}",
+        r"\caption{\textbf{" + headline + "}",
         r"Rules as in \cref{sec:outcomes}.",
         rf"Global recipe: {glob} for every model, chosen over all models and datasets.",
         r"Family recipe: chosen over the family's models, scored on each dataset after being chosen on all other datasets (leave one dataset out, so variants of the same sample set stay in the choosing set; on all datasets it is the recipe shown).",

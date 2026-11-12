@@ -125,6 +125,31 @@
     ],
     "task_type": "Regression"
   },
+  "ait_glucose_blood_sers": {
+    "classes_filtered": false,
+    "dataset_id": "ait_glucose_blood_sers",
+    "display_name": "AIT Blood Glucose (SERS)",
+    "domain": "Medical",
+    "freq_max": 2745.93,
+    "freq_min": -1392.39,
+    "freq_range": 4138.32,
+    "license": "Unclear. Repo root LICENSE is MIT, covering \"the Software\" (code) -- no separate license or reuse terms were found for the data files themselves. See metadata['description'] for the full provenance/consent caveat.",
+    "n_classes": null,
+    "n_features": 1999,
+    "n_samples": 35,
+    "n_targets": 1,
+    "resolution": 2.07,
+    "short_name": "AIT Blood SERS",
+    "spectral_quality_method": "median_robust_dynamic_range_over_first_difference_mad_db",
+    "spectral_quality_n_spectra": 35,
+    "spectral_quality_n_total": 35,
+    "spectral_quality_proxy_db": 47.963375,
+    "spectral_quality_proxy_iqr_db": 3.929933,
+    "target_names": [
+      "glucose_concentration"
+    ],
+    "task_type": "Regression"
+  },
   "alzheimer": {
     "classes_filtered": false,
     "dataset_id": "alzheimer",
@@ -661,6 +686,32 @@
     ],
     "task_type": "Classification"
   },
+  "chlorinated_samples": {
+    "classes_filtered": false,
+    "dataset_id": "chlorinated_samples",
+    "display_name": "Chlorinated Sample Identification",
+    "domain": "Chemical",
+    "freq_max": 3500.31,
+    "freq_min": 350.35211,
+    "freq_range": 3149.95789,
+    "license": "Authors contacted (data provided by Analyze IQ Limited)",
+    "n_classes": 2,
+    "n_features": 2473,
+    "n_samples": 230,
+    "n_targets": 1,
+    "resolution": 1.27,
+    "short_name": "Chlorinated Samples",
+    "spectral_quality_method": "median_robust_dynamic_range_over_first_difference_mad_db",
+    "spectral_quality_n_spectra": 230,
+    "spectral_quality_n_total": 230,
+    "spectral_quality_proxy_db": 52.379333,
+    "spectral_quality_proxy_iqr_db": 5.175427,
+    "target_names": [
+      "no_chloroform",
+      "chloroform"
+    ],
+    "task_type": "Classification"
+  },
   "citric_acid_species": {
     "classes_filtered": false,
     "dataset_id": "citric_acid_species",
@@ -737,6 +788,33 @@
       "COV+",
       "COV-",
       "CTRL"
+    ],
+    "task_type": "Classification"
+  },
+  "cspp_serum_metabolites": {
+    "classes_filtered": false,
+    "dataset_id": "cspp_serum_metabolites",
+    "display_name": "CSPP Serum Metabolites",
+    "domain": "Medical",
+    "freq_max": 3270.66,
+    "freq_min": -309.99,
+    "freq_range": 3580.6499999999996,
+    "license": "CC BY 4.0",
+    "n_classes": 3,
+    "n_features": 2048,
+    "n_samples": 150,
+    "n_targets": 1,
+    "resolution": 1.75,
+    "short_name": "CSPP Serum Metab.",
+    "spectral_quality_method": "median_robust_dynamic_range_over_first_difference_mad_db",
+    "spectral_quality_n_spectra": 150,
+    "spectral_quality_n_total": 150,
+    "spectral_quality_proxy_db": 51.901475,
+    "spectral_quality_proxy_iqr_db": 2.175887,
+    "target_names": [
+      "serum (unspiked)",
+      "serum + ergothioneine (25 uM)",
+      "serum + hypoxanthine (50 uM)"
     ],
     "task_type": "Classification"
   },
@@ -1281,6 +1359,32 @@
       "Mass of NaOH"
     ],
     "task_type": "Regression"
+  },
+  "locust_phase_hemolymph": {
+    "classes_filtered": false,
+    "dataset_id": "locust_phase_hemolymph",
+    "display_name": "Locust Phase State (Hemolymph)",
+    "domain": "Biological",
+    "freq_max": 2269.020996,
+    "freq_min": 927.9144897,
+    "freq_range": 1341.1065063,
+    "license": "CC BY 4.0",
+    "n_classes": 2,
+    "n_features": 855,
+    "n_samples": 5000,
+    "n_targets": 1,
+    "resolution": 1.57,
+    "short_name": "Locust Phase State",
+    "spectral_quality_method": "median_robust_dynamic_range_over_first_difference_mad_db",
+    "spectral_quality_n_spectra": 5000,
+    "spectral_quality_n_total": 5000,
+    "spectral_quality_proxy_db": 32.739554,
+    "spectral_quality_proxy_iqr_db": 2.408011,
+    "target_names": [
+      "crowded",
+      "isolated"
+    ],
+    "task_type": "Classification"
   },
   "microgel_size_lf_fingerprint": {
     "classes_filtered": false,

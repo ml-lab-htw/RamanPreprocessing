@@ -15,6 +15,14 @@ Regression, the 13 models fitted on both the main grid and the tiny datasets. Wr
   fold noise alone would produce.
 - ``model_response.csv`` and ``carry_over.csv``: each model's response to preprocessing on both
   suites, and how far recipe orderings, model orderings and model responses carry over.
+- ``tail_shares.csv``: share of (model, target) pairs whose RMSE a rule raises by more than 25% and
+  50% over ``none``, on both suites, with the paired difference to per-task CV and each rule's worst
+  target (median over models).
+- ``composition.csv``: the small-data rules and recipes split into the acid titrations
+  (``configs/dataset_specific_ablation/manifest.json`` family ``acid_titrations``) and the other
+  small-data targets: median change and share of pairs worse than ``none``.
+- ``tfm_gap.csv``: PLS with its per-task CV recipe against each TFM under ``none`` on the small-data
+  targets (``per_dataset_selection_nested.csv`` of the small-data analysis), all and split as above.
 
 All intervals: dataset-cluster bootstrap, 95%.
 
@@ -23,6 +31,7 @@ All intervals: dataset-cluster bootstrap, 95%.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -37,6 +46,8 @@ from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
 from analyze_study1_native_effects import variance_decomposition  # noqa: E402
 
 GROUP_ORDER = {0: 0, 50: 1, 100: 2, 200: 3, 500: 4}  # n_lo of Figure 5; 0 = tiny datasets
+TAIL_THRESHOLDS = (25, 50)  # % RMSE above none that counts as a large failure (the paper quotes 50)
+TFMS = ("KUMO-TABULAR", "TABPFN-V3.5", "TABICLV2", "RAMANPFN")
 RULES = ("global", "family", "nested")
 
 
@@ -69,6 +80,60 @@ def paired_gap(pairs: pd.DataFrame, a: str, b: str, n_boot: int, seed: int = 0) 
                 median_lo_pct=pct(np.percentile(med, 2.5)), median_hi_pct=pct(np.percentile(med, 97.5)),
                 mean_gap_pct=pct(t.d.mean()), mean_lo_pct=pct(np.percentile(mean, 2.5)),
                 mean_hi_pct=pct(np.percentile(mean, 97.5)))
+
+
+def tail_rows(pairs: pd.DataFrame, suite: str, rules: list[str], n_boot: int, seed: int = 0) -> list[dict]:
+    """Share of (model, target) pairs a rule makes more than ``thr``% worse than none, the paired
+    difference to per-task CV (``nested``) with a dataset-cluster interval, and the worst target."""
+    draws = list(cluster_draws(pairs, n_boot, seed))
+    rows = []
+    for thr in TAIL_THRESHOLDS:
+        lim = np.log1p(thr / 100)
+        share = lambda d, r: 100 * (d[r] > lim).mean()  # noqa: E731
+        for r in rules:
+            diff = [share(b, r) - share(b, "nested") for b in draws]
+            rows.append(dict(suite=suite, rule=r, threshold_pct=thr, n_pairs=len(pairs), n_targets=pairs.key.nunique(),
+                             share_pct=share(pairs, r), minus_nested_pp=share(pairs, r) - share(pairs, "nested"),
+                             minus_nested_lo=np.percentile(diff, 2.5), minus_nested_hi=np.percentile(diff, 97.5),
+                             worst_target_pct=pct(pairs.groupby("key")[r].median().max())))
+    return rows
+
+
+def composition_rows(pairs: pd.DataFrame, cube: np.ndarray, cube_ds: np.ndarray, recipes: list[str],
+                     acids: set[str]) -> list[dict]:
+    """Small-data rules (from ``pairs``) and recipes (from the response cube) on the acid titrations
+    and on the other targets: median change over (model, target) pairs and share worse than none."""
+    rows = []
+    for part, in_acid in (("acid titrations", True), ("other", False)):
+        p = pairs[pairs.dataset.isin(acids) == in_acid]
+        for r in ("snv", "global", "family", "nested"):
+            rows.append(dict(part=part, kind="rule", name=r, n_targets=p.key.nunique(), n_pairs=len(p),
+                             median_pct=pct(p[r].median()), share_worse_pct=100 * (p[r] > 0).mean()))
+        c = cube[np.isin(cube_ds, list(acids)) == in_acid]
+        for i, r in enumerate(recipes):
+            v = c[:, :, i].ravel()
+            v = v[~np.isnan(v)]
+            rows.append(dict(part=part, kind="recipe", name=r, n_targets=len(c), n_pairs=len(v),
+                             median_pct=pct(np.median(v)), share_worse_pct=100 * (v > 0).mean()))
+    return rows
+
+
+def tfm_gap_rows(nested: pd.DataFrame, acids: set[str], n_boot: int, seed: int = 0) -> list[dict]:
+    """Per target, PLS with its per-task CV recipe against a TFM under none (log RMSE ratio; positive:
+    the TFM is better), all small-data targets and split into acid titrations and the others."""
+    s = nested.set_index(["key", "model"])
+    rows = []
+    for tfm in TFMS:
+        t = pd.DataFrame({"dataset": s.xs("PLS", level="model")["dataset"],
+                          "d": np.log(s.xs("PLS", level="model")["selected_score"]
+                                      / s.xs(tfm, level="model")["none_score"])}).reset_index()
+        for part, sub in (("all", t), ("acid titrations", t[t.dataset.isin(acids)]),
+                          ("other", t[~t.dataset.isin(acids)])):
+            med = [np.median(b.d) for b in cluster_draws(sub, n_boot, seed)]
+            rows.append(dict(tfm=tfm, part=part, n_targets=len(sub), n_datasets=sub.dataset.nunique(),
+                             pls_better=int((sub.d < 0).sum()), median_pls_over_tfm_pct=pct(np.median(sub.d)),
+                             lo_pct=pct(np.percentile(med, 2.5)), hi_pct=pct(np.percentile(med, 97.5))))
+    return rows
 
 
 def size_trend(pairs: pd.DataFrame, rule: str, size: str, n_boot: int, seed: int = 0) -> dict:
@@ -166,10 +231,10 @@ def variance_rows(cells: pd.DataFrame, flags: pd.DataFrame, scope: str, n_boot: 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s1 = REPO_ROOT / "results/main_grid"
-    s9 = REPO_ROOT / "results/tiny_datasets/analysis"
+    s9 = REPO_ROOT / "results/small_data/analysis"
     ap.add_argument("--study1-dir", type=Path, default=s1)
     ap.add_argument("--study9-dir", type=Path, default=s9)
-    ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results/tiny_datasets/mechanism_check")
+    ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results/small_data/mechanism_check")
     ap.add_argument("--bootstrap", type=int, default=2000)
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -201,6 +266,11 @@ def main() -> None:
                             + [dict(size_contrast(both[both.n_lo != 50], r, 100, n), rule=f"{r} without 50-100") for r in RULES])
     contrast.to_csv(args.out_dir / "size_contrast.csv", index=False)
     print(contrast.round(2).to_string(index=False), flush=True)
+
+    tails = pd.DataFrame(tail_rows(tiny_pairs, "small data", ["snv", "global", "family", "transferred", "nested"], n)
+                         + tail_rows(main_pairs, "main grid", ["global", "family", "nested"], n))
+    tails.to_csv(args.out_dir / "tail_shares.csv", index=False)
+    print(tails.round(1).to_string(index=False), flush=True)
 
     tiny = load_cells(args.study9_dir / "cell_scores.csv.gz", models, args.study9_dir / "degenerate_pools.csv")
     grid = load_cells(args.study1_dir / "fold_scores.csv.gz", models, args.study1_dir / "analysis/degenerate_pools.csv")
@@ -236,6 +306,15 @@ def main() -> None:
     carry = pd.DataFrame([dict(stat=k, rho=v, lo=d[k].quantile(0.025), hi=d[k].quantile(0.975)) for k, v in point.items()])
     carry.to_csv(args.out_dir / "carry_over.csv", index=False)
     print(carry.round(2).to_string(index=False))
+
+    fams = json.loads((REPO_ROOT / "configs/dataset_specific_ablation/manifest.json").read_text())["families"]
+    acids = set(fams["acid_titrations"]["datasets"])
+    comp = pd.DataFrame(composition_rows(tiny_pairs, ct, dt, recipes, acids))
+    comp.to_csv(args.out_dir / "composition.csv", index=False)
+    print(comp[comp.kind == "rule"].round(1).to_string(index=False), flush=True)
+    gap = pd.DataFrame(tfm_gap_rows(pd.read_csv(args.study9_dir / "per_dataset_selection_nested.csv"), acids, n))
+    gap.to_csv(args.out_dir / "tfm_gap.csv", index=False)
+    print(gap.round(1).to_string(index=False), flush=True)
     print(f"-> {args.out_dir}", flush=True)
 
 

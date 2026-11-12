@@ -37,7 +37,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 MODEL_ORDER = ["PLS", "PCR", "RIDGE", "KNN", "PCALDA", "SVM", "RF", "GBM", "XGB", "DEEPCNN", "REZERONET",
                "TABPFN-V3.5", "TABICLV2", "KUMO-TABULAR", "RAMANPFN"]
 FAMILY_LABEL = {"Chemometric": "Chemometric", "Kernel methods": "Kernel", "Tree ensembles": "Tree ensembles",
-                "Deep learning": "Deep learning", "Tabular foundation": "Tabular foundation"}
+                "Deep learning": "Deep learning", "Tabular foundation": r"\acrshort{tfm}"}
 EXTRA_FAMILIES = {"TABPFN-V3.5": "Tabular foundation", "KUMO-TABULAR": "Tabular foundation",
                   "TABICLV2": "Tabular foundation"}
 
@@ -286,8 +286,8 @@ def native_model_table(analysis: Path) -> str:
         out.append((task, rf"{unit}; global recipe {_tt(glob[task])}", rows))
     lines = [r"\begin{table*}[tbp]", r"\centering",
              r"\renewcommand{\baselinestretch}{1}\footnotesize",
-             r"\caption{\textbf{Preprocessing helps the classical models far more than the strongest foundation models: chosen per task by cross-validation, a recipe lowers the regression error by a median of 33\% for \acrshort{rf} and 21\% for \acrshort{pls}, but by less than 4\% for Kumo and RamanPFN.}",
-             r"In classification the \acrshort{svm} gains most and the deep networks and foundation models least; in regression the family recipe, chosen on the other datasets, keeps nearly all of the gain of each model's best recipe chosen in-sample.",
+             r"\caption{\textbf{Preprocessing helps the classical models far more than the strongest \acrshortpl{tfm}: chosen per task by cross-validation, a recipe lowers the regression error by a median of 33\% for \acrshort{rf} and 21\% for \acrshort{pls}, but by less than 4\% for Kumo and RamanPFN.}",
+             r"In classification the \acrshort{svm} gains most and the deep networks and \acrshortpl{tfm} least; in regression the family recipe, chosen on the other datasets, keeps nearly all of the gain of each model's best recipe chosen in-sample.",
              r"Change against \texttt{none} per model in \acrshort{rmse} (\%, negative = better) or balanced accuracy (percentage points, positive = better) under the rules of \cref{sec:outcomes}: global recipe = chosen over all models and datasets of the task type; model's best = the recipe chosen for the model on all datasets, in-sample; family recipe and per-model recipe = chosen over the family's or the model's pairs on the other datasets; per-task \acrshort{cv} = chosen per target by the bagged validation score inside each training fold, never using the test fold; two folds = chosen on two folds of a target and scored on the third, whose models were trained partly on the third fold's spectra; oracle = best recipe per (model, target), in-sample.",
              r"Model's best, two folds and oracle are optimistic: chosen in-sample or on folds whose models were trained on the scored spectra.",
              r"Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval.}",
@@ -363,11 +363,28 @@ def many_to_one_table(analysis: Path) -> str:
                                     str(int(g.better_nemenyi.sum())), str(int(g.better_bonferroni_dunn.sum())),
                                     str(int(g.better_holm_wilcoxon.sum())), str(int(g.worse_holm_wilcoxon.sum())),
                                     ", ".join(_tt(x) for x in extra) or "--"]) + r" \\")
+    # The caption's example sentence is computed; it describes classification with dataset blocks
+    # as "only Bonferroni--Dunn separates", so fail loudly if that stops holding.
+    d = m[m["blocking"] == "dataset"]
+    cnt = {(t, c): int(d.loc[d.task_type == t, c].sum()) for t in ["regression", "classification"]
+           for c in ["better_nemenyi", "better_bonferroni_dunn", "better_holm_wilcoxon"]}
+    if not (cnt["classification", "better_nemenyi"] == cnt["classification", "better_holm_wilcoxon"] == 0
+            < cnt["classification", "better_bonferroni_dunn"]):
+        raise SystemExit(f"many_to_one caption: classification dataset-block counts changed: {cnt}")
+    added = (m.better_bonferroni_dunn | m.better_holm_wilcoxon) & ~m.better_nemenyi
+    if added.groupby([m.task_type, m.blocking]).sum().max() > 4:
+        raise SystemExit("many_to_one caption: a many-to-one test adds more than 'a few' recipes")
+    words = dict(enumerate(["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]))
+    w = lambda k: words.get(k, str(k))  # noqa: E731
+    example = (f"With dataset blocks, for example, Nemenyi separates {w(cnt['regression', 'better_nemenyi'])} regression recipes, "
+               f"Bonferroni--Dunn {w(cnt['regression', 'better_bonferroni_dunn'])} and Holm-corrected Wilcoxon tests "
+               f"{w(cnt['regression', 'better_holm_wilcoxon'])}; in classification only Bonferroni--Dunn separates any recipe "
+               f"with dataset blocks ({w(cnt['classification', 'better_bonferroni_dunn'])}).")
     return "\n".join([
         r"\begin{table*}[tbp]", r"\centering",
         r"\footnotesize",
         r"\caption{\textbf{Tests designed for comparisons with a single reference separate at most a few more recipes from no preprocessing than the all-pairs Nemenyi test, without changing which recipes lead.}",
-        r"With dataset blocks, for example, Nemenyi separates six regression recipes and Bonferroni--Dunn and Holm-corrected Wilcoxon tests ten each; in classification only Bonferroni--Dunn separates any recipe with dataset blocks (two).",
+        example,
         r"Recipes ranked significantly above \texttt{none} (5\% level); Nemenyi: the all-pairs test of the main text; B--D: Bonferroni--Dunn; H--W: Holm-corrected Wilcoxon tests (\cref{sec:appendix_native_results}); Worse: recipes ranked significantly below \texttt{none} by H--W; Added: recipes that a many-to-one test separates but Nemenyi does not.}",
         r"\label{tab:many_to_one}", r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabularx}{\linewidth}{@{}llrrrrrX@{}}", r"\toprule",

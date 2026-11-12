@@ -1,0 +1,108 @@
+{
+  "_description": "Funnel from the RamanBench v1 target list to this study's main benchmark, read by scripts/build_benchmark_funnel.py. Steps in this order: datasets the provider had preprocessed (excluded from the benchmark and the small-data ablation), trivial and not learnable (RamanBench v1's own exclusions, target_list.json -> excluded; the elapsed-time targets count as not learnable), tiny (fewer than min_labelled labelled spectra; the small-data ablation). provider_preprocessed lists every dataset of the v1 list whose spectra the provider had preprocessed, with the steps and their source (paper, else the raman_data loader's embedded_preprocessing field, checked against the paper where named).",
+  "target_list": "configs/datasets/ramanbench_v1/target_list.json",
+  "classification_datasets": "configs/datasets/ramanbench_v1/classification_all.json",
+  "min_labelled": 50,
+  "provider_preprocessed": {
+    "amino_acids_glycine": {
+      "steps": "solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",
+      "source": "Rini and Hiramatsu 2020, arXiv:2011.07470"
+    },
+    "amino_acids_leucine": {
+      "steps": "solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",
+      "source": "Rini and Hiramatsu 2020, arXiv:2011.07470"
+    },
+    "amino_acids_phenylalanine": {
+      "steps": "solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",
+      "source": "Rini and Hiramatsu 2020, arXiv:2011.07470"
+    },
+    "amino_acids_tryptophan": {
+      "steps": "solvent background removal (linear regression), fluorescence removal (polynomial fit), Savitzky-Golay smoothing",
+      "source": "Rini and Hiramatsu 2020, arXiv:2011.07470"
+    },
+    "bacteria_identification": {
+      "steps": "fifth-order polynomial baseline, crop to 382-1792 cm^-1, min-max normalisation",
+      "source": "Ho et al. 2019, doi:10.1038/s41467-019-12898-9"
+    },
+    "cancer_cell_(cooh)2": {
+      "steps": "AsLS baseline (lambda 1e5, p 0.01), min-max normalisation to [0, 1]",
+      "source": "Erzina et al. 2020, doi:10.1016/j.snb.2020.127660"
+    },
+    "cancer_cell_cooh": {
+      "steps": "AsLS baseline (lambda 1e5, p 0.01), min-max normalisation to [0, 1]",
+      "source": "Erzina et al. 2020, doi:10.1016/j.snb.2020.127660"
+    },
+    "cancer_cell_nh2": {
+      "steps": "AsLS baseline (lambda 1e5, p 0.01), min-max normalisation to [0, 1]",
+      "source": "Erzina et al. 2020, doi:10.1016/j.snb.2020.127660"
+    },
+    "head_neck_cancer": {
+      "steps": "penalised least-squares baseline, smoothing, unit normalisation",
+      "source": "Koester et al. 2022, doi:10.1038/s41598-022-22197-x"
+    },
+    "marine_pathogens": {
+      "steps": "min-max normalisation to [0, 1]",
+      "source": "doi:10.1021/acs.analchem.1c00431 (raman_data embedded_preprocessing)"
+    },
+    "marine_pathogens_binary": {
+      "steps": "min-max normalisation to [0, 1]",
+      "source": "doi:10.1021/acs.analchem.1c00431 (raman_data embedded_preprocessing)"
+    },
+    "diabetes_skin_ear_lobe": {
+      "steps": "Vancouver Raman Algorithm fluorescence removal, crop to 800-1800 cm^-1, area normalisation, zero mean",
+      "source": "doi:10.1364/BOE.9.004998 (raman_data embedded_preprocessing)"
+    },
+    "diabetes_skin_inner_arm": {
+      "steps": "Vancouver Raman Algorithm fluorescence removal, crop to 800-1800 cm^-1, area normalisation, zero mean",
+      "source": "doi:10.1364/BOE.9.004998 (raman_data embedded_preprocessing)"
+    },
+    "diabetes_skin_thumbnail": {
+      "steps": "Vancouver Raman Algorithm fluorescence removal, crop to 800-1800 cm^-1, area normalisation, zero mean",
+      "source": "doi:10.1364/BOE.9.004998 (raman_data embedded_preprocessing)"
+    },
+    "diabetes_skin_vein": {
+      "steps": "Vancouver Raman Algorithm fluorescence removal, crop to 800-1800 cm^-1, area normalisation, zero mean",
+      "source": "doi:10.1364/BOE.9.004998 (raman_data embedded_preprocessing)"
+    },
+    "kaiser_ecoli_fermentation": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data embedded_preprocessing"
+    },
+    "kaiser_ecoli_fermentation_supernatant": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data embedded_preprocessing"
+    },
+    "tg_ecoli_fermentation": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data embedded_preprocessing"
+    },
+    "tg_ecoli_fermentation_supernatant": {
+      "steps": "Savitzky-Golay first derivative (5 points, polynomial order 2), unit-vector normalisation",
+      "source": "raman_data embedded_preprocessing"
+    }
+  },
+  "steps": {
+    "ramanbench_v1": {
+      "name": "RamanBench v1",
+      "criterion": "Public Raman datasets and their targets"
+    },
+    "provider_preprocessed": {
+      "name": "Provider preprocessing",
+      "criterion": "Only provider-preprocessed spectra published"
+    },
+    "trivial": {
+      "name": "Trivial",
+      "criterion": "Perfect or tied best score in every sweep run"
+    },
+    "not_learnable": {
+      "name": "Not learnable",
+      "criterion": "No model beats the mean or majority-class baseline"
+    },
+    "tiny": {
+      "name": "Small data",
+      "criterion": "Fewer than 50 labelled spectra",
+      "ablation": "small-data ablation",
+      "ref": "sec:tiny_setup"
+    }
+  }
+}

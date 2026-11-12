@@ -150,19 +150,11 @@ PRIMARY_ANALYSIS_EXCLUSIONS = ["crop_fp_sg_bc_vecnorm"]
 PRIMARY_ANALYSIS_RECIPES = {k: v for k, v in RECIPES.items() if k not in PRIMARY_ANALYSIS_EXCLUSIONS}
 
 _BASE_CONFIG = {
-    # Study 1's *active* scope: a fixed 100-target/42-dataset subset
-    # (docs/studies.md (Study 1)'s addendum; see also
-    # configs/datasets/study1_100target_manifest.json for the selection rationale --
-    # GPU-capacity bound + RamanBench PR #56's trivial/not-learnable exclusions),
-    # narrower than the full study universe (regression_all/classification_all.json,
-    # curated_all.json, 21 models x 77 datasets), which remain the source-of-truth
-    # definitions used elsewhere (README model-grid counts, paper \numModels, Study 4/5,
-    # dataset audits). The earlier 64-dataset/134-target *_study1_active.json scope is
-    # superseded, not deleted. This scope trims the model roster to 15 (see
-    # ../models/study1_active.json for the full rationale pointer) -- revisit once the
-    # small-N study is scoped and the TabICLv2 PR lands.
-    "datasets_regression": "../datasets/regression_study1_100target.json",
-    "datasets_classification": "../datasets/classification_study1_100target.json",
+    # The main benchmark (RamanBench v1 through the funnel of scripts/build_benchmark_funnel.py):
+    # 104 targets on 39 datasets. The per-dataset target restriction of the regression list is in
+    # regression_bench_v1.targets.json, applied by build_kfold_jobspecs_study1.py.
+    "datasets_regression": "../datasets/regression_bench_v1.json",
+    "datasets_classification": "../datasets/classification_bench_v1.json",
     "test_size": 0.2,
     "n_repetitions": 3,
     "cache_dir": ".cache/raman_preprocessing",

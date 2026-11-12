@@ -31,7 +31,8 @@ def test_subset_is_stratified_and_exclusions_are_absent() -> None:
     assert sum(metadata[name]["n_targets"] for name in datasets) == 31
     assert generator.EXCLUDED_DATASETS.isdisjoint(datasets)
     assert {(row["domain"], row["task_type"]) for row in table} == {
-        (stats["domain"], stats["task_type"]) for stats in metadata.values()
+        (stats["domain"], stats["task_type"]) for name, stats in metadata.items()
+        if name not in generator.ADDED_AFTER_SELECTION
     }
 
 

@@ -89,27 +89,29 @@ def test_readme_lists_every_notebook():
 
 def test_study1_coverage_is_complete():
     cov = R.load("main_grid", "coverage")
-    assert cov["n_folds_expected"].sum() == cov["n_folds_present"].sum() == 97566
+    assert cov["n_folds_expected"].sum() == cov["n_folds_present"].sum() == 101361
     assert cov["n_missing"].sum() == 0
     cells = R.load("main_grid", "within_cell_ranks", usecols=["key", "task_type"])
     pools = R.load("main_grid", "degenerate_pools")
     assert len(pools) == 14 and set(pools["model"]) == {"GBM", "SVM"}  # all-tied, left out
-    assert len(cells) == 32522 - 23 * len(pools)
-    assert cells.groupby("task_type")["key"].nunique().to_dict() == {"classification": 14, "regression": 86}
+    assert len(cells) == 33787 - 23 * len(pools)
+    assert cells.groupby("task_type")["key"].nunique().to_dict() == {"classification": 13, "regression": 91}
 
 
-def test_study1_target_swap_and_global_recipe():
+def test_main_grid_is_the_benchmark_and_global_recipe():
     keys = set(pd.read_csv(R.FOLD_SCORES["main_grid"], usecols=["key"])["key"])
-    assert {"ecoli_fermentation__0", "ecoli_metabolites_dig4bio__1"} <= keys
-    assert not {"fuel_benchtop__1", "fuel_handheld__1"} & keys
+    bench = json.loads((R.ANALYSIS_DIRS["benchmark_funnel"] / "benchmark.json").read_text())
+    assert keys == {f"{d}__{i}" for task in bench.values() for d, idx in task.items() for i in idx}
+    assert len(keys) == 104 and len({k.rsplit("__", 1)[0] for k in keys}) == 39
+    assert not {"fuel_benchtop__1", "fuel_handheld__1"} & keys  # small data
     glob = R.load("native_effects", "global_recipe").set_index("task_type")["recipe"]
     assert glob.to_dict() == {"regression": "bc_sg_snv", "classification": "snv"}
 
 
 def test_study1_constant_prediction_flags():
     flags = R.load("main_grid", "collapse_flags")
-    assert len(flags) == 436
-    assert (flags["model"] == "GBM").sum() == 321
+    assert len(flags) == 404
+    assert (flags["model"] == "GBM").sum() == 299
 
 
 def _recipe_order(task: str) -> list[str]:
@@ -120,9 +122,9 @@ def _recipe_order(task: str) -> list[str]:
 
 def test_study1_recipe_orderings():
     regression = _recipe_order("regression")
-    assert regression[:2] == ["snv", "emsc"] and regression.index("none") + 1 == 19
+    assert regression[:2] == ["wavelet_bc_snv", "bc_sg_snv"] and regression.index("none") + 1 == 20
     classification = _recipe_order("classification")
-    assert classification[0] == "sg_rubberband_snv" and classification.index("none") + 1 == 15
+    assert classification[0] == "sg_d1_snv" and classification.index("none") + 1 == 19
 
 
 def test_study1_bradley_terry_ratings():
@@ -130,29 +132,18 @@ def test_study1_bradley_terry_ratings():
     elo = elo[(elo.blocking == "model_target") & (elo.task_type == "classification")].set_index("recipe")
     assert elo.loc["none", "elo"] == pytest.approx(1000.0)
     top = elo.loc["sg_rubberband_snv"]
-    assert (round(top.elo), round(top.elo_ci_low), round(top.elo_ci_high)) == (1164, 1082, 1255)
-    assert min(elo.loc[["snv", "crr_snv", "gcu_lvse"], "elo_ci_low"]) > 1000
-    assert elo.loc["none", "position"] == 20
+    assert (round(top.elo), round(top.elo_ci_low), round(top.elo_ci_high)) == (1137, 1056, 1228)
+    assert top.position == 1 and min(elo.loc[["snv", "gcu_lvse"], "elo_ci_low"]) > 1000
+    assert elo.loc["none", "position"] == 21
 
 
 def test_study1_sers_sensitivity():
     s = R.load("sers_sensitivity", "sers_sensitivity_summary").set_index("task_type")
-    assert round(s.loc["regression", "spearman_all_vs_non_sers"], 2) == 0.99
+    assert round(s.loc["regression", "spearman_all_vs_non_sers"], 2) == 1.00
     assert round(s.loc["classification", "spearman_all_vs_non_sers"], 2) == 0.89
-    assert (s.loc["classification", "none_place_all"], s.loc["classification", "none_place_non_sers"]) == (15, 16)
+    assert (s.loc["classification", "none_place_all"], s.loc["classification", "none_place_non_sers"]) == (19, 17)
 
 
-
-def test_study1_provider_preprocessed_sensitivity():
-    s = R.load("provider_preprocessed_sensitivity", "summary").set_index("task_type")
-    assert round(s.loc["regression", "spearman_all_vs_not_preprocessed"], 2) == 0.97
-    assert round(s.loc["classification", "spearman_all_vs_not_preprocessed"], 2) == 0.93
-    assert (s.loc["regression", "none_place_all"], s.loc["regression", "none_place_not_preprocessed"]) == (19, 20)
-    assert (s.loc["classification", "none_place_all"], s.loc["classification", "none_place_not_preprocessed"]) == (15, 17)
-    assert set(s["global_recipe_all"]) == set(s["global_recipe_not_preprocessed"]) == {"bc_sg_snv", "snv"}
-    rep = R.load("provider_preprocessed_sensitivity", "repeated_steps").set_index(["dataset", "recipe"])
-    assert abs(rep.loc[("microgel_size_snv_lf_global", "snv"), "median_change"]) < 0.05
-    assert round(rep.loc[("bacteria_identification", "bc"), "median_change"], 1) == -5.3
 
 def test_study1_heldout_check_is_out_of_sample():
     held = R.load("main_grid", "heldout_fixed_best")
@@ -167,7 +158,7 @@ def test_study5_checks_pass():
     checks = json.loads((R.ANALYSIS_DIRS["region_and_family_checks"] / "checks.json").read_text())
     assert all(v["status"] == "pass" for v in checks.values() if "status" in v)
     assert checks["1_coverage"]["cells"] == 17984
-    assert checks["3_study1_agreement"]["n_compared"] == 6762
+    assert checks["3_study1_agreement"]["n_compared"] == 6141
     assert checks["3_study1_agreement"]["n_mismatch"] == 0
 
 
@@ -182,19 +173,29 @@ def test_study5_verdicts_use_known_labels():
 
 def test_compute_totals():
     fits = pd.read_csv(R.RESULTS / "compute" / "fits.csv.gz")
-    assert len(fits) == 303270
+    assert len(fits) == 273138
     hours = fits.groupby("device")["time_train_s"].sum() / 3600
-    assert (round(hours.sum()), round(hours["CPU"]), round(hours["GPU"])) == (18713, 17106, 1607)
+    assert (round(hours.sum()), round(hours["CPU"]), round(hours["GPU"])) == (17748, 16340, 1409)
     comp = R.load("compute", "compute_by_analysis")
     assert comp["n_fits"].sum() == len(fits)
 
 
-def test_study9_repeat_variance_uses_ten_repeats():
-    summary = R.load("tiny_datasets_repeats", "repeat_summary")
-    assert len(summary) > 0
-    means = R.load("tiny_datasets_repeats", "recipe_means_by_repeat")
-    repeat_col = next(c for c in means.columns if "repeat" in c)
-    assert means[repeat_col].nunique() == 10
+def test_benchmark_funnel():
+    f = pd.read_csv(R.ANALYSIS_DIRS["benchmark_funnel"] / "funnel.csv").set_index("step")
+    assert f.loc["ramanbench_v1", ["left_datasets", "left_targets"]].tolist() == [70, 162]
+    assert f["removed_targets"].fillna(0).astype(int).tolist()[1:] == [31, 5, 7, 15]
+    assert f.loc["tiny", ["left_datasets", "left_targets", "left_classification_targets",
+                          "left_regression_targets"]].tolist() == [39, 104, 13, 91]
+
+
+def test_small_data_coverage_and_scope():
+    cov = R.load("small_data", "coverage")
+    assert cov["n_folds_expected"].sum() == cov["n_folds_present"].sum() == 14490
+    tiny = json.loads((R.ANALYSIS_DIRS["benchmark_funnel"] / "tiny.json").read_text())
+    keys = set(R.load("small_data", "within_cell_ranks", usecols=["key"])["key"])
+    assert keys == {f"{d}__{i}" for d, idx in tiny["regression"].items() for i in idx} and len(keys) == 15
+    pools = R.load("small_data", "degenerate_pools")
+    assert (pools["model"] == "GBM").sum() == 15  # LightGBM's leaf minimum exceeds every training fold
 
 
 def test_airpls_check_covers_the_disclosed_cells():

@@ -43,6 +43,7 @@ family-clustered bootstrap intervals of the paired difference.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import warnings
@@ -61,6 +62,9 @@ from select_recipe_from_descriptors import HIGHER_BETTER, SEED, native_effect_te
 ROUTERS = ["per_model_ridge", "per_family_ridge", "global_lgbm"]
 SPARSE_BUDGETS = (3, 5, 10)
 SPARSE_L1_RATIO = 0.9
+SPARSE_STOP = 3 * max(SPARSE_BUDGETS)   # the path stops once the support exceeds this size
+SPARSE_CHUNK = 5                        # alphas per warm-started enet_path call
+_SUPPORT_CACHE: dict[bytes, dict[int, np.ndarray]] = {}
 
 
 def _kept_columns(Xa_tr: np.ndarray) -> np.ndarray:
@@ -72,17 +76,45 @@ def _kept_columns(Xa_tr: np.ndarray) -> np.ndarray:
     return keep[X.std(axis=0) > 1e-12]
 
 
-def _sparse_ridge(Xtr, Ytr, Xte, budget: int):
-    """Relaxed multi-task elastic net: support of size <= budget, then a ridge refit on it."""
+def _sparse_supports(Xtr, Ytr) -> dict[int, np.ndarray]:
+    """Support of size <= b for every budget b in ``SPARSE_BUDGETS``: the multi-task elastic-net
+    path (l1_ratio ``SPARSE_L1_RATIO``, scikit-learn's grid of 100 alphas from alpha_max down to
+    1e-3 * alpha_max), and per budget the support at the first alpha reaching the largest size
+    <= b. The path is solved in chunks, each warm-started from the previous solution (the same
+    sequence of solves as one ``enet_path`` call), and stops once the support exceeds
+    ``SPARSE_STOP`` descriptors: the near-unpenalised tail, where p >> n makes coordinate descent
+    slow, is never needed. Results are cached by content, so the three budgets and repeated
+    (training rows, model) pairs share one path."""
     from sklearn.linear_model import enet_path
 
+    key = hashlib.blake2b(repr((Xtr.shape, Ytr.shape)).encode() + Xtr.tobytes() + Ytr.tobytes(),
+                          digest_size=16).digest()
+    if key in _SUPPORT_CACHE:
+        return _SUPPORT_CACHE[key]
     Xc, Yc = Xtr - Xtr.mean(axis=0), Ytr - Ytr.mean(axis=0)
-    _, coefs, _ = enet_path(Xc, Yc, l1_ratio=SPARSE_L1_RATIO, n_alphas=100, eps=1e-3)
-    nz = np.abs(coefs).sum(axis=0) > 0                       # (features, alphas)
+    alpha_max = np.sqrt(((Xc.T @ Yc) ** 2).sum(axis=1)).max() / (len(Xc) * SPARSE_L1_RATIO)
+    alphas = np.geomspace(alpha_max, alpha_max * 1e-3, num=100)   # sklearn's _alpha_grid
+    nz, coef = [], None
+    for i in range(0, len(alphas), SPARSE_CHUNK):
+        _, c, _ = enet_path(Xc, Yc, l1_ratio=SPARSE_L1_RATIO, alphas=alphas[i:i + SPARSE_CHUNK],
+                            coef_init=coef)
+        coef = c[..., -1]
+        nz.append(np.abs(c).sum(axis=0) > 0)                 # (features, alphas of the chunk)
+        if nz[-1][:, -1].sum() > SPARSE_STOP:
+            break
+    nz = np.concatenate(nz, axis=1)
     size = nz.sum(axis=0)
-    ok = np.flatnonzero(size <= budget)
-    best = ok[np.argmax(size[ok])]                           # first alpha reaching the max size
-    S = np.flatnonzero(nz[:, best])
+    out = {}
+    for b in SPARSE_BUDGETS:
+        ok = np.flatnonzero(size <= b)
+        out[b] = np.flatnonzero(nz[:, ok[np.argmax(size[ok])]])  # first alpha reaching the max size
+    _SUPPORT_CACHE[key] = out
+    return out
+
+
+def _sparse_ridge(Xtr, Ytr, Xte, budget: int):
+    """Relaxed multi-task elastic net: support of size <= budget, then a ridge refit on it."""
+    S = _sparse_supports(Xtr, Ytr)[budget]
     if len(S) == 0:
         return np.broadcast_to(Ytr.mean(axis=0), (len(Xte), Ytr.shape[1])).copy(), S
     return _ridge(Xtr[:, S], Ytr, Xte[:, S]), S
@@ -341,8 +373,8 @@ def by_family(per: pd.DataFrame, methods: list[str]) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
-    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_swap.csv"))
-    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_swap.csv"))
+    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_benchmark.csv"))
+    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_benchmark.csv"))
     ap.add_argument("--degenerate-pools", default=str(REPO_ROOT / "results/main_grid/analysis/degenerate_pools.csv"),
                     help="All-tied (model, target) pools, left out as in the main analyses")
     ap.add_argument("--model-metadata", default=str(REPO_ROOT / "configs/models/model_metadata.json"))

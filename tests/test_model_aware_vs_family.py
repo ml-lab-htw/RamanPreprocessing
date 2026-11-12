@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from model_aware_vs_family import vs_reference  # noqa: E402
+from model_aware_vs_family import pool_task_types, vs_reference  # noqa: E402
 
 
 def _per() -> pd.DataFrame:
@@ -34,3 +34,20 @@ def test_missing_reference_target_fails() -> None:
     per = per[~((per.key == "b") & (per.method == "family_fixed_best"))]
     with pytest.raises(AssertionError, match="without a family_fixed_best"):
         vs_reference(per, "family_fixed_best", 10)
+
+
+def test_pooling_keeps_families_of_each_task_type_apart() -> None:
+    reg = _per()
+    cls = _per().assign(key=lambda d: "c_" + d.key, group="classification")  # same family names f1/f2
+    pooled = pool_task_types(pd.concat([reg, cls], ignore_index=True))
+    assert set(pooled.group) == {"pooled"}
+    assert pooled.unit.nunique() == 4                     # regression:f1, regression:f2, classification:f1, ...
+    out = vs_reference(pooled, "family_fixed_best", 200).set_index("method")
+    assert out.loc["router", "n_targets"] == 4
+    assert out.loc["router", "gain"] == pytest.approx(0.15)  # both halves gain 0.15 per target
+
+
+def test_pooling_rejects_a_target_in_both_task_types() -> None:
+    per = pd.concat([_per(), _per().assign(group="classification")], ignore_index=True)
+    with pytest.raises(AssertionError, match="targets in both task types"):
+        pool_task_types(per)

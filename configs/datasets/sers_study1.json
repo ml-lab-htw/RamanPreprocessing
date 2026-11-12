@@ -1,12 +1,12 @@
 {
-    "_comment": "Study 1 datasets acquired with surface-enhanced Raman (SERS), per RamanBench dataset names (data/precomputed/datasets.csv) and the Study 5 family definitions. Used by scripts/sers_sensitivity_study1.py.",
+    "_comment": "Datasets of the benchmark acquired with surface-enhanced Raman (SERS), per RamanBench dataset names (data/precomputed/datasets.csv) and the family definitions of the region and family checks. Used by scripts/sers_sensitivity_study1.py and scripts/analyze_study1_native_effects.py.",
     "datasets": [
         "adenine_colloidal_gold",
         "adenine_colloidal_silver",
+        "adenine_solid_gold",
         "adenine_solid_silver",
-        "cancer_cell_cooh",
-        "cancer_cell_nh2",
         "comfile_stroke",
+        "cspp_serum_metabolites",
         "serum_alzheimer_disease",
         "serum_prostate_cancer"
     ]

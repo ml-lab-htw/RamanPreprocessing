@@ -22,7 +22,6 @@ Reads ``<analysis-dir>/native/*.csv`` and the normalised-score outputs of the sa
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -43,7 +42,7 @@ SHORT = {"TABPFN-V3.5": "TabPFN-3.5", "TABICLV2": "TabICLv2", "KUMO-TABULAR": "K
          "RAMANPFN": "RamanPFN", "DEEPCNN": "DeepCNN", "REZERONET": "ReZeroNet", "PCALDA": "PCA-LDA",
          "RIDGE": "Ridge", "KNN": "kNN"}
 FAM_SHORT = {"Chemometric": "Chemo-\nmetric", "Kernel methods": "SVM", "Tree ensembles": "Trees",
-             "Deep learning": "Deep\nnets", "Tabular foundation": "Tabular\nFMs"}
+             "Deep learning": "Deep\nnets", "Tabular foundation": "TFMs"}
 BETTER, WORSE, NEUTRAL = plot_style.BETTER, plot_style.WORSE, plot_style.NEUTRAL
 CMAP = plot_style.DIVERGING
 BLACK, SKY = plot_style.OKABE_ITO[7], plot_style.OKABE_ITO[1]
@@ -209,8 +208,8 @@ def model_vs_recipe(nat: Path, out: Path, png: bool) -> None:
           Line2D([], [], marker="D", ls="", color=plot_style.RULE_COLORS["oracle"], ms=3.6, label="oracle")]
     ax.legend(handles=hs, fontsize=6, loc="upper right", frameon=True, framealpha=0.95)
     rows = [("regression", "all", "Regression\nall, N = 14"),
-            ("regression", "foundation", "Regression\nFMs, N = 4"), ("classification", "all", "Classification\nall, N = 15"),
-            ("classification", "foundation", "Classification\nFMs, N = 4")]
+            ("regression", "foundation", "Regression\nTFMs, N = 4"), ("classification", "all", "Classification\nall, N = 15"),
+            ("classification", "foundation", "Classification\nTFMs, N = 4")]
     ax2 = fig.add_axes([0.72, 0.16, 0.26, 0.72])
     # Fold noise: the part of the model x recipe sum of squares that fold-to-fold noise alone
     # would produce (df_mr * MS_e), split out of the interaction.
@@ -337,10 +336,7 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
     datasets (< 50 spectra) and main-grid targets binned by labelled spectra. One point per target
     (median over its models), a bar for each group's median and, above each rule, the share of
     targets worse than ``none``. The axis ends at -75 and +100%; points beyond
-    are drawn at the edge. Targets of datasets the provider had already preprocessed
-    (``configs/datasets/provider_preprocessing.json``) are drawn as open markers."""
-    prov = json.loads((REPO_ROOT / "configs/datasets/provider_preprocessing.json").read_text())
-    pre = set(prov["datasets"]) | set(prov["tiny_datasets"])
+    are drawn at the edge."""
     pairs = pd.concat([pd.read_csv(nat / "tiny_selection_pairs.csv").assign(n_lo=0),
                        pd.read_csv(nat / "selection_by_size_pairs.csv")], ignore_index=True)
     # The paper's rules: global recipe, family recipe, per-task CV; no
@@ -364,10 +360,7 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
             c = i + (k - 1) * 0.28
             x = c + rng.uniform(-0.09, 0.09, len(v))
             y = np.clip(v, bottom, top)
-            m = tg["dataset"].isin(pre).to_numpy()
-            ax.scatter(x[~m], y[~m], s=7, color=col, marker=mk, alpha=0.55, lw=0, clip_on=False)
-            ax.scatter(x[m], y[m], s=9, facecolors="white", edgecolors=col, marker=mk, lw=0.7, clip_on=False,
-                       zorder=3)
+            ax.scatter(x, y, s=7, color=col, marker=mk, alpha=0.55, lw=0, clip_on=False)
             ax.plot([c - 0.12, c + 0.12], [np.median(v)] * 2, color="#111111", lw=1.2, solid_capstyle="butt")
             ax.text(c, 1.02, f"{100 * (v > 0).mean():.0f}", transform=above, ha="center", va="bottom", fontsize=6.5,
                     color="#333333")
@@ -384,9 +377,7 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
     ax.grid(axis="x", visible=False)
     _clean(ax)
     hs = [Line2D([], [], marker=mk, ls="", ms=4, color=col, label=lab) for _, lab, col, mk in rules]
-    hs.append(Line2D([], [], marker="o", ls="", ms=4, mfc="white", mec="#555555", mew=0.7,
-                     label="open: preprocessed by the provider"))
-    fig.legend(handles=hs, loc="lower center", ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01))
+    fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01))
     fig.subplots_adjust(left=0.08, right=0.985, top=0.92, bottom=0.25)
     _save(fig, out, "selection_by_size", png)
 

@@ -446,8 +446,12 @@ def lange_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 # Main-grid targets fitted separately from Study 5's own fits: the target swap fitted
 # ecoli_metabolites_dig4bio__1 on a second cluster for the main grid, while Study 5 keeps its fits of that
-# target (same folds; scores differ by fit noise across machines, up to 5% for XGB).
-SEPARATELY_FITTED_KEYS = ("ecoli_metabolites_dig4bio__1",)
+# target (same folds; scores differ by fit noise across machines, up to 5% for XGB). The 17 targets
+# added with the 104-target benchmark were fitted on that cluster as well; 12 of them also have
+# dataset-family fits.
+_NEW = json.loads((REPO_ROOT / "configs/datasets/bench_v1_new_targets.json").read_text())
+SEPARATELY_FITTED_KEYS = ("ecoli_metabolites_dig4bio__1",) + tuple(
+    sorted(f"{d}__{i}" for task in ("classification", "regression") for d, idx in _NEW[task].items() for i in idx))
 
 
 def check_study1_agreement(cells: pd.DataFrame, study1_cells: Path) -> dict:

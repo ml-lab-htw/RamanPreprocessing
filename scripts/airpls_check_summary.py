@@ -1,15 +1,16 @@
 #!/usr/bin/env python
-"""Summary of the airPLS printed-vs-reference check on the main-grid regression targets.
+"""Summary of the airPLS printed-vs-reference check on the benchmark's regression targets.
 
-``airpls_correction_check.py`` ran on the scope before the target swap (``--old``) and on the two
-new datasets (``--new``); the script is unchanged, and every dataset is scored independently, so
-the rows combine. Rows are restricted to the current scope
-(``build_kfold_jobspecs_study1.dataset_targets``). ``--old-scope`` skips the merge and the restriction,
-which reproduces the numbers printed before the swap.
+``airpls_correction_check.py`` scores every dataset independently, so runs on different dataset
+sets combine: ``--old`` is the first run, ``--new`` the runs on datasets added later (a dataset is
+taken from the first file that scored it). Rows are restricted to the benchmark scope
+(``build_kfold_jobspecs_study1.dataset_targets``) in both task types. ``--old-scope`` skips the
+merge and the restriction.
 
     python scripts/airpls_check_summary.py --old results/parameter_sweep/airpls_check/scores.csv \\
         --new results/parameter_sweep/airpls_check/swapped_targets/scores.csv \\
-        --out results/parameter_sweep/airpls_check/swapped_targets/summary.csv
+              results/parameter_sweep/airpls_check/benchmark_targets/scores.csv \\
+        --out results/parameter_sweep/airpls_check/benchmark_targets/summary.csv
 """
 from __future__ import annotations
 
@@ -46,22 +47,25 @@ def summarise(scores: pd.DataFrame, n_boot: int = 10000, seed: int = 0) -> dict:
                               sorted(zip(rel, w.itertuples()), key=lambda t: -t[0])[:5])}
 
 
-def current_scope(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+def current_scope(old: pd.DataFrame, news: list[pd.DataFrame]) -> pd.DataFrame:
+    """Rows of the benchmark scope; a dataset is taken from the first file that scored it."""
     meta = json.loads((REPO_ROOT / "configs/dataset_metadata.json").read_text())
     keep = {(d, i) for d, i, _ in dataset_targets([str(REPO_ROOT / p) for p in DEFAULT_DATASET_LISTS], meta, None)}
-    both = pd.concat([old, new[~new.dataset.isin(old.dataset)]], ignore_index=True)
-    return both[[(d, i) in keep or t != "regression" for d, i, t in zip(both.dataset, both.target_idx, both.task)]]
+    both = old
+    for new in news:
+        both = pd.concat([both, new[~new.dataset.isin(both.dataset)]], ignore_index=True)
+    return both[[(d, int(i)) in keep for d, i in zip(both.dataset, both.target_idx)]]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--old", type=Path, required=True)
-    ap.add_argument("--new", type=Path)
+    ap.add_argument("--new", type=Path, nargs="+", default=[])
     ap.add_argument("--old-scope", action="store_true")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     old = pd.read_csv(a.old)
-    s = summarise(old if a.old_scope else current_scope(old, pd.read_csv(a.new)))
+    s = summarise(old if a.old_scope else current_scope(old, [pd.read_csv(p) for p in a.new]))
     for k, v in s.items():
         print(f"{k}: {v}", flush=True)
     if a.out:

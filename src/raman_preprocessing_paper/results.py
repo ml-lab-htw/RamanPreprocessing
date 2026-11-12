@@ -23,7 +23,6 @@ ANALYSIS_DIRS = {
     "main_grid_exclude_collapsed": RESULTS / "main_grid" / "analysis_exclude_collapsed",
     "native_effects": RESULTS / "main_grid" / "native_effects",
     "sers_sensitivity": RESULTS / "main_grid" / "sers_sensitivity",
-    "provider_preprocessed_sensitivity": RESULTS / "main_grid" / "provider_preprocessed_sensitivity",
     # Design checks of the main grid (ESI)
     "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "analysis",
     "tuned_models": RESULTS / "design_checks" / "tuned_models" / "analysis",
@@ -33,14 +32,16 @@ ANALYSIS_DIRS = {
     "parameter_sweep": RESULTS / "parameter_sweep" / "analysis",
     "parameter_sweep_split_matched": RESULTS / "parameter_sweep" / "split_matched",
     "airpls_check": RESULTS / "parameter_sweep" / "airpls_check",
+    "airpls_check_benchmark": RESULTS / "parameter_sweep" / "airpls_check" / "benchmark_targets",
     "parameter_selection": RESULTS / "parameter_selection" / "analysis",
-    "tiny_datasets": RESULTS / "tiny_datasets" / "analysis",
-    "tiny_datasets_repeats": RESULTS / "tiny_datasets" / "repeat_variance",
+    "small_data": RESULTS / "small_data" / "analysis",
+    "small_data_mechanism": RESULTS / "small_data" / "mechanism_check",
     "replicate_averaging": RESULTS / "spectral_quality" / "replicate_averaging" / "analysis",
     "cross_instrument_averaging": RESULTS / "spectral_quality" / "cross_instrument_averaging" / "analysis",
     "region_and_family_checks": RESULTS / "region_and_family_checks" / "analysis",
     "microgel_region": RESULTS / "region_and_family_checks" / "microgel_region" / "analysis",
     "compute": RESULTS / "compute",
+    "benchmark_funnel": RESULTS / "benchmark_funnel",
 }
 
 # Per-fold scores behind each part of the paper (one row per outer test fold of every fit).
@@ -52,8 +53,7 @@ FOLD_SCORES = {
     "airpls_reference_trees": RESULTS / "design_checks" / "airpls_reference_trees" / "fold_scores.csv.gz",
     "parameter_sweep": RESULTS / "parameter_sweep" / "fold_scores.csv.gz",
     "parameter_sweep_method_alone": RESULTS / "parameter_sweep" / "method_alone_fold_scores.csv.gz",
-    "tiny_datasets": RESULTS / "tiny_datasets" / "fold_scores.csv.gz",
-    "tiny_datasets_repeats_1_to_9": RESULTS / "tiny_datasets" / "fold_scores_repeats_1_to_9.csv.gz",
+    "small_data": RESULTS / "small_data" / "fold_scores.csv.gz",
     "replicate_averaging": RESULTS / "spectral_quality" / "replicate_averaging" / "scores.csv.gz",
     "cross_instrument_averaging": RESULTS / "spectral_quality" / "cross_instrument_averaging" / "scores.csv.gz",
     "region_and_family_checks": RESULTS / "region_and_family_checks" / "fold_scores.csv.gz",

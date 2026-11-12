@@ -61,9 +61,9 @@ class PlotPipeline:
         heatmaps (default input ``results/region_and_family_checks/analysis``)."""
         self._run("plot_study5.py", *self._dir_arg("--analysis-dir", analysis_dir))
 
-    def tiny_dataset_figures(self, analysis_dir: str | Path | None = None) -> None:
-        """Tiny-dataset study: the main-grid figures on the tiny datasets plus held-out
-        fixed-best and per-target selection (default input ``results/tiny_datasets/analysis``)."""
+    def small_data_figures(self, analysis_dir: str | Path | None = None) -> None:
+        """Small-data ablation: the main-grid figures on the small-data targets plus held-out
+        fixed-best and per-target selection (default input ``results/small_data/analysis``)."""
         self._run("plot_small_n_study.py", *self._dir_arg("--analysis-dir", analysis_dir))
 
     def run_all(self) -> None:
@@ -72,4 +72,4 @@ class PlotPipeline:
         self.native_effects_figures()
         self.microgel_region_figures()
         self.region_and_family_figures()
-        self.tiny_dataset_figures()
+        self.small_data_figures()

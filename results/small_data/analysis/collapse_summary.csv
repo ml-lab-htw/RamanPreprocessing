@@ -1,0 +1,15 @@
+task_type,model,frac_folds_constant,n_cells,n_cells_flagged,n_pools,n_degenerate_pools
+regression,DEEPCNN,0.030917874396135265,345,27,15,0
+regression,GBM,1.0,345,345,15,15
+regression,KNN,0.007729468599033816,345,7,15,0
+regression,KUMO-TABULAR,0.0,345,0,15,0
+regression,PCR,0.0,345,0,15,0
+regression,PLS,0.0,345,0,15,0
+regression,RAMANPFN,0.0,345,0,15,0
+regression,REZERONET,0.002898550724637681,345,1,15,0
+regression,RF,0.0,345,0,15,0
+regression,RIDGE,0.0,345,0,15,0
+regression,SVM,0.5333333333333333,345,184,15,8
+regression,TABICLV2,0.0,345,0,15,0
+regression,TABPFN-V3.5,0.0,345,0,15,0
+regression,XGB,0.001932367149758454,345,2,15,0

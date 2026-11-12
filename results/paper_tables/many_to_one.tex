@@ -2,7 +2,7 @@
 \centering
 \footnotesize
 \caption{\textbf{Tests designed for comparisons with a single reference separate at most a few more recipes from no preprocessing than the all-pairs Nemenyi test, without changing which recipes lead.}
-With dataset blocks, for example, Nemenyi separates six regression recipes and Bonferroni--Dunn and Holm-corrected Wilcoxon tests ten each; in classification only Bonferroni--Dunn separates any recipe with dataset blocks (two).
+With dataset blocks, for example, Nemenyi separates 11 regression recipes, Bonferroni--Dunn 12 and Holm-corrected Wilcoxon tests 13; in classification only Bonferroni--Dunn separates any recipe with dataset blocks (one).
 Recipes ranked significantly above \texttt{none} (5\% level); Nemenyi: the all-pairs test of the main text; B--D: Bonferroni--Dunn; H--W: Holm-corrected Wilcoxon tests (\cref{sec:appendix_native_results}); Worse: recipes ranked significantly below \texttt{none} by H--W; Added: recipes that a many-to-one test separates but Nemenyi does not.}
 \label{tab:many_to_one}
 \setlength{\tabcolsep}{4pt}
@@ -10,13 +10,13 @@ Recipes ranked significantly above \texttt{none} (5\% level); Nemenyi: the all-p
 \toprule
 Stratum & Blocking & Blocks & Nemenyi & B--D & H--W & Worse & Added \\
 \midrule
-Regression & (model, target) & 1190 & 19 & 19 & 20 & 2 & \texttt{sg} \\
- & (model, dataset) & 417 & 15 & 17 & 17 & 1 & \texttt{airpls\_snv}, \texttt{bc\_sg} \\
- & dataset & 30 & 6 & 10 & 10 & 0 & \texttt{bc\_snv}, \texttt{emsc}, \texttt{lvse}, \texttt{prep\_ensemble} \\
- & dataset family & 13 & 0 & 1 & 0 & 0 & \texttt{gcu\_lvse} \\
-Classification & (model, target) & 210 & 9 & 10 & 10 & 0 & \texttt{gcu\_lvse} \\
- & dataset & 14 & 0 & 2 & 0 & 0 & \texttt{bc\_sg\_snv}, \texttt{sg\_rubberband\_snv} \\
- & dataset family & 13 & 0 & 2 & 0 & 0 & \texttt{bc\_sg\_snv}, \texttt{sg\_rubberband\_snv} \\
+Regression & (model, target) & 1260 & 19 & 19 & 19 & 1 & -- \\
+ & (model, dataset) & 361 & 18 & 19 & 19 & 0 & \texttt{bc} \\
+ & dataset & 26 & 11 & 12 & 13 & 0 & \texttt{all}, \texttt{crr\_snv}, \texttt{gcu} \\
+ & dataset family & 12 & 0 & 4 & 1 & 0 & \texttt{bc\_sg\_snv}, \texttt{gcu\_lvse}, \texttt{snv}, \texttt{wavelet\_bc\_snv} \\
+Classification & (model, target) & 195 & 9 & 9 & 10 & 0 & \texttt{prep\_ensemble} \\
+ & dataset & 13 & 0 & 1 & 0 & 0 & \texttt{bc\_sg\_snv} \\
+ & dataset family & 13 & 0 & 1 & 0 & 0 & \texttt{bc\_sg\_snv} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
