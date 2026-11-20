@@ -1,7 +1,7 @@
 """The 26 preprocessing recipes of the benchmark and the paper's fixed recipes.
 
-A recipe is a set of preprocessing steps in RamanBench's recipe-config schema. :func:`recipe` returns
-it as a scikit-learn transformer (:class:`raman_bench.preprocessing.RamanPreprocessor`), which applies
+The recipes are RamanBench's named recipes (``raman_bench.preprocessing.recipes``). :func:`recipe` returns
+one as a scikit-learn transformer (:class:`raman_bench.preprocessing.RamanPreprocessor`), which applies
 exactly what the benchmark's models applied::
 
     from sklearn.cross_decomposition import PLSRegression
@@ -30,27 +30,30 @@ def _data(name: str) -> dict:
 
 def recipe_names() -> list[str]:
     """The 26 recipe names of the benchmark (``none`` included), sorted."""
-    return sorted(_data("recipes.json"))
+    from raman_bench.preprocessing import recipe_names as names
+
+    return names()
 
 
 def recipe_definition(name: str) -> dict:
     """``{"preprocessing": {step: True, ...}, "preprocessing_params": {...}}`` of a benchmark recipe."""
-    recipes = _data("recipes.json")
-    if name not in recipes:
-        raise KeyError(f"unknown recipe {name!r}; the benchmark's recipes are {recipe_names()}")
-    return json.loads(json.dumps(recipes[name]))  # a copy
+    from raman_bench.preprocessing import recipe_definition as definition
+
+    return definition(name)
+
+
+def recipe_description(name: str) -> str:
+    """The recipe's steps in the order they run, e.g. ``"AsLS baseline -> SNV -> average pooling"``."""
+    from raman_bench.preprocessing import recipe_description as description
+
+    return description(name)
 
 
 def recipe(name: str, wavenumbers=None):
-    """A benchmark recipe as a fresh scikit-learn transformer (``RamanPreprocessor``).
+    """A benchmark recipe as a fresh scikit-learn transformer (RamanBench's ``recipe``)."""
+    from raman_bench.preprocessing import recipe as named
 
-    ``wavenumbers`` (cm^-1 per channel) is needed only by recipes with a physical-axis crop, and
-    only when the spectra are not a DataFrame with the shifts as column labels.
-    """
-    from raman_bench.preprocessing import RamanPreprocessor
-
-    d = recipe_definition(name)
-    return RamanPreprocessor(d["preprocessing"], d["preprocessing_params"] or None, wavenumbers=wavenumbers)
+    return named(name, wavenumbers=wavenumbers)
 
 
 def default_recipe(task_type: str, *, family: str | None = None, model: str | None = None,

@@ -10,9 +10,17 @@ import ramanprep as rp
 from ramanprep import evaluation as ev
 
 
-def test_recipes_and_fixed_recipes():
+def test_recipes_are_ramanbench_recipes():
+    pytest.importorskip("raman_bench.preprocessing.recipes")
     names = rp.recipe_names()
-    assert len(names) == 26 and "none" in names and rp.recipe_definition("none")["preprocessing"] == {}
+    assert len(names) == 26 and set(names) == set(rp.paper_scores()["recipe"])
+    assert rp.recipe_definition("none")["preprocessing"] == {}
+    assert rp.recipe_description("bc_snv_avgpool") == "AsLS baseline -> SNV -> average pooling"
+
+
+def test_fixed_recipes():
+    names = set(rp.paper_scores()["recipe"])
+    assert len(names) == 26 and "none" in names
     for task in ("regression", "classification"):
         assert rp.default_recipe(task, rule="global") in names
         for fam in rp.FAMILIES:
@@ -33,13 +41,13 @@ def test_targets_folds_and_scores_agree():
     assert not f.duplicated(["task", "spectrum_id"]).any() and set(f["fold"]) == {0, 1, 2}
     s = rp.paper_scores()
     n = s.groupby("task_type")[["model", "recipe", "task"]].nunique().prod(axis=1)
-    assert len(s) == n.sum() and set(s["recipe"]) == set(rp.recipe_names())
+    assert len(s) == n.sum() and s["recipe"].nunique() == 26
     assert set(s.loc[s["task_type"] == "regression", "metric"]) == {"rmse"}
     assert set(s.loc[s["task_type"] == "classification", "metric"]) == {"balanced_accuracy"}
 
 
 def test_every_recipe_transforms_spectra():
-    pytest.importorskip("raman_bench.preprocessing.transformers")
+    pytest.importorskip("raman_bench.preprocessing.recipes")
     rng = np.random.default_rng(0)
     shifts = np.linspace(400, 1800, 300)
     X = pd.DataFrame(rng.normal(1, 0.1, (40, 300)) + np.exp(-((shifts - 1000) / 30) ** 2), columns=shifts)

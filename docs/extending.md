@@ -16,11 +16,13 @@ from sklearn.pipeline import make_pipeline
 
 ramanprep.recipe_names()                      # the 26 recipes, "none" included
 ramanprep.recipe_definition("bc_snv_avgpool") # its steps and parameters
+ramanprep.recipe_description("bc_snv_avgpool") # 'AsLS baseline -> SNV -> average pooling'
 model = make_pipeline(ramanprep.recipe("bc_snv_avgpool"), PLSRegression(10, scale=False))
 model.fit(X_train, y_train)                   # X: spectra as rows, Raman shifts as columns
 ```
 
-`ramanprep.recipe(name)` returns RamanBench's `RamanPreprocessor`, the code the benchmark's models ran. The output is therefore exactly what those models received.
+The recipes are RamanBench's named recipes: `ramanprep.recipe(name)` is `raman_bench.preprocessing.recipe(name)`, a `RamanPreprocessor` that runs the code the benchmark's models ran. The output is therefore exactly what those models received.
+A recipe's steps always run in RamanBench's fixed order, whatever order its name lists them in. `recipe_description` gives that order.
 The steps are also available one by one (`raman_bench.preprocessing.SNV`, `AsLSBaseline`, `SavitzkyGolaySmoothing`, `AveragePooling`, ...), to chain in any order in a `Pipeline` or to tune with `GridSearchCV`.
 
 Which recipe to start with:
@@ -90,8 +92,11 @@ For the full protocol, run the same pipeline through RamanBench:
 
 ```python
 from raman_bench.evaluate import evaluate_estimator
+from raman_bench.preprocessing import recipe_hyperparameters
 
-evaluate_estimator("MY_SVR_SNV", regressor=make_pipeline(ramanprep.recipe("snv"), SVR(C=10)))
+evaluate_estimator("MY-SVR-SNV", regressor=make_pipeline(ramanprep.recipe("snv"), SVR(C=10)))
+# or let RamanBench's model wrapper apply the recipe, as in the paper's fits:
+evaluate_estimator("MY-SVR-SNV2", regressor=SVR(C=10), hyperparameters=recipe_hyperparameters("snv"))
 ```
 
 This runs RamanBench v1's protocol. Its folds equal the paper's on 98 of the 104 targets. The exceptions are the six subject-grouped datasets, whose grouped split RamanBench changed after the paper's fits.

@@ -26,10 +26,10 @@ dependencies = [
 
 [project.optional-dependencies]
 # The recipes, data loading and light evaluation (ramanprep.recipe, load_target, evaluate) use
-# RamanBench's scikit-learn preprocessing transformers. Pinned to the commit that adds them until it is
-# in a RamanBench release.
+# RamanBench's named recipes and scikit-learn preprocessing transformers. Pinned to the commit that adds
+# them until it is in a RamanBench release.
 bench = [
-    "raman-bench @ git+https://github.com/ml-lab-htw/RamanBench@68cce49bcd4317020ff12bb8f7ec36186c0fe327",
+    "raman-bench @ git+https://github.com/ml-lab-htw/RamanBench@1fcc80cf1fd76300499f271f17699da74572f29d",
 ]
 # Re-running the experiments (fits) needs RamanBench (a separate environment from the ``bench`` extra) and its model stack. RamanBench 1.4.1 is the
 # first release with everything the fits ran on (1.3.0 plus the kNN fix of RamanBench pull request

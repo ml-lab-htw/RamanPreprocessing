@@ -12,10 +12,11 @@ outputs under ``results/`` of a repository checkout.
 
 from .benchmark import Target, load_target, paper_folds, paper_scores, targets
 from .evaluation import change_vs_none, compare_with_paper, config_scores, evaluate, summarize
-from .recipes import FAMILIES, default_recipe, model_family, recipe, recipe_definition, recipe_names
+from .recipes import FAMILIES, default_recipe, model_family, recipe, recipe_definition, recipe_description, recipe_names
 
 __all__ = [
     "FAMILIES", "Target", "change_vs_none", "compare_with_paper", "config_scores", "default_recipe", "evaluate",
-    "load_target", "model_family", "paper_folds", "paper_scores", "recipe", "recipe_definition", "recipe_names",
+    "load_target", "model_family", "paper_folds", "paper_scores", "recipe", "recipe_definition", "recipe_description",
+    "recipe_names",
     "summarize", "targets",
 ]
