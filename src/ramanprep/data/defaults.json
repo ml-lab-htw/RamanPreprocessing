@@ -1,0 +1,74 @@
+{
+ "family": {
+  "classification": {
+   "Chemometric": "sg_rubberband_snv",
+   "Deep learning": "avgpool",
+   "Kernel methods": "all",
+   "Tabular foundation": "sg_d1_snv",
+   "Tree ensembles": "bc_sg_msc"
+  },
+  "regression": {
+   "Chemometric": "snv",
+   "Deep learning": "bc_snv_avgpool",
+   "Kernel methods": "all",
+   "Tabular foundation": "msc",
+   "Tree ensembles": "prep_ensemble"
+  }
+ },
+ "global": {
+  "classification": "sg_rubberband_snv",
+  "regression": "bc_snv_avgpool"
+ },
+ "model": {
+  "classification": {
+   "DEEPCNN": "bc_sg_snv",
+   "GBM": "prep_ensemble",
+   "KNN": "wavelet_bc_snv",
+   "KUMO-TABULAR": "gcu_lvse",
+   "PCALDA": "sg_rubberband_snv",
+   "PCR": "all",
+   "PLS": "all",
+   "RAMANPFN": "airpls_snv",
+   "REZERONET": "bc_snv_avgpool",
+   "RF": "wavelet_bc_snv",
+   "RIDGE": "sg_d1_snv",
+   "SVM": "all",
+   "TABICLV2": "gcu_lvse",
+   "TABPFN-V3.5": "avgpool",
+   "XGB": "airpls_snv"
+  },
+  "regression": {
+   "DEEPCNN": "bc_snv_avgpool",
+   "GBM": "prep_ensemble",
+   "KNN": "bc_sg_snv",
+   "KUMO-TABULAR": "snv",
+   "PCR": "bc_sg_snv",
+   "PLS": "bc_sg_snv",
+   "RAMANPFN": "msc",
+   "REZERONET": "bc_snv_avgpool",
+   "RF": "prep_ensemble",
+   "RIDGE": "wavelet_bc_snv",
+   "SVM": "all",
+   "TABICLV2": "emsc",
+   "TABPFN-V3.5": "prep_ensemble",
+   "XGB": "prep_ensemble"
+  }
+ },
+ "model_family": {
+  "DEEPCNN": "Deep learning",
+  "GBM": "Tree ensembles",
+  "KNN": "Chemometric",
+  "KUMO-TABULAR": "Tabular foundation",
+  "PCALDA": "Chemometric",
+  "PCR": "Chemometric",
+  "PLS": "Chemometric",
+  "RAMANPFN": "Tabular foundation",
+  "REZERONET": "Deep learning",
+  "RF": "Tree ensembles",
+  "RIDGE": "Chemometric",
+  "SVM": "Kernel methods",
+  "TABICLV2": "Tabular foundation",
+  "TABPFN-V3.5": "Tabular foundation",
+  "XGB": "Tree ensembles"
+ }
+}

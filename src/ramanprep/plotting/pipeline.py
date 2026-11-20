@@ -7,7 +7,7 @@ cannot leak between steps and every script stays usable on its own
 
 Usage
 -----
-    from raman_preprocessing_paper.plotting import PlotPipeline
+    from ramanprep.plotting import PlotPipeline
 
     PlotPipeline().run_all()
 """

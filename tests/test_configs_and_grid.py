@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES
-from raman_preprocessing_paper import results as R
+from ramanprep import results as R
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIGS = ROOT / "configs"

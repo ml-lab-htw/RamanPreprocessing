@@ -52,8 +52,8 @@ def test_raman_bench_pin_matches_the_documented_release():
 
 
 def test_package_imports_without_the_experiment_stack():
-    code = ("import sys, raman_preprocessing_paper, raman_preprocessing_paper.results, "
-            "raman_preprocessing_paper.plotting; "
+    code = ("import sys, ramanprep, ramanprep.results, "
+            "ramanprep.plotting; "
             "assert 'raman_bench' not in sys.modules and 'autogluon' not in sys.modules")
     subprocess.run([sys.executable, "-c", code], check=True, cwd=ROOT)
 

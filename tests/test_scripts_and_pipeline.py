@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from raman_preprocessing_paper.plotting import PlotPipeline
-from raman_preprocessing_paper.plotting import pipeline as pipeline_module
+from ramanprep.plotting import PlotPipeline
+from ramanprep.plotting import pipeline as pipeline_module
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = sorted(p for p in (ROOT / "scripts").glob("*.py"))

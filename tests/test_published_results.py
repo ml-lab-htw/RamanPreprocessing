@@ -14,7 +14,7 @@ import nbformat
 import pandas as pd
 import pytest
 
-from raman_preprocessing_paper import results as R
+from ramanprep import results as R
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOKS = sorted((ROOT / "notebooks").glob("*.ipynb"))

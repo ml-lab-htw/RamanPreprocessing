@@ -9,7 +9,7 @@ Every table and figure of the paper can be regenerated from the CSVs under `resu
 ```bash
 pip install -e ".[notebooks]"
 jupyter lab notebooks/                     # one notebook per part of the paper
-python -c "from raman_preprocessing_paper.plotting import PlotPipeline; PlotPipeline().run_all()"
+python -c "from ramanprep.plotting import PlotPipeline; PlotPipeline().run_all()"
 ```
 
 `PlotPipeline().run_all()` redraws all figures into the `figures/` folder of each analysis directory.

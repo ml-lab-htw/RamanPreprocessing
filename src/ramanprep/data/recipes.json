@@ -1,0 +1,197 @@
+{
+ "airpls_snv": {
+  "preprocessing": {
+   "airpls": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "all": {
+  "preprocessing": {
+   "baseline_correction": true,
+   "cosmic_ray_removal": true,
+   "denoising": true,
+   "msc": true,
+   "snv": true,
+   "standard_scaling": true
+  },
+  "preprocessing_params": {}
+ },
+ "arpls_snv": {
+  "preprocessing": {
+   "arpls": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "avgpool": {
+  "preprocessing": {
+   "avgpool": true
+  },
+  "preprocessing_params": {}
+ },
+ "bc": {
+  "preprocessing": {
+   "baseline_correction": true
+  },
+  "preprocessing_params": {}
+ },
+ "bc_sg": {
+  "preprocessing": {
+   "baseline_correction": true,
+   "denoising": true
+  },
+  "preprocessing_params": {}
+ },
+ "bc_sg_msc": {
+  "preprocessing": {
+   "baseline_correction": true,
+   "denoising": true,
+   "msc": true
+  },
+  "preprocessing_params": {}
+ },
+ "bc_sg_snv": {
+  "preprocessing": {
+   "baseline_correction": true,
+   "denoising": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "bc_snv": {
+  "preprocessing": {
+   "baseline_correction": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "bc_snv_avgpool": {
+  "preprocessing": {
+   "avgpool": true,
+   "baseline_correction": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "crr_snv": {
+  "preprocessing": {
+   "cosmic_ray_removal": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "decimate": {
+  "preprocessing": {
+   "decimate": true
+  },
+  "preprocessing_params": {}
+ },
+ "emsc": {
+  "preprocessing": {
+   "emsc": true
+  },
+  "preprocessing_params": {}
+ },
+ "gcu": {
+  "preprocessing": {
+   "gcu": true
+  },
+  "preprocessing_params": {}
+ },
+ "gcu_lvse": {
+  "preprocessing": {
+   "gcu": true,
+   "lvse": true
+  },
+  "preprocessing_params": {}
+ },
+ "lvse": {
+  "preprocessing": {
+   "lvse": true
+  },
+  "preprocessing_params": {}
+ },
+ "msc": {
+  "preprocessing": {
+   "msc": true
+  },
+  "preprocessing_params": {}
+ },
+ "none": {
+  "preprocessing": {},
+  "preprocessing_params": {}
+ },
+ "prep_ensemble": {
+  "preprocessing": {},
+  "preprocessing_params": {
+   "prep_ensemble_blocks": [
+    {
+     "snv": true
+    },
+    {
+     "emsc": true
+    },
+    {
+     "airpls": true,
+     "snv": true
+    },
+    {
+     "snv": false
+    }
+   ],
+   "prep_ensemble_enabled": true
+  }
+ },
+ "sg": {
+  "preprocessing": {
+   "denoising": true
+  },
+  "preprocessing_params": {}
+ },
+ "sg_d1_snv": {
+  "preprocessing": {
+   "derivative": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "sg_d2_snv": {
+  "preprocessing": {
+   "derivative": true,
+   "snv": true
+  },
+  "preprocessing_params": {
+   "prep_deriv_order": 2,
+   "prep_deriv_wl": 15
+  }
+ },
+ "sg_rubberband_snv": {
+  "preprocessing": {
+   "denoising": true,
+   "rubberband": true,
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "snv": {
+  "preprocessing": {
+   "snv": true
+  },
+  "preprocessing_params": {}
+ },
+ "stdscale": {
+  "preprocessing": {
+   "standard_scaling": true
+  },
+  "preprocessing_params": {}
+ },
+ "wavelet_bc_snv": {
+  "preprocessing": {
+   "baseline_correction": true,
+   "snv": true,
+   "wavelet_denoise": true
+  },
+  "preprocessing_params": {}
+ }
+}
