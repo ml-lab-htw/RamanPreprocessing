@@ -3,7 +3,7 @@
 Code, configurations and analysis outputs for the paper
 
 > **Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models**
-> Mario Koddenbrock, Christoph Lange, Mariano N. Cruz Bournazou, Peter Neubauer, Erik Rodner
+> Mario Koddenbrock, Christoph Lange, Erik Rodner
 
 The study crosses 26 preprocessing recipes with 15 models from five families (chemometric models, a kernel method, tree ensembles, deep networks, tabular foundation models) on 104 Raman prediction targets from 39 public datasets, the targets of RamanBench v1 that remain after removing provider-preprocessed, trivial and not-learnable targets and those with fewer than 50 labeled spectra. It checks the result against tuned model hyperparameters, preprocessing parameters, small data (the 15 targets with fewer than 50 labeled spectra), spectral quality and spectral regions.
 It is built on [RamanBench](https://github.com/ml-lab-htw/RamanBench), which provides the datasets, models, preprocessing methods and the cross-validation runner.
