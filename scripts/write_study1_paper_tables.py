@@ -37,8 +37,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 MODEL_ORDER = ["PLS", "PCR", "RIDGE", "KNN", "PCALDA", "SVM", "RF", "GBM", "XGB", "DEEPCNN", "REZERONET",
                "TABPFN-V3.5", "TABICLV2", "KUMO-TABULAR", "RAMANPFN"]
-FAMILY_LABEL = {"Chemometric": "Chemometric", "Kernel methods": "Kernel", "Tree ensembles": "Tree ensembles",
-                "Deep learning": "Deep learning", "Tabular foundation": r"\acrshort{tfm}"}
+FAMILY_LABEL = {"Chemometric": "Chemometric", "Kernel methods": "Kernel method", "Tree ensembles": "Tree ensembles",
+                "Deep learning": "Deep networks", "Tabular foundation": r"\acrshort{tfm}"}
 EXTRA_FAMILIES = {"TABPFN-V3.5": "Tabular foundation", "KUMO-TABULAR": "Tabular foundation",
                   "TABICLV2": "Tabular foundation"}
 

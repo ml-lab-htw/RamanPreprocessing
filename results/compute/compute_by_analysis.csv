@@ -2,6 +2,7 @@ analysis,device,n_models,n_targets,n_fits,train_h
 Benchmark,GPU,6,104,48672,1169.8926947969824
 Benchmark,CPU,9,104,65910,1206.0457054213605
 Tuned models,CPU,5,80,24961,496.4383400342066
+airPLS reference form,CPU,3,84,1512,109.38118341097143
 Parameter sweep,CPU,9,104,209943,10627.746090478591
 Replicate averaging,CPU,8,33,4752,116.85858370881269
 Cross-instrument averaging,CPU,8,3,11232,12.891390622678834

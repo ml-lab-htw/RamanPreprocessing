@@ -1,9 +1,9 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{The parameter sweep takes most of the 15{,}004 training hours (71\%), and the benchmark about 16\%.}
+\caption{\textbf{The parameter sweep takes most of the 15{,}113 training hours (70\%), and the benchmark about 16\%.}
 Only fits whose results enter a reported analysis are counted, each once.
 A fit is one training run of a (model, recipe or parameter variant, target, fold or seed) configuration; hours are summed wall-clock training times (all bag folds), without queueing, data loading or failed attempts.
-Other checks: tuned model hyperparameters, replicate and cross-instrument averaging, and the spectral-quality and spectral-region checks.}
+Other checks: tuned model hyperparameters, the reference form of airPLS, replicate and cross-instrument averaging, and the spectral-quality and spectral-region checks.}
 \label{tab:compute_resources}
 \small
 \begin{tabular}{lrrr}
@@ -13,9 +13,9 @@ Analysis & Fits & CPU hours & GPU hours \\
 Benchmark & 114,582 & 1,206 & 1,170 \\
 Parameter sweep & 209,943 & 10,628 & -- \\
 Small data & 16,369 & 13 & 52 \\
-Other checks & 59,077 & 1,822 & 113 \\
+Other checks & 60,589 & 1,932 & 113 \\
 \midrule
-Total & 399,971 & 13,669 & 1,335 \\
+Total & 401,483 & 13,779 & 1,335 \\
 \bottomrule
 \end{tabular}
 \end{table}
