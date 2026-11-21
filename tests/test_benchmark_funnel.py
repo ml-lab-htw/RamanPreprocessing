@@ -63,7 +63,9 @@ def test_provider_list_matches_raman_data_where_the_loader_names_steps():
     from raman_data import datasets as D
 
     T = targets()
-    flagged = {d for d in T.dataset.unique() if D.get_dataset_info(d).embedded_preprocessing}
+    # a loader may describe raw data in the same field ("Raw spectra as deposited.")
+    steps = {d: D.get_dataset_info(d).embedded_preprocessing for d in T.dataset.unique()}
+    flagged = {d for d, s in steps.items() if s and not s.lower().startswith("raw")}
     assert flagged == set(CFG["provider_preprocessed"])
 
 

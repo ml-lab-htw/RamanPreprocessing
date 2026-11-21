@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Study 3c-i: does averaging replicate spectra before modelling improve prediction?
 
-Reads the cell CSV of ``scripts/extract_replicate_averaging_scores.py`` (extracted on HTW) and
+Reads the cell CSV of ``scripts/extract_replicate_averaging_scores.py`` (extracted where the fits are) and
 compares, per (model, recipe, target), the averaged arm with the raw arm on the SAME scored unit:
 the raw model's out-of-fold predictions averaged within each replicate group. The averaged arm
 scores one averaged spectrum per group, so comparing it with the raw arm's per-spectrum RMSE would
@@ -105,15 +105,22 @@ def add_measures(cells: pd.DataFrame) -> pd.DataFrame:
 
 
 def _aggregate(frame: pd.DataFrame, measure: str, n_boot: int, seed_key: str) -> dict:
-    per_ds = frame.groupby("dataset")[measure].mean().dropna()
+    """Median over the (model, recipe, target) cells with a dataset-clustered bootstrap interval
+    (the paper's summary); ``mean`` (of the per-dataset means, the summary
+    before) stays for audit."""
+    from sweep_best_median import weighted_median
+    f = frame.dropna(subset=[measure])
+    per_ds = f.groupby("dataset")[measure].mean()
     n = len(per_ds)
-    out = {"mean": float(per_ds.mean()) if n else np.nan, "ci_lo": np.nan, "ci_hi": np.nan,
+    out = {"median": float(f[measure].median()) if len(f) else np.nan, "ci_lo": np.nan, "ci_hi": np.nan,
+           "mean": float(per_ds.mean()) if n else np.nan,
            "n_datasets": n, "n_targets": frame["key"].nunique(), "n_cells": int(frame[measure].notna().sum()),
            "share_cells_positive": float((frame[measure] > 0).mean()) if len(frame) else np.nan}
     if n >= 3 and n_boot:
         rng = np.random.default_rng(binascii.crc32(seed_key.encode()))
-        values = per_ds.to_numpy()
-        draws = values[rng.integers(0, n, size=(n_boot, n))].mean(axis=1)
+        idx, names = pd.factorize(f["dataset"])
+        counts = np.stack([np.bincount(rng.integers(0, n, n), minlength=n) for _ in range(n_boot)])
+        draws = weighted_median(f[measure].to_numpy(), counts[:, idx])
         out["ci_lo"], out["ci_hi"] = (float(x) for x in np.percentile(draws, [2.5, 97.5]))
         out["verdict"] = ("averaging helps" if out["ci_lo"] > 0
                           else "averaging hurts" if out["ci_hi"] < 0 else "inconclusive")
@@ -135,6 +142,7 @@ def summary(cells: pd.DataFrame, n_boot: int, label: str) -> pd.DataFrame:
 
 def by_dataset(cells: pd.DataFrame, metadata: dict) -> pd.DataFrame:
     agg = {m: (m, "mean") for m in MEASURES}
+    agg.update({f"{m}_median": (m, "median") for m in MEASURES})
     agg.update(dose=("dose", "mean"), impure_share=("impure_share", "mean"),
                n_targets=("key", "nunique"), collapsed_share=("collapsed", "mean"))
     out = cells.groupby(["tier", "dataset"]).agg(**agg).reset_index()
@@ -150,6 +158,13 @@ def by_model_family(cells: pd.DataFrame) -> pd.DataFrame:
     return (per_ds.groupby(["model_family", "recipe"], as_index=False)
             .agg(benefit_norm=("benefit_norm", "mean"), benefit_log=("benefit_log", "mean"),
                  n_datasets=("dataset", "nunique")))
+
+
+def by_model(cells: pd.DataFrame) -> pd.DataFrame:
+    """Median of each measure over a model's primary-tier cells (recipes and targets)."""
+    prim = cells[cells["tier"].eq("primary")]
+    return prim.groupby("model", as_index=False).agg(**{m: (m, "median") for m in MEASURES},
+                                                      n_cells=("key", "size"))
 
 
 def quality_link(datasets: pd.DataFrame) -> pd.DataFrame:
@@ -203,7 +218,8 @@ def main() -> None:
     ], ignore_index=True)
     datasets = by_dataset(cells, metadata)
     tables = {"cells": cells, "summary": summ, "by_dataset": datasets,
-              "by_model_family": by_model_family(cells), "quality_link": quality_link(datasets)}
+              "by_model_family": by_model_family(cells), "by_model": by_model(cells),
+              "quality_link": quality_link(datasets)}
     for name, table in tables.items():
         table.to_csv(out_dir / f"{name}.csv", index=False)
 

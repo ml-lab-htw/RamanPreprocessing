@@ -143,9 +143,19 @@ RECIPES = {
             ],
         },
     },
+    # --- spectral-axis pooling check, (suggested by C. Lange, after
+    # Lange et al. 2025, Measurement 258, 118884, whose tree models use decimation) ---
+    # Non-overlapping windows of 5 points; decimate keeps the first point of each window, so the two
+    # differ only in averaging. bc_snv_avgpool against bc_snv isolates pooling after a recipe.
+    "avgpool": {"preprocessing": {**_AUG, "avgpool": True}},
+    "bc_snv_avgpool": {"preprocessing": {**_AUG, "baseline_correction": True, "snv": True, "avgpool": True}},
+    "decimate": {"preprocessing": {**_AUG, "decimate": True}},
 }
 
-# Exclude crop_fp_sg_bc_vecnorm from primary analysis (uses fractional indices, not physical intervals)
+POOLING_CHECK_RECIPES = ["avgpool", "bc_snv_avgpool", "decimate"]
+
+# Exclude crop_fp_sg_bc_vecnorm from primary analysis (uses fractional indices, not physical
+# intervals). The pooling recipes are primary recipes (26 recipes).
 PRIMARY_ANALYSIS_EXCLUSIONS = ["crop_fp_sg_bc_vecnorm"]
 PRIMARY_ANALYSIS_RECIPES = {k: v for k, v in RECIPES.items() if k not in PRIMARY_ANALYSIS_EXCLUSIONS}
 

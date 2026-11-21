@@ -100,7 +100,7 @@
     },
     "tiny": {
       "name": "Small data",
-      "criterion": "Fewer than 50 labelled spectra",
+      "criterion": "Fewer than 50 labeled spectra",
       "ablation": "small-data ablation",
       "ref": "sec:tiny_setup"
     }

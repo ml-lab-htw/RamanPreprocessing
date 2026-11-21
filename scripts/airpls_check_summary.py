@@ -34,15 +34,19 @@ def summarise(scores: pd.DataFrame, n_boot: int = 10000, seed: int = 0) -> dict:
     w = scores[scores.task == "regression"].pivot_table(index=CONFIG, columns="arm", values="score").reset_index()
     w["log_ratio"] = np.log(w.airpls_snv_corrected / w.airpls_snv_printed)
     rel = (w.airpls_snv_corrected / w.airpls_snv_printed - 1).abs()
-    per_ds = [g.log_ratio.to_numpy() for _, g in w.groupby("dataset")]
+    # median log ratio with a dataset-clustered bootstrap (medians
+    # only; the mean before)
+    from sweep_best_median import weighted_median
+    idx, names = pd.factorize(w["dataset"])
     rng = np.random.default_rng(seed)
-    boot = [np.concatenate([per_ds[i] for i in rng.integers(0, len(per_ds), len(per_ds))]).mean() for _ in range(n_boot)]
+    counts = np.stack([np.bincount(rng.integers(0, len(names), len(names)), minlength=len(names)) for _ in range(n_boot)])
+    boot = weighted_median(w.log_ratio.to_numpy(), counts[:, idx])
     top = w.loc[rel.idxmax()]
     return {"n_datasets_all": scores.dataset.nunique(), "n_datasets_regression": w.dataset.nunique(), "n_configs": len(w),
             "median_abs_pct": 100 * rel.median(), "p90_abs_pct": 100 * rel.quantile(0.9), "max_abs_pct": 100 * rel.max(),
             "max_dataset": top.dataset, "max_target": int(top.target_idx), "max_model": top.model,
-            "share_reference_better": (w.log_ratio < 0).mean(), "mean_log_ratio": w.log_ratio.mean(),
-            "mean_log_ratio_lo": np.percentile(boot, 2.5), "mean_log_ratio_hi": np.percentile(boot, 97.5),
+            "share_reference_better": (w.log_ratio < 0).mean(), "median_log_ratio": w.log_ratio.median(),
+            "median_log_ratio_lo": np.percentile(boot, 2.5), "median_log_ratio_hi": np.percentile(boot, 97.5),
             "top5": "; ".join(f"{r.dataset}__{r.target_idx} {r.model} {100 * x:.1f}%" for x, r in
                               sorted(zip(rel, w.itertuples()), key=lambda t: -t[0])[:5])}
 

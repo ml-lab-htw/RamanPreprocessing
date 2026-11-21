@@ -1,3 +1,3 @@
 subset,n_targets,n_blocks,cd,n_better_than_none,better_than_none,none_place_by_score,n_recipes,spearman_vs_all
-all,13,195,2.4834908461119696,9,airpls_snv;bc_sg_snv;bc_snv;crr_snv;gcu_lvse;sg_d1_snv;sg_rubberband_snv;snv;wavelet_bc_snv,19,23,1.0
-without_subsampled,11,165,2.6998391900829493,12,airpls_snv;all;arpls_snv;bc_sg;bc_sg_msc;bc_sg_snv;bc_snv;gcu_lvse;sg_d1_snv;sg_rubberband_snv;snv;wavelet_bc_snv,21,23,0.874505928853755
+all,13,195,2.84862276476424,8,airpls_snv;bc_sg_snv;bc_snv;bc_snv_avgpool;sg_d1_snv;sg_rubberband_snv;snv;wavelet_bc_snv,22,26,0.9999999999999999
+without_subsampled,11,165,3.0967794345259256,9,airpls_snv;arpls_snv;bc_sg_snv;bc_snv;bc_snv_avgpool;sg_d1_snv;sg_rubberband_snv;snv;wavelet_bc_snv,24,26,0.9117948717948718

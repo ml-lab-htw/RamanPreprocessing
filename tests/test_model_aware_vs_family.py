@@ -1,6 +1,7 @@
-"""model_aware_vs_family.vs_reference: target-weighted gains over a reference rule."""
+"""model_aware_vs_family.vs_reference: difference of medians over (model, target) pairs to a reference rule."""
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from model_aware_vs_family import pool_task_types, vs_reference  # noqa: E402
+from model_aware_vs_family import vs_reference  # noqa: E402
 
 
 def _per() -> pd.DataFrame:
@@ -21,12 +22,13 @@ def _per() -> pd.DataFrame:
                          for k, u, m, me, s in rows])
 
 
-def test_targets_weighted_equally() -> None:
+def test_difference_of_medians_over_pairs() -> None:
     out = vs_reference(_per(), "family_fixed_best", 200).set_index("method")
-    # target a: router 0.6 vs ref mean(0.2, 0.4) = 0.3 -> +0.3; target b: 0 -> mean gain 0.15
-    assert out.loc["router", "gain"] == pytest.approx(0.15)
+    # pairs: router (0.6, 0.6, 0.5) median 0.6; reference (0.2, 0.4, 0.5) median 0.4 -> gain 0.2
+    assert out.loc["router", "gain"] == pytest.approx(0.2)
     assert out.loc["family_fixed_best", "gain"] == 0.0
-    assert out.loc["router", "ref_mean"] == pytest.approx(0.4)
+    assert out.loc["router", "ref_median"] == pytest.approx(0.4)
+    assert out.loc["router", "median"] == pytest.approx(0.6)
 
 
 def test_missing_reference_target_fails() -> None:
@@ -36,18 +38,10 @@ def test_missing_reference_target_fails() -> None:
         vs_reference(per, "family_fixed_best", 10)
 
 
-def test_pooling_keeps_families_of_each_task_type_apart() -> None:
-    reg = _per()
-    cls = _per().assign(key=lambda d: "c_" + d.key, group="classification")  # same family names f1/f2
-    pooled = pool_task_types(pd.concat([reg, cls], ignore_index=True))
-    assert set(pooled.group) == {"pooled"}
-    assert pooled.unit.nunique() == 4                     # regression:f1, regression:f2, classification:f1, ...
-    out = vs_reference(pooled, "family_fixed_best", 200).set_index("method")
-    assert out.loc["router", "n_targets"] == 4
-    assert out.loc["router", "gain"] == pytest.approx(0.15)  # both halves gain 0.15 per target
-
-
-def test_pooling_rejects_a_target_in_both_task_types() -> None:
-    per = pd.concat([_per(), _per().assign(group="classification")], ignore_index=True)
-    with pytest.raises(AssertionError, match="targets in both task types"):
-        pool_task_types(per)
+def test_gain_in_reported_units() -> None:
+    out = vs_reference(_per(), "family_fixed_best", 200).set_index("method")
+    # regression: a gain of 0.2 in minus log RMSE ratio is an 18.1 % lower RMSE than the reference
+    assert out.loc["router", "gain_pts"] == pytest.approx(100 * (math.exp(-0.2) - 1))
+    assert out.loc["router", "gain_lo_pts"] <= out.loc["router", "gain_pts"] <= out.loc["router", "gain_hi_pts"]
+    cls = vs_reference(_per().assign(group="classification"), "family_fixed_best", 200).set_index("method")
+    assert cls.loc["router", "gain_pts"] == pytest.approx(20.0)   # pp of balanced accuracy

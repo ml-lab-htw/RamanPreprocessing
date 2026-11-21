@@ -48,6 +48,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.transforms import ScaledTranslation
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
 import numpy as np
@@ -299,14 +300,22 @@ def plot_spectral_quality_effects(effects: pd.DataFrame, out_dir: Path) -> None:
 
 
 def draw_cd_diagram(avg: pd.Series, cd: float, title: str | None, path: Path,
-                    labels: dict[str, str] | None = None, n_blocks: int | None = None) -> None:
+                    labels: dict[str, str] | None = None, n_blocks: int | None = None,
+                    highlight: str | None = "none", width: float | None = None,
+                    rank_values: bool = True) -> None:
     """Render one Demsar critical-difference diagram.
 
     ``avg``: mean rank per recipe (any order; sorted here). Recipes joined by a heavy bar are
     within ``cd`` of each other, i.e. not significantly different under Nemenyi. ``labels`` maps
     recipe keys to axis labels (default: the recipe key itself); ``title=None`` draws no title
-    (the paper's captions carry it); ``n_blocks`` is printed as "N = ..." next to the CD. Shared by ``plot_cd_diagram``
+    (the paper's captions carry it); ``n_blocks`` is printed as "N = ..." next to the CD; the
+    ``highlight`` recipe (default the baseline ``none``) gets a bold label and a black, heavier
+    line, and the clique bars that contain it are drawn light gray, so the solid bars mark groups
+    that differ significantly from it. Shared by ``plot_cd_diagram``
     (Pipeline A) and ``plot_prep_effects_kfold.py`` (Study 1, Pipeline B).
+    ``width`` (inches): the saved figure, labels included, fits this width (the axis takes what the
+    measured labels leave); without it the axis is ~2.6 in and the labels extend outside it.
+    ``rank_values``: print the mean rank after each label.
     """
     labels = labels or {}
     avg = avg.sort_values()
@@ -327,15 +336,18 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str | None, path: Path,
     # recipe labels extend outside it and bbox_inches="tight" keeps them, so the saved figure is
     # ~5 in wide and is included at its natural size (7 pt text).
     pt = 1 / 72
-    row_h = 0.15
+    row_h = 0.125  # 7 pt labels with about 2 pt between them 
     cliques = _cd_cliques(avg, cd)
     y_clique0 = 14 * pt  # above the rank numbers
     bar_gap = 3.5 * pt
     y_cd = y_clique0 + len(cliques) * bar_gap + 6 * pt
     y_top = y_cd + 12 * pt
     y_bot = -(n_rows + 0.6) * row_h
-    fig = plt.figure(figsize=(plot_style.COLUMN_WIDTH, y_top - y_bot))
+    fig_w = width or plot_style.COLUMN_WIDTH
+    fig = plt.figure(figsize=(fig_w, y_top - y_bot))
     ax = fig.add_axes((0.12, 0.0, 0.76, 1.0))
+    gap_in = 0.06  # label to limb end
+    label_texts = {"L": [], "R": []}
     ax.set_xlim(lo, hi)
     ax.set_ylim(y_bot, y_top)
     ax.axis("off")
@@ -348,20 +360,31 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str | None, path: Path,
         r = avg[name]
         y = -(row + 1.0) * row_h
         anchor = lo if side == "L" else hi
-        ax.plot([r, r], [0, y], color="0.45", lw=0.7)
-        ax.plot([r, anchor], [y, y], color="0.45", lw=0.7)
-        ax.text(anchor + (-0.06 if side == "L" else 0.06) * (hi - lo), y,
-                f"{labels.get(name, name)}  ({r:.2f})",
-                ha="right" if side == "L" else "left", va="center", fontsize=7)
+        hl = name == highlight
+        line = {"color": "black", "lw": 1.4} if hl else {"color": "0.45", "lw": 0.7}
+        ax.plot([r, r], [0, y], **line)
+        ax.plot([r, anchor], [y, y], **line)
+        label = labels.get(name, name) + (f"  ({r:.2f})" if rank_values else "")
+        if width is None:
+            ax.text(anchor + (-0.06 if side == "L" else 0.06) * (hi - lo), y, label,
+                    ha="right" if side == "L" else "left", va="center", fontsize=7,
+                    fontweight="bold" if hl else "normal")
+            return
+        shift = ScaledTranslation(-gap_in if side == "L" else gap_in, 0, fig.dpi_scale_trans)
+        label_texts[side].append(ax.text(anchor, y, label, transform=ax.transData + shift,
+                                         ha="right" if side == "L" else "left", va="center",
+                                         fontsize=7, fontweight="bold" if hl else "normal"))
     for row, name in enumerate(left):
         _limb(name, row, "L")
     for row, name in enumerate(right):
         _limb(name, row, "R")
 
+    i_hl = names.index(highlight) if highlight in names else None
     for depth, (i, j) in enumerate(cliques):
         yb = y_clique0 + depth * bar_gap
+        with_hl = i_hl is not None and i <= i_hl <= j
         ax.plot([avg.iloc[i] - 0.04 * (hi - lo) / k, avg.iloc[j] + 0.04 * (hi - lo) / k],
-                [yb, yb], color=plot_style.OKABE_ITO[5], lw=2.0,
+                [yb, yb], color=plot_style.NEUTRAL if with_hl else plot_style.OKABE_ITO[5], lw=2.0,
                 solid_capstyle="round")
 
     cd_draw = min(cd, hi - lo - 0.6)  # a CD wider than the axis is drawn clipped, labelled exact
@@ -373,6 +396,12 @@ def draw_cd_diagram(avg: pd.Series, cd: float, title: str | None, path: Path,
             fontsize=7)
     if title:
         ax.set_title(title, fontsize=7.5)
+    if width is not None:  # axis = what the measured labels leave of the width
+        rend = fig.canvas.get_renderer()
+        wl, wr = (max(t.get_window_extent(rend).width for t in label_texts[s]) / fig.dpi + gap_in
+                  for s in ("L", "R"))
+        assert wl + wr < 0.8 * width, f"labels ({wl + wr:.2f} in) leave no room for the axis in {width} in"
+        ax.set_position((wl / width, 0.0, 1.0 - (wl + wr) / width, 1.0))
     _save(fig, path, bbox_inches="tight")
 
 

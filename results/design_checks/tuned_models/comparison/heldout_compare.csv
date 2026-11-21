@@ -1,0 +1,3 @@
+task_type,heldout_gain_within_norm_mean_base,heldout_gain_within_norm_p2.5_base,heldout_gain_within_norm_p97.5_base,full_insample_gain_within_norm_base,heldout_gain_within_norm_mean_A,heldout_gain_within_norm_p2.5_A,heldout_gain_within_norm_p97.5_A,full_insample_gain_within_norm_A,variant
+classification,0.1314963046927609,-0.0142979976752533,0.2462299648614514,0.239873853085048,0.1116824840518164,-0.0260002068288984,0.2180188241927448,0.2219543409911059,A
+regression,0.2494542606318906,0.1594050338718975,0.3141890325017016,0.3148266564937084,0.2330370879387009,0.137841944462472,0.3011040625312293,0.3010128620291428,A

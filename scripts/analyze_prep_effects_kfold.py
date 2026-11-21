@@ -507,12 +507,12 @@ def _elo_analysis(long: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.DataFra
 MIN_HELDOUT_DATASETS_PER_HALF = 3
 
 
-def _select_fixed_best(W: pd.DataFrame, datasets, higher_better: bool, cost: pd.Series) -> str:
-    """The model's best recipe over ``datasets`` by the median rule (``recipe_rule.median_rule``),
+def _select_fixed_best(W: pd.DataFrame, datasets, higher_better: bool) -> str:
+    """The model's best recipe over ``datasets`` by the median rule (``recipe_rule.median_rule``,
     the same rule as ``analyze_prep_effects._tiers``. ``W``: one model's
     (dataset, key) x recipe table of raw scores."""
     sub = W[W.index.get_level_values("dataset").isin(list(datasets))]
-    return ape.median_rule_wide(sub, higher_better, cost)
+    return ape.median_rule_wide(sub, higher_better)
 
 
 def _gain(sums: pd.DataFrame, datasets, recipe: str) -> tuple[float, float]:
@@ -537,6 +537,15 @@ def _native_gain(sums: pd.DataFrame, datasets, recipe: str) -> float:
     ratio, or minus the metric difference for higher-is-better metrics; negative = better)."""
     sub = sums[sums["dataset"].isin(datasets) & (sums["recipe"] == recipe)]
     return float(sub["native"].sum() / sub["n_native"].sum()) if sub["n_native"].sum() else np.nan
+
+
+def _native_median(N: pd.DataFrame, datasets, recipe: str) -> float:
+    """Median native effect of ``recipe`` against `none` over the targets of ``datasets`` (one
+    model's (dataset, key) x recipe table of native effects; negative = better). The paper's held-out check reports this median."""
+    if recipe not in N.columns:
+        return np.nan
+    v = N.loc[N.index.get_level_values("dataset").isin(list(datasets)), recipe].dropna()
+    return float(v.median()) if len(v) else np.nan
 
 
 def _frac_positive(gains: pd.Series) -> float:
@@ -604,25 +613,27 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_bet
     n_distinct = len({a for a, _ in split_sets})
 
     rows, summary = [], []
-    cost = ape.recipe_cost(long)
     for model, msums in sums.groupby("model"):
         W = long[long["model"] == model].pivot_table(index=["dataset", "key"], columns="recipe",
                                                      values="score")
-        full_best = _select_fixed_best(W, datasets, higher_better, cost)
+        N = long[long["model"] == model].pivot_table(index=["dataset", "key"], columns="recipe",
+                                                     values="native")
+        full_best = _select_fixed_best(W, datasets, higher_better)
         full_within, full_global = _gain(msums, datasets, full_best)
         per_split = []
         for s, (sel_half, eval_half) in enumerate(split_sets):
-            chosen = _select_fixed_best(W, sel_half, higher_better, cost)
-            eval_best = _select_fixed_best(W, eval_half, higher_better, cost)
+            chosen = _select_fixed_best(W, sel_half, higher_better)
+            eval_best = _select_fixed_best(W, eval_half, higher_better)
             hw, hg = _gain(msums, eval_half, chosen)
             hn = _native_gain(msums, eval_half, chosen)
+            hm = _native_median(N, eval_half, chosen)
             sw, sg = _gain(msums, sel_half, chosen)
             ew, eg = _gain(msums, eval_half, eval_best)
             per_split.append({
                 "model": model, "split": s, "selected_recipe": chosen,
                 "matches_full_fixed_best": chosen == full_best,
                 "heldout_gain_within_norm": hw, "heldout_gain_global_norm": hg,
-                "heldout_native_effect": hn,
+                "heldout_native_effect": hn, "heldout_native_median": hm,
                 "insample_sel_half_gain_within_norm": sw, "insample_sel_half_gain_global_norm": sg,
                 "insample_eval_half_gain_within_norm": ew, "insample_eval_half_gain_global_norm": eg,
             })
@@ -636,6 +647,7 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_bet
                "full_insample_gain_within_norm": full_within,
                "full_insample_gain_global_norm": full_global,
                "full_insample_native_effect": _native_gain(msums, datasets, full_best),
+               "full_insample_native_median": _native_median(N, datasets, full_best),
                "match_rate_full_fixed_best": ps["matches_full_fixed_best"].mean(),
                "modal_selected_recipe": modal.index[0],
                "modal_selected_share": modal.iloc[0] / n_splits,
@@ -649,6 +661,10 @@ def _heldout_fixed_best(long: pd.DataFrame, n_splits: int, seed: int, higher_bet
         rec["heldout_native_effect_mean"] = ps["heldout_native_effect"].mean()
         rec["heldout_native_effect_p2.5"] = ps["heldout_native_effect"].quantile(0.025)
         rec["heldout_native_effect_p97.5"] = ps["heldout_native_effect"].quantile(0.975)
+        # median over the held-out targets per split, summarized by its median over the splits
+        rec["heldout_native_median_med"] = ps["heldout_native_median"].median()
+        rec["heldout_native_median_p2.5"] = ps["heldout_native_median"].quantile(0.025)
+        rec["heldout_native_median_p97.5"] = ps["heldout_native_median"].quantile(0.975)
         rec["frac_heldout_gain_within_positive"] = _frac_positive(ps["heldout_gain_within_norm"])
         rec["frac_heldout_gain_global_positive"] = _frac_positive(ps["heldout_gain_global_norm"])
         rec.update(_n_splits_used(ps))
@@ -854,7 +870,7 @@ def main() -> None:
         long = ape._add_beats_used(long, higher_better)
 
         quality, quality_datasets = ape._conditional_quality_effects(
-            long, task_name, model_families, args.quality_bootstrap)
+            long, task_name, model_families, args.quality_bootstrap, higher_better)
         quality["analysis_scope"] = "full_grid"
         quality_datasets["analysis_scope"] = "full_grid"
         quality_frames.append(quality)

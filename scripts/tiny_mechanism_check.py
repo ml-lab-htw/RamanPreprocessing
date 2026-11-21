@@ -10,7 +10,7 @@ Regression, the 13 models fitted on both the main grid and the tiny datasets. Wr
 - ``size_contrast.csv``: targets worse than ``none`` for the typical model (median over models)
   below and from 100 spectra on, the trend of that failure over the groups, pair shares and the
   spread of target medians per group.
-- ``variance_shares.csv``: model, recipe and interaction shares of log RMSE per target
+- ``variance_shares.csv``: model, recipe and interaction shares of log RMSE per target (medians over targets)
   (``analyze_study1_native_effects.variance_decomposition``), with the share of the interaction that
   fold noise alone would produce.
 - ``model_response.csv`` and ``carry_over.csv``: each model's response to preprocessing on both
@@ -43,6 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
+from sample_series import series_map, to_unit  # noqa: E402
 from analyze_study1_native_effects import variance_decomposition  # noqa: E402
 
 GROUP_ORDER = {0: 0, 50: 1, 100: 2, 200: 3, 500: 4}  # n_lo of Figure 5; 0 = tiny datasets
@@ -218,12 +219,13 @@ def variance_rows(cells: pd.DataFrame, flags: pd.DataFrame, scope: str, n_boot: 
     for sub in ("all", "without_collapsed", "all_but_svm"):
         g = dec[dec.subset == sub]
         row = dict(scope=scope, subset=sub, n_targets=len(g), n_datasets=g.dataset.nunique(),
-                   noise_share_interaction=g.noise_share_interaction.mean(),
+                   noise_share_interaction=g.noise_share_interaction.median(),
                    share_targets_interaction_p05=(g.p_interaction < 0.05).mean())
         draws = list(cluster_draws(g, n_boot, 0))
+        # medians over targets (the paper's summary)
         for c in ("share_model", "share_recipe", "share_interaction"):
-            bs = [b[c].mean() for b in draws]
-            row |= {c: g[c].mean(), f"{c}_lo": np.percentile(bs, 2.5), f"{c}_hi": np.percentile(bs, 97.5)}
+            bs = [b[c].median() for b in draws]
+            row |= {c: g[c].median(), f"{c}_lo": np.percentile(bs, 2.5), f"{c}_hi": np.percentile(bs, 97.5)}
         rows.append(row)
     return rows
 
@@ -253,7 +255,12 @@ def main() -> None:
     gaps.to_csv(args.out_dir / "paired_gaps.csv", index=False)
     print(gaps.round(2).to_string(index=False), flush=True)
 
-    both = pd.concat([tiny_pairs, main_pairs], ignore_index=True)
+    # Pooled over both suites, a sample series that is one unit on the small-data side (the fuel
+    # instruments) is one unit on the benchmark side too, so the same samples share a cluster.
+    m = series_map()
+    shared = set(tiny_pairs.dataset) & set(m.values())
+    main_units = main_pairs.dataset.map(lambda d: m[d] if m.get(d) in shared else d)
+    both = pd.concat([tiny_pairs, main_pairs.assign(dataset=main_units)], ignore_index=True)
     both["group"] = both.n_lo.map(GROUP_ORDER)
     rows = [dict(scope="five groups", **size_trend(both, r, "group", n)) for r in RULES]
     rows += [dict(scope="main grid, log n", **size_trend(main_pairs.assign(ln=np.log(main_pairs.n_spectra)), r, "ln", n))
@@ -273,6 +280,7 @@ def main() -> None:
     print(tails.round(1).to_string(index=False), flush=True)
 
     tiny = load_cells(args.study9_dir / "cell_scores.csv.gz", models, args.study9_dir / "degenerate_pools.csv")
+    tiny = tiny.assign(dataset=to_unit(tiny["dataset"]))   # sample series as the unit (sample_series.py)
     grid = load_cells(args.study1_dir / "fold_scores.csv.gz", models, args.study1_dir / "analysis/degenerate_pools.csv")
     print("variance shares ...", flush=True)
     var = pd.DataFrame(variance_rows(tiny, pd.read_csv(args.study9_dir / "collapse_flags.csv"), "tiny", n)

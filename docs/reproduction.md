@@ -13,7 +13,6 @@ python -c "from ramanprep.plotting import PlotPipeline; PlotPipeline().run_all()
 ```
 
 `PlotPipeline().run_all()` redraws all figures into the `figures/` folder of each analysis directory.
-The illustration of the two normalised scores uses synthetic values and is drawn on its own: `python scripts/plot_normalised_scores.py --out figures/normalised_scores.pdf`.
 
 ## 2. Re-running the analyses from the per-fold scores (hours, workstation)
 
@@ -22,34 +21,30 @@ Every default input points to the published files, so a bare run reproduces the 
 
 | Part of the paper | Per-fold input | Analysis command |
 |---|---|---|
-| Main grid (normalised scores, rank tests, tiers, spectral-quality proxy) | `results/main_grid/fold_scores.csv.gz` | `python scripts/analyze_prep_effects_kfold.py --results-root <empty dir> --extra-cell-scores results/main_grid/fold_scores.csv.gz --out-dir <new dir>` |
-| Benchmark funnel | `configs/datasets/benchmark_funnel.json`, `configs/datasets/ramanbench_v1/` | `python scripts/build_benchmark_funnel.py --out-dir <new dir>` (needs `raman-data`; it loads the datasets whose labels are incomplete to count labelled spectra) |
-| Main grid in native units | the above, `prediction_metrics.csv.gz`, `subject_grouped_fold_scores.csv.gz`, the per-spectrum and small-data scores | `python scripts/analyze_study1_native_effects.py --out-dir <new dir>` |
-| Family recipes, chemometric versus foundation models | the above | `python scripts/family_recipes_by_median.py --out <new CSV>`, `python scripts/chemometric_vs_foundation.py --native-dir <copy of native_effects/>` |
-| Per-spectrum folds | `results/design_checks/per_spectrum_split/fold_scores.csv.gz` | as for the main grid |
-| Tuned models, physical units | `results/design_checks/{tuned_models,physical_units}/arm_fold_scores.csv.gz` | `python scripts/build_revision_cell_scores.py --arm A` (or `B`) `--fold-scores <arm CSV> --out <grid CSV>`, then as for the main grid with `--extra-cell-scores <grid CSV>` |
-| Parameter sweep | `results/parameter_sweep/fold_scores.csv.gz`, `method_alone_fold_scores.csv.gz` | `python scripts/analyze_kfold_param_ablation.py --skip-audit --out-dir <new dir>` (`--split-matched-only` for `split_matched/`) |
-| Parameter selection | `results/parameter_sweep/fold_scores.csv.gz` | `python scripts/analyze_param_hpo_generalization.py --out-dir <new dir>` |
-| Small-data ablation | the three `fold_scores*.csv.gz` files and `validation_scores.csv.gz` in `results/small_data/`, `configs/small_n_study/manifest_bench_v1.json` | `python scripts/analyze_small_n_study.py --out-dir <new dir>` |
-| Small data, mechanism check | `results/main_grid/native_effects/`, the main grid's and the small-data analysis and collapse flags | `python scripts/tiny_mechanism_check.py --out-dir <new dir>` |
-| Region and family checks (Sugar SNR and region, MSC fitting region, families) | `results/region_and_family_checks/fold_scores.csv.gz` and the three `refit_*` files | `python scripts/analyze_study5_kfold.py --refit-fold-scores <the three refit files> --out-dir <new dir>` |
-| Microgel region | `results/region_and_family_checks/microgel_region/fits/` | `python scripts/analyze_microgel_fingerprint_study.py --results-root results/region_and_family_checks/microgel_region/fits --out-dir <new dir>` |
-| Descriptor selector | `results/main_grid/fold_scores.csv.gz` and `analysis/degenerate_pools.csv`, `results/descriptor_selector/meta_features_{v3,v4}_benchmark.csv` and `fold_descriptors.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` (needs the `selector` extra) |
-| Model-aware selector | the above | `python scripts/select_recipe_model_aware.py --out-dir <new dir>`, then `model_aware_vs_family.py --per-pair <new dir>/per_pair.csv` (with `--pool` for the summary over both task types), `model_aware_subset.py --per-pair <new dir>/per_pair.csv` and `model_aware_nested_reference.py --model-aware-dir <new dir>` |
-| airPLS printed versus reference form | `results/parameter_sweep/airpls_check/{,swapped_targets/,benchmark_targets/}scores.csv` | `python scripts/airpls_check_summary.py --old <first> --new <second> <third> --out <new CSV>` |
+| Benchmark funnel | `configs/datasets/benchmark_funnel.json`, `configs/datasets/ramanbench_v1/` | `python scripts/build_benchmark_funnel.py --out-dir <new dir>` (needs `raman-data`; it loads some datasets to count labeled spectra) |
+| Benchmark (coverage, rank tests, held-out splits) | `results/main_grid/fold_scores.csv.gz` | `python scripts/analyze_prep_effects_kfold.py --results-root <empty dir> --extra-cell-scores results/main_grid/fold_scores.csv.gz --out-dir <new dir>` |
+| Benchmark, changes against `none` | the above, `prediction_metrics.csv.gz`, `subject_grouped_fold_scores.csv.gz`, the small-data scores | `python scripts/analyze_study1_native_effects.py --out-dir <new dir>`, then `heldout_bootstrap.py`, `family_recipes_by_median.py`, `chemometric_vs_foundation.py`, `analyze_pooling.py`, `native_quality_slopes.py` on the new directories |
+| Model hyperparameters | `results/design_checks/tuned_models/{fold_scores,main_grid_fold_scores}.csv.gz` | as for the benchmark, once per file; then `write_tuned_hyperparameter_table.py`, `native_orderings.py --compare <default dir> <tuned dir> --out <CSV>`, `design_arm_native.py` |
+| Preprocessing parameters | `results/parameter_sweep/fold_scores*.csv.gz`, `train_sizes*` | `python scripts/analyze_kfold_param_ablation.py --skip-audit --fold-scores <the three fold-score files> --out-dir <new dir>` (`--split-matched-only` for `split_matched/`), then `python scripts/sweep_best_median.py --analysis-dir <new dir>` |
+| airPLS printed against reference form | `results/parameter_sweep/airpls_check/scores.csv` | `python scripts/airpls_check_summary.py --old <scores.csv> --out <new CSV>` |
 | airPLS form, tree ensembles | `results/design_checks/airpls_reference_trees/fold_scores.csv.gz`, `results/main_grid/prediction_metrics.csv.gz` | `python scripts/airpls_reference_trees.py --out-dir <new dir>` |
-| Compute | `results/compute/fits.csv.gz` | `python scripts/collect_compute_used.py --out-dir <new dir>` |
-| Paper tables | the published analysis outputs | `python scripts/write_study1_paper_tables.py --out-dir <new dir>`; `write_family_recipe_table.py`, `write_param_sweep_table.py` and `write_dataset_overview_table.py` with `--out <new file>` |
+| Small data | the `fold_scores*.csv.gz` files and `validation_scores.csv.gz` in `results/small_data/`, `configs/small_n_study/manifest_bench_v1.json` | `python scripts/analyze_small_n_study.py --out-dir <new dir>`; `python scripts/tiny_mechanism_check.py --out-dir <new dir>` |
 | Replicate averaging | `results/spectral_quality/replicate_averaging/scores.csv.gz` | `python scripts/analyze_replicate_averaging.py --scores <file> --out-dir <new dir>` |
 | Cross-instrument averaging | `results/spectral_quality/cross_instrument_averaging/scores.csv.gz` | `python scripts/analyze_cross_instrument_averaging.py --scores <file> --out-dir <new dir>` |
+| Microgel fingerprint region | `results/region_and_family_checks/microgel_region/fingerprint_*fold_scores.csv.gz`, the benchmark's fold scores | `python scripts/analyze_microgel_fp_kfold.py --fp-scores <the two files> --out-dir <new dir>` |
+| Sugar acquisition time, Sugar range, MSC fitting region | the benchmark's fold scores, `results/region_and_family_checks/analysis/cell_scores.csv.gz`, `results/region_and_family_checks/fold_scores_gpu_regions.csv.gz` | `python scripts/analyze_region_checks_all_models.py --out-dir <new dir>` |
+| Dataset families (not in the paper) | `results/region_and_family_checks/fold_scores*.csv.gz` and the `refit_*` files | `python scripts/analyze_study5_kfold.py --refit-fold-scores <the refit and pooling files> --out-dir <new dir>` |
+| Descriptor selectors | `results/main_grid/fold_scores.csv.gz` and `analysis/degenerate_pools.csv`, `results/descriptor_selector/meta_features_{v3,v4}_benchmark.csv` and `fold_descriptors.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` and `python scripts/select_recipe_model_aware.py --out-dir <new dir>` (both need the `selector` extra), then `model_aware_vs_family.py --per-pair <new dir>/per_pair.csv`, `model_aware_subset.py` and `model_aware_nested_reference.py --model-aware-dir <new dir>` |
+| Compute | `results/compute/fits.csv.gz` | `python scripts/collect_compute_used.py --out-dir <new dir>` |
+| Paper tables | the published analysis outputs | `python scripts/write_study1_paper_tables.py --out-dir <new dir>`; `write_family_recipe_table.py`, `write_param_sweep_table.py`, `write_tuned_hyperparameter_table.py` and `write_dataset_overview_table.py` with `--out <new file>` |
 
 Run each script with `--help` for all options; the bootstrap resamples use fixed seeds.
-The descriptor-selector outputs (`results/descriptor_selector/`) were computed on Linux (x86-64, scikit-learn 1.7.2, LightGBM 4.6.0). On macOS (arm64) the same code and inputs give the same results for most selectors, but the random-forest, kNN and LightGBM selectors can pick a different recipe where candidates nearly tie, which moves their mean scores by up to about 0.015 (the model-aware selectors by up to 0.003); the conclusions do not change.
-`tests/test_reproduction.py` reruns several of these analyses and compares every CSV with the published one.
+The descriptor-selector outputs (`results/descriptor_selector/`) were computed on Linux (x86-64, scikit-learn 1.7.2, LightGBM 4.6.0); on macOS (arm64) the random-forest, kNN and LightGBM selectors can pick a different recipe where candidates nearly tie.
+`tests/test_reproduction.py` reruns several of these analyses and the paper's tables and compares them with the published files.
 
 ## 3. Refitting (cluster)
 
-The fits ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs; the fits that enter the analyses took about 17,700 training hours (16,300 for the CPU models, 1,400 for the GPU models), of which the benchmark took about 1,200 and 1,100 (see `notebooks/00_overview.ipynb`).
+The fits that enter the analyses took about 15,000 training hours (13,700 for the CPU models, 1,300 for the GPU models), of which the benchmark took about 1,200 CPU and 1,200 GPU hours (see `notebooks/00_overview.ipynb`). Most ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs.
 
 ### Environment
 
@@ -88,7 +83,7 @@ python scripts/build_kfold_jobspecs_param_ablation.py --manifest configs/small_n
 The main-grid builder reads `configs/datasets/{classification,regression}_bench_v1.json` and the target restriction in `regression_bench_v1.targets.json`.
 The small-data jobspec lists every target of the ten datasets; keep the lines of the targets in the manifest's `targets` lists (on the two gasoline datasets only target 1, the octane number).
 
-The jobspec of the region and family checks that was actually fitted is included as `cluster/jobspecs/study5_v2/study5_v2_rep0_full_scope.txt`, because `scripts/analyze_study5_kfold.py` reads it to define the expected cells.
+The jobspec of the region and family checks that was actually fitted is included as `cluster/jobspecs/study5_v2/study5_v2_rep0_full_scope_pool.txt` (the earlier recipes in `study5_v2_rep0_full_scope.txt`, the pooling recipes added), because `scripts/analyze_study5_kfold.py` reads it to define the expected cells.
 The config generators (`scripts/generate_*_configs.py`) rewrite the files under `configs/` when run; the committed configs are their exact output.
 
 Submit a jobspec as an array job; each CPU task runs `BATCH_SIZE` consecutive lines:
@@ -109,13 +104,3 @@ Every fit writes a `results.pkl` under `results/kfold/v1/data/<model>__recipe_<r
 `scripts/extract_kfold_fold_scores.py` turns a result tree into the per-fold score CSVs used above.
 
 Replicate and cross-instrument averaging use their own runners (`scripts/run_replicate_averaged.py`, `scripts/run_cross_instrument_averaged.py`) on the same worker, selected through the worker's `RUNNER` variable.
-
-### Microgel region check (holdout runner)
-
-The Microgel region check was fitted earlier with RamanBench's holdout pipeline (`raman_bench.predictions`), which RamanBench removed after release 1.1.1.
-Re-running it needs `raman-bench==1.1.1`:
-
-```bash
-python scripts/generate_microgel_fingerprint_study_configs.py
-bash cluster/submit_microgel_study.sh --jobspec-name microgel_fp --dry-run
-```

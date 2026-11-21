@@ -5,9 +5,8 @@ in-sample model best and the descriptor-selector baselines) uses this rule:
 
   the recipe with the lowest median change against ``none`` over the (model, target) pairs it is
   chosen on, in % RMSE (regression) or percentage points of balanced accuracy (classification);
-  every recipe within ``TIE_PTS`` points of that median ties, and among tied recipes ``snv`` wins
-  if present, else the one with the lowest median training-time multiplier (``none`` counts as a
-  candidate with change 0 and multiplier 1).
+  ``none`` counts as a candidate with change 0, and an exact tie goes to ``none`` if it is tied,
+  else to the alphabetically first recipe. There is no tolerance and no training-time tie-break.
 
 Effects come on the internal scale of ``analyze_study1_native_effects`` (negative = better): log
 RMSE ratio for regression, minus the balanced-accuracy difference (fraction) for classification.
@@ -18,8 +17,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-TIE_PTS = 1.0
-DEFAULT = "snv"
 NONE = "none"
 
 
@@ -46,18 +43,8 @@ def median_points(E: pd.DataFrame, task: str) -> pd.Series:
     return med.dropna()
 
 
-def median_rule(E: pd.DataFrame, task: str, cost: pd.Series | None = None) -> str:
+def median_rule(E: pd.DataFrame, task: str) -> str:
     """Recipe chosen by the median rule on the pairs (rows) of ``E`` (columns = recipes)."""
     med = median_points(E, task)
-    tied = med[med <= med.min() + TIE_PTS].index
-    if DEFAULT in tied:
-        return DEFAULT
-    if len(tied) == 1:
-        return tied[0]
-    if cost is None:
-        raise ValueError(f"tie among {list(tied)} needs a training-time cost")
-    c = cost.copy()
-    c[NONE] = 1.0
-    c = c.reindex(tied)
-    assert c.notna().all(), f"no cost for {list(c[c.isna()].index)}"
-    return c.sort_values(kind="stable").index[0]
+    tied = med.index[med == med.min()]
+    return NONE if NONE in tied else min(tied)

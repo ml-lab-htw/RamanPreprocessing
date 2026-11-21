@@ -1,0 +1,12 @@
+{
+  "_description": "Sugar spectral-range check with the GPU models: the 400-1800 cm-1 variants (configs/dataset_specific_ablation/sugar_400_1800__*) of the low-SNR acquisition (the high-SNR acquisition and the MSC-region check are in their own jobspecs); the global arm comes from the main grid. prep_ensemble is not fitted: its blocks run without the crop.",
+  "classification": {},
+  "regression": {
+    "sugar_mixtures_low_snr": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

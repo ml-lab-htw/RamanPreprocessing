@@ -1,8 +1,8 @@
 {
  "complete": {
   "status": "pass",
-  "valid_cells": 3312,
-  "expected_cells": 3312,
+  "valid_cells": 3744,
+  "expected_cells": 3744,
   "cells_with_errors": 0,
   "error_examples": []
  },
@@ -21,6 +21,6 @@
    "target_2_pair": 1
   }
  },
- "constant_prediction_cells": 253,
- "collapsed_model_recipe_targets": 92
+ "constant_prediction_cells": 286,
+ "collapsed_model_recipe_targets": 104
 }

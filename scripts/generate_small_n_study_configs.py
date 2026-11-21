@@ -2,9 +2,7 @@
 """Generate Study 9's binding manifest: tiny-dataset (n_samples < 30) preprocessing behavior.
 
 Study 9 asks whether preprocessing behaves consistently once held-out folds are genuinely
-tiny -- the size regime docs/studies.md (Study 1) routed out of Study 1's active scope
-and Study 8 (`scripts/analyze_param_hpo_generalization.py`) already showed carries sharply
-elevated per-dataset preprocessing-HPO over-tuning/variance risk. See
+tiny -- the size regime docs/studies.md (Study 1) routed out of Study 1's active scope. See
 docs/studies.md (Study 9) for the full design rationale (repeat/fold count, the
 Study 5 dual-membership/no-double-compute argument, and the diabetes_skin_* within-dataset
 splitting-safety check).

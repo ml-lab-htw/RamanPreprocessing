@@ -8,6 +8,7 @@ to exp(t * max(d_neg) / |S|). This script fits both variants, followed by SNV as
 ``airpls_snv`` recipe, next to ``none`` and ``snv`` on the Study 1 targets with simple scikit-learn
 models under one shared 3-fold split, and records (a) how far the two corrected spectra differ and
 (b) how far the downstream scores move compared with the snv-vs-none difference.
+PLS centres only (``scale=False``), as everywhere in the study.
 
 Runs where raman_data and raman_bench are installed (the cluster env):
 
@@ -83,7 +84,7 @@ def _score(task, est, Xtr, ytr, Xte, yte, classes):
 
 def _models(task, n, p):
     if task == "regression":
-        return {"PLS": lambda: PLSRegression(n_components=min(10, n // 2, p), scale=True),
+        return {"PLS": lambda: PLSRegression(n_components=min(10, n // 2, p), scale=False),
                 "RIDGE": lambda: make_pipeline(StandardScaler(), Ridge(alpha=1.0)),
                 "KNN": lambda: KNeighborsRegressor(n_neighbors=5)}
     return {"LOGREG": lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)),

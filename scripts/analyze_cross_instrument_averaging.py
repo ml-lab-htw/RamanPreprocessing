@@ -2,7 +2,7 @@
 """Study 3c-ii: does averaging spectra of one sample across spectrometers improve prediction, and
 does the gain grow with the number of instruments averaged (N = 1, 2, 4, 8)?
 
-Reads the cell CSV of ``scripts/extract_cross_instrument_scores.py`` (extracted on HTW). Design and
+Reads the cell CSV of ``scripts/extract_cross_instrument_scores.py`` (extracted where the fits are). Design and
 analysis plan: docs/studies.md (Study 3). Per (model, recipe, target), every measure
 is oriented so that positive = averaging the spectra helps:
 
@@ -17,12 +17,12 @@ is oriented so that positive = averaging the spectra helps:
   pred_avg_gain_N   log(rmse_rows[N=1] / rmse_predavg_N), what averaging the single-instrument
                     predictions alone gains (descriptive, unit-mismatched).
   benefit_norm_N    norm(N) - norm(N=1), RamanBench normalised score (best 1, median 0, clipped)
-                    of rmse_sample within a (model, target) pool of the 4 core arms x 23 recipes.
+                    of rmse_sample within a (model, target) pool of the 4 core arms x 26 recipes.
   pair_dose         pair tier (78 samples on exactly 2 instruments, which differ by sample):
                     log(rmse_sample[pair N=1] / rmse_sample[pair N=2]). Here spec_vs_pred equals
                     pair_dose, since the pair N=2 arm has one row per sample. Never pooled with
                     the core ladder.
-  pair_benefit_norm the same normalised contrast in a (model, target) pool of 2 arms x 23 recipes.
+  pair_benefit_norm the same normalised contrast in a (model, target) pool of 2 arms x 26 recipes.
 
 Aggregation: mean over recipes and models within each target, then equal weight per target. With
 3 targets on one mixture design there is no bootstrap and no verdict; the summary reports the
@@ -55,7 +55,8 @@ from analyze_replicate_averaging import FRAMEWORK_TO_MODEL  # noqa: E402
 CORE_N = (1, 2, 4, 8)
 ARM_ROWS = {"xinstr_core_n1": 352, "xinstr_core_n2": 176, "xinstr_core_n4": 88, "xinstr_core_n8": 44,
             "xinstr_pair_n1": 156, "xinstr_pair_n2": 78}
-EXPECTED_CELLS = 3312  # 6 arms x 3 targets x 23 recipes x 8 models (study3c_ii_shuffled.txt / 3 folds)
+EXPECTED_CELLS = 3744  # 6 arms x 3 targets x 26 recipes x 8 models (23 from study3c_ii_shuffled.txt, 3 pooling
+# recipes from a later side check; fits / 3 folds)
 MEASURES = ([f"dose_{n}" for n in CORE_N[1:]] + ["dose_slope"]
             + [f"spec_vs_pred_{n}" for n in CORE_N[1:]] + [f"pred_avg_gain_{n}" for n in CORE_N[1:]]
             + [f"benefit_norm_{n}" for n in CORE_N[1:]] + ["pair_dose", "pair_benefit_norm"])
@@ -126,7 +127,13 @@ def _aggregate(frame: pd.DataFrame, measure: str) -> dict:
     per_target = frame.groupby("target_idx")[measure].mean().dropna()
     per_cell = frame.groupby(["model", "target_idx"])[measure].mean().dropna()
     signs = np.sign(per_target)
-    return {"mean": float(per_target.mean()) if len(per_target) else np.nan,
+    # medians over the (model, recipe, target) cells (the paper's summary);
+    # the mean over targets and the per-target means stay for audit
+    per_target_med = frame.groupby("target_idx")[measure].median().dropna()
+    return {"median": float(frame[measure].median()) if frame[measure].notna().any() else np.nan,
+            **{f"target_{int(t)}_median": float(v) for t, v in per_target_med.items()},
+            "share_cells_positive": float((frame[measure].dropna() > 0).mean()) if frame[measure].notna().any() else np.nan,
+            "mean": float(per_target.mean()) if len(per_target) else np.nan,
             **{f"target_{int(t)}": float(v) for t, v in per_target.items()},
             "targets_agree_in_sign": bool(len(per_target) and (signs == signs.iloc[0]).all() and signs.iloc[0] != 0),
             "n_targets": len(per_target), "n_model_target_cells": len(per_cell),
@@ -196,7 +203,7 @@ def main() -> None:
     report["collapsed_model_recipe_targets"] = int(w["collapsed"].sum())
     (out_dir / "checks.json").write_text(json.dumps(report, indent=1))
     head = summ[summ["run"] == "main"]
-    print(head[["measure", "mean", "targets_agree_in_sign", "share_model_target_positive", "n_cells"]]
+    print(head[["measure", "median", "mean", "targets_agree_in_sign", "share_model_target_positive", "n_cells"]]
           .round(4).to_string(index=False))
     print(f"wrote {out_dir} ({len(w)} model-recipe-target rows; checks failed: {failed or 'none'})")
 

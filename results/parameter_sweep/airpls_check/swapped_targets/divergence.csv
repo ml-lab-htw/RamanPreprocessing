@@ -1,3 +1,0 @@
-dataset,n,p,relL1_baseline_corrected,relL1_after_snv
-ecoli_fermentation,379,1870,0.18479720906921096,0.1502033821462697
-ecoli_metabolites_dig4bio,384,1869,0.018222237041643136,0.028198222154551946

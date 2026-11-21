@@ -102,11 +102,17 @@ def _wn(x: float) -> str:
     return f"${x:.0f}$" if round(x) < 0 else f"{x:.0f}"
 
 
+def _range(lo: float, hi: float) -> str:
+    """Raman-shift range; "a to b" where the axis starts below zero, so the minus is not read as a dash."""
+    return f"{_wn(lo)} to {_wn(hi)}" if round(lo) < 0 else f"{_wn(lo)}--{_wn(hi)}"
+
+
 def _span(lo: float, hi: float) -> str:
     return _num(lo) if lo == hi else f"{_num(lo)}--{_num(hi)}"
 
 
-def build(cells: pd.DataFrame, meta: dict) -> str:
+def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
+    """``uneven``: datasets whose channels are not equally spaced in Raman shift (mark d)."""
     targets = cells.groupby("dataset")["key"].nunique()
     datasets = sorted(targets.index)
     groups: dict[str, list[str]] = defaultdict(list)
@@ -122,19 +128,22 @@ def build(cells: pd.DataFrame, meta: dict) -> str:
         name = GROUP_NAMES.get(g) if len(ds) > 1 else None
         name = name or _esc(m[0]["display_name"]).replace("R. eutropha", r"\textit{R.~eutropha}")
         name = name.replace("E. Coli", r"\textit{E.~coli}")
-        marks = ""
+        marks = []
         if any(x["classes_filtered"] for x in m):
-            marks += r"$^{a}$"
+            marks.append("a")
         if set(ds) & SUBSAMPLED:
-            marks += r"$^{b}$"
+            marks.append("b")
         if set(ds) & SUBJECT_GROUPED:
             assert set(ds) <= SUBJECT_GROUPED, g
-            marks += r"$^{c}$"
+            marks.append("c")
+        if set(ds) & uneven:
+            marks.append("d")
+        marks = f"$^{{{','.join(marks)}}}$" if marks else ""
         task = "Class." if m[0]["task_type"] == "Classification" else "Regr."
         feats = [x["n_features"] for x in m]
         row = (f"{name}{marks} & {task} & {len(ds)} & {int(targets[ds].sum())} & "
                f"{_num(sum(x['n_samples'] for x in m))} & {_span(min(feats), max(feats))} & "
-               f"{_wn(min(x['freq_min'] for x in m))}--{_wn(max(x['freq_max'] for x in m))} & "
+               f"{_range(min(x['freq_min'] for x in m), max(x['freq_max'] for x in m))} & "
                f"\\citep{{{CITATIONS[g]}}} \\\\")
         rows_by_domain[m[0]["domain"]].append((name.lower(), row))
 
@@ -146,8 +155,7 @@ def build(cells: pd.DataFrame, meta: dict) -> str:
         r"\caption{\textbf{The benchmark's " + str(n_ds) + " datasets and " + str(n_tg)
         + r" targets, grouped by source and ordered by application domain.}",
         r"Descriptions of the datasets, their acquisition and their targets are in the cited publications and in RamanBench~\citep{koddenbrock2026ramanbench}.",
-        r"Datasets: variants of one source (instruments or substrates), each a separate dataset; Targets: analysed targets (one per classification dataset); Spectra: before the class filter and subsampling; Features and Range: over the variants.",
-        r"$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra; $^{c}$~split by subject or specimen.}",
+        r"$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra; $^{c}$~split by subject or specimen; $^{d}$~channels not equally spaced in Raman shift, in at least one dataset of the row.}",
         r"\label{tab:datasets}",
         r"\small",
         r"\begin{tabular}{@{}lcrrrrcl@{}}",
@@ -176,15 +184,22 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--benchmark", default=str(REPO_ROOT / "results/benchmark_funnel/benchmark.json"))
     ap.add_argument("--metadata", default=str(REPO_ROOT / "configs/dataset_metadata.json"))
+    ap.add_argument("--axis-spacing", default=str(REPO_ROOT / "results/benchmark_funnel/axis_spacing.csv"),
+                    help="scripts/check_axis_spacing.py output; spacing CV above 1%% marks a dataset as uneven")
     ap.add_argument("--out", default=str(REPO_ROOT / "results/paper_tables/datasets.tex"))
     args = ap.parse_args()
     bench = json.loads(Path(args.benchmark).read_text())
     cells = pd.DataFrame([{"dataset": d, "key": f"{d}__{i}"} for task in ("classification", "regression")
                           for d, idx in bench[task].items() for i in idx])
     meta = json.loads(Path(args.metadata).read_text())
-    tex = build(cells, meta)
+    ax = pd.read_csv(args.axis_spacing)
+    missing = set(cells["dataset"]) - set(ax["dataset"])
+    assert not missing, f"no axis-spacing row for {sorted(missing)}"
+    uneven = set(ax.loc[ax["spacing_cv"] > 0.01, "dataset"])
+    tex = build(cells, meta, uneven)
     Path(args.out).write_text(tex)
-    print(f"wrote {args.out}: {cells['dataset'].nunique()} datasets, {cells['key'].nunique()} targets")
+    print(f"wrote {args.out}: {cells['dataset'].nunique()} datasets, {cells['key'].nunique()} targets, "
+          f"{len(uneven & set(cells['dataset']))} with unequally spaced channels")
 
 
 if __name__ == "__main__":

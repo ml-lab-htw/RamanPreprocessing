@@ -51,10 +51,15 @@ class PlotPipeline:
         out = Path(out_dir) if out_dir is not None else REPO_ROOT / "results" / "main_grid" / "native_effects" / "figures"
         self._run("plot_study1_native.py", "--out-dir", str(out.resolve()), "--png")
 
-    def microgel_region_figures(self, results_dir: str | Path | None = None) -> None:
-        """Microgel region check: fingerprint vs. global input (default input
-        ``results/region_and_family_checks/microgel_region/analysis``)."""
-        self._run("plot_microgel_fingerprint_study.py", *self._dir_arg("--results-dir", results_dir))
+    def quality_proxy_figures(self, out: str | Path | None = None) -> None:
+        """ESI figure of the quality proxy (default output ``results/spectral_quality/figures/quality_proxy.pdf``)."""
+        out = Path(out) if out is not None else REPO_ROOT / "results" / "spectral_quality" / "figures" / "quality_proxy.pdf"
+        self._run("plot_quality_proxy.py", "--out", str(out.resolve()))
+
+    def averaging_figures(self, out: str | Path | None = None) -> None:
+        """ESI figure of the two averaging checks (default output ``results/spectral_quality/figures/averaging.pdf``)."""
+        out = Path(out) if out is not None else REPO_ROOT / "results" / "spectral_quality" / "figures" / "averaging.pdf"
+        self._run("plot_averaging.py", "--out", str(out.resolve()))
 
     def region_and_family_figures(self, analysis_dir: str | Path | None = None) -> None:
         """Sugar SNR contrast, Sugar region check, MSC fitting-region check and dataset-family
@@ -70,6 +75,7 @@ class PlotPipeline:
         """Render the figures of every part of the paper from the default analysis directories."""
         self.main_grid_figures()
         self.native_effects_figures()
-        self.microgel_region_figures()
+        self.quality_proxy_figures()
+        self.averaging_figures()
         self.region_and_family_figures()
         self.small_data_figures()

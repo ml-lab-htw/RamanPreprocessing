@@ -27,4 +27,4 @@ def test_expected_cells_honour_the_target_list():
         {"dataset_id": "acetic_acid_species", "n_targets": 2}]}
     cells = _expected_cells(m, ["PLS", "PCALDA"], md, [0])
     assert set(cells["key"]) == {"fuel_benchtop__1", "acetic_acid_species__0", "acetic_acid_species__1"}
-    assert len(cells) == 3 * 23 * 3  # PCA-LDA is classification-only
+    assert len(cells) == 3 * 26 * 3  # PCA-LDA is classification-only

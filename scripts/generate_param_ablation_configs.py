@@ -186,6 +186,17 @@ def variants() -> list[dict]:
                         "phase": 3, "preprocessing": {"augmentation": True, "lvse": True},
                         "params": {"prep_lvse_n_regions": n_regions,
                                    "prep_lvse_k_per_region": k_per_region}})
+    # The window of the two pooling recipes of the main grid (average pooling
+    # and decimation, default 5 channels), swept on both sides of the default. Lange et al. (2026,
+    # Measurement 258, 118884) tune the decimation stride between 1 and 30; 20 already spans
+    # 77 cm^-1 on the coarsest axis of the benchmark (3.86 cm^-1 spacing).
+    for q in (2, 3, 5, 10, 20):
+        out.append({"name": f"avgpool_q{q:02d}", "group": "avgpool", "phase": 3,
+                    "preprocessing": {"augmentation": True, "avgpool": True},
+                    "params": {"prep_avgpool_size": q}})
+        out.append({"name": f"decimate_q{q:02d}", "group": "decimate", "phase": 3,
+                    "preprocessing": {"augmentation": True, "decimate": True},
+                    "params": {"prep_decimate_step": q}})
     return out
 
 

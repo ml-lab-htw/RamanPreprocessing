@@ -1,0 +1,7 @@
+{
+  "_description": "Microgel fingerprint variant for the fingerprint-region check on the benchmark protocol; the global variant microgel_size_raw_global is a benchmark target, so its fits come from the main grid.",
+  "classification": {},
+  "regression": {
+    "microgel_size_raw_fingerprint": [0]
+  }
+}

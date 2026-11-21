@@ -738,6 +738,56 @@
             "name": "lvse_n32_k8",
             "group": "lvse",
             "phase": 3
+        },
+        {
+            "name": "avgpool_q02",
+            "group": "avgpool",
+            "phase": 3
+        },
+        {
+            "name": "decimate_q02",
+            "group": "decimate",
+            "phase": 3
+        },
+        {
+            "name": "avgpool_q03",
+            "group": "avgpool",
+            "phase": 3
+        },
+        {
+            "name": "decimate_q03",
+            "group": "decimate",
+            "phase": 3
+        },
+        {
+            "name": "avgpool_q05",
+            "group": "avgpool",
+            "phase": 3
+        },
+        {
+            "name": "decimate_q05",
+            "group": "decimate",
+            "phase": 3
+        },
+        {
+            "name": "avgpool_q10",
+            "group": "avgpool",
+            "phase": 3
+        },
+        {
+            "name": "decimate_q10",
+            "group": "decimate",
+            "phase": 3
+        },
+        {
+            "name": "avgpool_q20",
+            "group": "avgpool",
+            "phase": 3
+        },
+        {
+            "name": "decimate_q20",
+            "group": "decimate",
+            "phase": 3
         }
     ]
 }

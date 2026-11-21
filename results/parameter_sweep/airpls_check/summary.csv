@@ -1,0 +1,2 @@
+n_datasets_all,n_datasets_regression,n_configs,median_abs_pct,p90_abs_pct,max_abs_pct,max_dataset,max_target,max_model,share_reference_better,median_log_ratio,median_log_ratio_lo,median_log_ratio_hi,top5
+28,22,231,2.1333874914984507,12.22572650017446,37.57968613857769,fuel_benchtop,4,KNN,0.49783549783549785,6.036984174634949e-08,-0.006015574867701225,0.006858142490391175,fuel_benchtop__4 KNN 37.6%; fuel_benchtop__11 RIDGE 35.4%; fuel_benchtop__2 KNN 31.8%; fuel_benchtop__3 KNN 30.0%; ht_raman_bio_catalysis_axp__3 RIDGE 21.6%

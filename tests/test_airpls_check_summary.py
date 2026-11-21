@@ -41,4 +41,4 @@ def test_summary_statistics() -> None:
     s = summarise(pd.DataFrame(_rows("a", 0, 1.0, 1.1) + _rows("b", 0, 1.0, 0.8)), n_boot=50)
     assert s["n_configs"] == 2 and s["share_reference_better"] == 0.5
     assert s["max_abs_pct"] == pytest.approx(20) and s["max_dataset"] == "b"
-    assert s["mean_log_ratio"] == pytest.approx((np.log(1.1) + np.log(0.8)) / 2)
+    assert s["median_log_ratio"] == pytest.approx((np.log(1.1) + np.log(0.8)) / 2)   # median of two values

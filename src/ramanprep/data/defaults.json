@@ -2,16 +2,16 @@
  "family": {
   "classification": {
    "Chemometric": "sg_rubberband_snv",
-   "Deep learning": "avgpool",
-   "Kernel methods": "all",
-   "Tabular foundation": "sg_d1_snv",
+   "Deep networks": "avgpool",
+   "Kernel method": "all",
+   "Tabular foundation models": "sg_d1_snv",
    "Tree ensembles": "bc_sg_msc"
   },
   "regression": {
    "Chemometric": "snv",
-   "Deep learning": "bc_snv_avgpool",
-   "Kernel methods": "all",
-   "Tabular foundation": "msc",
+   "Deep networks": "bc_snv_avgpool",
+   "Kernel method": "all",
+   "Tabular foundation models": "msc",
    "Tree ensembles": "prep_ensemble"
   }
  },
@@ -55,20 +55,20 @@
   }
  },
  "model_family": {
-  "DEEPCNN": "Deep learning",
+  "DEEPCNN": "Deep networks",
   "GBM": "Tree ensembles",
   "KNN": "Chemometric",
-  "KUMO-TABULAR": "Tabular foundation",
+  "KUMO-TABULAR": "Tabular foundation models",
   "PCALDA": "Chemometric",
   "PCR": "Chemometric",
   "PLS": "Chemometric",
-  "RAMANPFN": "Tabular foundation",
-  "REZERONET": "Deep learning",
+  "RAMANPFN": "Tabular foundation models",
+  "REZERONET": "Deep networks",
   "RF": "Tree ensembles",
   "RIDGE": "Chemometric",
-  "SVM": "Kernel methods",
-  "TABICLV2": "Tabular foundation",
-  "TABPFN-V3.5": "Tabular foundation",
+  "SVM": "Kernel method",
+  "TABICLV2": "Tabular foundation models",
+  "TABPFN-V3.5": "Tabular foundation models",
   "XGB": "Tree ensembles"
  }
 }

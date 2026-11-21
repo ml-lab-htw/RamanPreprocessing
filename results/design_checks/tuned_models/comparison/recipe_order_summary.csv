@@ -1,0 +1,7 @@
+variant,task_type,agg_level,spearman_rho,top5_overlap,best_base,best_variant,none_position_base,none_position_variant,max_abs_delta_within_norm
+A,classification,dataset,0.9617094017094016,4,sg_rubberband_snv,sg_d1_snv,22,20,0.03853685502192289
+A,classification,domain,0.9514529914529914,3,sg_rubberband_snv,sg_rubberband_snv,20,19,0.028817719944500803
+A,classification,target,0.9617094017094016,4,sg_rubberband_snv,sg_d1_snv,22,20,0.03853685502192289
+A,regression,dataset,0.9986324786324786,5,bc_snv_avgpool,bc_snv_avgpool,23,23,0.01725266295864647
+A,regression,domain,0.995213675213675,5,bc_snv_avgpool,bc_snv_avgpool,23,23,0.0161834585984727
+A,regression,target,0.9911111111111112,5,bc_snv_avgpool,bc_snv_avgpool,23,23,0.01575369302316959

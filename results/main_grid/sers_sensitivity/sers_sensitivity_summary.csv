@@ -1,3 +1,3 @@
 task_type,n_datasets_all,n_datasets_non_sers,n_datasets_sers,spearman_all_vs_non_sers,none_place_all,top_recipe_all,none_place_non_sers,top_recipe_non_sers,none_place_sers,top_recipe_sers
-classification,13,9,4,0.8853754940711462,19,sg_d1_snv,17,sg_rubberband_snv,16,sg_d1_snv
-regression,26,22,4,0.9960474308300397,20,wavelet_bc_snv,20,bc_sg_snv,20,snv
+classification,13,9,4,0.8830769230769231,22,sg_rubberband_snv,21,sg_rubberband_snv,19,sg_d1_snv
+regression,26,22,4,0.9911111111111112,23,bc_snv_avgpool,23,bc_snv_avgpool,22,snv

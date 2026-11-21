@@ -3,14 +3,14 @@ r"""Main-grid LaTeX tables of the paper from one ``analyze_prep_effects_kfold.py
 
 Writes, into ``results/paper_tables/`` (or ``--out-dir``):
 
-  study1_recipe_ranks.tex             recipe summary, regression and classification: normalised
-                                      score and native-unit change (needs ``<analysis>/native``)
+  study1_recipe_ranks.tex             recipe summary, regression and classification: change against
+                                      none in native units (needs ``<analysis>/native``)
   oracle_vs_used_regression.tex       selection tiers per model, regression
   oracle_vs_used_classification.tex   selection tiers per model, classification (balanced accuracy)
 
 The bodies come entirely from ``recipe_summary.csv``, ``oracle_vs_used.csv``,
 ``heldout_fixed_best.csv`` and ``within_model_summary.csv``; the captions are fixed text with the
-computed parts (runner-up recipes, held-out split sizes, the unit of the bootstrap) filled in.
+computed parts (held-out split sizes, the unit of the bootstrap) filled in.
 ``--unit series`` words the captions for a run with ``--series-map`` (sample series as the
 independence unit), ``--unit dataset`` for one without.
 
@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recipe_rule import TIE_PTS, median_points  # noqa: E402
+from table_align import ALIGN, aligned, span  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -70,13 +70,6 @@ def _is_best(values: pd.Series, higher: bool, nd: int) -> pd.Series:
     return r == (r.max() if higher else r.min())
 
 
-def _top_group(analysis: Path, task: str) -> set[str]:
-    """Recipes not separated from the best-ranked one (Nemenyi, (model, target) blocks)."""
-    cd = pd.read_csv(analysis / "cd_friedman_nemenyi.csv")
-    row = cd[(cd["task_type"] == task) & (cd["blocking"] == "model_target")].iloc[0]
-    return set(str(row["top_group"]).split(";"))
-
-
 def _pct(x: float) -> str:
     # Signed whole percent; a bound that rounds to zero keeps its sign (-0 / +0), as elsewhere.
     return f"{x:+.0f}"
@@ -91,72 +84,48 @@ FMT = {"regression": _pct, "classification": _pp}
 
 
 def recipe_table(analysis: Path, unit: str) -> str:
-    """Main-text recipe summary, regression and classification: normalised score (headline) and the
-    native-unit change against none from ``native_effects/recipe_effects.csv``."""
-    r = pd.read_csv(analysis / "recipe_summary.csv")
-    r = r[r["agg_level"] == "target"].set_index(["task_type", "recipe"])
+    """Main-text recipe summary from ``<analysis>/native/recipe_effects.csv``: per task type the
+    median change over (model, target) pairs with the 25th-75th percentile of the pairs (gray where
+    the median's bootstrap interval includes zero), and the share of pairs clearly worse than none."""
     nat = pd.read_csv(analysis.parent / "native_effects" / "recipe_effects.csv").set_index(["task_type", "recipe"])
     strata = ["regression", "classification"]
-    order = r.loc["regression"].sort_values("within_norm_score", ascending=False).index.tolist()
-    top = {t: _top_group(analysis, t) for t in strata}
+    order = nat.loc["regression"].sort_values("median_pct").index.tolist()
     rows = []
     for rec in order:
         cells = [_tt(rec)]
         for t in strata:
-            s = r.loc[(t, rec)]
-            mark = r"^{*}" if rec in top[t] else ""
-            cells.append(_ci(s["within_norm_score"], s["within_norm_score_ci_low"],
-                             s["within_norm_score_ci_high"], 2, False, mark))
-            if rec == "none":
-                cells += ["--", "--", "--"]
-                continue
             n, f = nat.loc[(t, rec)], FMT[t]
-            cells.append(f"${f(n['dsw_pct'])}_{{[{f(n['dsw_lo_pct'])},\\,{f(n['dsw_hi_pct'])}]}}$")
-            cells.append(f"${f(n['median_pct'])}$")
-            cells.append(f"{100 * n['share_5pct_better']:.0f}/{100 * n['share_5pct_worse']:.0f}")
+            # gray: the median's 95% interval includes zero (not significant); decimal-aligned columns
+            cells.append(aligned(f(n['median_pct']), f"\\,{f(n['pair_iqr_lo_pct'])}\\,\\ldots\\,{f(n['pair_iqr_hi_pct'])}",
+                                 gray=n["median_lo_pct"] <= 0 <= n["median_hi_pct"]))
+            cells.append(f"{100 * n['share_5pct_worse']:.0f}")
         rows.append(" & ".join(cells) + r" \\")
     return "\n".join([
-        r"\begin{table*}[tbp]",
+        r"\begin{table}[t]",
         r"\centering",
         r"\renewcommand{\baselinestretch}{1}\footnotesize",
-        r"\caption{\textbf{In regression nine recipes score clearly above no preprocessing, led by five with overlapping intervals; in classification no recipe's interval lies entirely above that of no preprocessing; in neither task type does one recipe stand out as best.}",
-        r"Recipes ending in \acrshort{snv} lead in both task types; training times relative to \texttt{none} are in \cref{fig:effect_map}.",
-        r"Score: mean within-model normalised score (\cref{sec:outcomes}); $^{*}$: not separated from the best-ranked recipe by the Nemenyi test; $\Delta$: change against \texttt{none}, mean over targets; Med.: median over (model, target) pairs; $\pm$: share of pairs at least 5\% or 2\,pp better / worse than \texttt{none}; subscripts: 95\% bootstrap intervals; rows sorted by regression score.}",
+        r"\caption{\textbf{Most recipes lower the regression error significantly, few raise \acrlong{ba}.}" "\n"
+        r"$\Delta$\acrshort{rmse}, $\Delta$\acrshort{ba}: median change against \texttt{none} "
+        r"over (model, target) pairs, as subscript the 25th--75th percentile of the pairs; gray where the 95\% bootstrap "
+        r"interval of the median includes zero (not significant); Worse: "
+        r"share of pairs at least 5\% or 2\,pp worse than \texttt{none}; rows sorted by $\Delta$\acrshort{rmse}.}",
         r"\label{tab:study1_recipe_ranks}",
-        r"\setlength{\tabcolsep}{3pt}",
-        r"\begin{tabular}{@{}lllll@{\hspace{18pt}}llll@{}}",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\resizebox{\columnwidth}{!}{%",
+        rf"\begin{{tabular}}{{@{{}}l{ALIGN}r@{{\hspace{{8pt}}}}{ALIGN}r@{{}}}}",
         r"\toprule",
-        r" & \multicolumn{4}{c}{Regression (\acrshort{rmse})} & \multicolumn{4}{c}{Classification (balanced accuracy)} \\",
+        r" & \multicolumn{4}{c}{Regression} & \multicolumn{4}{c}{Classification} \\",
         r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}",
-        r"Recipe & Score $\uparrow$ & $\Delta$ (\%) $\downarrow$ & Med. & $\pm5\%$ & Score $\uparrow$ & $\Delta$ (pp) $\uparrow$ & Med. & $\pm2$\,pp \\",
+        "Recipe & " + span(r"$\Delta$\acrshort{rmse} (\%) $\downarrow$") + r" & Worse (\%) & "
+        + span(r"$\Delta$\acrshort{ba} (pp) $\uparrow$") + r" & Worse (\%) \\",
         r"\midrule",
         *rows,
         r"\bottomrule",
-        r"\end{tabular}",
-        r"\end{table*}",
+        r"\end{tabular}%",
+        r"}",
+        r"\end{table}",
         "",
     ])
-
-
-def _runner_ups(analysis: Path, task: str, tiers: pd.DataFrame, names: dict) -> tuple[set, str]:
-    """Models whose best recipe (median rule) has a runner-up within ``TIE_PTS`` points of its
-    median change against ``none``; the closest such runner-up per model."""
-    w = pd.read_csv(analysis / "within_cell_ranks.csv")
-    w = w[w["task_type"] == task]
-    marked, parts = set(), {}
-    for _, row in tiers.iterrows():
-        W = w[w["model"] == row["model"]].pivot_table(index="key", columns="recipe", values="score")
-        E = (-(W.sub(W["none"], axis=0)) if task != "regression" else np.log(W.div(W["none"], axis=0)))
-        med = median_points(E.drop(columns="none"), task)
-        chosen = row["fixed_best_recipe"]
-        close = med.drop(chosen)
-        close = close[(close - med[chosen]).abs() <= TIE_PTS + 1e-12].sort_values()
-        if len(close):
-            marked.add(row["model"])
-            parts.setdefault(close.index[0], []).append("ridge" if row["model"] == "RIDGE" else names[row["model"]])
-    text = ", ".join(f"{_tt(r)} for {' and '.join(ms) if len(ms) <= 2 else ', '.join(ms[:-1]) + ' and ' + ms[-1]}"
-                     for r, ms in parts.items())
-    return marked, text
 
 
 def tier_table(analysis: Path, task: str, unit: str) -> str:
@@ -170,87 +139,84 @@ def tier_table(analysis: Path, task: str, unit: str) -> str:
     # Halves of whole dataset families.
     h = pd.read_csv(analysis / "heldout_fixed_best_family.csv")
     h = h[(h["task_type"] == task) & (h["model"] != "__mean_over_models__")].set_index("model")
+    # dataset-clustered bootstrap interval of the held-out median (heldout_bootstrap.py)
+    hb = pd.read_csv(analysis / "heldout_bootstrap.csv")
+    h = h.join(hb[hb["task_type"] == task].set_index("model")[["ci_lo", "ci_hi"]])
     models = [m for m in MODEL_ORDER if m in o.index]
     o = o.loc[models].reset_index()
-    o = o.join(h[["heldout_gain_global_norm_mean", "heldout_gain_global_norm_p2.5",
-                  "heldout_gain_global_norm_p97.5", "n_select_datasets", "n_units"]], on="model")
-    marked, runner_text = _runner_ups(analysis, task, o, names)
-    cols = {"used_within_norm": 2, "fixed_best_within_norm": 2, "used_global_norm": 2, "fixed_best_global_norm": 2,
-            "oracle_global_norm": 2, "gain_global_norm": 2, "heldout_gain_global_norm_mean": 2}
-    best = {c: _is_best(o[c], True, nd) for c, nd in cols.items()}
+    o = o.join(h[["heldout_native_median_med", "ci_lo", "ci_hi",
+                  "n_select_datasets", "n_units"]], on="model")
+    g = pd.read_csv(analysis.parent / "native_effects" / "model_gains.csv")
+    g = g[g["task_type"] == task].set_index("model")
+    if not (g.loc[o["model"], "fixed_best_recipe"].to_numpy() == o["fixed_best_recipe"].to_numpy()).all():
+        raise SystemExit("model's best recipe differs between oracle_vs_used.csv and native/model_gains.csv")
+    o = o.join(g[["fixed_best_median_pct", "fixed_best_median_lo_pct", "fixed_best_median_hi_pct"]], on="model")
+    # Distance to the target's best configuration (the paper's cross-model measure).
+    gap = pd.read_csv(analysis.parent / "native_effects" / "model_gap.csv")
+    gap = gap[gap["task_type"] == task].set_index("model")
+    o = o.join(gap[["gap_none_median_pct", "gap_fixed_best_median_pct", "gap_oracle_median_pct"]], on="model")
+    # Held-out change in the native metric, stored lower = better (log RMSE ratio, minus the BA change).
+    conv = (lambda v: 100 * (np.exp(v) - 1)) if task == "regression" else (lambda v: -100 * v)
+    o["ho"] = conv(o["heldout_native_median_med"])
+    lo, hi = conv(o["ci_lo"]), conv(o["ci_hi"])
+    o["ho_lo"], o["ho_hi"] = np.minimum(lo, hi), np.maximum(lo, hi)
+    f = FMT[task]
+    reg = task == "regression"
+    best = {c: _is_best(o[c], not reg, 1) for c in ["fixed_best_median_pct", "ho"]}
+    best.update({c: _is_best(o[c], False, 1) for c in ["gap_none_median_pct", "gap_fixed_best_median_pct",
+                                                        "gap_oracle_median_pct"]})
+    def _b(x: str, bold: bool) -> str:
+        return r"\textbf{" + x + "}" if bold else x
     rows, last_family = [], None
     for i, r in o.iterrows():
         fam = FAMILY_LABEL[fams[r["model"]]]
         cells = [fam if fam != last_family else "", names[r["model"]],
-                 _tt(r["fixed_best_recipe"]) + (r"$^{\dagger}$" if r["model"] in marked else ""),
-                 _plain(r["used_within_norm"], 2, best["used_within_norm"][i]),
-                 _plain(r["fixed_best_within_norm"], 2, best["fixed_best_within_norm"][i])]
-        for c in ["used_global_norm", "fixed_best_global_norm", "oracle_global_norm"]:
-            cells.append(_ci(r[c], r[f"{c}_ci_low"], r[f"{c}_ci_high"], 2, best[c][i]))
-        cells.append(_ci(r["gain_global_norm"], r["gain_global_norm_ci_low"], r["gain_global_norm_ci_high"], 2,
-                         best["gain_global_norm"][i]))
-        cells.append(_ci(r["heldout_gain_global_norm_mean"], r["heldout_gain_global_norm_p2.5"],
-                         r["heldout_gain_global_norm_p97.5"], 2, best["heldout_gain_global_norm_mean"][i]))
+                 _tt(r["fixed_best_recipe"]),
+                 f"${f(r['fixed_best_median_pct'])}_{{[{f(r['fixed_best_median_lo_pct'])},\\,{f(r['fixed_best_median_hi_pct'])}]}}$"]
+        cells += [_b(f"{r[c]:.1f}", best[c][i]) for c in ["gap_none_median_pct", "gap_fixed_best_median_pct",
+                                                           "gap_oracle_median_pct"]]
+        cells.append(f"${f(r['ho'])}_{{[{f(r['ho_lo'])},\\,{f(r['ho_hi'])}]}}$")
         rows.append(" & ".join(cells) + r" \\")
         last_family = fam
     n_units = int(o["n_units"].iloc[0])
     n_sel, n_eval = n_units // 2, n_units - n_units // 2
-    n_sel_ds = float(o["n_select_datasets"].iloc[0])
     word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
     sel = word.get(n_sel, str(n_sel))
     ev = word.get(n_eval, str(n_eval))
-    u = f"dataset families ({n_sel_ds:.0f} datasets on average)"
-    # Held-out lower percentiles printed as 0.00: say which are slightly positive, not exactly zero.
-    p25 = o.set_index("model")["heldout_gain_global_norm_p2.5"]
     # The headline lists come from the data (a hand-written list went stale once).
-    stable = [names[m] for m in models if p25[m] > 0]
-    gain_lo = o.set_index("model")["gain_global_norm_ci_low"]
-    insample_clear = [names[m] for m in models if gain_lo[m] > 0]
+    stable = [names[m] for m, lo_, hi_ in zip(o["model"], o["ho_lo"], o["ho_hi"]) if (hi_ < 0 if reg else lo_ > 0)]
     def _join(xs: list[str]) -> str:
         return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
-    shown_zero = p25[p25.round(2).abs() == 0]
-    pos = [f"{names[m]} ({v:.3f})" for m, v in shown_zero.items() if v > 0]
-    near_zero = (" A held-out lower percentile printed as 0.00 is exactly zero except for "
-                 + ", ".join(pos) + "." if pos and len(pos) < len(shown_zero) else "")
-    if task == "regression":
-        runner = (f"$^{{\\dagger}}$Runner-up within one point of the chosen recipe in median change against no preprocessing in \\% \\acrshort{{rmse}}: {runner_text}.\n" if runner_text
-                  else "No model's best recipe has a runner-up within one point.\n")
+    if reg:
         caption = [
-            (r"\caption{\textbf{In regression a fixed recipe improves on no preprocessing for most models, but on datasets not used to choose it the gain in global score stays clearly positive only for "
-             + _join(stable) + ".}" if stable else
-             r"\caption{\textbf{In regression a fixed recipe improves on no preprocessing for most models, but on datasets not used to choose it no model keeps a clearly positive gain in global score.}"),
-            r"Choosing the recipe per target (oracle) would gain much more, but this tier is chosen with hindsight and measures the room for adaptation, not a usable rule.",
-            r"Used: \texttt{none}; model's best (the recipe chosen for the model on all datasets, in-sample) and oracle as in \cref{sec:outcomes}; Within, Global: within-model and global normalised scores; Gain: model's best minus used global score, negative where the median change in the model's own metric and the global score disagree.",
-            f"Held-out: gain when the recipe is chosen on {sel} random {u} and scored on the other {ev} families (mean over 200 splits; subscripts: 2.5th--97.5th percentiles); other subscripts: 95\\% bootstrap intervals, which need not contain the point estimate.{near_zero}",
-            r"Bold: best value per column.",
-            runner.rstrip("\n").rstrip(".") + ".}",
+            r"\caption{\textbf{In regression the model's best recipe lowers the error of most models, but on datasets not used to choose it the gain stays clear only for "
+            + (_join(stable) + ".}" if stable else "no model.}"),
+            r"Choosing the recipe per target (oracle) brings every model closer to the target's best configuration.",
+            r"Model's best: the recipe chosen for the model on all datasets, in-sample; oracle as in \cref{sec:outcomes}; Change: median change of the model's best recipe against \texttt{none} over the model's targets, in \% \acrshort{rmse} (pp of \acrshort{ba} in \cref{tab:oracle_vs_used_classification}); Distance to best: median \acrshort{rmse} above the best configuration of each target, in \%, without preprocessing, with the model's best recipe and with the oracle (\acrshort{ba} below it, in pp, in \cref{tab:oracle_vs_used_classification}).",
+            f"Held-out: change against \\texttt{{none}} when the recipe is chosen on {sel} random dataset families and scored on the other {ev}, median over their targets (median over 200 splits); subscripts: 95\\% bootstrap intervals.",
+            r"Bold: best value per column.}",
         ]
     else:
-        runner = (f"$^{{\\dagger}}$Runner-up within one point of the chosen recipe in median change against no preprocessing in percentage points of balanced accuracy: {runner_text}" if runner_text
-                  else "No model's best recipe has a runner-up within one point")
         caption = [
-            (r"\caption{\textbf{In classification a fixed recipe raises the global score of most models in-sample, but on datasets not used to choose it "
-             + (f"only {_join(stable)} keep" + ("s" if len(stable) == 1 else "") + " a clearly positive gain.}" if stable
-                else "no model keeps a clearly positive gain.}")),
-            (r"With \numStudyOneClsDatasets{} datasets the in-sample gain intervals of all models but "
-             + _join(insample_clear) + " reach zero." if insample_clear else
-             r"With \numStudyOneClsDatasets{} datasets the in-sample gain interval of every model reaches zero."),
-            f"Columns and markers as in \\cref{{tab:oracle_vs_used_regression}}, with {sel} of {n_units} dataset families ({n_sel_ds:.1f} datasets on average) on the selection side of the held-out check.{near_zero}",
-            runner.rstrip(".") + ".}",
+            r"\caption{\textbf{In classification the model's best recipe raises the \acrshort{ba} of most models, and on datasets not used to choose it "
+            + (f"{_join(stable)} still gain clearly.}}" if len(stable) > 1 else f"{_join(stable)} still gains clearly.}}" if stable
+               else "no model gains clearly.}"),
+            f"Columns as in \\cref{{tab:oracle_vs_used_regression}}, with {sel} of {n_units} dataset families on the selection side of the held-out check.}}",
         ]
+    arrow = r"$\downarrow$" if reg else r"$\uparrow$"
     return "\n".join([
         r"\begin{table*}[tbp]",
         r"\centering",
         r"\renewcommand{\baselinestretch}{1}\footnotesize",
         *caption,
-        rf"\label{{tab:oracle_vs_used_{'regression' if task == 'regression' else 'classification'}}}",
+        rf"\label{{tab:oracle_vs_used_{'regression' if reg else 'classification'}}}",
         r"\setlength{\tabcolsep}{3pt}",
         r"\resizebox{\linewidth}{!}{%",
-        r"\begin{tabular}{@{}llllllllll@{}}",
+        r"\begin{tabular}{@{}llllllll@{}}",
         r"\toprule",
-        r" & & & \multicolumn{2}{c}{Within} & \multicolumn{3}{c}{Global} & & \\",
-        r"\cmidrule(lr){4-5}\cmidrule(lr){6-8}",
-        r"Family & Model & Model's best recipe & Used $\uparrow$ & Best $\uparrow$ & Used $\uparrow$ & Best $\uparrow$ & Oracle $\uparrow$ & Gain $\uparrow$ & Held-out $\uparrow$ \\",
+        r" & & & & \multicolumn{3}{c}{Distance to best $\downarrow$} & \\",
+        r"\cmidrule(lr){5-7}",
+        "Family & Model & Model's best recipe & Change " + arrow + " & None & Best & Oracle & Held-out " + arrow + r" \\",
         r"\midrule",
         *rows,
         r"\bottomrule",
@@ -272,104 +238,122 @@ def _pci(row, prefix: str, f=_pct) -> str:
             f"{f(row[prefix + 'dsw_hi_pct'])}]}}$")
 
 
+def _pmed(row, prefix: str, f=_pct, bold: bool = False) -> str:
+    """Median with its dataset-clustered 95% bootstrap interval as subscript; gray where the
+    interval includes zero (as in Table 4), the median in bold if ``bold``."""
+    lo, hi = row[prefix + "median_lo_pct"], row[prefix + "median_hi_pct"]
+    return aligned(f(row[prefix + "median_pct"]), f"[{f(lo)},\\,{f(hi)}]", gray=lo <= 0 <= hi, bold=bold)
+
+
+def _best(values: dict[str, float], task: str, f=_pct) -> set[str]:
+    """Keys with the largest gain against none at the printed precision (lowest % RMSE change,
+    highest pp of balanced accuracy); ties all count."""
+    shown = {k: float(f(v)) for k, v in values.items()}
+    best = (min if task == "regression" else max)(shown.values())
+    return {k for k, v in shown.items() if v == best}
+
+
 def _global_recipes(analysis: Path) -> dict[str, str]:
-    """The paper's global recipe per task type (``native_effects/global_recipe.csv``, the median rule)."""
+    """The paper's global recipe per task type (``native/global_recipe.csv``, the median rule)."""
     return pd.read_csv(analysis.parent / "native_effects" / "global_recipe.csv").set_index("task_type")["recipe"].to_dict()
 
 
 def native_model_table(analysis: Path) -> str:
-    """ESI: per-model change against none in native units under six selection rules."""
+    """ESI: per-model change against none in native units under the usable rules and the oracle.
+
+    The in-sample model's best recipe (main-text oracle_vs_used table) and the choice on two folds
+    (leaky) are not shown: the oracle is the one upper bound."""
     g = pd.read_csv(analysis.parent / "native_effects" / "model_gains.csv")
     glob = _global_recipes(analysis)
+    usable = ("global", "family", "transferred", "nested")
     out = []
-    for task, unit in [("regression", r"\acrshort{rmse}, \%"), ("classification", "balanced accuracy, pp")]:
+    for task, unit in [("regression", r"\acrshort{rmse}, \%"), ("classification", r"\acrshort{ba}, pp")]:
         t = g[(g["task_type"] == task) & ~g["model"].str.startswith("[")].set_index("model")
         rows, f = [], FMT[task]
         for m in [x for x in MODEL_ORDER if x in t.index]:
             r = t.loc[m]
-            fb = r["fixed_best_recipe"]
-            med = lambda rule: f"${f(r[rule + '_median_pct'])}$"  # noqa: E731
-            # Usable rules first, then the optimistic ones (in-sample or fold overlap;
-            # a median for every rule, two folds grouped with the oracle).
-            rows.append(" & ".join([SHORT_MODEL[m], med("global"), _pci(r, "global_", f),
-                                    med("family"), _pci(r, "family_", f), med("transferred"), _pci(r, "transferred_", f),
-                                    med("nested"), _pci(r, "nested_", f),
-                                    _tt(fb), med("fixed_best"), _pci(r, "fixed_best_", f),
-                                    med("per_task"), med("oracle")]) + r" \\")
-        out.append((task, rf"{unit}; global recipe {_tt(glob[task])}", rows))
+            # bold: the largest gain among the usable rules of this model
+            best = _best({k: r[k + "_median_pct"] for k in usable}, task, f)
+            rows.append(" & ".join([SHORT_MODEL[m], *[_pmed(r, k + "_", f, bold=k in best) for k in usable],
+                                    _pmed(r, "oracle_", f)]) + r" \\")
+        out.append((task, unit, _tt(glob[task]), rows))
     reg_nested = g[g["task_type"] == "regression"].set_index("model")["nested_median_pct"]
     lines = [r"\begin{table*}[tbp]", r"\centering",
              r"\renewcommand{\baselinestretch}{1}\footnotesize",
-             (r"\caption{\textbf{Preprocessing helps the classical models far more than the strongest \acrshortpl{tfm}: chosen per task by cross-validation, a recipe lowers the regression error by a median of "
+             (r"\caption{\textbf{Preprocessing helps the classical models far more than the strongest \acrshortpl{tfm}: chosen per task by \acrshort{cv}, a recipe lowers the regression error by a median of "
               + f"{-reg_nested['RF']:.0f}\\% for \\acrshort{{rf}} and {-reg_nested['PLS']:.0f}\\% for \\acrshort{{pls}}, "
               + f"but by at most {math.ceil(max(-reg_nested['KUMO-TABULAR'], -reg_nested['RAMANPFN'])):.0f}\\% for Kumo and RamanPFN.}}"),
-             r"In classification the \acrshort{svm} gains most and the deep networks and \acrshortpl{tfm} least; in regression the family recipe, chosen on the other datasets, keeps nearly all of the gain of each model's best recipe chosen in-sample.",
-             r"Change against \texttt{none} per model in \acrshort{rmse} (\%, negative = better) or balanced accuracy (percentage points, positive = better) under the rules of \cref{sec:outcomes}: global recipe = chosen over all models and datasets of the task type; model's best = the recipe chosen for the model on all datasets, in-sample; family recipe and per-model recipe = chosen over the family's or the model's pairs on the other datasets; per-task \acrshort{cv} = chosen per target by the bagged validation score inside each training fold, never using the test fold; two folds = chosen on two folds of a target and scored on the third; oracle = best recipe per (model, target), in-sample.",
-             r"Model's best, two folds and oracle are optimistic: chosen in-sample or on folds whose models were trained on the scored spectra.",
-             r"Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval.}",
-             r"\label{tab:native_model_gains}", r"\setlength{\tabcolsep}{3pt}", r"\resizebox{\linewidth}{!}{%",
-             r"\begin{tabular}{@{}lllllllll|llllll@{}}", r"\toprule",
-             r" & \multicolumn{8}{c|}{Usable} & \multicolumn{5}{c}{Optimistic} \\",
-             r" & \multicolumn{2}{c}{Global} & \multicolumn{2}{c}{Family} & \multicolumn{2}{c}{Per-model} & \multicolumn{2}{c|}{Per-task \acrshort{cv}} & \multicolumn{3}{c}{Model's best} & Two folds & Oracle \\",
-             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-12}\cmidrule(lr){13-13}\cmidrule(l){14-14}",
-             r"Model & Med. & Mean & Med. & Mean & Med. & Mean & Med. & Mean & Recipe & Med. & Mean & Med. & Med. \\"]
-    for task, unit, rows in out:
-        lines += [r"\midrule", rf"\multicolumn{{14}}{{@{{}}l}}{{\emph{{{task.capitalize()} ({unit})}}}} \\", *rows]
-    lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}", ""]
+             r"In classification the \acrshort{svm} gains most and the deep networks and \acrshortpl{tfm} least.",
+             r"Change against \texttt{none} per model in \acrshort{rmse} (\%, negative = better) or \acrlong{ba} (pp, positive = better); rules as in \cref{sec:outcomes}; per-model recipe = chosen over the model's pairs on the other datasets; oracle = the best recipe per target, chosen in-sample, an upper bound.",
+             r"Median over the model's targets with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the four rules left of the oracle.}",
+             r"\label{tab:native_model_gains}", r"\setlength{\tabcolsep}{4pt}",
+             rf"\begin{{tabular}}{{@{{}}l{ALIGN}{ALIGN}{ALIGN}{ALIGN}@{{\hspace{{14pt}}}}{ALIGN}@{{}}}}", r"\toprule",
+             "Model & " + " & ".join(span(h, "l") for h in ("Global", "Family", "Per-model", r"Per-task \acrshort{cv}", "Oracle")) + r" \\"]
+    for task, unit, recipe, rows in out:  # header layout of the paper's table
+        lines += [r"\midrule", rf"\multicolumn{{16}}{{@{{}}l}}{{\emph{{{task.capitalize()}: {unit}; global recipe:}} {recipe}}} \\[0.1em]", *rows]
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
     return "\n".join(lines)
 
 
 def selection_rules_table(analysis: Path) -> str:
-    """ESI: the selection rules pooled over models, with per-task CV (``nested``)."""
+    """Main text (single column): the selection rules pooled over
+    models, with per-task CV (``nested``); the rule and what it is chosen on in two columns."""
     r = pd.read_csv(analysis.parent / "native_effects" / "selection_rules.csv")
     nest = pd.read_csv(analysis.parent / "native_effects" / "nested_selection.csv")
-    glob = _global_recipes(analysis)
-    names = [("global", f"Global recipe ({_tt(glob['regression'])} / {_tt(glob['classification'])})"),
-             ("family", "Family recipe, chosen on the other datasets"),
-             ("family_related_out", "Family recipe, related datasets also held out"),
-             ("transferred", "Per-model recipe, chosen on the other datasets"),
-             ("transferred_related_out", "Per-model recipe, related datasets also held out"),
-             ("nested", "Per-task \\acrshort{cv}"),
-             None,
-             ("fixed_native_insample", "Model's best recipe, in-sample"),
-             ("per_task", "Per task, chosen on two folds, scored on the third"),
-             ("oracle", "Oracle, in-sample")]
+    rows_spec = [("global", r"Global", "all datasets"),
+                 ("family", r"\multirow{2}{*}{Family}", "other datasets"),
+                 ("family_related_out", "", "other families"),
+                 ("transferred", r"\multirow{2}{*}{Per-model}", "other datasets"),
+                 ("transferred_related_out", "", "other families"),
+                 ("nested", r"Per-task \acrshort{cv}", "training folds"),
+                 None,
+                 ("oracle", "Oracle", "test folds")]
+    usable = [it[0] for it in rows_spec[:rows_spec.index(None)]]
+    best = {}  # bold: the largest gain among the usable rules, per task type
+    for task in ["regression", "classification"]:
+        vals = {}
+        for k in usable:
+            src = nest if k == "nested" else r
+            vals[k] = src[(src["task_type"] == task) & (src["rule"] == k)]["median_pct"].iloc[0]
+        best[task] = _best(vals, task, FMT[task])
     rows = []
-    for item in names:
-        if item is None:  # optimistic rules below
-            rows += [r"\midrule", r"\multicolumn{7}{@{}l}{\emph{Optimistic: chosen in-sample or on folds whose models were trained on the scored spectra}} \\"]
+    for item in rows_spec:
+        if item is None:  # the oracle, an upper bound, below the usable rules
+            rows += [r"\midrule"]
             continue
-        key, label = item
-        cells = [label]
+        key, rule, chosen = item
+        if key in ("family", "transferred", "nested", "oracle") and rows and rows[-1] != r"\midrule":
+            rows.append(r"\addlinespace[2pt]")
+        cells = [rule, chosen]
         for task in ["regression", "classification"]:
             src = nest if key == "nested" else r
             x = src[(src["task_type"] == task) & (src["rule"] == key)].iloc[0]
-            cells += [f"${FMT[task](x['median_pct'])}$", _pci(x, "", FMT[task]),
-                      f"{100 * x['share_worse_than_none']:.0f}"]
+            cells += [_pmed(x, "", FMT[task], bold=key in best[task]), f"{100 * x['share_worse_than_none']:.0f}"]
         rows.append(" & ".join(cells) + r" \\")
     return "\n".join([
-        r"\begin{table*}[tbp]", r"\centering",
+        r"\begin{table}[tb]", r"\centering",
         r"\footnotesize",
-        r"\caption{\textbf{Choosing the recipe per task by cross-validation gains more than any fixed recipe, in regression about 1.6 times as much as the global recipe, and it is worse than \texttt{none} on fewer model--task pairs.}",
-        r"The choice on two folds gains a little more in regression, but the models that choose it were trained partly on the spectra of the fold it is scored on.",
-        r"Change against \texttt{none}, pooled over models, in \acrshort{rmse} (negative = better) and balanced accuracy (positive = better); rules as in \cref{sec:outcomes}.",
-        r"Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval; Worse: share of pairs worse than \texttt{none} (\%); related datasets: instrument, substrate and acquisition variants of one sample set, held out together.}",
-        r"\label{tab:selection_rules}", r"\setlength{\tabcolsep}{4pt}",
-        r"\begin{tabular}{@{}lllrlllr@{}}", r"\toprule",
-        r" & \multicolumn{3}{c}{Regression (\%)} & \multicolumn{3}{c}{Classification (pp)} \\",
-        r"\cmidrule(lr){2-4}\cmidrule(l){5-7}",
-        r"Rule & Med. & Mean & Worse & Med. & Mean & Worse \\", r"\midrule", *rows,
-        r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""])
+        r"\caption{\textbf{Per-task \acrshort{cv} gains most among the selection rules and is worse than \texttt{none} on the fewest (model, target) pairs.}",
+        r"Change against \texttt{none} pooled over models: median over (model, target) pairs with its 95\% bootstrap interval (\acrshort{rmse}: negative = better), gray where it includes zero; bold: largest gain without the oracle; Worse: pairs worse than \texttt{none} (\%).",
+        r"Rules as in \cref{sec:outcomes}; other families: the target's dataset family held out as well.}",
+        r"\label{tab:selection_rules}", r"\setlength{\tabcolsep}{3pt}",
+        rf"\begin{{tabular}}{{@{{}}ll{ALIGN}r{ALIGN}r@{{}}}}", r"\toprule",
+        r" & & \multicolumn{4}{c}{\acrshort{rmse} (\%)} & \multicolumn{4}{c}{\acrshort{ba} (pp)} \\",
+        r"\cmidrule(lr){3-6}\cmidrule(l){7-10}",
+        "Rule & Chosen on & " + span("Median") + " & Worse & " + span("Median") + r" & Worse \\", r"\midrule", *rows,
+        r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
 
 
-def many_to_one_table(analysis: Path) -> str:
-    """ESI: recipes ranked above none per blocking under three tests."""
+def many_to_one_table(analysis: Path, all_blockings: bool) -> str:
+    """ESI: recipes ranked above none per blocking under three tests. ``all_blockings=False`` keeps
+    the (model, target) blocking only: the coarser blockings (ESI rank-test section) are held back
+    for reference; the paper shows the (model, target) blocks."""
     m = pd.read_csv(analysis.parent / "native_effects" / "many_to_one.csv")
     label = {"model_target": "(model, target)", "model_dataset": "(model, dataset)", "dataset": "dataset",
              "family": "dataset family"}
     rows = []
     for task in ["regression", "classification"]:
-        for b in ["model_target", "model_dataset", "dataset", "family"]:
+        for b in ["model_target", "model_dataset", "dataset", "family"] if all_blockings else ["model_target"]:
             g = m[(m["task_type"] == task) & (m["blocking"] == b)]
             if task != "regression" and b == "model_dataset":
                 continue
@@ -396,6 +380,19 @@ def many_to_one_table(analysis: Path) -> str:
                f"Bonferroni--Dunn {w(cnt['regression', 'better_bonferroni_dunn'])} and Holm-corrected Wilcoxon tests "
                f"{w(cnt['regression', 'better_holm_wilcoxon'])}; in classification only Bonferroni--Dunn separates any recipe "
                f"with dataset blocks ({w(cnt['classification', 'better_bonferroni_dunn'])}).")
+    if not all_blockings:
+        f = m[m["blocking"] == "model_target"]
+        c = {(t, k): int(f.loc[f.task_type == t, k].sum()) for t in ["regression", "classification"]
+             for k in ["better_nemenyi", "better_bonferroni_dunn", "better_holm_wilcoxon"]}
+        reg = {c["regression", k] for k in ["better_nemenyi", "better_bonferroni_dunn", "better_holm_wilcoxon"]}
+        # The sentence below says the three tests agree in regression and that both many-to-one
+        # tests add the same number in classification; fail loudly if that stops holding.
+        if len(reg) != 1 or c["classification", "better_bonferroni_dunn"] != c["classification", "better_holm_wilcoxon"]:
+            raise SystemExit(f"many_to_one caption: (model, target) counts changed: {c}")
+        example = (f"In regression the three tests separate the same {w(c['regression', 'better_nemenyi'])} recipes; "
+                   f"in classification Bonferroni--Dunn and Holm-corrected Wilcoxon tests add "
+                   f"{w(c['classification', 'better_bonferroni_dunn'] - c['classification', 'better_nemenyi'])} "
+                   f"to the {w(c['classification', 'better_nemenyi'])} of Nemenyi.")
     return "\n".join([
         r"\begin{table*}[tbp]", r"\centering",
         r"\footnotesize",
@@ -466,7 +463,8 @@ def main() -> None:
     if (analysis.parent / "native_effects").is_dir():
         (out / "native_model_gains.tex").write_text(native_model_table(analysis))
         (out / "selection_rules.tex").write_text(selection_rules_table(analysis))
-        (out / "many_to_one.tex").write_text(many_to_one_table(analysis))
+        (out / "many_to_one.tex").write_text(many_to_one_table(analysis, all_blockings=False))
+        (out / "many_to_one_all_blockings.tex").write_text(many_to_one_table(analysis, all_blockings=True))
         if (analysis.parent / "native_effects" / "calibration_check.csv").exists():
             (out / "calibration_check.tex").write_text(calibration_table(analysis))
     (out / "oracle_vs_used_regression.tex").write_text(tier_table(analysis, "regression", args.unit))

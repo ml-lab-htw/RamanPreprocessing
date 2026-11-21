@@ -1,54 +1,48 @@
 \begin{table*}[tbp]
 \centering
 \renewcommand{\baselinestretch}{1}\footnotesize
-\caption{\textbf{Preprocessing helps the classical models far more than the strongest \acrshortpl{tfm}: chosen per task by cross-validation, a recipe lowers the regression error by a median of 37\% for \acrshort{rf} and 24\% for \acrshort{pls}, but by at most 4\% for Kumo and RamanPFN.}
-In classification the \acrshort{svm} gains most and the deep networks and \acrshortpl{tfm} least; in regression the family recipe, chosen on the other datasets, keeps nearly all of the gain of each model's best recipe chosen in-sample.
-Change against \texttt{none} per model in \acrshort{rmse} (\%, negative = better) or balanced accuracy (percentage points, positive = better) under the rules of \cref{sec:outcomes}: global recipe = chosen over all models and datasets of the task type; model's best = the recipe chosen for the model on all datasets, in-sample; family recipe and per-model recipe = chosen over the family's or the model's pairs on the other datasets; per-task \acrshort{cv} = chosen per target by the bagged validation score inside each training fold, never using the test fold; two folds = chosen on two folds of a target and scored on the third; oracle = best recipe per (model, target), in-sample.
-Model's best, two folds and oracle are optimistic: chosen in-sample or on folds whose models were trained on the scored spectra.
-Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval.}
+\caption{\textbf{Preprocessing helps the classical models far more than the strongest \acrshortpl{tfm}: chosen per task by \acrshort{cv}, a recipe lowers the regression error by a median of 37\% for \acrshort{rf} and 16\% for \acrshort{pls}, but by at most 4\% for Kumo and RamanPFN.}
+In classification the \acrshort{svm} gains most and the deep networks and \acrshortpl{tfm} least.
+Change against \texttt{none} per model in \acrshort{rmse} (\%, negative = better) or \acrlong{ba} (pp, positive = better); rules as in \cref{sec:outcomes}; per-model recipe = chosen over the model's pairs on the other datasets; oracle = the best recipe per target, chosen in-sample, an upper bound.
+Median over the model's targets with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the four rules left of the oracle.}
 \label{tab:native_model_gains}
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lllllllll|llllll@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}l@{\,}lr@{}l@{\,}lr@{}l@{\,}lr@{}l@{\,}l@{\hspace{14pt}}r@{}l@{\,}l@{}}
 \toprule
- & \multicolumn{8}{c|}{Usable} & \multicolumn{5}{c}{Optimistic} \\
- & \multicolumn{2}{c}{Global} & \multicolumn{2}{c}{Family} & \multicolumn{2}{c}{Per-model} & \multicolumn{2}{c|}{Per-task \acrshort{cv}} & \multicolumn{3}{c}{Model's best} & Two folds & Oracle \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-12}\cmidrule(lr){13-13}\cmidrule(l){14-14}
-Model & Med. & Mean & Med. & Mean & Med. & Mean & Med. & Mean & Recipe & Med. & Mean & Med. & Med. \\
+Model & \multicolumn{3}{l}{Global} & \multicolumn{3}{l}{Family} & \multicolumn{3}{l}{Per-model} & \multicolumn{3}{l}{Per-task \acrshort{cv}} & \multicolumn{3}{l}{Oracle} \\
 \midrule
-\multicolumn{14}{@{}l}{\emph{Regression (\acrshort{rmse}, \%; global recipe \texttt{bc\_sg\_snv})}} \\
-\acrshort{pls} & $-12$ & $-13_{[-27,\,+5]}$ & $-17$ & $-21_{[-33,\,-9]}$ & $-17$ & $-21_{[-33,\,-9]}$ & $-24$ & $-28_{[-38,\,-19]}$ & \texttt{snv} & $-17$ & $-21_{[-33,\,-9]}$ & $-24$ & $-27$ \\
-\acrshort{pcr} & $-9$ & $-2_{[-19,\,+22]}$ & $-8$ & $-10_{[-24,\,+7]}$ & $-5$ & $-1_{[-16,\,+22]}$ & $-13$ & $-19_{[-27,\,-10]}$ & \texttt{snv} & $-8$ & $-10_{[-24,\,+7]}$ & $-15$ & $-17$ \\
-Ridge & $-9$ & $-9_{[-28,\,+17]}$ & $-7$ & $-17_{[-34,\,+6]}$ & $-9$ & $-8_{[-28,\,+18]}$ & $-21$ & $-29_{[-39,\,-19]}$ & \texttt{bc\_sg\_snv} & $-9$ & $-9_{[-28,\,+17]}$ & $-26$ & $-27$ \\
-\acrshort{knn} & $-18$ & $-21_{[-28,\,-14]}$ & $-17$ & $-21_{[-28,\,-14]}$ & $-16$ & $-20_{[-27,\,-13]}$ & $-21$ & $-28_{[-35,\,-20]}$ & \texttt{emsc} & $-18$ & $-22_{[-30,\,-15]}$ & $-25$ & $-28$ \\
-\acrshort{svm} & $-7$ & $-18_{[-27,\,-11]}$ & $-19$ & $-23_{[-33,\,-14]}$ & $-19$ & $-23_{[-33,\,-14]}$ & $-27$ & $-32_{[-41,\,-25]}$ & \texttt{all} & $-19$ & $-23_{[-33,\,-14]}$ & $-27$ & $-27$ \\
-\acrshort{rf} & $-24$ & $-27_{[-33,\,-22]}$ & $-22$ & $-27_{[-35,\,-21]}$ & $-18$ & $-24_{[-33,\,-17]}$ & $-37$ & $-38_{[-45,\,-31]}$ & \texttt{emsc} & $-25$ & $-28_{[-35,\,-22]}$ & $-38$ & $-40$ \\
-\acrshort{gbm} & $-26$ & $-30_{[-37,\,-24]}$ & $-25$ & $-30_{[-39,\,-24]}$ & $-25$ & $-29_{[-36,\,-24]}$ & $-32$ & $-34_{[-40,\,-28]}$ & \texttt{bc\_sg\_snv} & $-26$ & $-30_{[-37,\,-24]}$ & $-32$ & $-35$ \\
-\acrshort{xgb} & $-22$ & $-24_{[-31,\,-18]}$ & $-21$ & $-25_{[-32,\,-18]}$ & $-21$ & $-25_{[-32,\,-18]}$ & $-30$ & $-32_{[-38,\,-26]}$ & \texttt{wavelet\_bc\_snv} & $-25$ & $-24_{[-30,\,-18]}$ & $-33$ & $-38$ \\
-DeepCNN & $-4$ & $-13_{[-24,\,-4]}$ & $-3$ & $-12_{[-24,\,-4]}$ & $-4$ & $-11_{[-22,\,-2]}$ & $-9$ & $-19_{[-31,\,-10]}$ & \texttt{sg\_d1\_snv} & $-4$ & $-11_{[-23,\,-2]}$ & $-11$ & $-18$ \\
-ReZeroNet & $-7$ & $-9_{[-18,\,+0]}$ & $-6$ & $-10_{[-18,\,-2]}$ & $-6$ & $-8_{[-17,\,+1]}$ & $-11$ & $-17_{[-26,\,-9]}$ & \texttt{sg\_rubberband\_snv} & $-6$ & $-9_{[-18,\,-0]}$ & $-18$ & $-20$ \\
-TabPFN-3.5 & $-5$ & $-8_{[-17,\,+1]}$ & $-7$ & $-12_{[-18,\,-5]}$ & $-4$ & $-7_{[-15,\,+1]}$ & $-8$ & $-15_{[-23,\,-7]}$ & \texttt{snv} & $-7$ & $-12_{[-18,\,-5]}$ & $-14$ & $-20$ \\
-TabICLv2 & $-10$ & $-15_{[-25,\,-6]}$ & $-11$ & $-16_{[-22,\,-10]}$ & $-10$ & $-15_{[-22,\,-9]}$ & $-13$ & $-20_{[-28,\,-13]}$ & \texttt{msc} & $-12$ & $-17_{[-23,\,-11]}$ & $-16$ & $-24$ \\
-Kumo & $-3$ & $-3_{[-10,\,+3]}$ & $-4$ & $-6_{[-10,\,-2]}$ & $-3$ & $-5_{[-10,\,+0]}$ & $-4$ & $-8_{[-14,\,-3]}$ & \texttt{snv} & $-4$ & $-6_{[-10,\,-2]}$ & $-6$ & $-13$ \\
-RamanPFN & $+7$ & $+12_{[+4,\,+23]}$ & $-0$ & $-3_{[-10,\,+3]}$ & $-0$ & $-3_{[-10,\,+3]}$ & $-1$ & $-6_{[-14,\,+1]}$ & \texttt{snv} & $-0$ & $-3_{[-10,\,+3]}$ & $-3$ & $-7$ \\
+\multicolumn{16}{@{}l}{\emph{Regression: \acrshort{rmse}, \%; global recipe:} \texttt{bc\_snv\_avgpool}} \\[0.1em]
+\acrshort{pls} & \textcolor{gray}{$-9$} &  & \textcolor{gray}{${}_{[-16,\,+1]}$} & $-8$ &  & ${}_{[-18,\,-1]}$ & $-10$ &  & ${}_{[-18,\,-2]}$ & $\mathbf{-16}$ &  & ${}_{[-22,\,-7]}$ & $-20$ &  & ${}_{[-28,\,-17]}$ \\
+\acrshort{pcr} & \textcolor{gray}{$-8$} &  & \textcolor{gray}{${}_{[-15,\,+1]}$} & \textcolor{gray}{$-9$} &  & \textcolor{gray}{${}_{[-15,\,+1]}$} & $-8$ &  & ${}_{[-14,\,-0]}$ & $\mathbf{-13}$ &  & ${}_{[-20,\,-7]}$ & $-17$ &  & ${}_{[-24,\,-15]}$ \\
+Ridge & \textcolor{gray}{$-9$} &  & \textcolor{gray}{${}_{[-30,\,+17]}$} & \textcolor{gray}{$-7$} &  & \textcolor{gray}{${}_{[-30,\,+11]}$} & \textcolor{gray}{$-7$} &  & \textcolor{gray}{${}_{[-29,\,+12]}$} & $\mathbf{-20}$ &  & ${}_{[-33,\,-12]}$ & $-27$ &  & ${}_{[-36,\,-20]}$ \\
+\acrshort{knn} & $-18$ &  & ${}_{[-25,\,-11]}$ & $-16$ &  & ${}_{[-19,\,-11]}$ & $-16$ &  & ${}_{[-21,\,-10]}$ & $\mathbf{-21}$ &  & ${}_{[-31,\,-11]}$ & $-28$ &  & ${}_{[-41,\,-21]}$ \\
+\acrshort{svm} & $-8$ &  & ${}_{[-18,\,-1]}$ & $-19$ &  & ${}_{[-29,\,-10]}$ & $-19$ &  & ${}_{[-29,\,-10]}$ & $\mathbf{-27}$ &  & ${}_{[-34,\,-20]}$ & $-27$ &  & ${}_{[-36,\,-22]}$ \\
+\acrshort{rf} & $-22$ &  & ${}_{[-30,\,-16]}$ & $-23$ &  & ${}_{[-32,\,-17]}$ & $-22$ &  & ${}_{[-29,\,-14]}$ & $\mathbf{-37}$ &  & ${}_{[-44,\,-26]}$ & $-40$ &  & ${}_{[-50,\,-28]}$ \\
+\acrshort{gbm} & $-26$ &  & ${}_{[-39,\,-19]}$ & $-27$ &  & ${}_{[-41,\,-21]}$ & $-26$ &  & ${}_{[-35,\,-20]}$ & $\mathbf{-31}$ &  & ${}_{[-39,\,-25]}$ & $-35$ &  & ${}_{[-47,\,-28]}$ \\
+\acrshort{xgb} & $-23$ &  & ${}_{[-34,\,-15]}$ & $-24$ &  & ${}_{[-31,\,-13]}$ & $-24$ &  & ${}_{[-31,\,-13]}$ & $\mathbf{-31}$ &  & ${}_{[-36,\,-22]}$ & $-38$ &  & ${}_{[-47,\,-30]}$ \\
+DeepCNN & $\mathbf{-12}$ &  & ${}_{[-23,\,-2]}$ & $\mathbf{-12}$ &  & ${}_{[-23,\,-2]}$ & $-7$ &  & ${}_{[-16,\,-1]}$ & $-10$ &  & ${}_{[-25,\,-4]}$ & $-20$ &  & ${}_{[-34,\,-12]}$ \\
+ReZeroNet & $\mathbf{-11}$ &  & ${}_{[-19,\,-4]}$ & $\mathbf{-11}$ &  & ${}_{[-19,\,-4]}$ & $\mathbf{-11}$ &  & ${}_{[-19,\,-4]}$ & $\mathbf{-11}$ &  & ${}_{[-21,\,-4]}$ & $-22$ &  & ${}_{[-32,\,-15]}$ \\
+TabPFN-3.5 & $-6$ &  & ${}_{[-14,\,-2]}$ & $-7$ &  & ${}_{[-12,\,-5]}$ & $-4$ &  & ${}_{[-6,\,-1]}$ & $\mathbf{-8}$ &  & ${}_{[-13,\,-4]}$ & $-20$ &  & ${}_{[-33,\,-14]}$ \\
+TabICLv2 & $-11$ &  & ${}_{[-25,\,-6]}$ & $-12$ &  & ${}_{[-20,\,-8]}$ & $\mathbf{-13}$ &  & ${}_{[-24,\,-6]}$ & $\mathbf{-13}$ &  & ${}_{[-23,\,-7]}$ & $-24$ &  & ${}_{[-46,\,-17]}$ \\
+Kumo & \textcolor{gray}{$-3$} &  & \textcolor{gray}{${}_{[-9,\,+2]}$} & $\mathbf{-4}$ &  & ${}_{[-8,\,-2]}$ & \textcolor{gray}{$-1$} &  & \textcolor{gray}{${}_{[-7,\,+1]}$} & $\mathbf{-4}$ &  & ${}_{[-10,\,-1]}$ & $-13$ &  & ${}_{[-21,\,-10]}$ \\
+RamanPFN & $+6$ &  & ${}_{[+2,\,+19]}$ & \textcolor{gray}{$\mathbf{-1}$} &  & \textcolor{gray}{${}_{[-4,\,+3]}$} & \textcolor{gray}{$+0$} &  & \textcolor{gray}{${}_{[-3,\,+3]}$} & \textcolor{gray}{$\mathbf{-1}$} &  & \textcolor{gray}{${}_{[-4,\,+1]}$} & $-7$ &  & ${}_{[-12,\,-5]}$ \\
 \midrule
-\multicolumn{14}{@{}l}{\emph{Classification (balanced accuracy, pp; global recipe \texttt{snv})}} \\
-\acrshort{pls} & $+1.5$ & $+3.4_{[+0.8,\,+6.1]}$ & $+1.5$ & $+3.4_{[+0.8,\,+6.1]}$ & $+4.2$ & $+4.7_{[+1.6,\,+7.9]}$ & $+2.4$ & $+5.6_{[+1.9,\,+9.4]}$ & \texttt{sg\_d1\_snv} & $+4.2$ & $+4.7_{[+1.6,\,+7.9]}$ & $+3.2$ & $+5.2$ \\
-\acrshort{pcr} & $+1.1$ & $+4.7_{[+0.7,\,+10.0]}$ & $+1.1$ & $+4.7_{[+0.7,\,+10.0]}$ & $+0.6$ & $+4.2_{[-0.3,\,+9.7]}$ & $+1.6$ & $+4.8_{[+0.5,\,+10.2]}$ & \texttt{snv} & $+1.1$ & $+4.7_{[+0.7,\,+10.0]}$ & $+1.6$ & $+2.8$ \\
-Ridge & $+4.9$ & $+6.1_{[+3.0,\,+9.6]}$ & $+4.9$ & $+6.1_{[+3.0,\,+9.6]}$ & $+4.9$ & $+6.1_{[+3.0,\,+9.6]}$ & $+6.1$ & $+7.2_{[+3.8,\,+10.7]}$ & \texttt{snv} & $+4.9$ & $+6.1_{[+3.0,\,+9.6]}$ & $+6.7$ & $+8.2$ \\
-\acrshort{knn} & $+4.7$ & $+8.0_{[+3.6,\,+12.9]}$ & $+4.7$ & $+8.0_{[+3.6,\,+12.9]}$ & $+4.4$ & $+7.3_{[+1.3,\,+14.1]}$ & $+7.5$ & $+10.3_{[+5.6,\,+15.4]}$ & \texttt{wavelet\_bc\_snv} & $+10.2$ & $+8.7_{[+2.5,\,+15.4]}$ & $+8.4$ & $+11.3$ \\
-\acrshort{pcalda} & $+1.6$ & $+6.9_{[+0.8,\,+16.5]}$ & $+1.6$ & $+6.9_{[+0.8,\,+16.5]}$ & $+1.8$ & $+6.9_{[+1.0,\,+17.3]}$ & $+1.3$ & $+7.6_{[+1.0,\,+17.4]}$ & \texttt{snv} & $+1.6$ & $+6.9_{[+0.8,\,+16.5]}$ & $+1.3$ & $+3.3$ \\
-\acrshort{svm} & $+3.1$ & $+13.0_{[+3.6,\,+26.9]}$ & $+10.4$ & $+15.6_{[+5.4,\,+28.6]}$ & $+10.4$ & $+15.6_{[+5.4,\,+28.6]}$ & $+15.1$ & $+21.5_{[+11.3,\,+34.1]}$ & \texttt{sg\_d1\_snv} & $+12.6$ & $+16.6_{[+6.4,\,+29.8]}$ & $+15.2$ & $+16.2$ \\
-\acrshort{rf} & $+4.6$ & $+5.4_{[+2.5,\,+8.5]}$ & $+3.6$ & $+6.3_{[+2.8,\,+10.4]}$ & $+6.5$ & $+6.9_{[+3.2,\,+10.8]}$ & $+11.2$ & $+9.4_{[+5.0,\,+13.9]}$ & \texttt{wavelet\_bc\_snv} & $+9.5$ & $+7.9_{[+3.6,\,+12.5]}$ & $+11.1$ & $+11.6$ \\
-\acrshort{gbm} & $+5.5$ & $+6.1_{[+2.3,\,+10.4]}$ & $+5.0$ & $+6.0_{[+2.4,\,+10.0]}$ & $+5.0$ & $+6.3_{[+2.5,\,+10.6]}$ & $+10.2$ & $+9.5_{[+4.5,\,+14.8]}$ & \texttt{emsc} & $+8.9$ & $+7.6_{[+3.6,\,+11.6]}$ & $+8.7$ & $+10.8$ \\
-\acrshort{xgb} & $+4.4$ & $+6.1_{[+2.2,\,+10.6]}$ & $+5.2$ & $+6.2_{[+2.4,\,+10.7]}$ & $+4.4$ & $+5.9_{[+1.6,\,+10.6]}$ & $+9.6$ & $+9.1_{[+3.7,\,+14.7]}$ & \texttt{airpls\_snv} & $+8.9$ & $+7.7_{[+3.1,\,+12.6]}$ & $+11.7$ & $+12.1$ \\
-DeepCNN & $+0.2$ & $+1.0_{[-1.2,\,+3.6]}$ & $+0.2$ & $+1.0_{[-1.2,\,+3.6]}$ & $+0.2$ & $+1.0_{[-1.2,\,+3.6]}$ & $+1.2$ & $+1.6_{[-0.7,\,+4.3]}$ & \texttt{snv} & $+0.2$ & $+1.0_{[-1.2,\,+3.6]}$ & $-0.3$ & $+2.3$ \\
-ReZeroNet & $-0.1$ & $+0.4_{[-1.1,\,+2.6]}$ & $-0.1$ & $+0.4_{[-1.1,\,+2.6]}$ & $-0.1$ & $+0.4_{[-1.1,\,+2.6]}$ & $+0.8$ & $+1.3_{[-0.0,\,+3.0]}$ & \texttt{snv} & $-0.1$ & $+0.4_{[-1.1,\,+2.6]}$ & $+0.2$ & $+1.4$ \\
-TabPFN-3.5 & $-0.1$ & $+0.7_{[-1.7,\,+3.7]}$ & $-0.1$ & $+0.7_{[-1.7,\,+3.7]}$ & $-0.2$ & $+1.4_{[-1.4,\,+4.5]}$ & $+0.6$ & $+2.2_{[-0.5,\,+5.6]}$ & \texttt{sg} & $+0.7$ & $+0.7_{[-0.4,\,+1.7]}$ & $+1.3$ & $+1.8$ \\
-TabICLv2 & $+0.7$ & $+1.1_{[-1.2,\,+3.4]}$ & $+0.7$ & $+1.1_{[-1.2,\,+3.4]}$ & $-0.3$ & $+0.4_{[-1.8,\,+2.7]}$ & $+1.3$ & $+1.7_{[+0.1,\,+3.3]}$ & \texttt{lvse} & $+1.4$ & $+1.5_{[-0.3,\,+3.4]}$ & $+1.2$ & $+2.5$ \\
-Kumo & $-0.0$ & $-0.0_{[-0.9,\,+0.9]}$ & $-0.0$ & $-0.0_{[-0.9,\,+0.9]}$ & $-0.0$ & $-0.0_{[-0.9,\,+0.9]}$ & $+0.1$ & $-0.7_{[-2.4,\,+0.6]}$ & \texttt{snv} & $-0.0$ & $-0.0_{[-0.9,\,+0.9]}$ & $-0.0$ & $+1.1$ \\
-RamanPFN & $-0.0$ & $+0.4_{[-0.9,\,+1.6]}$ & $-0.0$ & $+0.4_{[-0.9,\,+1.6]}$ & $-0.0$ & $+0.4_{[-0.9,\,+1.6]}$ & $+0.0$ & $+0.4_{[-0.2,\,+1.3]}$ & \texttt{snv} & $-0.0$ & $+0.4_{[-0.9,\,+1.6]}$ & $+0.3$ & $+1.8$ \\
+\multicolumn{16}{@{}l}{\emph{Classification: \acrshort{ba}, pp; global recipe:} \texttt{sg\_rubberband\_snv}} \\[0.1em]
+\acrshort{pls} & $\mathbf{+2}$ & $\mathbf{.1}$ & ${}_{[+1.1,\,+4.2]}$ & \textcolor{gray}{$+0$} & \textcolor{gray}{$.6$} & \textcolor{gray}{${}_{[-0.9,\,+4.2]}$} & $+1$ & $.3$ & ${}_{[+0.4,\,+4.2]}$ & \textcolor{gray}{$\mathbf{+2}$} & \textcolor{gray}{$\mathbf{.1}$} & \textcolor{gray}{${}_{[-0.0,\,+11.4]}$} & $+2$ & $.8$ & ${}_{[+2.0,\,+13.3]}$ \\
+\acrshort{pcr} & $\mathbf{+1}$ & $\mathbf{.6}$ & ${}_{[+0.4,\,+5.4]}$ & \textcolor{gray}{$+0$} & \textcolor{gray}{$.4$} & \textcolor{gray}{${}_{[-1.1,\,+5.4]}$} & \textcolor{gray}{$+0$} & \textcolor{gray}{$.4$} & \textcolor{gray}{${}_{[-1.5,\,+7.9]}$} & \textcolor{gray}{$\mathbf{+1}$} & \textcolor{gray}{$\mathbf{.6}$} & \textcolor{gray}{${}_{[-1.9,\,+9.7]}$} & $+2$ & $.8$ & ${}_{[+1.6,\,+12.1]}$ \\
+Ridge & $+5$ & $.0$ & ${}_{[+1.6,\,+8.7]}$ & $+2$ & $.8$ & ${}_{[+1.1,\,+8.7]}$ & $+2$ & $.5$ & ${}_{[+1.0,\,+6.7]}$ & $\mathbf{+6}$ & $\mathbf{.1}$ & ${}_{[+1.7,\,+13.5]}$ & $+8$ & $.2$ & ${}_{[+3.9,\,+13.5]}$ \\
+\acrshort{knn} & $+4$ & $.2$ & ${}_{[+2.0,\,+15.0]}$ & \textcolor{gray}{$+3$} & \textcolor{gray}{$.9$} & \textcolor{gray}{${}_{[-0.0,\,+16.1]}$} & $+4$ & $.4$ & ${}_{[+0.0,\,+16.1]}$ & $\mathbf{+7}$ & $\mathbf{.5}$ & ${}_{[+2.0,\,+14.7]}$ & $+11$ & $.3$ & ${}_{[+2.7,\,+17.7]}$ \\
+\acrshort{pcalda} & $\mathbf{+2}$ & $\mathbf{.5}$ & ${}_{[+1.2,\,+5.7]}$ & \textcolor{gray}{$+1$} & \textcolor{gray}{$.3$} & \textcolor{gray}{${}_{[-1.1,\,+5.7]}$} & \textcolor{gray}{$\mathbf{+2}$} & \textcolor{gray}{$\mathbf{.5}$} & \textcolor{gray}{${}_{[-3.3,\,+5.7]}$} & $+1$ & $.6$ & ${}_{[+1.2,\,+11.5]}$ & $+3$ & $.3$ & ${}_{[+2.4,\,+12.2]}$ \\
+\acrshort{svm} & $+5$ & $.5$ & ${}_{[+1.2,\,+15.5]}$ & $+10$ & $.4$ & ${}_{[+2.3,\,+20.1]}$ & $+10$ & $.4$ & ${}_{[+2.3,\,+20.1]}$ & $\mathbf{+15}$ & $\mathbf{.1}$ & ${}_{[+4.4,\,+31.6]}$ & $+16$ & $.2$ & ${}_{[+5.5,\,+31.6]}$ \\
+\acrshort{rf} & $+4$ & $.9$ & ${}_{[+0.0,\,+12.7]}$ & \textcolor{gray}{$+4$} & \textcolor{gray}{$.6$} & \textcolor{gray}{${}_{[-0.3,\,+9.7]}$} & $+6$ & $.5$ & ${}_{[+0.9,\,+11.1]}$ & $\mathbf{+11}$ & $\mathbf{.2}$ & ${}_{[+1.4,\,+12.7]}$ & $+11$ & $.6$ & ${}_{[+4.7,\,+16.2]}$ \\
+\acrshort{gbm} & $+6$ & $.3$ & ${}_{[+0.3,\,+12.9]}$ & \textcolor{gray}{$+5$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-0.3,\,+9.6]}$} & $+9$ & $.6$ & ${}_{[+1.3,\,+11.3]}$ & $\mathbf{+10}$ & $\mathbf{.2}$ & ${}_{[+1.5,\,+15.6]}$ & $+10$ & $.8$ & ${}_{[+3.9,\,+16.8]}$ \\
+\acrshort{xgb} & $+5$ & $.8$ & ${}_{[+0.3,\,+12.3]}$ & \textcolor{gray}{$+5$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[-0.4,\,+9.4]}$} & \textcolor{gray}{$+5$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[-2.9,\,+8.9]}$} & $\mathbf{+9}$ & $\mathbf{.6}$ & ${}_{[+1.5,\,+16.4]}$ & $+12$ & $.1$ & ${}_{[+3.2,\,+18.0]}$ \\
+DeepCNN & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-2.2,\,+1.6]}$} & \textcolor{gray}{$-0$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[-2.3,\,-0.0]}$} & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-1.7,\,+1.6]}$} & \textcolor{gray}{$\mathbf{+1}$} & \textcolor{gray}{$\mathbf{.6}$} & \textcolor{gray}{${}_{[-0.0,\,+3.4]}$} & $+2$ & $.3$ & ${}_{[+1.3,\,+5.1]}$ \\
+ReZeroNet & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-1.3,\,+0.6]}$} & $-0$ & $.8$ & ${}_{[-2.5,\,-0.3]}$ & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-0.9,\,+2.2]}$} & $\mathbf{+0}$ & $\mathbf{.9}$ & ${}_{[+0.3,\,+1.3]}$ & $+1$ & $.4$ & ${}_{[+0.9,\,+4.0]}$ \\
+TabPFN-3.5 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.3$} & \textcolor{gray}{${}_{[-3.8,\,+5.0]}$} & \textcolor{gray}{$-0$} & \textcolor{gray}{$.6$} & \textcolor{gray}{${}_{[-3.9,\,+2.2]}$} & \textcolor{gray}{$+0$} & \textcolor{gray}{$.6$} & \textcolor{gray}{${}_{[-0.6,\,+2.2]}$} & $\mathbf{+1}$ & $\mathbf{.0}$ & ${}_{[+0.1,\,+2.8]}$ & $+1$ & $.8$ & ${}_{[+1.0,\,+6.1]}$ \\
+TabICLv2 & \textcolor{gray}{$+1$} & \textcolor{gray}{$.3$} & \textcolor{gray}{${}_{[-0.4,\,+3.7]}$} & \textcolor{gray}{$+0$} & \textcolor{gray}{$.1$} & \textcolor{gray}{${}_{[-1.6,\,+1.4]}$} & \textcolor{gray}{$\mathbf{+1}$} & \textcolor{gray}{$\mathbf{.4}$} & \textcolor{gray}{${}_{[-3.0,\,+4.8]}$} & $+1$ & $.0$ & ${}_{[+0.2,\,+2.2]}$ & $+3$ & $.1$ & ${}_{[+1.7,\,+6.1]}$ \\
+Kumo & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-1.8,\,+0.8]}$} & \textcolor{gray}{$-0$} & \textcolor{gray}{$.5$} & \textcolor{gray}{${}_{[-2.9,\,-0.0]}$} & \textcolor{gray}{$-0$} & \textcolor{gray}{$.3$} & \textcolor{gray}{${}_{[-3.2,\,+0.1]}$} & \textcolor{gray}{$\mathbf{+0}$} & \textcolor{gray}{$\mathbf{.1}$} & \textcolor{gray}{${}_{[-0.7,\,+0.7]}$} & $+1$ & $.2$ & ${}_{[+0.6,\,+2.0]}$ \\
+RamanPFN & \textcolor{gray}{$\mathbf{+0}$} & \textcolor{gray}{$\mathbf{.5}$} & \textcolor{gray}{${}_{[-0.4,\,+1.3]}$} & $-1$ & $.1$ & ${}_{[-5.1,\,-0.1]}$ & \textcolor{gray}{$+0$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[-1.8,\,+0.6]}$} & \textcolor{gray}{$+0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-0.0,\,+0.6]}$} & $+1$ & $.8$ & ${}_{[+0.7,\,+2.5]}$ \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table*}

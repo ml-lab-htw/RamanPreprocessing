@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from .recipes import FAMILY_NAMES
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RESULTS = REPO_ROOT / "results"
 CONFIGS = REPO_ROOT / "configs"
@@ -24,21 +26,21 @@ ANALYSIS_DIRS = {
     "native_effects": RESULTS / "main_grid" / "native_effects",
     "sers_sensitivity": RESULTS / "main_grid" / "sers_sensitivity",
     # Design checks of the main grid (ESI)
-    "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "analysis",
     "tuned_models": RESULTS / "design_checks" / "tuned_models" / "analysis",
-    "physical_units": RESULTS / "design_checks" / "physical_units" / "analysis",
+    "tuned_models_main_grid": RESULTS / "design_checks" / "tuned_models" / "main_grid_analysis",
+    "tuned_models_comparison": RESULTS / "design_checks" / "tuned_models" / "comparison",
     "airpls_reference_trees": RESULTS / "design_checks" / "airpls_reference_trees" / "analysis",
     # Robustness checks
     "parameter_sweep": RESULTS / "parameter_sweep" / "analysis",
     "parameter_sweep_split_matched": RESULTS / "parameter_sweep" / "split_matched",
     "airpls_check": RESULTS / "parameter_sweep" / "airpls_check",
-    "airpls_check_benchmark": RESULTS / "parameter_sweep" / "airpls_check" / "benchmark_targets",
-    "parameter_selection": RESULTS / "parameter_selection" / "analysis",
     "small_data": RESULTS / "small_data" / "analysis",
     "small_data_mechanism": RESULTS / "small_data" / "mechanism_check",
+    "spectral_quality": RESULTS / "spectral_quality",
     "replicate_averaging": RESULTS / "spectral_quality" / "replicate_averaging" / "analysis",
     "cross_instrument_averaging": RESULTS / "spectral_quality" / "cross_instrument_averaging" / "analysis",
     "region_and_family_checks": RESULTS / "region_and_family_checks" / "analysis",
+    "region_checks_all_models": RESULTS / "region_and_family_checks" / "all_models",
     "microgel_region": RESULTS / "region_and_family_checks" / "microgel_region" / "analysis",
     "compute": RESULTS / "compute",
     "benchmark_funnel": RESULTS / "benchmark_funnel",
@@ -47,12 +49,9 @@ ANALYSIS_DIRS = {
 # Per-fold scores behind each part of the paper (one row per outer test fold of every fit).
 FOLD_SCORES = {
     "main_grid": RESULTS / "main_grid" / "fold_scores.csv.gz",
-    "per_spectrum_split": RESULTS / "design_checks" / "per_spectrum_split" / "fold_scores.csv.gz",
-    "tuned_models": RESULTS / "design_checks" / "tuned_models" / "arm_fold_scores.csv.gz",
-    "physical_units": RESULTS / "design_checks" / "physical_units" / "arm_fold_scores.csv.gz",
+    "tuned_models": RESULTS / "design_checks" / "tuned_models" / "fold_scores.csv.gz",
     "airpls_reference_trees": RESULTS / "design_checks" / "airpls_reference_trees" / "fold_scores.csv.gz",
     "parameter_sweep": RESULTS / "parameter_sweep" / "fold_scores.csv.gz",
-    "parameter_sweep_method_alone": RESULTS / "parameter_sweep" / "method_alone_fold_scores.csv.gz",
     "small_data": RESULTS / "small_data" / "fold_scores.csv.gz",
     "replicate_averaging": RESULTS / "spectral_quality" / "replicate_averaging" / "scores.csv.gz",
     "cross_instrument_averaging": RESULTS / "spectral_quality" / "cross_instrument_averaging" / "scores.csv.gz",
@@ -62,14 +61,25 @@ FOLD_SCORES = {
 STRATA = ["regression", "classification"]
 
 
+def _paper_family_names(df: pd.DataFrame) -> pd.DataFrame:
+    """Model families under the paper's names (``FAMILY_NAMES``); the files keep the config names."""
+    for col in ("family", "model_family"):
+        if col in df.columns:
+            df[col] = df[col].replace(FAMILY_NAMES)
+    if {"level", "name"} <= set(df.columns):  # summaries with one row per level (ALL, model_family, model)
+        fam = df["level"] == "model_family"
+        df.loc[fam, "name"] = df.loc[fam, "name"].replace(FAMILY_NAMES)
+    return df.rename(columns=lambda c: next((c.replace(k, v) for k, v in FAMILY_NAMES.items() if c.endswith("_" + k)), c))
+
+
 def load(part: str, name: str, **kwargs) -> pd.DataFrame:
-    """Read ``<analysis dir of part>/<name>.csv``."""
-    return pd.read_csv(ANALYSIS_DIRS[part] / f"{name}.csv", **kwargs)
+    """Read ``<analysis dir of part>/<name>.csv``, model families under the paper's names."""
+    return _paper_family_names(pd.read_csv(ANALYSIS_DIRS[part] / f"{name}.csv", **kwargs))
 
 
 def fold_scores(part: str, **kwargs) -> pd.DataFrame:
-    """Per-fold scores of every fit behind ``part`` (see ``FOLD_SCORES``)."""
-    return pd.read_csv(FOLD_SCORES[part], low_memory=False, **kwargs)
+    """Per-fold scores of every fit behind ``part`` (see ``FOLD_SCORES``), families as in :func:`load`."""
+    return _paper_family_names(pd.read_csv(FOLD_SCORES[part], low_memory=False, **kwargs))
 
 
 def figure(part: str, name: str) -> Path:
@@ -84,8 +94,9 @@ def model_names() -> dict[str, str]:
 
 
 def model_families() -> dict[str, str]:
+    """Model key -> family, as the paper names it."""
     meta = json.loads((CONFIGS / "models" / "model_metadata.json").read_text())
-    return {k: v["family"] for k, v in meta.items() if isinstance(v, dict) and "family" in v}
+    return {k: FAMILY_NAMES[v["family"]] for k, v in meta.items() if isinstance(v, dict) and "family" in v}
 
 
 def ci(mean: float, lo: float, hi: float, digits: int = 2) -> str:

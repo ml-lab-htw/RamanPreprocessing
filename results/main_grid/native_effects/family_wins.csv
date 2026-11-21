@@ -1,41 +1,41 @@
 task_type,rule,family,wins,n_targets,median_gap
-regression,none,Chemometric,6,91,51.248643758303956
+regression,none,Chemometric,6,91,51.29407953527001
 regression,none,Deep learning,5,91,40.64139556976225
 regression,none,Kernel methods,0,91,241.43869210475862
 regression,none,Tabular foundation,80,91,0.0
 regression,none,Tree ensembles,0,91,118.12834090004571
-regression,global,Chemometric,3,91,41.00159221190462
-regression,global,Deep learning,5,91,22.627054091094088
-regression,global,Kernel methods,0,91,155.28944853814392
-regression,global,Tabular foundation,83,91,0.0
-regression,global,Tree ensembles,0,91,42.83252220370346
-regression,nested,Chemometric,10,91,29.405345263499093
-regression,nested,Deep learning,3,91,27.32446798605754
-regression,nested,Kernel methods,0,91,115.39907630564552
-regression,nested,Tabular foundation,77,91,0.0
+regression,global,Chemometric,4,91,40.693248822225
+regression,global,Deep learning,5,91,21.165282503460837
+regression,global,Kernel methods,0,91,174.18696656551037
+regression,global,Tabular foundation,82,91,0.0
+regression,global,Tree ensembles,0,91,47.791524044226485
+regression,nested,Chemometric,9,91,30.252911103287072
+regression,nested,Deep learning,3,91,27.47849511045213
+regression,nested,Kernel methods,0,91,113.96754632931128
+regression,nested,Tabular foundation,78,91,0.0
 regression,nested,Tree ensembles,1,91,40.35060867573179
-regression,oracle,Chemometric,6,91,40.53775674141449
-regression,oracle,Deep learning,0,91,29.884701280410564
+regression,oracle,Chemometric,4,91,40.089160517602984
+regression,oracle,Deep learning,1,91,29.18775611898916
 regression,oracle,Kernel methods,0,91,135.4276543429027
-regression,oracle,Tabular foundation,83,91,0.0
+regression,oracle,Tabular foundation,84,91,0.0
 regression,oracle,Tree ensembles,2,91,44.573688005283564
-classification,none,Chemometric,1,13,5.698945197874538
+classification,none,Chemometric,1,13,6.89768728004021
 classification,none,Deep learning,2,13,2.0038695411829788
 classification,none,Kernel methods,0,13,30.961789844142785
 classification,none,Tabular foundation,10,13,0.0
 classification,none,Tree ensembles,0,13,11.66666666666667
-classification,global,Chemometric,1,13,5.802546757956595
-classification,global,Deep learning,3,13,1.3842264158719808
-classification,global,Kernel methods,0,13,15.922852133255427
-classification,global,Tabular foundation,9,13,0.0
-classification,global,Tree ensembles,0,13,4.5808858800674646
-classification,nested,Chemometric,1,13,3.0127142067440547
-classification,nested,Deep learning,4,13,1.1111111111111072
+classification,global,Chemometric,2,13,4.019416845249701
+classification,global,Deep learning,3,13,1.5584766850589848
+classification,global,Kernel methods,0,13,14.331355363147825
+classification,global,Tabular foundation,8,13,0.0
+classification,global,Tree ensembles,0,13,4.999999999999993
+classification,nested,Chemometric,1,13,4.910632025059885
+classification,nested,Deep learning,4,13,0.9760539507375099
 classification,nested,Kernel methods,0,13,6.111111111111112
 classification,nested,Tabular foundation,7,13,0.0
 classification,nested,Tree ensembles,1,13,4.400077190713292
-classification,oracle,Chemometric,2,13,4.298166536453341
-classification,oracle,Deep learning,2,13,1.8302729859952072
+classification,oracle,Chemometric,2,13,5.000523435641191
+classification,oracle,Deep learning,3,13,1.8302729859952072
 classification,oracle,Kernel methods,0,13,6.111111111111123
-classification,oracle,Tabular foundation,8,13,0.0
+classification,oracle,Tabular foundation,7,13,0.0
 classification,oracle,Tree ensembles,1,13,3.8737680509832395

@@ -5,10 +5,10 @@
   "bc": "Baseline correction",
   "msc": "MSC",
   "stdscale": "Standard scaling",
-  "bc_sg": "Baseline correction → SG",
+  "bc_sg": "SG → baseline correction",
   "bc_snv": "Baseline correction → SNV",
-  "bc_sg_snv": "Baseline correction → SG → SNV",
-  "bc_sg_msc": "Baseline correction → SG → MSC",
+  "bc_sg_snv": "SG → baseline correction → SNV",
+  "bc_sg_msc": "SG → baseline correction → MSC",
   "all": "All standard steps",
   "airpls_snv": "airPLS → SNV",
   "arpls_snv": "arPLS → SNV",
@@ -22,5 +22,8 @@
   "gcu": "GCU",
   "lvse": "LVSE",
   "prep_ensemble": "Preprocessing ensemble",
-  "crop_fp_sg_bc_vecnorm": "Fractional-index crop (deferred) → SG → baseline correction → vector norm"
+  "crop_fp_sg_bc_vecnorm": "Fractional-index crop (deferred) → SG → baseline correction → vector norm",
+  "avgpool": "Average pooling (5 points)",
+  "bc_snv_avgpool": "Baseline correction → SNV → average pooling (5 points)",
+  "decimate": "Decimation (every 5th point)"
 }

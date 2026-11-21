@@ -10,8 +10,8 @@ fold-mean RMSE). Reported in the ESI airPLS appendix.
 
 Outputs (``--out-dir``):
   pairs.csv    one row per (model, target, recipe): log ratio reference / printed
-  summary.csv  per recipe: mean over targets (per-target mean over the three models) with a
-               dataset-clustered bootstrap interval, share of pairs better, share moving > 5 %
+  summary.csv  per recipe: median over the (model, target) pairs with a dataset-clustered
+               bootstrap interval, median absolute change, share of pairs better, share moving > 5 %
   ranks.csv    per model: median change against none and rank of each recipe among the 23, with
                the printed and with the reference form
 
@@ -80,18 +80,22 @@ def main() -> None:
     pairs = (np.log(ref_cfg) - np.log(main_cfg.reindex(ref_cfg.index))).rename("log_ratio").reset_index()
     pairs.to_csv(out / "pairs.csv", index=False)
 
+    # Medians over the (model, target) pairs (the mean over
+    # targets before): signed median with a dataset-clustered bootstrap, and the median absolute change.
+    from sweep_best_median import weighted_median
     rng = np.random.default_rng(SEED)
     rows = []
     for rec, g in pairs.groupby("recipe"):
-        t = g.groupby(["dataset", "key"])["log_ratio"].mean()
-        by = {d: t.loc[d].to_numpy() for d in t.index.get_level_values(0).unique()}
-        names = list(by)
-        boot = [np.concatenate([by[d] for d in rng.choice(names, len(names))]).mean() for _ in range(N_BOOT)]
-        rows.append(dict(recipe=rec, n_targets=len(t), n_datasets=len(names), n_pairs=len(g),
-                         mean_pct=pct(t.mean()), lo_pct=pct(np.percentile(boot, 2.5)),
-                         hi_pct=pct(np.percentile(boot, 97.5)), share_ref_better=float((g["log_ratio"] < 0).mean()),
-                         share_moved_5pct=float((g["log_ratio"].abs() > np.log(1.05)).mean()),
-                         max_pct=pct(g["log_ratio"].max()), min_pct=pct(g["log_ratio"].min())))
+        x = g["log_ratio"].to_numpy()
+        idx, names = pd.factorize(g["dataset"])
+        w = np.stack([np.bincount(rng.integers(0, len(names), len(names)), minlength=len(names)) for _ in range(N_BOOT)])[:, idx]
+        boot = weighted_median(x, w)
+        rows.append(dict(recipe=rec, n_targets=g["key"].nunique(), n_datasets=len(names), n_pairs=len(g),
+                         median_pct=pct(np.median(x)), lo_pct=pct(np.percentile(boot, 2.5)),
+                         hi_pct=pct(np.percentile(boot, 97.5)), median_abs_pct=pct(np.median(np.abs(x))),
+                         share_ref_better=float((x < 0).mean()),
+                         share_moved_5pct=float((np.abs(x) > np.log(1.05)).mean()),
+                         max_pct=pct(x.max()), min_pct=pct(x.min())))
     summary = pd.DataFrame(rows)
     summary.to_csv(out / "summary.csv", index=False)
 

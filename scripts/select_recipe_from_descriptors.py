@@ -3,9 +3,12 @@ r"""Descriptor selector: meta-learning the preprocessing recipe for a new datase
 
 Exploratory; reported in the ESI section on choosing a recipe from dataset descriptors (docs/studies.md, Descriptor selector).
 
-Scores. Study 1's per-fold results (``cell_scores.csv`` of the subject-grouped main grid) are
-normalised per (model, target, fold) like the benchmark's within-model score (best=1, median=0,
-floored at 0). The recipe score a selector is judged on is the mean over the *pool* models, all
+Scores are native. Study
+1's per-fold results (``cell_scores.csv`` of the subject-grouped main grid) become the per-fold
+change against ``none`` of the same model and target (``fold_gain``: minus the log RMSE ratio, the
+balanced-accuracy difference; higher = better, ``none`` = 0). Selectors are trained on these gains
+capped at +-``CAP`` (a tenfold RMSE change) and scored on the uncapped gains. The recipe score a
+selector is judged on is the mean over the *pool* models, all
 models except the landmark models (default RIDGE, PLS, KNN), so landmarking never sees the
 models it is judged on. Every method is evaluated per outer fold f of the target: it may use the
 target's other two folds (landmarks, self-selection) but is scored on fold f; the target's score
@@ -41,20 +44,20 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import warnings
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from joblib import Parallel, delayed
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from recipe_rule import median_rule  # noqa: E402
+from leave_one_family_out import build_caches  # noqa: E402
 
 HIGHER_BETTER = {"roc_auc": True, "log_loss": False, "rmse": False, "balanced_accuracy": True}
 ID_V3 = ["key", "dataset_id", "target_idx", "task_type", "n_samples_used", "n_channels_used"]
 SEED = 0
+CAP = float(np.log(10))  # training targets capped at a tenfold RMSE change
 FAMILY_PREFIXES = ["adenine_", "amino_acids_", "bioprocess_analytes_", "cancer_cell_", "ecoli_", "fuel_",
                    "microgel_size_", "sugar_mixtures_"]
 APRIORI = ["rf_cls", "knn", "ridge_multi", "rf_multi", "lowrank", "lgbm_rank", "portfolio", "fs_ridge"]
@@ -75,12 +78,48 @@ def _family(d: str) -> str:
 
 
 # ----------------------------------------------------------------------------- data
+def fold_gain(c: pd.DataFrame) -> pd.Series:
+    """Per-fold change of each row against ``none`` of the same (model, target, fold), higher =
+    better: minus the log RMSE ratio (regression), the balanced-accuracy difference
+    (classification). ``c``: repeat-0 fold rows of cell_scores.csv."""
+    assert set(c["metric"]) <= {"rmse", "balanced_accuracy"}, set(c["metric"])
+    base = c[c["recipe"] == "none"].set_index(["model", "key", "fold"])["score"]
+    x0 = c.set_index(["model", "key", "fold"]).index.map(base).to_numpy(dtype=float)
+    x = c["score"].to_numpy(dtype=float)
+    assert np.isfinite(x0).all(), "fold rows without a none fit"
+    return pd.Series(np.where(c["metric"] == "rmse", -np.log(x / x0), x - x0), index=c.index)
+
+
+def points(x, group: str):
+    """Internal gain -> reported units: % change in RMSE (negative = better) or pp of balanced
+    accuracy (positive = better)."""
+    x = np.asarray(x, dtype=float)
+    return 100.0 * (np.exp(-x) - 1.0) if group == "regression" else 100.0 * x
+
+
+def points_ci(lo, hi, group: str) -> tuple[float, float]:
+    """An interval of gains in reported units, ordered (the RMSE conversion reverses it)."""
+    a, b = float(points(lo, group)), float(points(hi, group))
+    return min(a, b), max(a, b)
+
+
+def with_points(r: dict, group: str) -> dict:
+    """Adds ``<col>_pts`` (reported units) for ``mean`` and every ``vs_*``/``gain`` value with
+    ``_lo``/``_hi`` bounds in a summary row; a difference of gains converts to the relative change
+    of the selector against the reference (% RMSE) or to pp."""
+    out = dict(r)
+    for k in [k for k in r if k in ("mean", "median") or ((k.startswith("vs_") or k == "gain") and f"{k}_lo" in r)]:
+        out[f"{k}_pts"] = float(points(r[k], group))
+        if f"{k}_lo" in r:
+            out[f"{k}_lo_pts"], out[f"{k}_hi_pts"] = points_ci(r[f"{k}_lo"], r[f"{k}_hi"], group)
+    return out
+
+
 def native_effect_tensor(c: pd.DataFrame, keys, models, recipes):
     """Native effects against ``none`` per (target, model, recipe), (K, M, R), on the internal
     scale of ``recipe_rule`` (log RMSE ratio; minus the balanced-accuracy difference) from the
-    fold-mean score, and the median training-time multiplier per recipe for each task type: the
-    inputs of the median rule. ``c``: repeat-0 fold rows of cell_scores.csv."""
-    cell = c.groupby(["key", "model", "recipe"]).agg(score=("score", "mean"), t=("time_train_s", "sum"),
+    fold-mean score: the input of the median rule. ``c``: repeat-0 fold rows of cell_scores.csv."""
+    cell = c.groupby(["key", "model", "recipe"]).agg(score=("score", "mean"),
                                                     metric=("metric", "first"))
     ref = cell.xs("none", level="recipe").reindex(cell.index.droplevel("recipe"))
     hb = cell["metric"].map(HIGHER_BETTER).to_numpy(dtype=bool)
@@ -89,28 +128,17 @@ def native_effect_tensor(c: pd.DataFrame, keys, models, recipes):
     E = np.full((len(keys), len(models), len(recipes)), np.nan)
     pos = [{v: i for i, v in enumerate(vals)} for vals in (keys, models, recipes)]
     E[tuple(cell.index.get_level_values(lvl).map(p).to_numpy() for lvl, p in zip(("key", "model", "recipe"), pos))] = eff
-    ratio = pd.Series(cell["t"].to_numpy() / ref["t"].to_numpy(), index=cell.index)
-    reg_keys = set(c.loc[c["task_type"] == "regression", "key"])
-    is_reg = cell.index.get_level_values("key").isin(reg_keys)
-    cost = {"regression": ratio[is_reg].groupby(level="recipe").median(),
-            "classification": ratio[~is_reg].groupby(level="recipe").median()}
-    return E, cost
+    return E
 
 
-def load_scores(path: Path, landmarks: list[str], pools: Path):
+def load_scores(path: Path, landmarks: list[str], pools: Path | None = None):
     c = pd.read_csv(path, usecols=["model", "recipe", "key", "dataset", "fold", "metric", "score",
                                    "task_type", "repeat", "time_train_s"], low_memory=False)
     c = c[c["repeat"] == 0]
-    tied = pd.read_csv(pools, usecols=["model", "key"]).set_index(["model", "key"]).index
-    c = c[~c.set_index(["model", "key"]).index.isin(tied)]  # all-tied pools, as in the main analyses
-    hb = c["metric"].map(HIGHER_BETTER)
-    assert hb.notna().all(), c.loc[hb.isna(), "metric"].unique()
-    c["e"] = np.where(hb, c["score"], -c["score"])
-    g = c.groupby(["model", "key", "fold"])["e"]
-    med, mx = g.transform("median"), g.transform("max")
-    den = mx - med
-    c["norm"] = np.where(den > 1e-9, ((c["e"] - med) / den.where(den > 1e-9)).clip(0, 1), 0.0)
-    c["norm"] = c["norm"].fillna(0.0)
+    if pools is not None:  # the all-tied (model, target) pools, as in the main analyses
+        tied = pd.read_csv(pools, usecols=["model", "key"]).set_index(["model", "key"]).index
+        c = c[~c.set_index(["model", "key"]).index.isin(tied)]
+    c["gain"] = fold_gain(c)
     keys = sorted(c["key"].unique())
     models = sorted(c["model"].unique())
     recipes = sorted(c["recipe"].unique())
@@ -118,16 +146,18 @@ def load_scores(path: Path, landmarks: list[str], pools: Path):
     ki = {k: i for i, k in enumerate(keys)}
     mi = {m: i for i, m in enumerate(models)}
     ri = {r: i for i, r in enumerate(recipes)}
-    T[c["key"].map(ki), c["model"].map(mi), c["recipe"].map(ri), c["fold"].astype(int)] = c["norm"]
+    T[c["key"].map(ki), c["model"].map(mi), c["recipe"].map(ri), c["fold"].astype(int)] = c["gain"]
+    Tc = np.clip(T, -CAP, CAP)                               # training copy
     pool = [mi[m] for m in models if m not in landmarks]
     lm = [mi[m] for m in landmarks]
-    P = np.nanmean(T[:, pool], axis=1)                       # (K, R, 3)
-    L = T[:, lm]                                             # (K, nL, R, 3)
+    P = np.nanmean(T[:, pool], axis=1)                       # (K, R, 3), scoring
+    Ptrain = np.nanmean(Tc[:, pool], axis=1)                 # (K, R, 3), training
+    L = Tc[:, lm]                                            # (K, nL, R, 3), landmark inputs
     info = lambda A: (A.sum(axis=-1, keepdims=True) - A) / 2  # mean of the other two folds
     keymeta = c.drop_duplicates("key").set_index("key").loc[keys, ["dataset", "task_type"]]
-    Eff, cost = native_effect_tensor(c, keys, models, recipes)
-    return dict(keys=keys, recipes=recipes, P=P, Pinfo=info(P), Linfo=info(L), Y=P.mean(axis=2),
-                Eff=Eff[:, pool], cost=cost,
+    Eff = native_effect_tensor(c, keys, models, recipes)
+    return dict(keys=keys, recipes=recipes, P=P, Ptrain=Ptrain, Pinfo=info(P), Linfo=info(L), Y=Ptrain.mean(axis=2),
+                Eff=Eff[:, pool],
                 landmarks=landmarks, task_type=keymeta["task_type"].to_numpy(),
                 dataset=keymeta["dataset"].to_numpy())
 
@@ -318,7 +348,7 @@ def landmark_scores(method: str, D: dict, tr: np.ndarray, te: np.ndarray, Xtr=No
             parts.append(np.repeat(X, 3 * R, axis=0))
         return np.hstack(parts)
 
-    y = P[tr].transpose(0, 2, 1).reshape(-1)
+    y = D["Ptrain"][tr].transpose(0, 2, 1).reshape(-1)
     meta = method.endswith("_meta")
     if meta:
         Xtr, Xte = _prep(Xtr, Xte)
@@ -349,7 +379,7 @@ def predict(variant: tuple, D: dict, X: dict, tr: np.ndarray, te: np.ndarray) ->
         task = "regression" if D["task_type"][tr[0]] == "regression" else "classification"
         rows = D["Eff"][tr].reshape(-1, R)
         rows = rows[~np.isnan(rows).all(axis=1)]
-        r = median_rule(pd.DataFrame(rows, columns=D["recipes"]).drop(columns="none"), task, D["cost"][task])
+        r = median_rule(pd.DataFrame(rows, columns=D["recipes"]).drop(columns="none"), task)
         out = np.zeros((len(te), R, 3)); out[:, D["recipes"].index(r)] = 1; return out
     if method == "none":
         out = np.zeros((len(te), R, 3)); out[:, D["recipes"].index("none")] = 1; return out
@@ -367,7 +397,7 @@ def predict(variant: tuple, D: dict, X: dict, tr: np.ndarray, te: np.ndarray) ->
             if not np.isfinite(Xa[tr]).any(axis=0).any():
                 S[:, :, f] = predict(("fixed_best", None), D, X, tr, te)[:, :, f]
             else:
-                S[:, :, f] = apriori_scores(method, Xa[tr], D["P"][tr, :, f], Xa[te], D.get("num_gpus", 0))
+                S[:, :, f] = apriori_scores(method, Xa[tr], D["Ptrain"][tr, :, f], Xa[te], D.get("num_gpus", 0))
         return S
     Xa = X[fs].to_numpy(dtype=float) if fs else None
     if Xa is not None and not np.isfinite(Xa[tr]).any(axis=0).any():
@@ -385,38 +415,37 @@ def picks_score(D, te, S) -> np.ndarray:
     return np.array([[P[i, pick[i, f], f] for f in range(3)] for i in range(len(te))]).mean(axis=1), pick
 
 
-def inner_choice(cands, D, X, units, tr):
-    """The candidate with the best inner leave-one-family-out score on the training rows."""
+def inner_choice(cands, D, pred, units, tr):
+    """The candidate with the best inner leave-one-family-out score on the training rows;
+    ``pred(variant, tr, te)`` is a ``leave_one_family_out.LofoCache``."""
     best, best_s = None, -np.inf
+    Dtrain = dict(D, P=D["Ptrain"])  # the choice is learned from training targets: capped gains
     for v in cands:
         tot = []
         for u in np.unique(units[tr]):
             ite, itr = tr[units[tr] == u], tr[units[tr] != u]
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                tot.append(picks_score(D, ite, predict(v, D, X, itr, ite))[0])
+            tot.append(picks_score(Dtrain, ite, pred(v, itr, ite))[0])
         s = np.concatenate(tot).mean()
         if s > best_s:
             best, best_s = v, s
     return best
 
 
-def outer_fold(u, idx, units, variants, autos, D, X, budget_methods):
-    """``units`` is indexed by global target index, like ``idx``, ``te`` and ``tr``."""
+def outer_fold(u, idx, units, variants, autos, D, pred, budget_methods):
+    """``units`` is indexed by global target index, like ``idx``, ``te`` and ``tr``; ``pred`` is the
+    group's ``leave_one_family_out.LofoCache``."""
     te, tr = idx[units[idx] == u], idx[units[idx] != u]
     out, preds = [], {}
     for v in variants:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            S = predict(v, D, X, tr, te)
+        S = pred(v, tr, te)
         sc, pick = picks_score(D, te, S)
         preds[v] = S
         for i, k in enumerate(te):
             out.append(dict(key=D["keys"][k], unit=u, method=v[0], features=v[1] or "-",
                             score=sc[i], recipe_fold0=D["recipes"][pick[i, 0]]))
     for name, cands in autos.items():
-        v = inner_choice(cands, D, X, units, tr)
-        S = preds[v] if v in preds else predict(v, D, X, tr, te)
+        v = inner_choice(cands, D, pred, units, tr)
+        S = pred(v, tr, te)
         preds[(name, None)] = S
         sc, pick = picks_score(D, te, S)
         for i, k in enumerate(te):
@@ -448,6 +477,27 @@ def boot_ci(v: pd.Series, units: pd.Series, n=2000) -> tuple[float, float]:
     bs = [np.concatenate([groups[j] for j in rng.integers(0, len(groups), len(groups))]).mean()
           for _ in range(n)]
     return tuple(np.percentile(bs, [2.5, 97.5]))
+
+
+def median_boot_ci(v, units, n=2000, ref=None) -> tuple[float, float, float]:
+    """Median of the per-pair gains ``v`` against ``none`` -- or, with ``ref`` (the reference rule's
+    gains on the same pairs), the difference of the two medians -- and its 95% interval from a
+    bootstrap that resamples the ``units`` (dataset families) of the pairs. The paper's summary since
+    (medians), in place of the mean over targets of ``boot_ci``; the
+    difference of medians, as in Table S5, not the median of paired differences, which is zero
+    wherever two rules pick the same recipe for most pairs."""
+    from sweep_best_median import weighted_median
+    v = np.asarray(v, dtype=float)
+    idx, uniq = pd.factorize(pd.Series(units).to_numpy())
+    rng = np.random.default_rng(SEED)
+    counts = np.stack([np.bincount(rng.integers(0, len(uniq), len(uniq)), minlength=len(uniq)) for _ in range(n)])
+    w = counts[:, idx]
+    point, draws = float(np.median(v)), weighted_median(v, w)
+    if ref is not None:
+        r = np.asarray(ref, dtype=float)
+        point, draws = point - float(np.median(r)), draws - weighted_median(r, w)
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    return point, float(lo), float(hi)
 
 
 def main() -> None:
@@ -526,15 +576,19 @@ def main() -> None:
         budget = [("random", None), ("fixed_best", None), ("auto_landmark", None),
                   ("auto_landmark_fm", None)] + [v for v in fm_lm if v[1]]
 
-    rows, curve = [], []
+    units = units_all  # indexed by global key index
+    specs, nested = {}, list(dict.fromkeys(v for c in autos.values() for v in c))
     for g in args.groups:
         idx = np.flatnonzero((group == g) & keep)
-        units = units_all  # indexed by global key index
-        us = np.unique(units[idx])
-        print(f"[{g}] {len(idx)} targets, {len(set(D['dataset'][idx]))} datasets, {len(us)} "
-              f"families, {len(variants)} variants + 2 nested", flush=True)
-        res = Parallel(n_jobs=args.workers, verbose=5)(
-            delayed(outer_fold)(u, idx, units, variants, autos, D, X, budget) for u in us)
+        print(f"[{g}] {len(idx)} targets, {len(set(D['dataset'][idx]))} datasets, "
+              f"{len(np.unique(units[idx]))} families, {len(variants)} variants + {len(autos)} nested",
+              flush=True)
+        specs[g] = dict(D=D, X=X, idx=idx, units=units, single=variants, pair=nested)
+    caches = build_caches(predict, specs, args.workers)
+    rows, curve = [], []
+    for g in args.groups:
+        idx = specs[g]["idx"]
+        res = [outer_fold(u, idx, units, variants, autos, D, caches[g], budget) for u in np.unique(units[idx])]
         for o, c in res:
             for r in o:
                 r["group"] = g
@@ -566,14 +620,15 @@ def main() -> None:
                 r.update({f"vs_{b}": d.mean(), f"vs_{b}_lo": lo, f"vs_{b}_hi": hi})
             gap = (base["oracle"] - base["chance"]).loc[s.index].mean()
             r["gap_closed"] = (s.mean() - base["chance"].loc[s.index].mean()) / gap
-            summ.append(r)
+            summ.append(with_points(r, g))
     summ = pd.DataFrame(summ).sort_values(["group", "mean"], ascending=[True, False])
     summ.to_csv(out_dir / "summary.csv", index=False)
     with pd.option_context("display.width", 250, "display.max_rows", 400):
         print(summ.round(3).to_string(index=False))
     cv = pd.DataFrame(curve).groupby(["group", "method", "features", "k"])["score"].mean().unstack("k")
-    cv[[1, 2, 3, 5, 8, 12, 23]].round(3).to_csv(out_dir / "budget_curve_summary.csv")
-    print(cv[[1, 2, 3, 5, 8, 12, 23]].round(3).to_string())
+    ks = [1, 2, 3, 5, 8, 12, int(cv.columns.max())]   # the last column: all recipes
+    cv[ks].round(3).to_csv(out_dir / "budget_curve_summary.csv")
+    print(cv[ks].round(3).to_string())
 
 
 if __name__ == "__main__":

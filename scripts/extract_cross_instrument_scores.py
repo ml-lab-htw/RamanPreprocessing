@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Extract Study 3c-ii (cross-instrument averaging) cell scores from its result tree.
 
-Runs on HTW, where the pickles and the 8 ``bioprocess_analytes_*`` datasets are; writes one small
+Runs on the cluster, where the pickles and the 8 ``bioprocess_analytes_*`` datasets are; writes one small
 CSV that ``scripts/analyze_cross_instrument_averaging.py`` reads locally. Read-only on the tree.
 
 The arms score different units (``xinstr_core_n1`` has 8 rows per sample, ``xinstr_core_n8`` one),

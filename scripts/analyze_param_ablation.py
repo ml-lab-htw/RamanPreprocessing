@@ -40,14 +40,18 @@ KNOWN_GROUPS = {
     "arpls": ({"prep_arpls_lam"}, {"prep_arpls_lam": 1e5}),
     "emsc": ({"prep_emsc_poly_order"}, {"prep_emsc_poly_order": 4}),
     "wavelet": ({"prep_wavelet_level"}, {"prep_wavelet_level": 4}),
-    # Added (docs/studies.md (Study 2)'s knob-coverage audit): three tunable
+    # Three tunable
     # preprocessing methods had no swept knob group at all.
     "crr": ({"prep_crr_threshold", "prep_crr_kernel_size"},
             {"prep_crr_threshold": 6, "prep_crr_kernel_size": 3}),
     "gcu": ({"prep_gcu_rho"}, {"prep_gcu_rho": 16}),
     "lvse": ({"prep_lvse_n_regions", "prep_lvse_k_per_region"},
              {"prep_lvse_n_regions": 16, "prep_lvse_k_per_region": 4}),
-    # Isolated single-method counterparts of the four groups
+    # The pooling recipes of the main grid (window/stride 5).
+    "avgpool": ({"prep_avgpool_size"}, {"prep_avgpool_size": 5}),
+    "decimate": ({"prep_decimate_step"}, {"prep_decimate_step": 5}),
+    # Phase 4 (not fitted -- see manifest.json's
+    # "todo_phase4_not_submitted"): isolated single-method counterparts of the four groups
     # above whose phase-3 sweep always rides along with SNV (wavelet also baseline
     # correction). Same default parameter values as their confounded counterparts -- only
     # the confound is removed, not the swept parameter's meaning.

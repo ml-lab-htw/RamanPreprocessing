@@ -1,0 +1,19 @@
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Removed} & \multicolumn{4}{c}{Remaining} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Step & Criterion & Datasets & Targets & Datasets & Targets & Class. & Regr. \\
+\midrule
+RamanBench v1 & Public Raman datasets and their targets & -- & -- & 70 & 162 & 27 & 135 \\
+\addlinespace
+Provider preprocessing & Only provider-preprocessed spectra published & 19 & 31 & 51 & 131 & 16 & 115 \\
+\addlinespace
+Trivial & Perfect or tied best score in every sweep run & 3 & 5 & 48 & 126 & 13 & 113 \\
+\addlinespace
+Not learnable & No model beats the mean or majority-class baseline & 1 & 7 & 47 & 119 & 13 & 106 \\
+\addlinespace
+Small data & Fewer than 50 labeled spectra\newline\emph{$\rightarrow$ small-data ablation (\cref{sec:tiny_setup})} & 8 & 15 & 39 & 104 & 13 & 91 \\
+\midrule
+\rowcolor{stagefill}\textbf{Main benchmark} & & & & \textbf{39} & \textbf{104} & \textbf{13} & \textbf{91} \\
+\bottomrule
+\end{tabularx}

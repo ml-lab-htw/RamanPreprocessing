@@ -15,9 +15,10 @@ def test_variant_grid_and_defaults() -> None:
     phase1 = [variant for variant in variants if variant["phase"] == 1]
     phase3 = [variant for variant in variants if variant["phase"] == 3]
 
-    assert len(variants) == len(names) == 112
+    assert len(variants) == len(names) == 122
     assert len(phase1) == 46  # 45 sweep cells plus the matched none control
-    assert len(phase3) == 66
+    assert len(phase3) == 76  # 66 + average pooling and decimation at five windows (2026-11-12)
+    assert {"avgpool_q05", "decimate_q05"} <= names
     assert "none" in names
     assert "sg_wl09_po3" in names
     assert "asls_lam05_p010" in names

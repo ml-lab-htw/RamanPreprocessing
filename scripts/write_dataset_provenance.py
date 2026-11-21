@@ -34,18 +34,18 @@ RESULTS = REPO_ROOT / "results"
 # Results folder -> score files whose ``key`` column lists the analysed datasets.
 SCORE_FILES = {
     "main_grid": [RESULTS / "main_grid/fold_scores.csv.gz"],
-    "parameter_sweep, parameter_selection": [RESULTS / "parameter_sweep/fold_scores.csv.gz",
-                                             RESULTS / "parameter_sweep/method_alone_fold_scores.csv.gz"],
+    "parameter_sweep": [RESULTS / "parameter_sweep/fold_scores.csv.gz",
+                        RESULTS / "parameter_sweep/fold_scores_shared_targets.csv.gz"],
     "spectral_quality/replicate_averaging": [RESULTS / "spectral_quality/replicate_averaging/scores.csv.gz"],
     "region_and_family_checks/microgel_region": [
-        RESULTS / "region_and_family_checks/microgel_region/fits/microgel_fp_none/metrics/regression_metrics.csv"],
+        RESULTS / "region_and_family_checks/microgel_region/fingerprint_fold_scores.csv.gz"],
 }
 SMALL_DATA_MANIFEST = REPO_ROOT / "configs/small_n_study/manifest_bench_v1.json"
 # The family and region checks read only the manifest's datasets, without its excluded families
 # (their score file holds more).
 FAMILY_MANIFEST = REPO_ROOT / "configs/dataset_specific_ablation/manifest.json"
 CROSS_INSTRUMENT_RUNNER = REPO_ROOT / "scripts/run_cross_instrument_averaged.py"
-ORDER = ["main_grid", "parameter_sweep, parameter_selection", "spectral_quality/replicate_averaging",
+ORDER = ["main_grid", "parameter_sweep", "spectral_quality/replicate_averaging",
          "spectral_quality/cross_instrument_averaging", "region_and_family_checks/microgel_region",
          "region_and_family_checks", "small_data"]
 OPEN = re.compile(r"(?i)^(cc[ -]?by(?![ -]?nc)|cc0|mit)")

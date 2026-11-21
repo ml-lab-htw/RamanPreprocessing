@@ -5,8 +5,11 @@ Exploratory; reported in the ESI section on choosing a recipe from dataset descr
 ``select_recipe_from_descriptors.py`` predicts one recipe per target for the mean of a pool of
 models. The main grid shows that the best recipe depends on the model (model x recipe interaction
 19--30% of the variance), so here the unit is a (target, model) pair and every method is scored
-by that model's own within-model score (best=1, median=0 per model, target and fold, averaged
-over the three folds) of the recipe it picks.
+by that model's own change against ``none`` under the recipe it picks
+(``select_recipe_from_descriptors.fold_gain``: minus the log RMSE ratio, the balanced-accuracy difference,
+per fold, averaged over the three folds). Every fit is trained on the gains capped at +-``CAP`` (``Ytrain``); scores,
+references and ``none`` use the uncapped gains. Summaries are per task type, with ``*_pts``
+columns in % RMSE and pp.
 
 Methods, all fitted leave-one-family-out within a task group (the held-out family's targets are
 never seen):
@@ -51,13 +54,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from joblib import Parallel, delayed
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from analyze_prep_effects_kfold import _model_families, drop_degenerate  # noqa: E402
 from recipe_rule import median_rule  # noqa: E402
-from select_recipe_from_descriptors import HIGHER_BETTER, SEED, native_effect_tensor, _family, _prep, _ridge, boot_ci, fold_features, load_features  # noqa: E402
+from leave_one_family_out import build_caches  # noqa: E402
+from select_recipe_from_descriptors import CAP, SEED, fold_gain, native_effect_tensor, with_points, _family, _prep, _ridge, boot_ci, fold_features, load_features  # noqa: E402
 
 ROUTERS = ["per_model_ridge", "per_family_ridge", "global_lgbm"]
 SPARSE_BUDGETS = (3, 5, 10)
@@ -120,31 +123,28 @@ def _sparse_ridge(Xtr, Ytr, Xte, budget: int):
     return _ridge(Xtr[:, S], Ytr, Xte[:, S]), S
 
 
-def load_tensor(path: Path, model_metadata: Path, pools: Path) -> dict:
-    """Within-model scores T (K, M, R, 3), normalised per (model, target, fold)."""
+def load_tensor(path: Path, model_metadata: Path, pools: Path | None = None) -> dict:
+    """Per-fold gains against ``none`` T (K, M, R, 3) for scoring and their capped copy Tc for
+    training; Y / Ytrain are the fold means."""
     c = pd.read_csv(path, usecols=["model", "recipe", "key", "dataset", "fold", "metric", "score",
                                    "task_type", "repeat", "time_train_s"], low_memory=False)
-    c = drop_degenerate(c[c["repeat"] == 0], pools)
-    hb = c["metric"].map(HIGHER_BETTER)
-    assert hb.notna().all(), c.loc[hb.isna(), "metric"].unique()
-    c["e"] = np.where(hb, c["score"], -c["score"])
-    g = c.groupby(["model", "key", "fold"])["e"]
-    med, mx = g.transform("median"), g.transform("max")
-    den = mx - med
-    c["norm"] = np.where(den > 1e-9, ((c["e"] - med) / den.where(den > 1e-9)).clip(0, 1), 0.0)
-    c["norm"] = c["norm"].fillna(0.0)
+    c = c[c["repeat"] == 0]
+    if pools is not None:  # the all-tied (model, target) pools, left out as in the main analyses
+        c = drop_degenerate(c, pools)
+    c["gain"] = fold_gain(c)
     keys, models, recipes = (sorted(c[x].unique()) for x in ("key", "model", "recipe"))
     T = np.full((len(keys), len(models), len(recipes), 3), np.nan)
     idx = {x: {v: i for i, v in enumerate(vals)} for x, vals in
            (("key", keys), ("model", models), ("recipe", recipes))}
     T[c["key"].map(idx["key"]), c["model"].map(idx["model"]), c["recipe"].map(idx["recipe"]),
-      c["fold"].astype(int)] = c["norm"]
+      c["fold"].astype(int)] = c["gain"]
+    Tc = np.clip(T, -CAP, CAP)
     keymeta = c.drop_duplicates("key").set_index("key").loc[keys, ["dataset", "task_type"]]
-    Eff, cost = native_effect_tensor(c, keys, models, recipes)
+    Eff = native_effect_tensor(c, keys, models, recipes)
     fam = _model_families(model_metadata, models)
     families = sorted(set(fam.values()))
-    Y = T.mean(axis=3)                                       # (K, M, R)
-    return dict(keys=keys, models=models, recipes=recipes, T=T, Y=Y, Eff=Eff, cost=cost,
+    Y = T.mean(axis=3)                                       # (K, M, R), scoring
+    return dict(keys=keys, models=models, recipes=recipes, T=T, Tc=Tc, Y=Y, Ytrain=Tc.mean(axis=3), Eff=Eff,
                 Tinfo=(T.sum(axis=3, keepdims=True) - T) / 2,
                 valid=~np.isnan(Y).any(axis=2),              # (K, M): model fitted on target
                 model_family=np.array([families.index(fam[m]) for m in models]), families=families,
@@ -152,8 +152,8 @@ def load_tensor(path: Path, model_metadata: Path, pools: Path) -> dict:
 
 
 def _priors(D, tr):
-    """Mean training score per (model, recipe), per (family, recipe) and over all models."""
-    Y, valid = D["Y"][tr], D["valid"][tr]
+    """Mean training gain per (model, recipe), per (family, recipe) and over all models."""
+    Y, valid = D["Ytrain"][tr], D["valid"][tr]
     Ym = np.where(valid[:, :, None], Y, np.nan)
     pm = np.nanmean(Ym, axis=0)                              # (M, R); NaN for unfitted models
     pool = np.nanmean(Ym.reshape(-1, Y.shape[2]), axis=0)    # (R,)
@@ -168,13 +168,12 @@ def _median_picks(D, tr):
     the training targets: per model (M,), per model family (F,) and over all models (scalar)."""
     task = "regression" if D["task_type"][tr[0]] == "regression" else "classification"
     assert (D["task_type"][tr] == "regression").all() == (task == "regression")
-    cost, recipes = D["cost"][task], D["recipes"]
+    recipes = D["recipes"]
     Eff, valid = D["Eff"][tr], D["valid"][tr]
 
     def pick(model_mask):
         rows = Eff[:, model_mask][valid[:, model_mask]]            # (pairs, R)
-        return recipes.index(median_rule(pd.DataFrame(rows, columns=recipes).drop(columns="none"),
-                                         task, cost))
+        return recipes.index(median_rule(pd.DataFrame(rows, columns=recipes).drop(columns="none"), task))
 
     M = len(D["models"])
     pool = pick(np.ones(M, dtype=bool))
@@ -206,7 +205,7 @@ def predict(variant, D, X, tr, te, record: list | None = None) -> np.ndarray:
     Xa = X[fs].to_numpy(dtype=float)
     if method == "blind_ridge":
         Xtr, Xte = _prep(Xa[tr], Xa[te], quantile=True)
-        P = np.nanmean(np.where(D["valid"][:, :, None], D["Y"], np.nan), axis=1)  # (K, R)
+        P = np.nanmean(np.where(D["valid"][:, :, None], D["Ytrain"], np.nan), axis=1)  # (K, R)
         s = _ridge(Xtr, P[tr] - pool, Xte) + pool
         return np.repeat(s[:, None], M, axis=1)
     if method == "per_model_ridge":
@@ -215,7 +214,7 @@ def predict(variant, D, X, tr, te, record: list | None = None) -> np.ndarray:
         for m in range(M):
             v = D["valid"][tr, m]
             if v.sum() >= 5:
-                out[:, m] = _ridge(Xtr[v], D["Y"][tr[v], m] - pm[m], Xte) + pm[m]
+                out[:, m] = _ridge(Xtr[v], D["Ytrain"][tr[v], m] - pm[m], Xte) + pm[m]
         return out
     if method.startswith("per_model_sparse_b"):
         budget = int(method.removeprefix("per_model_sparse_b"))
@@ -226,7 +225,7 @@ def predict(variant, D, X, tr, te, record: list | None = None) -> np.ndarray:
         for m in range(M):
             v = D["valid"][tr, m]
             if v.sum() >= 5:
-                fit, S = _sparse_ridge(Xtr[v], D["Y"][tr[v], m] - pm[m], Xte, budget)
+                fit, S = _sparse_ridge(Xtr[v], D["Ytrain"][tr[v], m] - pm[m], Xte, budget)
                 out[:, m] = fit + pm[m]
                 if record is not None:
                     record += [dict(model=D["models"][m], method=method, features=fs,
@@ -240,7 +239,7 @@ def predict(variant, D, X, tr, te, record: list | None = None) -> np.ndarray:
             # One row per target: the residual averaged over the family's fitted models (a ridge
             # on the stacked (target, model) rows would repeat each X row, and its SVD can fail).
             v = D["valid"][tr][:, ms]
-            res = np.where(v[:, :, None], D["Y"][tr][:, ms] - pm[ms][None], np.nan)
+            res = np.where(v[:, :, None], D["Ytrain"][tr][:, ms] - pm[ms][None], np.nan)
             ok = v.any(axis=1)
             if ok.sum() < 5:
                 continue
@@ -265,7 +264,7 @@ def predict(variant, D, X, tr, te, record: list | None = None) -> np.ndarray:
                               np.tile(pool, n * M)[:, None]])
 
         Ztr = rows(Xtr, len(tr))
-        y = (D["Y"][tr] - pm[None]).reshape(-1)
+        y = (D["Ytrain"][tr] - pm[None]).reshape(-1)
         ok = np.repeat(D["valid"][tr].reshape(-1), R) & np.isfinite(y)
         m = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.05, num_leaves=15,
                               min_child_samples=20, subsample=0.8, subsample_freq=1,
@@ -276,7 +275,7 @@ def predict(variant, D, X, tr, te, record: list | None = None) -> np.ndarray:
 
 
 def score_picks(D, te, S):
-    """Within-model score (n_te, M) of the argmax recipe; NaN where the model was not fitted."""
+    """Gain (n_te, M) of the argmax recipe; NaN where the model was not fitted."""
     S = np.where(np.isfinite(S), S, -np.inf)
     pick = S.argmax(axis=2)
     sc = np.take_along_axis(D["Y"][te], pick[:, :, None], axis=2)[:, :, 0]
@@ -291,15 +290,18 @@ def reference_scores(method, D, te):
     return np.where(D["valid"][te], sc, np.nan), pick[:, :, 0]
 
 
-def inner_choice(cands, D, X, units, tr):
+def inner_choice(cands, D, pred, units, tr):
+    """The candidate with the best inner leave-one-family-out score on the training rows;
+    ``pred(variant, tr, te)`` is a ``leave_one_family_out.LofoCache``."""
     best, best_s = None, -np.inf
+    Dtrain = dict(D, Y=D["Ytrain"])  # the choice is learned from training targets: capped gains
     for v in cands:
         tot = []
         for u in np.unique(units[tr]):
             ite, itr = tr[units[tr] == u], tr[units[tr] != u]
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
-                sc, _ = score_picks(D, ite, predict(v, D, X, itr, ite))
+                sc, _ = score_picks(Dtrain, ite, pred(v, itr, ite))
             tot.append(np.nanmean(sc, axis=1))
         s = np.concatenate(tot).mean()
         if s > best_s:
@@ -307,9 +309,9 @@ def inner_choice(cands, D, X, units, tr):
     return best
 
 
-def outer_fold(u, idx, units, variants, autos, D, X):
+def outer_fold(u, idx, units, variants, autos, D, pred):
     te, tr = idx[units[idx] == u], idx[units[idx] != u]
-    out, preds, supports = [], {}, []
+    out = []
 
     def emit(name, fs, sc, pick, chosen="-"):
         for i, k in enumerate(te):
@@ -323,16 +325,11 @@ def outer_fold(u, idx, units, variants, autos, D, X):
     for ref in ("oracle", "self_select"):
         emit(ref, None, *reference_scores(ref, D, te))
     for v in variants:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            S = predict(v, D, X, tr, te, record=supports)
-        preds[v] = S
-        emit(v[0], v[1], *score_picks(D, te, S))
+        emit(v[0], v[1], *score_picks(D, te, pred(v, tr, te)))
     for name, cands in autos.items():
-        v = inner_choice(cands, D, X, units, tr)
-        S = preds[v] if v in preds else predict(v, D, X, tr, te)
-        emit(name, None, *score_picks(D, te, S), chosen=f"{v[0]}|{v[1]}")
-    return out, [dict(r, unit=u) for r in supports]
+        v = inner_choice(cands, D, pred, units, tr)
+        emit(name, None, *score_picks(D, te, pred(v, tr, te)), chosen=f"{v[0]}|{v[1]}")
+    return out, [dict(r, unit=u) for r in pred.records[u]]
 
 
 def summarise(per: pd.DataFrame, n_boot: int) -> pd.DataFrame:
@@ -353,7 +350,7 @@ def summarise(per: pd.DataFrame, n_boot: int) -> pd.DataFrame:
                 r.update({f"vs_{b}": d.mean(), f"vs_{b}_lo": lo, f"vs_{b}_hi": hi})
             gap = (base["oracle"] - base["transferred"]).loc[s.index].mean()
             r["gap_closed_vs_transferred"] = (s.mean() - base["transferred"].loc[s.index].mean()) / gap
-            rows.append(r)
+            rows.append(with_points(r, g))
     return pd.DataFrame(rows).sort_values(["group", "mean"], ascending=[True, False])
 
 
@@ -373,10 +370,10 @@ def by_family(per: pd.DataFrame, methods: list[str]) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cell-scores", default=str(REPO_ROOT / "results/main_grid/fold_scores.csv.gz"))
-    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_benchmark.csv"))
-    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_benchmark.csv"))
     ap.add_argument("--degenerate-pools", default=str(REPO_ROOT / "results/main_grid/analysis/degenerate_pools.csv"),
                     help="All-tied (model, target) pools, left out as in the main analyses")
+    ap.add_argument("--meta-v3", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v3_benchmark.csv"))
+    ap.add_argument("--meta-v4", default=str(REPO_ROOT / "results/descriptor_selector/meta_features_v4_benchmark.csv"))
     ap.add_argument("--model-metadata", default=str(REPO_ROOT / "configs/models/model_metadata.json"))
     ap.add_argument("--groups", nargs="+", default=["regression", "classification"])
     ap.add_argument("--feature-sets", nargs="+", default=["v3", "unsup", "spectro", "sup", "all"])
@@ -393,7 +390,7 @@ def main() -> None:
     ap.add_argument("--fold-descriptors", default=str(REPO_ROOT / "results/descriptor_selector/fold_descriptors.csv"),
                     help="compute_fold_descriptors.py output: the label-using descriptors per outer "
                          "fold from its training rows. The whole evaluation then runs once per outer "
-                         "fold f, on fold f's descriptors and fold f's within-model scores, and every "
+                         "fold f, on fold f's descriptors and fold f's gains, and every "
                          "(target, model, method) is averaged over the three folds.")
     args = ap.parse_args()
 
@@ -403,7 +400,7 @@ def main() -> None:
     if args.fold_descriptors:
         XF = [{k: v for k, v in x.items() if k in args.feature_sets}
               for x in fold_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4), Path(args.fold_descriptors))]
-        runs = [(f, dict(D, Y=D["T"][..., f]), XF[f]) for f in range(3)]
+        runs = [(f, dict(D, Y=D["T"][..., f], Ytrain=D["Tc"][..., f]), XF[f]) for f in range(3)]
         X = XF[0]
     else:
         X = load_features(D["keys"], Path(args.meta_v3), Path(args.meta_v4))
@@ -430,17 +427,22 @@ def main() -> None:
         variants += sparse
         autos["auto_sparse"] = sparse
 
-    rows, sup_rows = [], []
+    specs, nested = {}, list(dict.fromkeys(v for c in autos.values() for v in c))
     for fold, Dr, Xr in runs:
         for g in args.groups:
             idx = np.flatnonzero((group == g) & keep)
-            us = np.unique(units[idx])
-            print(f"[{g}] fold {fold}: {len(idx)} targets, {len(us)} families, {len(variants)} variants + "
-                  f"{len(autos)} nested", flush=True)
-            res = Parallel(n_jobs=args.workers, verbose=5)(
-                delayed(outer_fold)(u, idx, units, variants, autos, Dr, Xr) for u in us)
-            rows += [dict(r, group=g, fold=fold) for o, _ in res for r in o]
-            sup_rows += [dict(r, group=g, fold=fold) for _, sp in res for r in sp]
+            print(f"[{g}] fold {fold}: {len(idx)} targets, {len(np.unique(units[idx]))} families, "
+                  f"{len(variants)} variants + {len(autos)} nested", flush=True)
+            specs[(fold, g)] = dict(D=Dr, X=Xr, idx=idx, units=units, single=variants, pair=nested)
+    caches = build_caches(predict, specs, args.workers, record=True)
+    rows, sup_rows = [], []
+    for fold, Dr, _ in runs:
+        for g in args.groups:
+            idx = specs[(fold, g)]["idx"]
+            for u in np.unique(units[idx]):
+                o, sp = outer_fold(u, idx, units, variants, autos, Dr, caches[(fold, g)])
+                rows += [dict(r, group=g, fold=fold) for r in o]
+                sup_rows += [dict(r, group=g, fold=fold) for r in sp]
 
     per = pd.DataFrame(rows)
     if args.fold_descriptors:

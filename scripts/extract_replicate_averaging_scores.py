@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Extract Study 3c-i (replicate averaging) cell scores from the raw and averaged result trees.
 
-Runs on HTW, where the pickles and RamanBench's dataset loader are; writes one small CSV that
+Runs on the cluster, where the pickles and RamanBench's dataset loader are; writes one small CSV that
 ``scripts/analyze_replicate_averaging.py`` reads locally. Read-only on both trees.
 
 Why the pickles and not just ``metric_error``: the two arms score different units. The averaged

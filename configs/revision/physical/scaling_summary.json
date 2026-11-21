@@ -1,0 +1,240 @@
+{
+    "adenine_colloidal_gold": {
+        "spacing": 3.0,
+        "prep_bl_lam": 1234.5679012345677,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 5,
+        "prep_wavelet_level": 2
+    },
+    "adenine_colloidal_silver": {
+        "spacing": 3.0,
+        "prep_bl_lam": 1234.5679012345677,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 5,
+        "prep_wavelet_level": 2
+    },
+    "adenine_solid_silver": {
+        "spacing": 3.0,
+        "prep_bl_lam": 1234.5679012345677,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 5,
+        "prep_wavelet_level": 2
+    },
+    "alzheimer": {
+        "spacing": 1.35,
+        "prep_bl_lam": 30106.822770542723,
+        "prep_denoise_wl": 7,
+        "prep_deriv_wl": 9,
+        "prep_wavelet_level": 4
+    },
+    "amino_acids_glycine": {
+        "spacing": 1.67,
+        "prep_bl_lam": 12856.83633363445,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "amino_acids_tryptophan": {
+        "spacing": 1.67,
+        "prep_bl_lam": 12856.83633363445,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "bacteria_identification": {
+        "spacing": 1.41,
+        "prep_bl_lam": 25300.17640978105,
+        "prep_denoise_wl": 7,
+        "prep_deriv_wl": 9,
+        "prep_wavelet_level": 4
+    },
+    "bioprocess_analytes_anton_532": {
+        "spacing": 2.0,
+        "prep_bl_lam": 6250.0,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "bioprocess_analytes_anton_785": {
+        "spacing": 2.0,
+        "prep_bl_lam": 6250.0,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "bioprocess_analytes_kaiser": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "bioprocess_analytes_metrohm": {
+        "spacing": 1.63,
+        "prep_bl_lam": 14166.076487851575,
+        "prep_denoise_wl": 7,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "bioprocess_analytes_timegate": {
+        "spacing": 3.49,
+        "prep_bl_lam": 674.0595904353221,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 5,
+        "prep_wavelet_level": 2
+    },
+    "bioprocess_substrates": {
+        "spacing": 1.6,
+        "prep_bl_lam": 15258.7890625,
+        "prep_denoise_wl": 7,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "cancer_cell_cooh": {
+        "spacing": 2.0,
+        "prep_bl_lam": 6250.0,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "cancer_cell_nh2": {
+        "spacing": 2.0,
+        "prep_bl_lam": 6250.0,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "comfile_stroke": {
+        "spacing": 2.49,
+        "prep_bl_lam": 2601.3728998852853,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 5,
+        "prep_wavelet_level": 3
+    },
+    "covid19_salvia": {
+        "spacing": 1.35,
+        "prep_bl_lam": 30106.822770542723,
+        "prep_denoise_wl": 7,
+        "prep_deriv_wl": 9,
+        "prep_wavelet_level": 4
+    },
+    "flow_microgel_synthesis": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "fuel_benchtop": {
+        "spacing": 3.86,
+        "prep_bl_lam": 450.4543459471692,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 5,
+        "prep_wavelet_level": 2
+    },
+    "head_neck_cancer": {
+        "spacing": 1.66,
+        "prep_bl_lam": 13169.450305669267,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "ht_raman_bio_catalysis_axp": {
+        "spacing": 1.67,
+        "prep_bl_lam": 12856.83633363445,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "microgel_size_lf_fingerprint": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "microgel_size_lf_global": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "microgel_size_mm_lf_fingerprint": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "microgel_size_mm_lf_global": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "microgel_size_mm_rb_fingerprint": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "microgel_size_rb_fingerprint": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "microgel_size_snv_lf_global": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "mlrod": {
+        "spacing": 0.52,
+        "prep_bl_lam": 1367686.7056475608,
+        "prep_denoise_wl": 17,
+        "prep_deriv_wl": 21,
+        "prep_wavelet_level": 5
+    },
+    "parkinson": {
+        "spacing": 1.35,
+        "prep_bl_lam": 30106.822770542723,
+        "prep_denoise_wl": 7,
+        "prep_deriv_wl": 9,
+        "prep_wavelet_level": 4
+    },
+    "rruff_mineral_raw": {
+        "spacing": 0.48,
+        "prep_bl_lam": 1883801.1188271611,
+        "prep_denoise_wl": 19,
+        "prep_deriv_wl": 23,
+        "prep_wavelet_level": 5
+    },
+    "succinic_acid_species": {
+        "spacing": 0.3,
+        "prep_bl_lam": 12345679.012345681,
+        "prep_denoise_wl": 31,
+        "prep_deriv_wl": 37,
+        "prep_wavelet_level": 6
+    },
+    "sugar_mixtures_low_snr": {
+        "spacing": 1.77,
+        "prep_bl_lam": 10188.422225223529,
+        "prep_denoise_wl": 5,
+        "prep_deriv_wl": 7,
+        "prep_wavelet_level": 3
+    },
+    "synthetic_organic_pigments_raw": {
+        "spacing": 0.82,
+        "prep_bl_lam": 221179.35664056515,
+        "prep_denoise_wl": 11,
+        "prep_deriv_wl": 13,
+        "prep_wavelet_level": 4
+    }
+}

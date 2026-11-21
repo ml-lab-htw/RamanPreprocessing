@@ -3,7 +3,7 @@
 
 Implements docs/studies.md (Study 5) (decisions D1-D4). All
 four sub-studies were fitted on one grid (``cluster/jobspecs/study5_v2/study5_v2_rep0_full_scope.txt``,
-53,952 repeat-0 fits). This script reads the validated per-fold score CSV extracted on HTW, never
+53,952 repeat-0 fits). This script reads the validated per-fold score CSV extracted where the fits are, never
 the pickles.
 
 Scores are the RamanBench normalised score (best = 1, median = 0, clipped to [0, 1], degenerate
@@ -69,7 +69,7 @@ from analyze_prep_effects_kfold import _snap_near_ties  # noqa: E402
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
 
 DEFAULT_FOLD_SCORES = REPO_ROOT / "results" / "region_and_family_checks" / "fold_scores.csv.gz"
-DEFAULT_JOBSPEC = REPO_ROOT / "cluster" / "jobspecs" / "study5_v2" / "study5_v2_rep0_full_scope.txt"
+DEFAULT_JOBSPEC = REPO_ROOT / "cluster" / "jobspecs" / "study5_v2" / "study5_v2_rep0_full_scope_pool.txt"
 DEFAULT_STUDY1_CELLS = REPO_ROOT / "results" / "main_grid" / "fold_scores.csv.gz"
 
 # Jobspec model key -> AutoGluon framework prefix (same contract as check_jobspec_outputs.py).
@@ -115,7 +115,7 @@ def load_folds(fold_scores: Path, jobspec: Path,
     """Scoped fold rows (one per jobspec row) and the full CSV (for Study 1's Lange pool).
 
     ``refit_scores``: fold-score CSVs extracted from a separate refit tree (the
-    3-bag-fold refit of the older 8-bag-fold cells, ``results/kfold/study5_bag3/data`` on HTW).
+    3-bag-fold refit of the older 8-bag-fold cells, not published).
     A refit row replaces the row with the same (framework, recipe, key, repeat, fold); the old
     results stay on disk in the shared tree, untouched."""
     scores = pd.read_csv(fold_scores)
@@ -230,6 +230,11 @@ def normalise(cells: pd.DataFrame, scores: pd.DataFrame, exclude_collapsed: bool
     for _, sub in cells.groupby("vgroup"):
         parts.append(_snap_near_ties(sub, TIE_RTOL))
     cells = pd.concat(parts).sort_index()
+    # Native scale (the paper's primary measure): differences of ``nat`` between two
+    # cells of one (model, target) are the native gain, minus the log RMSE ratio or the
+    # balanced-accuracy difference; every benefit, region effect, contrast and ranking below uses it.
+    higher = cells["metric"].map(HIGHER_BETTER).astype(bool)
+    cells["nat"] = np.where(higher, cells["score"], -np.log(cells["score"]))
     cells["norm_score"] = np.nan
     cells["norm_score_raw"] = np.nan
     for group in ("fixed", "sugar_region"):
@@ -258,11 +263,10 @@ def normalise(cells: pd.DataFrame, scores: pd.DataFrame, exclude_collapsed: bool
 # ---------------------------------------------------------------------------------------------
 
 def _benefit_vs_none(fixed: pd.DataFrame) -> pd.DataFrame:
-    none = fixed[fixed["variant"].eq("none")][["model", "key", "norm_score"]].rename(
-        columns={"norm_score": "norm_none"})
+    none = fixed[fixed["variant"].eq("none")][["model", "key", "nat"]].rename(columns={"nat": "nat_none"})
     out = fixed[fixed["variant"].ne("none")].merge(none, on=["model", "key"], how="inner",
                                                    validate="many_to_one")
-    out["benefit_vs_none"] = out["norm_score"] - out["norm_none"]
+    out["benefit_vs_none"] = out["nat"] - out["nat_none"]
     return out
 
 
@@ -331,7 +335,7 @@ def ranking_agreement(fixed: pd.DataFrame, n_perm: int = N_PERMUTATIONS) -> pd.D
     random dataset sets from the stratum (null: family membership does not matter)."""
     rows = []
     for metric, strat in fixed.groupby("metric"):
-        table = strat.groupby(["dataset", "variant"])["norm_score"].mean().unstack("variant").dropna(axis=1)
+        table = strat.groupby(["dataset", "variant"])["nat"].mean().unstack("variant").dropna(axis=1)
         family_of = strat.groupby("dataset")["family"].first()
         datasets = list(table.index)
         for family, members in family_of.groupby(family_of):
@@ -381,8 +385,17 @@ def sugar_snr_contrast(benefit: pd.DataFrame, metadata: dict) -> pd.DataFrame:
     rows = []
     for recipe, sub in wide.groupby("variant"):
         per_target = sub.groupby("target_idx")["delta_low_minus_high"].mean()
+        # medians over the (model, target) cells and over a target's models (the paper's summary
+        # decision: medians only; the mean columns stay for audit)
+        per_target_med = sub.groupby("target_idx")["delta_low_minus_high"].median()
         rows.append({
             "recipe": recipe, "metric": "rmse",
+            "median_delta_low_minus_high": sub["delta_low_minus_high"].median(),
+            "median_benefit_high": sub["sugar_mixtures_high_snr"].median(),
+            "median_benefit_low": sub["sugar_mixtures_low_snr"].median(),
+            "targets_delta_pos_median": int((per_target_med > 0).sum()),
+            "targets_delta_neg_median": int((per_target_med < 0).sum()),
+            "sign_test_p_targets_median": _sign_test(per_target_med),
             "mean_benefit_high": sub["sugar_mixtures_high_snr"].mean(),
             "mean_benefit_low": sub["sugar_mixtures_low_snr"].mean(),
             "mean_delta_low_minus_high": sub["delta_low_minus_high"].mean(),
@@ -394,6 +407,10 @@ def sugar_snr_contrast(benefit: pd.DataFrame, metadata: dict) -> pd.DataFrame:
             **{f"delta_{mf.lower().replace(' ', '_')}": g["delta_low_minus_high"].mean()
                for mf, g in sub.groupby("model_family")},
         })
+    rows.append({"recipe": "ALL", "metric": "rmse",
+                 "median_delta_low_minus_high": wide["delta_low_minus_high"].median(),
+                 "mean_delta_low_minus_high": wide["delta_low_minus_high"].mean(),
+                 "share_cells_delta_pos": float((wide["delta_low_minus_high"] > 0).mean()), "n_cells": len(wide)})
     out = pd.DataFrame(rows)
     for arm in ("high", "low"):
         meta = metadata[f"sugar_mixtures_{arm}_snr"]
@@ -406,19 +423,20 @@ def sugar_snr_contrast(benefit: pd.DataFrame, metadata: dict) -> pd.DataFrame:
 def sugar_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     region = cells[cells["vgroup"].eq("sugar_region")]
     wide = region.pivot_table(index=["model", "model_family", "key", "dataset", "base_recipe"],
-                              columns="region_arm", values=["norm_score", "raw_score", "n_bag_folds"]).dropna()
+                              columns="region_arm", values=["nat", "raw_score", "n_bag_folds"]).dropna()
     wide.columns = [f"{a}_{b}" for a, b in wide.columns]
     wide = wide.reset_index()
     wide["snr_arm"] = wide["dataset"].str.replace("sugar_mixtures_", "", regex=False)
     # Both arms fitted with the same bag-fold count (see _uniform_bagging for why it matters).
     wide["protocol_matched"] = wide["n_bag_folds_400_1800"].eq(wide["n_bag_folds_global"])
-    wide["region_benefit"] = wide["norm_score_400_1800"] - wide["norm_score_global"]
+    wide["region_benefit"] = wide["nat_400_1800"] - wide["nat_global"]
     none = wide[wide["base_recipe"].eq("none")][["model", "key", "region_benefit"]].rename(
         columns={"region_benefit": "region_benefit_none"})
     wide = wide.merge(none, on=["model", "key"], how="left", validate="many_to_one")
     wide["interaction_vs_none"] = wide["region_benefit"] - wide["region_benefit_none"]
     wide["region_benefit_matched"] = wide["region_benefit"].where(wide["protocol_matched"])
     aggs = dict(mean_region_benefit=("region_benefit", "mean"),
+                median_region_benefit=("region_benefit", "median"),
                 share_cells_crop_better=("region_benefit", lambda x: float((x > 0).mean())),
                 mean_interaction_vs_none=("interaction_vs_none", "mean"),
                 n_cells=("region_benefit", "size"),
@@ -428,7 +446,8 @@ def sugar_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                  .rename(columns={"base_recipe": "level"}).assign(by="recipe"))
     by_model = (wide.groupby(["snr_arm", "model"], as_index=False).agg(**aggs)
                 .rename(columns={"model": "level"}).assign(by="model"))
-    effect = pd.concat([by_recipe, by_model], ignore_index=True)
+    overall = wide.groupby("snr_arm", as_index=False).agg(**aggs).assign(level="ALL", by="all")
+    effect = pd.concat([by_recipe, by_model, overall], ignore_index=True)
     effect["metric"] = "rmse"
     return effect, wide
 
@@ -436,16 +455,17 @@ def sugar_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 def lange_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     lange = cells[cells["vgroup"].eq("lange")]
     wide = lange.pivot_table(index=["model", "model_family", "key", "target_idx"], columns="variant",
-                             values=["norm_score", "norm_score_raw", "raw_score"]).reset_index()
+                             values=["nat", "raw_score"]).reset_index()
     wide.columns = ["_".join(c).rstrip("_") if isinstance(c, tuple) else c for c in wide.columns]
     rows = []
     for name, (a, b) in LANGE_CONTRASTS.items():
-        d = wide[f"norm_score_{a}"] - wide[f"norm_score_{b}"]
-        d_raw = wide[f"norm_score_raw_{a}"] - wide[f"norm_score_raw_{b}"]
+        d = wide[f"nat_{a}"] - wide[f"nat_{b}"]
         wide[f"delta_{name}"] = d
         per_target = d.groupby(wide["target_idx"]).mean()
-        rows.append({"contrast": name, "metric": "rmse", "mean_delta": d.mean(),
-                     "mean_delta_unclipped": d_raw.mean(),
+        per_target_med = d.groupby(wide["target_idx"]).median()
+        rows.append({"contrast": name, "metric": "rmse", "mean_delta": d.mean(), "median_delta": d.median(),
+                     "targets_pos_median": int((per_target_med > 0).sum()),
+                     "sign_test_p_targets_median": _sign_test(per_target_med),
                      "share_cells_pos": float((d > 0).mean()), "n_cells": int(d.notna().sum()),
                      "targets_pos": int((per_target > 0).sum()), "n_targets": int(per_target.notna().sum()),
                      "sign_test_p_targets": _sign_test(per_target),

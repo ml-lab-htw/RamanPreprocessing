@@ -21,7 +21,9 @@ therefore pp. Summaries:
 
 Outputs (``--out-dir``, default ``results/main_grid/native_effects``):
 
-  recipe_effects.csv         per stratum x recipe: median [CI], >=5% better/worse shares, dsw [CI],
+  recipe_effects.csv         per stratum x recipe: median [CI] and 25th-75th percentile
+                             (pair_iqr_*) over pairs, median [CI] over targets
+                             (target_median_*), >=5% better/worse shares, dsw [CI],
                              training-time multiplier vs none
   family_recipe_effects.csv  per stratum x family x recipe: dsw [CI] and median [CI] (effect map)
   model_gains.csv            per stratum x model: SNV, fixed-best (in-sample), per-task (cross-
@@ -76,6 +78,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from recipe_rule import median_rule, nested_pick  # noqa: E402
 from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
+from sample_series import to_unit  # noqa: E402
 
 FAMILY = {
     "PLS": "Chemometric", "PCR": "Chemometric", "RIDGE": "Chemometric", "KNN": "Chemometric",
@@ -198,8 +201,15 @@ def _target_row(boot: Boot, df: pd.DataFrame, col: str, task: str = "regression"
 # Loading
 # ---------------------------------------------------------------------------------------------
 
+def cells_file(analysis_dir: Path) -> Path:
+    """The cell scores of an analysis: its ``cell_scores.csv``, or in the published tree the
+    ``fold_scores.csv.gz`` next to the analysis folder."""
+    local = analysis_dir / "cell_scores.csv"
+    return local if local.is_file() else analysis_dir.parent / "fold_scores.csv.gz"
+
+
 def load(analysis_dir: Path, cells_path: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    cells = pd.read_csv(cells_path or analysis_dir / "cell_scores.csv", low_memory=False)
+    cells = pd.read_csv(cells_path or cells_file(analysis_dir), low_memory=False)
     cells = cells[cells["repeat"] == 0]
     cells = drop_degenerate(cells, analysis_dir / "degenerate_pools.csv")  # all-tied pools, as in the analysis
     cells["family"] = cells["model"].map(FAMILY)
@@ -250,20 +260,12 @@ def crossfit_selection(cells: pd.DataFrame, task: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def recipe_cost(cfg: pd.DataFrame, task: str) -> pd.Series:
-    """Median training-time multiplier against ``none`` per recipe (the median rule's tie-break)."""
-    d = cfg[cfg["task_type"] == task]
-    base = d[d["recipe"] == "none"].set_index(["model", "key"])["t_train"]
-    ratio = d["t_train"].to_numpy() / d.set_index(["model", "key"]).index.map(base).to_numpy()
-    return d.assign(r=ratio).groupby("recipe")["r"].median()
-
-
 def _value(E: pd.DataFrame, idx, recipe: str) -> np.ndarray:
     """Effects of ``recipe`` on rows ``idx`` (0 for ``none``, which ``E`` has no column for)."""
     return np.zeros(len(idx)) if recipe == "none" else E.loc[idx, recipe].to_numpy()
 
 
-def heldout_rule(E: pd.DataFrame, task: str, cost: pd.Series, group: str = "model",
+def heldout_rule(E: pd.DataFrame, task: str, group: str = "model",
                  related: dict | None = None) -> tuple[pd.Series, pd.Series]:
     """A fixed recipe chosen by the median rule (``recipe_rule.median_rule``) on all other datasets
     and scored on the held-out one. ``group``: ``model`` (per-model recipe, was "transferred"),
@@ -280,16 +282,15 @@ def heldout_rule(E: pd.DataFrame, task: str, cost: pd.Series, group: str = "mode
             grp = related.get(ds, ds) if related is not None else ds
             keep = [x for x in datasets.unique()
                     if (related.get(x, x) if related is not None else x) != grp]
-            r = median_rule(Eg[datasets.isin(keep)], task, cost)
+            r = median_rule(Eg[datasets.isin(keep)], task)
             idx = Eg.index[datasets == ds]
             out.loc[idx], pick.loc[idx] = _value(E, idx, r), r
     return out, pick
 
 
-def transferred(E: pd.DataFrame, related: dict | None = None, task: str = "regression",
-                cost: pd.Series | None = None) -> pd.Series:
+def transferred(E: pd.DataFrame, related: dict | None = None, task: str = "regression") -> pd.Series:
     """Per-model recipe (median rule) chosen on all other datasets, scored on the held-out one."""
-    return heldout_rule(E, task, cost, "model", related)[0]
+    return heldout_rule(E, task, "model", related)[0]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -305,7 +306,15 @@ def recipe_effects(cfg: pd.DataFrame, boot: Boot) -> pd.DataFrame:
         E = effect_matrix(cfg, task)
         for r in E.columns:
             x = E[r].rename("eff").reset_index()
+            # median over targets of the per-target mean over its models, dataset-cluster interval
+            t = _target_means(x, "eff").reset_index()
+            tmed, tlo, thi = _conv_ci(t["eff"].median(), *boot.median(t, "eff"), task)
+            # Table 4: spread of the single pairs (25th-75th percentile, in display units), not the
+            # interval of their median
+            _, q_lo, q_hi = _conv_ci(np.nan, *x["eff"].quantile([0.25, 0.75]), task)
             row = {"task_type": task, "recipe": r, **_row(boot, x, "eff", task=task),
+                   "pair_iqr_lo_pct": q_lo, "pair_iqr_hi_pct": q_hi,
+                   "target_median_pct": tmed, "target_median_lo_pct": tlo, "target_median_hi_pct": thi,
                    "share_5pct_better": float((x["eff"] < -MEANINGFUL[task]).mean()),
                    "share_5pct_worse": float((x["eff"] > MEANINGFUL[task]).mean()),
                    "time_multiplier": float(cfg[(cfg.task_type == task) & (cfg.recipe == r)].t_ratio.median())}
@@ -329,7 +338,7 @@ def family_recipe_effects(cfg: pd.DataFrame, boot: Boot) -> pd.DataFrame:
 
 def global_recipe(cfg: pd.DataFrame, task: str) -> str:
     """The paper's global recipe of a task type: the median rule over all models and targets."""
-    return median_rule(effect_matrix(cfg, task), task, recipe_cost(cfg, task))
+    return median_rule(effect_matrix(cfg, task), task)
 
 
 def rules_and_model_gains(cells, cfg, info, boot, out_dir, nested: pd.DataFrame | None = None):
@@ -341,22 +350,20 @@ def rules_and_model_gains(cells, cfg, info, boot, out_dir, nested: pd.DataFrame 
         P["snv"] = E["snv"]
         fb = [info["fixed_best"][(task, i[0])] for i in E.index]
         P["fixed_best"] = [0.0 if r == "none" else E.loc[i, r] for i, r in zip(E.index, fb)]
-        cost = recipe_cost(cfg, task)
         # In-sample counterpart of ``transferred``: the model's recipe by the median rule on all
         # datasets, scored on the same datasets (the model's best recipe).
-        best_native = pd.Series({m: median_rule(E.xs(m, level="model"), task, cost)
+        best_native = pd.Series({m: median_rule(E.xs(m, level="model"), task)
                                  for m in E.index.get_level_values("model").unique()})
         P["fixed_native_insample"] = [0.0 if best_native[i[0]] == "none" else E.loc[i, best_native[i[0]]]
                                       for i in E.index]
         # Fixed recipes chosen on the other datasets by the median rule: family
         # recipe, per-model recipe (``transferred``) and, for reference only, the global recipe
         # chosen held out (``global_heldout``). The paper's global recipe (``global``) is the median
-        # rule's choice over all models and datasets of the task type, in-sample: snv in both task
-        # types until the target swap, since then bc_sg_snv in regression (user
-        # follow the rule). ``snv`` stays as a reference column.
+        # rule's choice over all models and datasets of the task type, in-sample (``global_recipe.csv``).
+        # ``snv`` stays as a reference column.
         for name, group in (("global_heldout", "all"), ("family", "family"), ("transferred", "model")):
-            P[name], picks = heldout_rule(E, task, cost, group)
-            P[f"{name}_related_out"] = heldout_rule(E, task, cost, group, info["related"])[0]
+            P[name], picks = heldout_rule(E, task, group)
+            P[f"{name}_related_out"] = heldout_rule(E, task, group, info["related"])[0]
             print(f"[{task}] {name} held-out picks: {picks.value_counts().to_dict()}", flush=True)
         P["global"] = E[global_recipe(cfg, task)]
         cf = crossfit_selection(cells, task).set_index(["model", "dataset", "key"])
@@ -468,6 +475,12 @@ def variance_summary(dec: pd.DataFrame) -> pd.DataFrame:
                      "mean_share_noise": g.share_noise.mean(),
                      "mean_share_interaction_net": g.share_interaction_net.mean(),
                      "median_noise_share_interaction": g.noise_share_interaction.median(),
+                     # medians over targets, the paper's summary; unlike the means they need not
+                     # add up to one
+                     "median_share_model": g.share_model.median(), "median_share_recipe": g.share_recipe.median(),
+                     "median_share_interaction": g.share_interaction.median(),
+                     "median_share_noise": g.share_noise.median(),
+                     "median_share_interaction_net": g.share_interaction_net.median(),
                      "dsw_share_model": dw.share_model, "dsw_share_recipe": dw.share_recipe,
                      "dsw_share_interaction": dw.share_interaction,
                      "share_targets_interaction_p05": float((g.p_interaction < 0.05).mean()),
@@ -475,9 +488,11 @@ def variance_summary(dec: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def model_gap(cfg: pd.DataFrame) -> pd.DataFrame:
-    """Median relative error above each target's best configuration, per model, under none, snv
-    and the global recipe (``global_recipe``); the per-target oracle is the model's best."""
+def model_gap(cfg: pd.DataFrame, fixed_best: dict) -> pd.DataFrame:
+    """Distance to each target's best configuration (relative RMSE above it, balanced accuracy
+    below it), median over the model's targets, under none, snv, the global recipe
+    (``global_recipe``), the model's best recipe (``fixed_best``) and the per-target oracle, and
+    over all its configurations (``gap_all``). The paper's cross-model measure."""
     rows = []
     for task in STRATA:
         g_task = global_recipe(cfg, task)
@@ -495,6 +510,8 @@ def model_gap(cfg: pd.DataFrame) -> pd.DataFrame:
                          "gap_none_median_pct": 100 * g[g.recipe == "none"].gap.median(),
                          "gap_snv_median_pct": 100 * g[g.recipe == "snv"].gap.median(),
                          "gap_global_median_pct": 100 * g[g.recipe == g_task].gap.median(),
+                         "gap_fixed_best_median_pct": 100 * g[g.recipe == fixed_best[(task, m)]].gap.median(),
+                         "gap_all_median_pct": 100 * g.gap.median(),
                          "gap_oracle_median_pct": 100 * g.groupby("key").gap.min().median(),
                          "n_targets_best_config": int(winners.get(m, 0)), "n_targets": g.key.nunique()})
     return pd.DataFrame(rows)
@@ -620,6 +637,9 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
     applies ``g_main``, the main grid's global regression recipe (``global_recipe``), to both."""
     s9 = pd.read_csv(study9_cells)
     s9 = s9[(s9["repeat"] == 0) & (s9["task_type"] == "regression")]
+    # small data: the sample series is the unit (fuel instruments together) for the held-out
+    # fixed recipes and the bootstrap (sample_series.py)
+    s9 = s9.assign(dataset=to_unit(s9["dataset"]))
     collapsed = s9.groupby("model")["constant_prediction"].all()
     s9 = s9[~s9["model"].isin(collapsed[collapsed].index)]
     s9 = drop_degenerate(s9, study9_cells.parent / "degenerate_pools.csv")  # e.g. the SVM's all-tied acid titrations
@@ -640,12 +660,11 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
         cfg = c.groupby(["task_type", "dataset", "key", "model", "recipe"], as_index=False).agg(
             score=("score", "mean"), t_train=("time_train_s", "sum"))
         E = effect_matrix(cfg, "regression")
-        cost = recipe_cost(cfg, "regression")
         sel = sel.set_index(["model", "dataset", "key"]).join(E["snv"].rename("snv")).reset_index()
         idx = pd.MultiIndex.from_frame(sel[["model", "dataset", "key"]])
         for name, group in (("global_heldout", "all"), ("family", "family"), ("transferred", "model")):
-            sel[name] = heldout_rule(E, "regression", cost, group)[0].reindex(idx).to_numpy()
-            sel[f"{name}_related_out"] = heldout_rule(E, "regression", cost, group, related_main)[0].reindex(idx).to_numpy()
+            sel[name] = heldout_rule(E, "regression", group)[0].reindex(idx).to_numpy()
+            sel[f"{name}_related_out"] = heldout_rule(E, "regression", group, related_main)[0].reindex(idx).to_numpy()
         sel["global"] = E[g_main].reindex(idx).to_numpy()  # the main grid's global recipe
         nst = nested9 if label.startswith("n<50") else nested_main
         rules = ["snv", "global", "global_heldout", "family", "family_related_out", "transferred",
@@ -693,23 +712,23 @@ def selection_by_target_size(pm: pd.DataFrame, out_dir: Path, boot: Boot, models
 
 def gbm_without_tied(analysis_dir: Path, out_dir: Path, boot: Boot) -> pd.DataFrame:
     """LightGBM regression with and without the targets on which every recipe scores identically
-    (its leaf-size limit allows no split): fixed-best within-model score and native rules."""
-    w = pd.read_csv(analysis_dir / "within_cell_ranks.csv")
-    w = w[(w["model"] == "GBM") & (w["task_type"] == "regression")]
-    spread = w.groupby("key")["score"].agg(lambda x: x.max() - x.min())
-    tied = set(spread[spread < 1e-12].index)
+    (its leaf-size limit allows no split). The analysis drops these pools (``degenerate_pools.csv``),
+    so the selection pairs hold only the other targets (``without_tied``); ``all`` adds the tied
+    targets back with a change of 0 against ``none`` under every rule, which is what any recipe
+    gives there."""
+    deg = pd.read_csv(analysis_dir / "degenerate_pools.csv")
+    tied = deg[(deg["model"] == "GBM") & (deg["task_type"] == "regression")][["dataset", "key"]]
     p = pd.read_csv(out_dir / "selection_pairs_regression.csv")
     p = p[p["model"] == "GBM"]
+    assert not p["key"].isin(tied["key"]).any(), "tied GBM pools in the selection pairs"
+    rules = ["snv", "fixed_best", "nested", "per_task"]
+    zeros = tied.assign(model="GBM", **{r: 0.0 for r in rules})
     ovu = pd.read_csv(analysis_dir / "oracle_vs_used.csv")
     fb = ovu[(ovu["task_type"] == "regression") & (ovu["model"] == "GBM")]["fixed_best_recipe"].iloc[0]
     rows = []
-    for subset, keep in [("all", lambda k: True), ("without_tied", lambda k: k not in tied)]:
-        ww, pp = w[w["key"].map(keep)], p[p["key"].map(keep)]
-        row = {"subset": subset, "n_targets": pp["key"].nunique(), "n_tied": len(tied),
-               "fixed_best_recipe": fb,
-               "fixed_best_within": ww.loc[ww["recipe"] == fb, "within_norm_score"].mean(),
-               "none_within": ww.loc[ww["recipe"] == "none", "within_norm_score"].mean()}
-        for rule in ["snv", "fixed_best", "nested", "per_task"]:
+    for subset, pp in [("all", pd.concat([p, zeros], ignore_index=True)), ("without_tied", p)]:
+        row = {"subset": subset, "n_targets": pp["key"].nunique(), "n_tied": len(tied), "fixed_best_recipe": fb}
+        for rule in rules:
             row.update(_row(boot, pp, rule, prefix=f"{rule}_"))
         rows.append(row)
     return pd.DataFrame(rows)
@@ -905,7 +924,7 @@ def main() -> None:
     dec = variance_decomposition(cells, pd.read_csv(args.analysis_dir / "collapse_flags.csv"))
     dec.to_csv(out / "variance_decomposition.csv", index=False)
     variance_summary(dec).to_csv(out / "variance_summary.csv", index=False)
-    model_gap(cfg).to_csv(out / "model_gap.csv", index=False)
+    model_gap(cfg, info["fixed_best"]).to_csv(out / "model_gap.csv", index=False)
     strata(cfg, info, boot, out).to_csv(out / "strata.csv", index=False)
     noise_budget(cells).to_csv(out / "noise_budget.csv", index=False)
     many_to_one(long).to_csv(out / "many_to_one.csv", index=False)

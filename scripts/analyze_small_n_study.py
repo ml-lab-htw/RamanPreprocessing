@@ -80,6 +80,7 @@ from scipy.stats import kendalltau, spearmanr
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import analyze_prep_effects as ape  # noqa: E402
+from sample_series import to_unit, unit_meta  # noqa: E402
 import analyze_prep_effects_kfold as apk  # noqa: E402
 from build_kfold_jobspecs_study1 import CLASSIFICATION_ONLY_MODELS  # noqa: E402
 from generate_prep_configs import PRIMARY_ANALYSIS_RECIPES  # noqa: E402
@@ -92,7 +93,7 @@ DEFAULT_STUDY1_DIR = REPO_ROOT / "results" / "main_grid" / "analysis"
 SMALL = REPO_ROOT / "results" / "small_data"
 DEFAULT_OUT = SMALL / "analysis"
 DEFAULT_FOLD_SCORES = [SMALL / "fold_scores.csv.gz", SMALL / "fold_scores_added_target.csv.gz",
-                       SMALL / "fold_scores_octane_number.csv.gz"]
+                       SMALL / "fold_scores_octane_number.csv.gz", SMALL / "fold_scores_pooling.csv.gz"]
 POOLED = "__mean_over_models__"
 
 
@@ -442,7 +443,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(REPO_ROOT / "configs" / "small_n_study" / "manifest_bench_v1.json"))
     ap.add_argument("--fold-scores", nargs="*", default=None,
-                    help="extract_kfold_fold_scores.py CSV(s). Default: the three fold-score files "
+                    help="extract_kfold_fold_scores.py CSV(s). Default: the four fold-score files "
                          "in results/small_data/.")
     ap.add_argument("--results-root", default=str(REPO_ROOT / "results" / "kfold" / "study9" / "data"),
                     help="Local Study 9 pickle tree, used for cells missing from --fold-scores "
@@ -525,6 +526,10 @@ def main() -> None:
         if not args.allow_incomplete:
             sys.exit(f"{n_missing} expected fold result(s) missing; --allow-incomplete to continue.")
     cells.drop(columns=["target_idx"]).to_csv(out_dir / "cell_scores.csv", index=False)
+    # Independence unit from here on: the sample series (sample_series.py; the two fuel
+    # instruments record the same samples), for every bootstrap and held-out split below.
+    cells["dataset"] = to_unit(cells["dataset"])
+    dataset_meta = unit_meta(dataset_meta)
 
     # ---- per cell ---------------------------------------------------------------------------
     cells = cells.sort_values(["model", "recipe", "key", "repeat", "fold"], kind="stable")

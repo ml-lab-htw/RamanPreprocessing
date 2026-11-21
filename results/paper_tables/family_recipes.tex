@@ -1,31 +1,26 @@
-\begin{table*}[tbp]
+\begin{table*}[t]
 \centering
 \footnotesize
-\caption{\textbf{In regression the family recipe beats the global recipe for the chemometric models, the \acrshort{svm} and the \acrshortpl{tfm}, choosing per task by cross-validation beats both in every family, and for the deep networks and the \acrshortpl{tfm} no fixed recipe lowers the error by more than about 6\%.}
+\caption{\textbf{In regression choosing per task by \acrshort{cv} beats both fixed recipes in every family except the deep networks, where the global recipe (\texttt{bc\_snv\_avgpool}) does better.}
 Rules as in \cref{sec:outcomes}.
-Global recipe: \texttt{bc\_sg\_snv} for every model, chosen over all models and datasets.
-Family recipe: chosen over the family's models, scored on each dataset after being chosen on all other datasets (leave one dataset out, so variants of the same sample set stay in the choosing set; on all datasets it is the recipe shown).
-Per-task \acrshort{cv}: chosen per target inside each training fold.
-Oracle: best recipe per (model, target), chosen in-sample, the ceiling.
-$\Delta$\acrshort{rmse}: relative change in \acrshort{rmse} against no preprocessing in \%, median over the (model, target) pairs (negative = better; bold: best usable rule and any within one point of it).
-Worse: (model, target) pairs with higher \acrshort{rmse} than no preprocessing, of all pairs of the family.
-Stable: runs, of 12 that each leave one dataset family out, that choose the same family recipe.
-Models whose own choice differs: \acrshort{knn} \texttt{emsc}, ridge \texttt{bc\_sg\_snv}, \acrshort{gbm} \texttt{bc\_sg\_snv}, \acrshort{rf} \texttt{emsc}, \acrshort{xgb} \texttt{wavelet\_bc\_snv}, DeepCNN \texttt{sg\_d1\_snv}, ReZeroNet \texttt{sg\_rubberband\_snv}, TabICLv2 \texttt{msc}.}
+Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets, which include variants of its sample set.
+Median: change in \acrshort{rmse} against no preprocessing, in \% (negative = better), median over the family's (model, target) pairs with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle.
+Worse: share of pairs with higher \acrshort{rmse} than no preprocessing.}
 \label{tab:family_recipes}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l rr l rr rr r r@{}}
+\begin{tabular}{@{}l !{\hspace{8pt}} r@{}l@{\,}lr !{\hspace{8pt}} l r@{}l@{\,}lr !{\hspace{8pt}} r@{}l@{\,}lr !{\hspace{8pt}} r@{}l@{\,}l@{}}
 \toprule
- & \multicolumn{2}{c}{Global recipe (\texttt{bc\_sg\_snv})} & \multicolumn{3}{c}{Family recipe} & \multicolumn{2}{c}{Per-task \acrshort{cv}} & Oracle & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-9}
-Family (models) & $\Delta$\acrshort{rmse} & Worse & Recipe & $\Delta$\acrshort{rmse} & Worse & $\Delta$\acrshort{rmse} & Worse & $\Delta$\acrshort{rmse} & Stable \\
+ & \multicolumn{4}{c}{Global recipe (\texttt{bc\_snv\_avgpool})} & \multicolumn{5}{c}{Family recipe} & \multicolumn{4}{c}{Per-task \acrshort{cv}} & \multicolumn{3}{c}{Oracle} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}\cmidrule(lr){11-14}\cmidrule(lr){15-17}
+Family (models) & \multicolumn{3}{c}{Median} & Worse (\%) & Recipe & \multicolumn{3}{c}{Median} & Worse (\%) & \multicolumn{3}{c}{Median} & Worse (\%) & \multicolumn{3}{c}{Median} \\
 \midrule
-Chemometric (4) & $-$11.5 & 104\,/\,364 & \texttt{snv} & $-$13.4 & 99\,/\,364 & \textbf{$-$17.8} & 55\,/\,364 & $-$24.8 & 12\,/\,12 \\
-\acrshort{svm} (1) & $-$6.7 & 12\,/\,89 & \texttt{all} & $-$18.8 & 13\,/\,89 & \textbf{$-$27.0} & 0\,/\,89 & $-$27.1 & 12\,/\,12 \\
-Tree ensembles (3) & $-$24.0 & 19\,/\,261 & \texttt{prep\_ensemble} & $-$22.5 & 16\,/\,261 & \textbf{$-$32.6} & 6\,/\,261 & $-$38.5 & 9\,/\,12 \\
-Deep networks (2) & $-$5.6 & 59\,/\,182 & \texttt{bc\_sg\_snv} & $-$5.3 & 61\,/\,182 & \textbf{$-$9.5} & 40\,/\,182 & $-$18.8 & 9\,/\,12 \\
-\acrshortpl{tfm} (4) & $-$2.6 & 151\,/\,364 & \texttt{snv} & $-$4.9 & 97\,/\,364 & \textbf{$-$6.0} & 119\,/\,364 & $-$15.7 & 12\,/\,12 \\
+Chemometric (4) & $-10$ & $.7$ & ${}_{[-17.6,\,-3.5]}$ & 33 & \texttt{snv} & $-10$ & $.3$ & ${}_{[-17.6,\,-2.1]}$ & 31 & $\mathbf{-16}$ & $\mathbf{.6}$ & ${}_{[-22.2,\,-10.7]}$ & 16 & $-23$ & $.0$ & ${}_{[-28.9,\,-19.1]}$ \\
+\acrshort{svm} (1) & $-7$ & $.9$ & ${}_{[-19.0,\,-1.3]}$ & 18 & \texttt{all} & $-18$ & $.8$ & ${}_{[-28.7,\,-9.4]}$ & 15 & $\mathbf{-27}$ & $\mathbf{.0}$ & ${}_{[-34.2,\,-19.6]}$ & 0 & $-27$ & $.1$ & ${}_{[-36.9,\,-22.0]}$ \\
+Tree ensembles (3) & $-23$ & $.2$ & ${}_{[-31.9,\,-16.7]}$ & 8 & \texttt{prep\_ensemble} & $-24$ & $.2$ & ${}_{[-32.8,\,-18.1]}$ & 4 & $\mathbf{-32}$ & $\mathbf{.4}$ & ${}_{[-39.6,\,-25.3]}$ & 3 & $-38$ & $.5$ & ${}_{[-46.7,\,-29.9]}$ \\
+Deep networks (2) & $\mathbf{-11}$ & $\mathbf{.7}$ & ${}_{[-20.2,\,-4.2]}$ & 27 & \texttt{bc\_snv\_avgpool} & $\mathbf{-11}$ & $\mathbf{.7}$ & ${}_{[-20.2,\,-4.2]}$ & 27 & $-10$ & $.7$ & ${}_{[-21.0,\,-4.1]}$ & 22 & $-20$ & $.8$ & ${}_{[-31.6,\,-13.2]}$ \\
+\acrshortpl{tfm} (4) & \textcolor{gray}{$-3$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-8.2,\,+0.7]}$} & 43 & \texttt{msc} & $-5$ & $.4$ & ${}_{[-8.6,\,-3.1]}$ & 29 & $\mathbf{-6}$ & $\mathbf{.1}$ & ${}_{[-10.7,\,-3.2]}$ & 31 & $-16$ & $.1$ & ${}_{[-25.4,\,-11.6]}$ \\
 \midrule
-All models (14) & $-$10.0 & 345\,/\,1260 & \emph{per family} & $-$11.0 & 286\,/\,1260 & \textbf{$-$15.8} & 220\,/\,1260 & $-$23.9 &  \\
+All models (14) & $-10$ & $.7$ & ${}_{[-15.9,\,-6.9]}$ & 29 & \emph{per family} & $-11$ & $.8$ & ${}_{[-17.4,\,-8.1]}$ & 23 & $\mathbf{-15}$ & $\mathbf{.9}$ & ${}_{[-21.3,\,-11.4]}$ & 17 & $-23$ & $.8$ & ${}_{[-30.3,\,-19.8]}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -1,529 +1,601 @@
 family,recipe,metric,model_family,mean_benefit_vs_none,n_datasets
-acid_titrations,airpls_snv,rmse,Chemometric,0.22703634535556663,6
-acid_titrations,airpls_snv,rmse,Kernel methods,0.02161710457636926,6
-acid_titrations,airpls_snv,rmse,Tree ensembles,-0.025435567378345774,6
-acid_titrations,all,rmse,Chemometric,-0.06025655719809853,6
-acid_titrations,all,rmse,Kernel methods,0.16917571652691818,6
-acid_titrations,all,rmse,Tree ensembles,-0.09218009233587882,6
-acid_titrations,arpls_snv,rmse,Chemometric,0.18984640984528625,6
-acid_titrations,arpls_snv,rmse,Kernel methods,0.001776561388048357,6
-acid_titrations,arpls_snv,rmse,Tree ensembles,0.03126168588314893,6
-acid_titrations,bc,rmse,Chemometric,-0.041665406434660435,6
-acid_titrations,bc,rmse,Kernel methods,0.0131519196185032,6
-acid_titrations,bc,rmse,Tree ensembles,-0.06458679890060558,6
-acid_titrations,bc_sg,rmse,Chemometric,-0.041964875511937456,6
-acid_titrations,bc_sg,rmse,Kernel methods,0.01316777949004437,6
-acid_titrations,bc_sg,rmse,Tree ensembles,-0.06485038251991058,6
-acid_titrations,bc_sg_msc,rmse,Chemometric,0.30941023262748746,6
-acid_titrations,bc_sg_msc,rmse,Kernel methods,0.0005323788931504317,6
-acid_titrations,bc_sg_msc,rmse,Tree ensembles,0.11444170126218263,6
-acid_titrations,bc_sg_snv,rmse,Chemometric,0.30707551187507626,6
-acid_titrations,bc_sg_snv,rmse,Kernel methods,0.00025342924531899163,6
-acid_titrations,bc_sg_snv,rmse,Tree ensembles,0.13724525468865892,6
-acid_titrations,bc_snv,rmse,Chemometric,0.30582935264223987,6
-acid_titrations,bc_snv,rmse,Kernel methods,0.00022909715724085333,6
-acid_titrations,bc_snv,rmse,Tree ensembles,0.13491952957182415,6
-acid_titrations,crr_snv,rmse,Chemometric,-0.07879431023789035,6
-acid_titrations,crr_snv,rmse,Kernel methods,0.016879967025159568,6
-acid_titrations,crr_snv,rmse,Tree ensembles,-0.03645875583603287,6
-acid_titrations,emsc,rmse,Chemometric,0.41694778400502197,6
-acid_titrations,emsc,rmse,Kernel methods,0.0,6
-acid_titrations,emsc,rmse,Tree ensembles,0.40820108801648064,6
-acid_titrations,gcu,rmse,Chemometric,0.09547823345987987,6
-acid_titrations,gcu,rmse,Kernel methods,0.1582218586628439,6
-acid_titrations,gcu,rmse,Tree ensembles,0.11189825587071767,6
-acid_titrations,gcu_lvse,rmse,Chemometric,0.10782274533902807,6
-acid_titrations,gcu_lvse,rmse,Kernel methods,0.1660926828570535,6
-acid_titrations,gcu_lvse,rmse,Tree ensembles,0.11198245203423017,6
-acid_titrations,lvse,rmse,Chemometric,0.06485669937549861,6
-acid_titrations,lvse,rmse,Kernel methods,0.31944350557516926,6
-acid_titrations,lvse,rmse,Tree ensembles,0.06192290751498208,6
-acid_titrations,msc,rmse,Chemometric,0.432986124261658,6
-acid_titrations,msc,rmse,Kernel methods,0.0,6
-acid_titrations,msc,rmse,Tree ensembles,0.1816074083483629,6
-acid_titrations,prep_ensemble,rmse,Chemometric,0.14165765345176715,6
-acid_titrations,prep_ensemble,rmse,Kernel methods,0.0,6
-acid_titrations,prep_ensemble,rmse,Tree ensembles,0.14566843303214394,6
-acid_titrations,sg,rmse,Chemometric,0.00043174509772166803,6
-acid_titrations,sg,rmse,Kernel methods,0.0,6
-acid_titrations,sg,rmse,Tree ensembles,-0.0006243545254380581,6
-acid_titrations,sg_d1_snv,rmse,Chemometric,-0.06950367592902927,6
-acid_titrations,sg_d1_snv,rmse,Kernel methods,0.0,6
-acid_titrations,sg_d1_snv,rmse,Tree ensembles,-0.08842527833906529,6
-acid_titrations,sg_d2_snv,rmse,Chemometric,-0.16277665974617886,6
-acid_titrations,sg_d2_snv,rmse,Kernel methods,0.0,6
-acid_titrations,sg_d2_snv,rmse,Tree ensembles,-0.09273239286397994,6
-acid_titrations,sg_rubberband_snv,rmse,Chemometric,0.46752596166496013,6
-acid_titrations,sg_rubberband_snv,rmse,Kernel methods,0.0,6
-acid_titrations,sg_rubberband_snv,rmse,Tree ensembles,0.17073986058338989,6
-acid_titrations,snv,rmse,Chemometric,0.4803107124929533,6
-acid_titrations,snv,rmse,Kernel methods,0.0,6
-acid_titrations,snv,rmse,Tree ensembles,0.19992608900070374,6
-acid_titrations,stdscale,rmse,Chemometric,-0.010609904618791993,6
-acid_titrations,stdscale,rmse,Kernel methods,0.3164831982269638,6
+acid_titrations,airpls_snv,rmse,Chemometric,0.37618615563943725,6
+acid_titrations,airpls_snv,rmse,Kernel methods,0.005608931688807051,6
+acid_titrations,airpls_snv,rmse,Tree ensembles,-0.06911669001572868,6
+acid_titrations,all,rmse,Chemometric,-0.2025455510528252,6
+acid_titrations,all,rmse,Kernel methods,0.03960259791862216,6
+acid_titrations,all,rmse,Tree ensembles,-0.11550265120240903,6
+acid_titrations,arpls_snv,rmse,Chemometric,0.40906263978113316,6
+acid_titrations,arpls_snv,rmse,Kernel methods,0.0009627443297754076,6
+acid_titrations,arpls_snv,rmse,Tree ensembles,0.004495569323109104,6
+acid_titrations,avgpool,rmse,Chemometric,0.00022601919742859639,6
+acid_titrations,avgpool,rmse,Kernel methods,1.6188255088459929e-06,6
+acid_titrations,avgpool,rmse,Tree ensembles,0.004057779655936091,6
+acid_titrations,bc,rmse,Chemometric,0.04664026103200843,6
+acid_titrations,bc,rmse,Kernel methods,0.003831154180707471,6
+acid_titrations,bc,rmse,Tree ensembles,-0.08039809970073898,6
+acid_titrations,bc_sg,rmse,Chemometric,0.04704611973502143,6
+acid_titrations,bc_sg,rmse,Kernel methods,0.003835574393912633,6
+acid_titrations,bc_sg,rmse,Tree ensembles,-0.08031935190522266,6
+acid_titrations,bc_sg_msc,rmse,Chemometric,0.4202956260987957,6
+acid_titrations,bc_sg_msc,rmse,Kernel methods,0.001629321378522619,6
+acid_titrations,bc_sg_msc,rmse,Tree ensembles,0.08372088051932608,6
+acid_titrations,bc_sg_snv,rmse,Chemometric,0.42588109416359937,6
+acid_titrations,bc_sg_snv,rmse,Kernel methods,0.0015793179977884504,6
+acid_titrations,bc_sg_snv,rmse,Tree ensembles,0.09654429887852367,6
+acid_titrations,bc_snv,rmse,Chemometric,0.42469257239603153,6
+acid_titrations,bc_snv,rmse,Kernel methods,0.0015746270667944724,6
+acid_titrations,bc_snv,rmse,Tree ensembles,0.09621501720112417,6
+acid_titrations,bc_snv_avgpool,rmse,Chemometric,0.3987099822121068,6
+acid_titrations,bc_snv_avgpool,rmse,Kernel methods,0.0016062010905574426,6
+acid_titrations,bc_snv_avgpool,rmse,Tree ensembles,0.1029212422292937,6
+acid_titrations,crr_snv,rmse,Chemometric,-0.400721144609048,6
+acid_titrations,crr_snv,rmse,Kernel methods,0.005262572545173927,6
+acid_titrations,crr_snv,rmse,Tree ensembles,0.0029970675027794756,6
+acid_titrations,decimate,rmse,Chemometric,0.00017718425422786406,6
+acid_titrations,decimate,rmse,Kernel methods,6.145993376079536e-07,6
+acid_titrations,decimate,rmse,Tree ensembles,0.012456181422192257,6
+acid_titrations,emsc,rmse,Chemometric,0.4689371868097716,6
+acid_titrations,emsc,rmse,Kernel methods,-0.0027927689196402352,6
+acid_titrations,emsc,rmse,Tree ensembles,0.1995257360790655,6
+acid_titrations,gcu,rmse,Chemometric,0.0551698447634183,6
+acid_titrations,gcu,rmse,Kernel methods,0.03465839569237487,6
+acid_titrations,gcu,rmse,Tree ensembles,0.0765438988733258,6
+acid_titrations,gcu_lvse,rmse,Chemometric,0.10610826875577713,6
+acid_titrations,gcu_lvse,rmse,Kernel methods,0.036336570783964184,6
+acid_titrations,gcu_lvse,rmse,Tree ensembles,0.06439257062873056,6
+acid_titrations,lvse,rmse,Chemometric,0.023348028539819796,6
+acid_titrations,lvse,rmse,Kernel methods,0.07843995408854436,6
+acid_titrations,lvse,rmse,Tree ensembles,0.009702519320740751,6
+acid_titrations,msc,rmse,Chemometric,0.46200800147017396,6
+acid_titrations,msc,rmse,Kernel methods,-0.002403440156539686,6
+acid_titrations,msc,rmse,Tree ensembles,0.12015215757986396,6
+acid_titrations,prep_ensemble,rmse,Chemometric,0.09224675966548913,6
+acid_titrations,prep_ensemble,rmse,Kernel methods,-0.0022643416462654145,6
+acid_titrations,prep_ensemble,rmse,Tree ensembles,0.10579972592858816,6
+acid_titrations,sg,rmse,Chemometric,-7.924263414709651e-05,6
+acid_titrations,sg,rmse,Kernel methods,1.0161919100637462e-07,6
+acid_titrations,sg,rmse,Tree ensembles,0.0018965125297955882,6
+acid_titrations,sg_d1_snv,rmse,Chemometric,-0.05847632618726902,6
+acid_titrations,sg_d1_snv,rmse,Kernel methods,-0.0021457765356021805,6
+acid_titrations,sg_d1_snv,rmse,Tree ensembles,-0.11789885367000132,6
+acid_titrations,sg_d2_snv,rmse,Chemometric,-0.8181581640542473,6
+acid_titrations,sg_d2_snv,rmse,Kernel methods,-0.006610917189483145,6
+acid_titrations,sg_d2_snv,rmse,Tree ensembles,-0.2327273938198968,6
+acid_titrations,sg_rubberband_snv,rmse,Chemometric,0.4709181464161718,6
+acid_titrations,sg_rubberband_snv,rmse,Kernel methods,-0.0024305045560087204,6
+acid_titrations,sg_rubberband_snv,rmse,Tree ensembles,0.11701585742269917,6
+acid_titrations,snv,rmse,Chemometric,0.4853674800212759,6
+acid_titrations,snv,rmse,Kernel methods,-0.002418142279042468,6
+acid_titrations,snv,rmse,Tree ensembles,0.12598477501122626,6
+acid_titrations,stdscale,rmse,Chemometric,-0.07580924124366498,6
+acid_titrations,stdscale,rmse,Kernel methods,0.07754656459479208,6
 acid_titrations,stdscale,rmse,Tree ensembles,0.0,6
-acid_titrations,wavelet_bc_snv,rmse,Chemometric,0.30584537904396963,6
-acid_titrations,wavelet_bc_snv,rmse,Kernel methods,0.00022909715724085333,6
-acid_titrations,wavelet_bc_snv,rmse,Tree ensembles,0.1346699036874327,6
-adenine_sers_substrates,airpls_snv,rmse,Chemometric,0.5388726378640835,4
-adenine_sers_substrates,airpls_snv,rmse,Kernel methods,0.8243376968721806,4
-adenine_sers_substrates,airpls_snv,rmse,Tree ensembles,0.22596594961175026,4
-adenine_sers_substrates,all,rmse,Chemometric,0.43518231787394235,4
-adenine_sers_substrates,all,rmse,Kernel methods,0.6349687313164089,4
-adenine_sers_substrates,all,rmse,Tree ensembles,0.29777007751410456,4
-adenine_sers_substrates,arpls_snv,rmse,Chemometric,0.22538769336719108,4
-adenine_sers_substrates,arpls_snv,rmse,Kernel methods,0.6625649980241123,4
-adenine_sers_substrates,arpls_snv,rmse,Tree ensembles,0.00892423232247979,4
-adenine_sers_substrates,bc,rmse,Chemometric,0.026808930191099832,4
-adenine_sers_substrates,bc,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,bc,rmse,Tree ensembles,0.0,4
-adenine_sers_substrates,bc_sg,rmse,Chemometric,0.024531994604328318,4
-adenine_sers_substrates,bc_sg,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,bc_sg,rmse,Tree ensembles,0.0,4
-adenine_sers_substrates,bc_sg_msc,rmse,Chemometric,0.12334990682821102,4
-adenine_sers_substrates,bc_sg_msc,rmse,Kernel methods,0.506103818792007,4
-adenine_sers_substrates,bc_sg_msc,rmse,Tree ensembles,0.5841981069992828,4
-adenine_sers_substrates,bc_sg_snv,rmse,Chemometric,0.6110831169481763,4
-adenine_sers_substrates,bc_sg_snv,rmse,Kernel methods,0.8466375610579873,4
-adenine_sers_substrates,bc_sg_snv,rmse,Tree ensembles,0.530970156024914,4
-adenine_sers_substrates,bc_snv,rmse,Chemometric,0.5734101114787445,4
-adenine_sers_substrates,bc_snv,rmse,Kernel methods,0.8621026293548143,4
-adenine_sers_substrates,bc_snv,rmse,Tree ensembles,0.4981195001406793,4
-adenine_sers_substrates,crr_snv,rmse,Chemometric,0.6259832340637039,4
-adenine_sers_substrates,crr_snv,rmse,Kernel methods,0.19130377759440195,4
-adenine_sers_substrates,crr_snv,rmse,Tree ensembles,0.0,4
-adenine_sers_substrates,emsc,rmse,Chemometric,0.056870826117887276,4
-adenine_sers_substrates,emsc,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,emsc,rmse,Tree ensembles,0.554895996777383,4
-adenine_sers_substrates,gcu,rmse,Chemometric,0.035692585087544575,4
-adenine_sers_substrates,gcu,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,gcu,rmse,Tree ensembles,0.08379245018516379,4
-adenine_sers_substrates,gcu_lvse,rmse,Chemometric,0.04246789554354086,4
-adenine_sers_substrates,gcu_lvse,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,gcu_lvse,rmse,Tree ensembles,0.3878068132637482,4
-adenine_sers_substrates,lvse,rmse,Chemometric,0.04462318879652027,4
-adenine_sers_substrates,lvse,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,lvse,rmse,Tree ensembles,0.09627315361425592,4
-adenine_sers_substrates,msc,rmse,Chemometric,0.34644833929171787,4
-adenine_sers_substrates,msc,rmse,Kernel methods,0.07145501810439871,4
-adenine_sers_substrates,msc,rmse,Tree ensembles,0.07002657378125524,4
-adenine_sers_substrates,prep_ensemble,rmse,Chemometric,0.03859721749493793,4
-adenine_sers_substrates,prep_ensemble,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,prep_ensemble,rmse,Tree ensembles,0.9584507828216985,4
-adenine_sers_substrates,sg,rmse,Chemometric,-0.0017796397010978822,4
-adenine_sers_substrates,sg,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,sg,rmse,Tree ensembles,0.0,4
-adenine_sers_substrates,sg_d1_snv,rmse,Chemometric,0.41785498076211125,4
-adenine_sers_substrates,sg_d1_snv,rmse,Kernel methods,0.7317837252447327,4
-adenine_sers_substrates,sg_d1_snv,rmse,Tree ensembles,0.5664835029164483,4
-adenine_sers_substrates,sg_d2_snv,rmse,Chemometric,0.12054023008152626,4
-adenine_sers_substrates,sg_d2_snv,rmse,Kernel methods,0.38284245624057905,4
-adenine_sers_substrates,sg_d2_snv,rmse,Tree ensembles,0.07831719033363234,4
-adenine_sers_substrates,sg_rubberband_snv,rmse,Chemometric,0.3805860916635862,4
-adenine_sers_substrates,sg_rubberband_snv,rmse,Kernel methods,0.4508590720099894,4
-adenine_sers_substrates,sg_rubberband_snv,rmse,Tree ensembles,0.0016209093389591145,4
-adenine_sers_substrates,snv,rmse,Chemometric,0.8218680477320348,4
-adenine_sers_substrates,snv,rmse,Kernel methods,0.46073003464135953,4
-adenine_sers_substrates,snv,rmse,Tree ensembles,0.21694846290244968,4
-adenine_sers_substrates,stdscale,rmse,Chemometric,0.04793426988332339,4
-adenine_sers_substrates,stdscale,rmse,Kernel methods,0.0,4
-adenine_sers_substrates,stdscale,rmse,Tree ensembles,0.0,4
-adenine_sers_substrates,wavelet_bc_snv,rmse,Chemometric,0.5988797550003728,4
-adenine_sers_substrates,wavelet_bc_snv,rmse,Kernel methods,0.8508323665683785,4
-adenine_sers_substrates,wavelet_bc_snv,rmse,Tree ensembles,0.6146302654095479,4
-bioprocess_instruments,airpls_snv,rmse,Chemometric,0.03307761792328515,8
-bioprocess_instruments,airpls_snv,rmse,Kernel methods,0.24715887404354023,8
-bioprocess_instruments,airpls_snv,rmse,Tree ensembles,0.2758429982092557,8
-bioprocess_instruments,all,rmse,Chemometric,0.12180447779000342,8
-bioprocess_instruments,all,rmse,Kernel methods,0.7053327003424743,8
-bioprocess_instruments,all,rmse,Tree ensembles,0.2623430496810477,8
-bioprocess_instruments,arpls_snv,rmse,Chemometric,0.09892481752168654,8
-bioprocess_instruments,arpls_snv,rmse,Kernel methods,0.2272294115146753,8
-bioprocess_instruments,arpls_snv,rmse,Tree ensembles,0.22436270400944208,8
-bioprocess_instruments,bc,rmse,Chemometric,0.06803385687354357,8
-bioprocess_instruments,bc,rmse,Kernel methods,0.1470173184996425,8
-bioprocess_instruments,bc,rmse,Tree ensembles,0.11031847057777616,8
-bioprocess_instruments,bc_sg,rmse,Chemometric,0.0869832098198795,8
-bioprocess_instruments,bc_sg,rmse,Kernel methods,0.15924303938170078,8
-bioprocess_instruments,bc_sg,rmse,Tree ensembles,0.18319204620247923,8
-bioprocess_instruments,bc_sg_msc,rmse,Chemometric,0.07294353936450908,8
-bioprocess_instruments,bc_sg_msc,rmse,Kernel methods,0.21014615767258313,8
-bioprocess_instruments,bc_sg_msc,rmse,Tree ensembles,0.3824703750044617,8
-bioprocess_instruments,bc_sg_snv,rmse,Chemometric,0.13789374782522862,8
-bioprocess_instruments,bc_sg_snv,rmse,Kernel methods,0.27479835401167596,8
-bioprocess_instruments,bc_sg_snv,rmse,Tree ensembles,0.40262604289745524,8
-bioprocess_instruments,bc_snv,rmse,Chemometric,0.06649882902291666,8
-bioprocess_instruments,bc_snv,rmse,Kernel methods,0.26347253863884296,8
-bioprocess_instruments,bc_snv,rmse,Tree ensembles,0.28486623155714264,8
-bioprocess_instruments,crr_snv,rmse,Chemometric,0.17882065291641297,8
-bioprocess_instruments,crr_snv,rmse,Kernel methods,0.02814101111673031,8
-bioprocess_instruments,crr_snv,rmse,Tree ensembles,0.06909623100233094,8
-bioprocess_instruments,emsc,rmse,Chemometric,0.3226040305742045,8
-bioprocess_instruments,emsc,rmse,Kernel methods,0.016770244162889025,8
-bioprocess_instruments,emsc,rmse,Tree ensembles,0.40860177651993035,8
-bioprocess_instruments,gcu,rmse,Chemometric,0.0906142276177429,8
-bioprocess_instruments,gcu,rmse,Kernel methods,0.28519871736572255,8
-bioprocess_instruments,gcu,rmse,Tree ensembles,0.09280094213532077,8
-bioprocess_instruments,gcu_lvse,rmse,Chemometric,0.058427449924262735,8
-bioprocess_instruments,gcu_lvse,rmse,Kernel methods,0.26868831695199774,8
-bioprocess_instruments,gcu_lvse,rmse,Tree ensembles,0.2649032324984443,8
-bioprocess_instruments,lvse,rmse,Chemometric,0.05025675380209409,8
-bioprocess_instruments,lvse,rmse,Kernel methods,0.08241972197285986,8
-bioprocess_instruments,lvse,rmse,Tree ensembles,0.18598767379796025,8
-bioprocess_instruments,msc,rmse,Chemometric,0.20790888421687498,8
-bioprocess_instruments,msc,rmse,Kernel methods,0.033750971539627375,8
-bioprocess_instruments,msc,rmse,Tree ensembles,0.20076565759240977,8
-bioprocess_instruments,prep_ensemble,rmse,Chemometric,0.15621359352862937,8
-bioprocess_instruments,prep_ensemble,rmse,Kernel methods,0.00989263973087764,8
-bioprocess_instruments,prep_ensemble,rmse,Tree ensembles,0.5862480390667877,8
-bioprocess_instruments,sg,rmse,Chemometric,0.048972040361462535,8
-bioprocess_instruments,sg,rmse,Kernel methods,2.5071346904964587e-05,8
-bioprocess_instruments,sg,rmse,Tree ensembles,0.0010106797631155766,8
-bioprocess_instruments,sg_d1_snv,rmse,Chemometric,-0.03932863978019563,8
-bioprocess_instruments,sg_d1_snv,rmse,Kernel methods,0.1895820440380121,8
-bioprocess_instruments,sg_d1_snv,rmse,Tree ensembles,0.43659253278024196,8
-bioprocess_instruments,sg_d2_snv,rmse,Chemometric,-0.06986501014952849,8
-bioprocess_instruments,sg_d2_snv,rmse,Kernel methods,0.1289684539570597,8
-bioprocess_instruments,sg_d2_snv,rmse,Tree ensembles,0.054028042531212905,8
-bioprocess_instruments,sg_rubberband_snv,rmse,Chemometric,0.333610147513334,8
-bioprocess_instruments,sg_rubberband_snv,rmse,Kernel methods,0.21229272910525587,8
-bioprocess_instruments,sg_rubberband_snv,rmse,Tree ensembles,0.2783471449388414,8
-bioprocess_instruments,snv,rmse,Chemometric,0.252880008898435,8
-bioprocess_instruments,snv,rmse,Kernel methods,0.0346732985351045,8
-bioprocess_instruments,snv,rmse,Tree ensembles,0.1817355225564098,8
-bioprocess_instruments,stdscale,rmse,Chemometric,0.01496660738148986,8
-bioprocess_instruments,stdscale,rmse,Kernel methods,0.08407195391805188,8
-bioprocess_instruments,stdscale,rmse,Tree ensembles,-0.0010638749238740912,8
-bioprocess_instruments,wavelet_bc_snv,rmse,Chemometric,0.13424094749133333,8
-bioprocess_instruments,wavelet_bc_snv,rmse,Kernel methods,0.26860577992905244,8
-bioprocess_instruments,wavelet_bc_snv,rmse,Tree ensembles,0.437029823737606,8
-ecoli_metabolite_variants,airpls_snv,rmse,Chemometric,0.05985958472955787,2
-ecoli_metabolite_variants,airpls_snv,rmse,Kernel methods,0.2249435032894716,2
-ecoli_metabolite_variants,airpls_snv,rmse,Tree ensembles,8.055989712126775e-05,2
-ecoli_metabolite_variants,all,rmse,Chemometric,0.25384220962084536,2
-ecoli_metabolite_variants,all,rmse,Kernel methods,0.7425173015658011,2
-ecoli_metabolite_variants,all,rmse,Tree ensembles,0.5317756230684764,2
-ecoli_metabolite_variants,arpls_snv,rmse,Chemometric,0.016358944900550967,2
-ecoli_metabolite_variants,arpls_snv,rmse,Kernel methods,0.10725492226373799,2
-ecoli_metabolite_variants,arpls_snv,rmse,Tree ensembles,0.0516620647893853,2
-ecoli_metabolite_variants,bc,rmse,Chemometric,0.03849128581152315,2
-ecoli_metabolite_variants,bc,rmse,Kernel methods,0.20230907236844944,2
-ecoli_metabolite_variants,bc,rmse,Tree ensembles,0.0,2
-ecoli_metabolite_variants,bc_sg,rmse,Chemometric,0.18667307264105762,2
-ecoli_metabolite_variants,bc_sg,rmse,Kernel methods,0.2623501444803761,2
-ecoli_metabolite_variants,bc_sg,rmse,Tree ensembles,0.16398050954643043,2
-ecoli_metabolite_variants,bc_sg_msc,rmse,Chemometric,0.25982807248727186,2
-ecoli_metabolite_variants,bc_sg_msc,rmse,Kernel methods,0.31291757631720984,2
-ecoli_metabolite_variants,bc_sg_msc,rmse,Tree ensembles,0.45961430668271125,2
-ecoli_metabolite_variants,bc_sg_snv,rmse,Chemometric,0.48355782807482095,2
-ecoli_metabolite_variants,bc_sg_snv,rmse,Kernel methods,0.36623658074445786,2
-ecoli_metabolite_variants,bc_sg_snv,rmse,Tree ensembles,0.48485794629944334,2
-ecoli_metabolite_variants,bc_snv,rmse,Chemometric,0.17154245314223593,2
-ecoli_metabolite_variants,bc_snv,rmse,Kernel methods,0.29955668401117375,2
-ecoli_metabolite_variants,bc_snv,rmse,Tree ensembles,4.799711092123466e-05,2
-ecoli_metabolite_variants,crr_snv,rmse,Chemometric,0.528505917239321,2
-ecoli_metabolite_variants,crr_snv,rmse,Kernel methods,0.0,2
-ecoli_metabolite_variants,crr_snv,rmse,Tree ensembles,0.07131680465978388,2
-ecoli_metabolite_variants,emsc,rmse,Chemometric,0.18186138685414244,2
-ecoli_metabolite_variants,emsc,rmse,Kernel methods,0.0,2
-ecoli_metabolite_variants,emsc,rmse,Tree ensembles,0.24722902887994977,2
-ecoli_metabolite_variants,gcu,rmse,Chemometric,0.11875830051243216,2
-ecoli_metabolite_variants,gcu,rmse,Kernel methods,0.08974146553068856,2
-ecoli_metabolite_variants,gcu,rmse,Tree ensembles,0.7626574506311123,2
-ecoli_metabolite_variants,gcu_lvse,rmse,Chemometric,0.0722328121567848,2
-ecoli_metabolite_variants,gcu_lvse,rmse,Kernel methods,0.038147792255678555,2
-ecoli_metabolite_variants,gcu_lvse,rmse,Tree ensembles,0.8581264661596251,2
-ecoli_metabolite_variants,lvse,rmse,Chemometric,0.10325482887134296,2
-ecoli_metabolite_variants,lvse,rmse,Kernel methods,0.004498610348311635,2
-ecoli_metabolite_variants,lvse,rmse,Tree ensembles,0.370483021324607,2
-ecoli_metabolite_variants,msc,rmse,Chemometric,0.2980642889334114,2
-ecoli_metabolite_variants,msc,rmse,Kernel methods,0.0,2
-ecoli_metabolite_variants,msc,rmse,Tree ensembles,0.08961902108515886,2
-ecoli_metabolite_variants,prep_ensemble,rmse,Chemometric,0.24109947131057005,2
-ecoli_metabolite_variants,prep_ensemble,rmse,Kernel methods,0.0,2
-ecoli_metabolite_variants,prep_ensemble,rmse,Tree ensembles,0.3406433244938698,2
-ecoli_metabolite_variants,sg,rmse,Chemometric,0.024665769785898982,2
-ecoli_metabolite_variants,sg,rmse,Kernel methods,0.0,2
-ecoli_metabolite_variants,sg,rmse,Tree ensembles,0.0,2
-ecoli_metabolite_variants,sg_d1_snv,rmse,Chemometric,0.3010593853886873,2
-ecoli_metabolite_variants,sg_d1_snv,rmse,Kernel methods,0.6292696832895845,2
-ecoli_metabolite_variants,sg_d1_snv,rmse,Tree ensembles,0.012238440589223711,2
-ecoli_metabolite_variants,sg_d2_snv,rmse,Chemometric,0.28536478079404853,2
-ecoli_metabolite_variants,sg_d2_snv,rmse,Kernel methods,0.6616299807687118,2
-ecoli_metabolite_variants,sg_d2_snv,rmse,Tree ensembles,0.0,2
-ecoli_metabolite_variants,sg_rubberband_snv,rmse,Chemometric,0.32409216767018234,2
-ecoli_metabolite_variants,sg_rubberband_snv,rmse,Kernel methods,0.09298896005841462,2
-ecoli_metabolite_variants,sg_rubberband_snv,rmse,Tree ensembles,0.09261968668268929,2
-ecoli_metabolite_variants,snv,rmse,Chemometric,0.29661122630453207,2
-ecoli_metabolite_variants,snv,rmse,Kernel methods,0.0,2
-ecoli_metabolite_variants,snv,rmse,Tree ensembles,0.09118068590721616,2
-ecoli_metabolite_variants,stdscale,rmse,Chemometric,-0.012733542585513501,2
-ecoli_metabolite_variants,stdscale,rmse,Kernel methods,0.0,2
-ecoli_metabolite_variants,stdscale,rmse,Tree ensembles,0.0,2
-ecoli_metabolite_variants,wavelet_bc_snv,rmse,Chemometric,0.5910940006491696,2
-ecoli_metabolite_variants,wavelet_bc_snv,rmse,Kernel methods,0.26955467861046656,2
-ecoli_metabolite_variants,wavelet_bc_snv,rmse,Tree ensembles,0.3936664282529686,2
-hair_dyes_source_pipeline,airpls_snv,balanced_accuracy,Chemometric,0.17642295307605274,1
-hair_dyes_source_pipeline,airpls_snv,balanced_accuracy,Kernel methods,0.6819761437794774,1
-hair_dyes_source_pipeline,airpls_snv,balanced_accuracy,Tree ensembles,0.0,1
-hair_dyes_source_pipeline,all,balanced_accuracy,Chemometric,0.1356700860629212,1
-hair_dyes_source_pipeline,all,balanced_accuracy,Kernel methods,0.9409163741081972,1
-hair_dyes_source_pipeline,all,balanced_accuracy,Tree ensembles,0.2561906755962402,1
-hair_dyes_source_pipeline,arpls_snv,balanced_accuracy,Chemometric,0.26445206947393907,1
-hair_dyes_source_pipeline,arpls_snv,balanced_accuracy,Kernel methods,0.8453917641479567,1
-hair_dyes_source_pipeline,arpls_snv,balanced_accuracy,Tree ensembles,0.0,1
-hair_dyes_source_pipeline,bc,balanced_accuracy,Chemometric,0.0,1
-hair_dyes_source_pipeline,bc,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,bc,balanced_accuracy,Tree ensembles,0.00036333069738383274,1
-hair_dyes_source_pipeline,bc_sg,balanced_accuracy,Chemometric,0.0,1
-hair_dyes_source_pipeline,bc_sg,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,bc_sg,balanced_accuracy,Tree ensembles,0.09615977061726477,1
-hair_dyes_source_pipeline,bc_sg_msc,balanced_accuracy,Chemometric,0.0,1
-hair_dyes_source_pipeline,bc_sg_msc,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,bc_sg_msc,balanced_accuracy,Tree ensembles,0.4464879960859516,1
-hair_dyes_source_pipeline,bc_sg_snv,balanced_accuracy,Chemometric,0.19736793937473066,1
-hair_dyes_source_pipeline,bc_sg_snv,balanced_accuracy,Kernel methods,0.6343086679952131,1
-hair_dyes_source_pipeline,bc_sg_snv,balanced_accuracy,Tree ensembles,0.3963123594036487,1
-hair_dyes_source_pipeline,bc_snv,balanced_accuracy,Chemometric,0.15896770575276903,1
-hair_dyes_source_pipeline,bc_snv,balanced_accuracy,Kernel methods,0.6263430155431979,1
-hair_dyes_source_pipeline,bc_snv,balanced_accuracy,Tree ensembles,0.0,1
-hair_dyes_source_pipeline,crr_snv,balanced_accuracy,Chemometric,0.4134693580393141,1
-hair_dyes_source_pipeline,crr_snv,balanced_accuracy,Kernel methods,0.0011761051561490112,1
-hair_dyes_source_pipeline,crr_snv,balanced_accuracy,Tree ensembles,0.010664221699781687,1
-hair_dyes_source_pipeline,emsc,balanced_accuracy,Chemometric,0.07336333438923782,1
-hair_dyes_source_pipeline,emsc,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,emsc,balanced_accuracy,Tree ensembles,0.4295641211979842,1
-hair_dyes_source_pipeline,gcu,balanced_accuracy,Chemometric,0.0,1
-hair_dyes_source_pipeline,gcu,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,gcu,balanced_accuracy,Tree ensembles,0.2009859079811053,1
-hair_dyes_source_pipeline,gcu_lvse,balanced_accuracy,Chemometric,0.0,1
-hair_dyes_source_pipeline,gcu_lvse,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,gcu_lvse,balanced_accuracy,Tree ensembles,0.9747470068048293,1
-hair_dyes_source_pipeline,lvse,balanced_accuracy,Chemometric,0.0,1
-hair_dyes_source_pipeline,lvse,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,lvse,balanced_accuracy,Tree ensembles,0.5360573211031897,1
-hair_dyes_source_pipeline,msc,balanced_accuracy,Chemometric,0.1762543687280195,1
-hair_dyes_source_pipeline,msc,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,msc,balanced_accuracy,Tree ensembles,0.0,1
-hair_dyes_source_pipeline,prep_ensemble,balanced_accuracy,Chemometric,0.2908395120532643,1
-hair_dyes_source_pipeline,prep_ensemble,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,prep_ensemble,balanced_accuracy,Tree ensembles,0.20318837948083388,1
-hair_dyes_source_pipeline,sg,balanced_accuracy,Chemometric,0.0,1
+acid_titrations,wavelet_bc_snv,rmse,Chemometric,0.42469214624911195,6
+acid_titrations,wavelet_bc_snv,rmse,Kernel methods,0.0015746270667944724,6
+acid_titrations,wavelet_bc_snv,rmse,Tree ensembles,0.09620663165342565,6
+adenine_sers_substrates,airpls_snv,rmse,Chemometric,0.4472939807865169,4
+adenine_sers_substrates,airpls_snv,rmse,Kernel methods,0.5343297062744903,4
+adenine_sers_substrates,airpls_snv,rmse,Tree ensembles,0.2648220299735339,4
+adenine_sers_substrates,all,rmse,Chemometric,0.43552468641376285,4
+adenine_sers_substrates,all,rmse,Kernel methods,0.49228033318137193,4
+adenine_sers_substrates,all,rmse,Tree ensembles,0.24630356124398403,4
+adenine_sers_substrates,arpls_snv,rmse,Chemometric,0.36257769771141835,4
+adenine_sers_substrates,arpls_snv,rmse,Kernel methods,0.4936573568826474,4
+adenine_sers_substrates,arpls_snv,rmse,Tree ensembles,0.23750105087653578,4
+adenine_sers_substrates,avgpool,rmse,Chemometric,-0.11499277702648544,4
+adenine_sers_substrates,avgpool,rmse,Kernel methods,-0.005533999147110447,4
+adenine_sers_substrates,avgpool,rmse,Tree ensembles,-0.01963315465102967,4
+adenine_sers_substrates,bc,rmse,Chemometric,-0.05791615800708575,4
+adenine_sers_substrates,bc,rmse,Kernel methods,0.19376975741503943,4
+adenine_sers_substrates,bc,rmse,Tree ensembles,0.16989563299320168,4
+adenine_sers_substrates,bc_sg,rmse,Chemometric,-0.021133101354166173,4
+adenine_sers_substrates,bc_sg,rmse,Kernel methods,0.1930454224200681,4
+adenine_sers_substrates,bc_sg,rmse,Tree ensembles,0.1844606562142188,4
+adenine_sers_substrates,bc_sg_msc,rmse,Chemometric,-0.5562079963119558,4
+adenine_sers_substrates,bc_sg_msc,rmse,Kernel methods,0.38788724091343707,4
+adenine_sers_substrates,bc_sg_msc,rmse,Tree ensembles,0.31175856529299684,4
+adenine_sers_substrates,bc_sg_snv,rmse,Chemometric,0.4529106090021687,4
+adenine_sers_substrates,bc_sg_snv,rmse,Kernel methods,0.5342992216555242,4
+adenine_sers_substrates,bc_sg_snv,rmse,Tree ensembles,0.29290745093419623,4
+adenine_sers_substrates,bc_snv,rmse,Chemometric,0.44313893511648333,4
+adenine_sers_substrates,bc_snv,rmse,Kernel methods,0.5371478473173568,4
+adenine_sers_substrates,bc_snv,rmse,Tree ensembles,0.2884767754808097,4
+adenine_sers_substrates,bc_snv_avgpool,rmse,Chemometric,0.46868776749973096,4
+adenine_sers_substrates,bc_snv_avgpool,rmse,Kernel methods,0.5255900441262445,4
+adenine_sers_substrates,bc_snv_avgpool,rmse,Tree ensembles,0.28527732828701513,4
+adenine_sers_substrates,crr_snv,rmse,Chemometric,0.46951187439708464,4
+adenine_sers_substrates,crr_snv,rmse,Kernel methods,0.30463861362082983,4
+adenine_sers_substrates,crr_snv,rmse,Tree ensembles,0.19329297376176768,4
+adenine_sers_substrates,decimate,rmse,Chemometric,-0.11818477083305604,4
+adenine_sers_substrates,decimate,rmse,Kernel methods,-0.014082279161948208,4
+adenine_sers_substrates,decimate,rmse,Tree ensembles,-0.027981499003716978,4
+adenine_sers_substrates,emsc,rmse,Chemometric,-1.2348736701492509,4
+adenine_sers_substrates,emsc,rmse,Kernel methods,0.2796096119689446,4
+adenine_sers_substrates,emsc,rmse,Tree ensembles,0.30039044794631115,4
+adenine_sers_substrates,gcu,rmse,Chemometric,0.17193010139160658,4
+adenine_sers_substrates,gcu,rmse,Kernel methods,0.17197121038788898,4
+adenine_sers_substrates,gcu,rmse,Tree ensembles,0.21298675206169476,4
+adenine_sers_substrates,gcu_lvse,rmse,Chemometric,0.17687389023126243,4
+adenine_sers_substrates,gcu_lvse,rmse,Kernel methods,0.16640582029028753,4
+adenine_sers_substrates,gcu_lvse,rmse,Tree ensembles,0.2630777439463351,4
+adenine_sers_substrates,lvse,rmse,Chemometric,0.11953456370246011,4
+adenine_sers_substrates,lvse,rmse,Kernel methods,-0.05611749141704109,4
+adenine_sers_substrates,lvse,rmse,Tree ensembles,0.21868803911322124,4
+adenine_sers_substrates,msc,rmse,Chemometric,-0.5190864924457184,4
+adenine_sers_substrates,msc,rmse,Kernel methods,0.19014507401698766,4
+adenine_sers_substrates,msc,rmse,Tree ensembles,0.23093926591421832,4
+adenine_sers_substrates,prep_ensemble,rmse,Chemometric,-0.770105404384071,4
+adenine_sers_substrates,prep_ensemble,rmse,Kernel methods,0.06610296508410339,4
+adenine_sers_substrates,prep_ensemble,rmse,Tree ensembles,0.33299726241657246,4
+adenine_sers_substrates,sg,rmse,Chemometric,0.005042685340669132,4
+adenine_sers_substrates,sg,rmse,Kernel methods,-0.0037633093769812026,4
+adenine_sers_substrates,sg,rmse,Tree ensembles,-0.01579772673393489,4
+adenine_sers_substrates,sg_d1_snv,rmse,Chemometric,0.4139888591387099,4
+adenine_sers_substrates,sg_d1_snv,rmse,Kernel methods,0.5006517419693501,4
+adenine_sers_substrates,sg_d1_snv,rmse,Tree ensembles,0.2871465820940038,4
+adenine_sers_substrates,sg_d2_snv,rmse,Chemometric,0.32289993557168495,4
+adenine_sers_substrates,sg_d2_snv,rmse,Kernel methods,0.4240328631329475,4
+adenine_sers_substrates,sg_d2_snv,rmse,Tree ensembles,0.2439616356839525,4
+adenine_sers_substrates,sg_rubberband_snv,rmse,Chemometric,0.3900780323323233,4
+adenine_sers_substrates,sg_rubberband_snv,rmse,Kernel methods,0.459967720774094,4
+adenine_sers_substrates,sg_rubberband_snv,rmse,Tree ensembles,0.2324345345564844,4
+adenine_sers_substrates,snv,rmse,Chemometric,0.5187314675037866,4
+adenine_sers_substrates,snv,rmse,Kernel methods,0.45741568542552813,4
+adenine_sers_substrates,snv,rmse,Tree ensembles,0.2654810374793105,4
+adenine_sers_substrates,stdscale,rmse,Chemometric,0.12675392219999496,4
+adenine_sers_substrates,stdscale,rmse,Kernel methods,-0.05588904750792824,4
+adenine_sers_substrates,stdscale,rmse,Tree ensembles,-0.0008209179209281852,4
+adenine_sers_substrates,wavelet_bc_snv,rmse,Chemometric,0.44953827199801544,4
+adenine_sers_substrates,wavelet_bc_snv,rmse,Kernel methods,0.5346014545889759,4
+adenine_sers_substrates,wavelet_bc_snv,rmse,Tree ensembles,0.2951778000646358,4
+bioprocess_instruments,airpls_snv,rmse,Chemometric,0.19523804935178543,8
+bioprocess_instruments,airpls_snv,rmse,Kernel methods,0.2086458757426946,8
+bioprocess_instruments,airpls_snv,rmse,Tree ensembles,0.4881585145422519,8
+bioprocess_instruments,all,rmse,Chemometric,0.20722913577298208,8
+bioprocess_instruments,all,rmse,Kernel methods,0.32058591970652633,8
+bioprocess_instruments,all,rmse,Tree ensembles,0.47673460249828115,8
+bioprocess_instruments,arpls_snv,rmse,Chemometric,0.20019107765404623,8
+bioprocess_instruments,arpls_snv,rmse,Kernel methods,0.19321175829781112,8
+bioprocess_instruments,arpls_snv,rmse,Tree ensembles,0.4654571495059154,8
+bioprocess_instruments,avgpool,rmse,Chemometric,-0.002556647032788662,8
+bioprocess_instruments,avgpool,rmse,Kernel methods,-0.006069888489970225,8
+bioprocess_instruments,avgpool,rmse,Tree ensembles,-0.007923930846296761,8
+bioprocess_instruments,bc,rmse,Chemometric,0.23853503440274654,8
+bioprocess_instruments,bc,rmse,Kernel methods,0.16381178486734738,8
+bioprocess_instruments,bc,rmse,Tree ensembles,0.3924615299395959,8
+bioprocess_instruments,bc_sg,rmse,Chemometric,0.23213678019152345,8
+bioprocess_instruments,bc_sg,rmse,Kernel methods,0.16323068806061858,8
+bioprocess_instruments,bc_sg,rmse,Tree ensembles,0.4399935562589766,8
+bioprocess_instruments,bc_sg_msc,rmse,Chemometric,-0.030365304867929654,8
+bioprocess_instruments,bc_sg_msc,rmse,Kernel methods,0.17299660842707074,8
+bioprocess_instruments,bc_sg_msc,rmse,Tree ensembles,0.5447400160690075,8
+bioprocess_instruments,bc_sg_snv,rmse,Chemometric,0.237817667707641,8
+bioprocess_instruments,bc_sg_snv,rmse,Kernel methods,0.21868254275305538,8
+bioprocess_instruments,bc_sg_snv,rmse,Tree ensembles,0.5556338558865771,8
+bioprocess_instruments,bc_snv,rmse,Chemometric,0.20979160576054007,8
+bioprocess_instruments,bc_snv,rmse,Kernel methods,0.21568421540997684,8
+bioprocess_instruments,bc_snv,rmse,Tree ensembles,0.523953261889647,8
+bioprocess_instruments,bc_snv_avgpool,rmse,Chemometric,0.237221838926129,8
+bioprocess_instruments,bc_snv_avgpool,rmse,Kernel methods,0.20716498226191526,8
+bioprocess_instruments,bc_snv_avgpool,rmse,Tree ensembles,0.5367955290673471,8
+bioprocess_instruments,crr_snv,rmse,Chemometric,0.31204244225555383,8
+bioprocess_instruments,crr_snv,rmse,Kernel methods,-0.025386234487352694,8
+bioprocess_instruments,crr_snv,rmse,Tree ensembles,0.3153132580096833,8
+bioprocess_instruments,decimate,rmse,Chemometric,-0.03680988490778956,8
+bioprocess_instruments,decimate,rmse,Kernel methods,-0.002193576581021131,8
+bioprocess_instruments,decimate,rmse,Tree ensembles,-0.0074548514960868315,8
+bioprocess_instruments,emsc,rmse,Chemometric,0.32772194265495214,8
+bioprocess_instruments,emsc,rmse,Kernel methods,0.013320009672429692,8
+bioprocess_instruments,emsc,rmse,Tree ensembles,0.5455647290842874,8
+bioprocess_instruments,gcu,rmse,Chemometric,0.026871958656681558,8
+bioprocess_instruments,gcu,rmse,Kernel methods,0.1490668315709707,8
+bioprocess_instruments,gcu,rmse,Tree ensembles,0.3436038148737257,8
+bioprocess_instruments,gcu_lvse,rmse,Chemometric,-0.02880671632511653,8
+bioprocess_instruments,gcu_lvse,rmse,Kernel methods,0.11274226509976105,8
+bioprocess_instruments,gcu_lvse,rmse,Tree ensembles,0.48990977200032587,8
+bioprocess_instruments,lvse,rmse,Chemometric,-0.05771032807123733,8
+bioprocess_instruments,lvse,rmse,Kernel methods,-0.014023909987678673,8
+bioprocess_instruments,lvse,rmse,Tree ensembles,0.42210736632612283,8
+bioprocess_instruments,msc,rmse,Chemometric,0.32804272141572527,8
+bioprocess_instruments,msc,rmse,Kernel methods,0.04744684007744784,8
+bioprocess_instruments,msc,rmse,Tree ensembles,0.41181751072448636,8
+bioprocess_instruments,prep_ensemble,rmse,Chemometric,0.2983345035635678,8
+bioprocess_instruments,prep_ensemble,rmse,Kernel methods,0.004230313916366282,8
+bioprocess_instruments,prep_ensemble,rmse,Tree ensembles,0.6282618691606774,8
+bioprocess_instruments,sg,rmse,Chemometric,0.01754167250383113,8
+bioprocess_instruments,sg,rmse,Kernel methods,-0.0036544793474266816,8
+bioprocess_instruments,sg,rmse,Tree ensembles,-0.006235295777800661,8
+bioprocess_instruments,sg_d1_snv,rmse,Chemometric,0.13877933098475043,8
+bioprocess_instruments,sg_d1_snv,rmse,Kernel methods,0.18587575648676677,8
+bioprocess_instruments,sg_d1_snv,rmse,Tree ensembles,0.536689073156764,8
+bioprocess_instruments,sg_d2_snv,rmse,Chemometric,-0.044487425942578124,8
+bioprocess_instruments,sg_d2_snv,rmse,Kernel methods,0.13089048610210702,8
+bioprocess_instruments,sg_d2_snv,rmse,Tree ensembles,0.3349327711694685,8
+bioprocess_instruments,sg_rubberband_snv,rmse,Chemometric,0.390976169296569,8
+bioprocess_instruments,sg_rubberband_snv,rmse,Kernel methods,0.18520555326206262,8
+bioprocess_instruments,sg_rubberband_snv,rmse,Tree ensembles,0.4992263665659519,8
+bioprocess_instruments,snv,rmse,Chemometric,0.3634035857452638,8
+bioprocess_instruments,snv,rmse,Kernel methods,0.0463217078389892,8
+bioprocess_instruments,snv,rmse,Tree ensembles,0.39646856380182055,8
+bioprocess_instruments,stdscale,rmse,Chemometric,-0.04966101594808945,8
+bioprocess_instruments,stdscale,rmse,Kernel methods,-0.014159835161445283,8
+bioprocess_instruments,stdscale,rmse,Tree ensembles,0.00030076298889513813,8
+bioprocess_instruments,wavelet_bc_snv,rmse,Chemometric,0.22537943057764936,8
+bioprocess_instruments,wavelet_bc_snv,rmse,Kernel methods,0.2167820095772251,8
+bioprocess_instruments,wavelet_bc_snv,rmse,Tree ensembles,0.5655409660681538,8
+ecoli_metabolite_variants,airpls_snv,rmse,Chemometric,0.11898634415109852,2
+ecoli_metabolite_variants,airpls_snv,rmse,Kernel methods,0.5702147830834229,2
+ecoli_metabolite_variants,airpls_snv,rmse,Tree ensembles,0.2270365457260891,2
+ecoli_metabolite_variants,all,rmse,Chemometric,0.13285142782657505,2
+ecoli_metabolite_variants,all,rmse,Kernel methods,0.7480251951919544,2
+ecoli_metabolite_variants,all,rmse,Tree ensembles,0.34557293714919035,2
+ecoli_metabolite_variants,arpls_snv,rmse,Chemometric,0.07280555026337474,2
+ecoli_metabolite_variants,arpls_snv,rmse,Kernel methods,0.45268829362563423,2
+ecoli_metabolite_variants,arpls_snv,rmse,Tree ensembles,0.2527167054513298,2
+ecoli_metabolite_variants,avgpool,rmse,Chemometric,0.026586304572155186,2
+ecoli_metabolite_variants,avgpool,rmse,Kernel methods,-0.0022200730598899614,2
+ecoli_metabolite_variants,avgpool,rmse,Tree ensembles,0.034781520680121296,2
+ecoli_metabolite_variants,bc,rmse,Chemometric,0.05137387398830902,2
+ecoli_metabolite_variants,bc,rmse,Kernel methods,0.5634958503325246,2
+ecoli_metabolite_variants,bc,rmse,Tree ensembles,0.18111862676546298,2
+ecoli_metabolite_variants,bc_sg,rmse,Chemometric,0.08266824869052491,2
+ecoli_metabolite_variants,bc_sg,rmse,Kernel methods,0.5796311978288049,2
+ecoli_metabolite_variants,bc_sg,rmse,Tree ensembles,0.2425292111439601,2
+ecoli_metabolite_variants,bc_sg_msc,rmse,Chemometric,0.12227101339509969,2
+ecoli_metabolite_variants,bc_sg_msc,rmse,Kernel methods,0.5974307187442934,2
+ecoli_metabolite_variants,bc_sg_msc,rmse,Tree ensembles,0.33291803248068386,2
+ecoli_metabolite_variants,bc_sg_snv,rmse,Chemometric,0.20300839929384337,2
+ecoli_metabolite_variants,bc_sg_snv,rmse,Kernel methods,0.6083215886754209,2
+ecoli_metabolite_variants,bc_sg_snv,rmse,Tree ensembles,0.3347153919846704,2
+ecoli_metabolite_variants,bc_snv,rmse,Chemometric,0.15071670227569822,2
+ecoli_metabolite_variants,bc_snv,rmse,Kernel methods,0.5885719989071333,2
+ecoli_metabolite_variants,bc_snv,rmse,Tree ensembles,0.2671667946812223,2
+ecoli_metabolite_variants,bc_snv_avgpool,rmse,Chemometric,0.19185659256758622,2
+ecoli_metabolite_variants,bc_snv_avgpool,rmse,Kernel methods,0.6156226966172279,2
+ecoli_metabolite_variants,bc_snv_avgpool,rmse,Tree ensembles,0.34022660791890363,2
+ecoli_metabolite_variants,crr_snv,rmse,Chemometric,0.20140841751004446,2
+ecoli_metabolite_variants,crr_snv,rmse,Kernel methods,0.003619778494059145,2
+ecoli_metabolite_variants,crr_snv,rmse,Tree ensembles,0.29428490861197787,2
+ecoli_metabolite_variants,decimate,rmse,Chemometric,-0.010433338329650071,2
+ecoli_metabolite_variants,decimate,rmse,Kernel methods,-0.004328546326258778,2
+ecoli_metabolite_variants,decimate,rmse,Tree ensembles,-0.06263521421656294,2
+ecoli_metabolite_variants,emsc,rmse,Chemometric,0.09574726448848757,2
+ecoli_metabolite_variants,emsc,rmse,Kernel methods,0.0023502185164763307,2
+ecoli_metabolite_variants,emsc,rmse,Tree ensembles,0.31913008781725016,2
+ecoli_metabolite_variants,gcu,rmse,Chemometric,0.0570072533506972,2
+ecoli_metabolite_variants,gcu,rmse,Kernel methods,0.4307318202997691,2
+ecoli_metabolite_variants,gcu,rmse,Tree ensembles,0.3729732094619722,2
+ecoli_metabolite_variants,gcu_lvse,rmse,Chemometric,0.05017620960225077,2
+ecoli_metabolite_variants,gcu_lvse,rmse,Kernel methods,0.43835161551788726,2
+ecoli_metabolite_variants,gcu_lvse,rmse,Tree ensembles,0.39986492720834543,2
+ecoli_metabolite_variants,lvse,rmse,Chemometric,0.03545219523384838,2
+ecoli_metabolite_variants,lvse,rmse,Kernel methods,0.44682392693929296,2
+ecoli_metabolite_variants,lvse,rmse,Tree ensembles,0.3449616592283356,2
+ecoli_metabolite_variants,msc,rmse,Chemometric,0.11925536362381235,2
+ecoli_metabolite_variants,msc,rmse,Kernel methods,0.0069263239587460295,2
+ecoli_metabolite_variants,msc,rmse,Tree ensembles,0.29661573714700673,2
+ecoli_metabolite_variants,prep_ensemble,rmse,Chemometric,0.05912134375646052,2
+ecoli_metabolite_variants,prep_ensemble,rmse,Kernel methods,-0.014841217643699028,2
+ecoli_metabolite_variants,prep_ensemble,rmse,Tree ensembles,0.34374479521533235,2
+ecoli_metabolite_variants,sg,rmse,Chemometric,0.004496209612259704,2
+ecoli_metabolite_variants,sg,rmse,Kernel methods,-0.0007638452510183765,2
+ecoli_metabolite_variants,sg,rmse,Tree ensembles,0.0215832740278264,2
+ecoli_metabolite_variants,sg_d1_snv,rmse,Chemometric,0.15220960083420332,2
+ecoli_metabolite_variants,sg_d1_snv,rmse,Kernel methods,0.7007026444994879,2
+ecoli_metabolite_variants,sg_d1_snv,rmse,Tree ensembles,0.24975258121368166,2
+ecoli_metabolite_variants,sg_d2_snv,rmse,Chemometric,0.08611160663694564,2
+ecoli_metabolite_variants,sg_d2_snv,rmse,Kernel methods,0.6956967202687093,2
+ecoli_metabolite_variants,sg_d2_snv,rmse,Tree ensembles,0.12408002172980029,2
+ecoli_metabolite_variants,sg_rubberband_snv,rmse,Chemometric,0.1825067449900159,2
+ecoli_metabolite_variants,sg_rubberband_snv,rmse,Kernel methods,0.4895084530946357,2
+ecoli_metabolite_variants,sg_rubberband_snv,rmse,Tree ensembles,0.2912319315016417,2
+ecoli_metabolite_variants,snv,rmse,Chemometric,0.1575155739664293,2
+ecoli_metabolite_variants,snv,rmse,Kernel methods,0.006926799494978829,2
+ecoli_metabolite_variants,snv,rmse,Tree ensembles,0.29726670114494586,2
+ecoli_metabolite_variants,stdscale,rmse,Chemometric,-0.08388505690009401,2
+ecoli_metabolite_variants,stdscale,rmse,Kernel methods,0.4401000210761064,2
+ecoli_metabolite_variants,stdscale,rmse,Tree ensembles,0.00021990765479605986,2
+ecoli_metabolite_variants,wavelet_bc_snv,rmse,Chemometric,0.21847794241764776,2
+ecoli_metabolite_variants,wavelet_bc_snv,rmse,Kernel methods,0.5826808708633442,2
+ecoli_metabolite_variants,wavelet_bc_snv,rmse,Tree ensembles,0.3193454974058184,2
+hair_dyes_source_pipeline,airpls_snv,balanced_accuracy,Chemometric,0.05991243195336282,1
+hair_dyes_source_pipeline,airpls_snv,balanced_accuracy,Kernel methods,0.3667704571779856,1
+hair_dyes_source_pipeline,airpls_snv,balanced_accuracy,Tree ensembles,0.0420520451297803,1
+hair_dyes_source_pipeline,all,balanced_accuracy,Chemometric,0.06990291248449684,1
+hair_dyes_source_pipeline,all,balanced_accuracy,Kernel methods,0.3775629857874816,1
+hair_dyes_source_pipeline,all,balanced_accuracy,Tree ensembles,0.04998907179229717,1
+hair_dyes_source_pipeline,arpls_snv,balanced_accuracy,Chemometric,0.06412129672099698,1
+hair_dyes_source_pipeline,arpls_snv,balanced_accuracy,Kernel methods,0.3735815570052562,1
+hair_dyes_source_pipeline,arpls_snv,balanced_accuracy,Tree ensembles,0.04449145441865451,1
+hair_dyes_source_pipeline,avgpool,balanced_accuracy,Chemometric,-0.001626380929077964,1
+hair_dyes_source_pipeline,avgpool,balanced_accuracy,Kernel methods,0.0,1
+hair_dyes_source_pipeline,avgpool,balanced_accuracy,Tree ensembles,-0.001128367798303868,1
+hair_dyes_source_pipeline,bc,balanced_accuracy,Chemometric,-0.016578061790206423,1
+hair_dyes_source_pipeline,bc,balanced_accuracy,Kernel methods,0.2587304627748609,1
+hair_dyes_source_pipeline,bc,balanced_accuracy,Tree ensembles,0.04895223873238005,1
+hair_dyes_source_pipeline,bc_sg,balanced_accuracy,Chemometric,-0.014359628040927252,1
+hair_dyes_source_pipeline,bc_sg,balanced_accuracy,Kernel methods,0.2537304627748608,1
+hair_dyes_source_pipeline,bc_sg,balanced_accuracy,Tree ensembles,0.04928274676560659,1
+hair_dyes_source_pipeline,bc_sg_msc,balanced_accuracy,Chemometric,0.016137178806162566,1
+hair_dyes_source_pipeline,bc_sg_msc,balanced_accuracy,Kernel methods,0.33834595537928847,1
+hair_dyes_source_pipeline,bc_sg_msc,balanced_accuracy,Tree ensembles,0.05127100289143013,1
+hair_dyes_source_pipeline,bc_sg_snv,balanced_accuracy,Chemometric,0.06546826221640042,1
+hair_dyes_source_pipeline,bc_sg_snv,balanced_accuracy,Kernel methods,0.36478369523106435,1
+hair_dyes_source_pipeline,bc_sg_snv,balanced_accuracy,Tree ensembles,0.051819137151774296,1
+hair_dyes_source_pipeline,bc_snv,balanced_accuracy,Chemometric,0.0632043081317489,1
+hair_dyes_source_pipeline,bc_snv,balanced_accuracy,Kernel methods,0.36445168991897925,1
+hair_dyes_source_pipeline,bc_snv,balanced_accuracy,Tree ensembles,0.046484918470942084,1
+hair_dyes_source_pipeline,bc_snv_avgpool,balanced_accuracy,Chemometric,0.06447181826240211,1
+hair_dyes_source_pipeline,bc_snv_avgpool,balanced_accuracy,Kernel methods,0.36478369523106435,1
+hair_dyes_source_pipeline,bc_snv_avgpool,balanced_accuracy,Tree ensembles,0.05026313892246929,1
+hair_dyes_source_pipeline,crr_snv,balanced_accuracy,Chemometric,0.06786110392512956,1
+hair_dyes_source_pipeline,crr_snv,balanced_accuracy,Kernel methods,0.33839497498713156,1
+hair_dyes_source_pipeline,crr_snv,balanced_accuracy,Tree ensembles,0.04884615505678761,1
+hair_dyes_source_pipeline,decimate,balanced_accuracy,Chemometric,-0.000792241040709829,1
+hair_dyes_source_pipeline,decimate,balanced_accuracy,Kernel methods,-0.0008208839091192743,1
+hair_dyes_source_pipeline,decimate,balanced_accuracy,Tree ensembles,0.0028791529658321138,1
+hair_dyes_source_pipeline,emsc,balanced_accuracy,Chemometric,0.0476475894418148,1
+hair_dyes_source_pipeline,emsc,balanced_accuracy,Kernel methods,0.2603774837941072,1
+hair_dyes_source_pipeline,emsc,balanced_accuracy,Tree ensembles,0.0527094418108501,1
+hair_dyes_source_pipeline,gcu,balanced_accuracy,Chemometric,-0.11267917795760936,1
+hair_dyes_source_pipeline,gcu,balanced_accuracy,Kernel methods,0.2549505914445408,1
+hair_dyes_source_pipeline,gcu,balanced_accuracy,Tree ensembles,0.05098942593080761,1
+hair_dyes_source_pipeline,gcu_lvse,balanced_accuracy,Chemometric,-0.01251099978094412,1
+hair_dyes_source_pipeline,gcu_lvse,balanced_accuracy,Kernel methods,0.2348854543969492,1
+hair_dyes_source_pipeline,gcu_lvse,balanced_accuracy,Tree ensembles,0.053827974217172524,1
+hair_dyes_source_pipeline,lvse,balanced_accuracy,Chemometric,-0.016205667734993233,1
+hair_dyes_source_pipeline,lvse,balanced_accuracy,Kernel methods,-0.0024944148583162518,1
+hair_dyes_source_pipeline,lvse,balanced_accuracy,Tree ensembles,0.05172287487135274,1
+hair_dyes_source_pipeline,msc,balanced_accuracy,Chemometric,0.055210181754171674,1
+hair_dyes_source_pipeline,msc,balanced_accuracy,Kernel methods,0.31673653969477034,1
+hair_dyes_source_pipeline,msc,balanced_accuracy,Tree ensembles,0.047785554348785765,1
+hair_dyes_source_pipeline,prep_ensemble,balanced_accuracy,Chemometric,0.052237405177995314,1
+hair_dyes_source_pipeline,prep_ensemble,balanced_accuracy,Kernel methods,-0.04640006118162543,1
+hair_dyes_source_pipeline,prep_ensemble,balanced_accuracy,Tree ensembles,0.050933512723457884,1
+hair_dyes_source_pipeline,sg,balanced_accuracy,Chemometric,-3.661792295497346e-05,1
 hair_dyes_source_pipeline,sg,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,sg,balanced_accuracy,Tree ensembles,0.0,1
-hair_dyes_source_pipeline,sg_d1_snv,balanced_accuracy,Chemometric,0.5822707656933584,1
-hair_dyes_source_pipeline,sg_d1_snv,balanced_accuracy,Kernel methods,0.9645776612733469,1
-hair_dyes_source_pipeline,sg_d1_snv,balanced_accuracy,Tree ensembles,0.3088505528262356,1
-hair_dyes_source_pipeline,sg_d2_snv,balanced_accuracy,Chemometric,0.6710153548300255,1
-hair_dyes_source_pipeline,sg_d2_snv,balanced_accuracy,Kernel methods,1.0,1
-hair_dyes_source_pipeline,sg_d2_snv,balanced_accuracy,Tree ensembles,0.22659680918477657,1
-hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,Chemometric,0.589450060387961,1
-hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,Kernel methods,0.28337363069149585,1
-hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,Tree ensembles,0.8398814409313587,1
-hair_dyes_source_pipeline,snv,balanced_accuracy,Chemometric,0.4793734085157233,1
-hair_dyes_source_pipeline,snv,balanced_accuracy,Kernel methods,0.04116368046525002,1
-hair_dyes_source_pipeline,snv,balanced_accuracy,Tree ensembles,0.0,1
-hair_dyes_source_pipeline,stdscale,balanced_accuracy,Chemometric,0.031323375043375005,1
-hair_dyes_source_pipeline,stdscale,balanced_accuracy,Kernel methods,0.0,1
-hair_dyes_source_pipeline,stdscale,balanced_accuracy,Tree ensembles,0.0,1
-hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,Chemometric,0.5373418248031447,1
-hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,Kernel methods,0.578549100831123,1
-hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,Tree ensembles,0.42069602092559605,1
-medical_sers_serum,airpls_snv,balanced_accuracy,Chemometric,0.27200555637113183,2
-medical_sers_serum,airpls_snv,balanced_accuracy,Kernel methods,0.3781628382807045,2
-medical_sers_serum,airpls_snv,balanced_accuracy,Tree ensembles,-0.23455467234232924,2
-medical_sers_serum,all,balanced_accuracy,Chemometric,0.5493209630676265,2
-medical_sers_serum,all,balanced_accuracy,Kernel methods,0.3378839590443686,2
-medical_sers_serum,all,balanced_accuracy,Tree ensembles,-0.24404152352634623,2
-medical_sers_serum,arpls_snv,balanced_accuracy,Chemometric,0.07745732200708735,2
-medical_sers_serum,arpls_snv,balanced_accuracy,Kernel methods,0.07695587619778047,2
-medical_sers_serum,arpls_snv,balanced_accuracy,Tree ensembles,-0.2539652397037623,2
-medical_sers_serum,bc,balanced_accuracy,Chemometric,0.04614544180941119,2
-medical_sers_serum,bc,balanced_accuracy,Kernel methods,0.06536144984989395,2
-medical_sers_serum,bc,balanced_accuracy,Tree ensembles,-0.06150711465449174,2
-medical_sers_serum,bc_sg,balanced_accuracy,Chemometric,-0.028024054698121525,2
-medical_sers_serum,bc_sg,balanced_accuracy,Kernel methods,0.04618498033768872,2
-medical_sers_serum,bc_sg,balanced_accuracy,Tree ensembles,0.009468130556675189,2
-medical_sers_serum,bc_sg_msc,balanced_accuracy,Chemometric,-0.003925664254492478,2
-medical_sers_serum,bc_sg_msc,balanced_accuracy,Kernel methods,0.47269624573378755,2
-medical_sers_serum,bc_sg_msc,balanced_accuracy,Tree ensembles,-0.039288646813568084,2
-medical_sers_serum,bc_sg_snv,balanced_accuracy,Chemometric,0.40920975055394126,2
-medical_sers_serum,bc_sg_snv,balanced_accuracy,Kernel methods,0.25938566552901016,2
-medical_sers_serum,bc_sg_snv,balanced_accuracy,Tree ensembles,-0.2651705985137927,2
-medical_sers_serum,bc_snv,balanced_accuracy,Chemometric,0.35096738345015277,2
-medical_sers_serum,bc_snv,balanced_accuracy,Kernel methods,0.17439781876845495,2
-medical_sers_serum,bc_snv,balanced_accuracy,Tree ensembles,-0.23877294827885712,2
-medical_sers_serum,crr_snv,balanced_accuracy,Chemometric,0.14727176592350016,2
-medical_sers_serum,crr_snv,balanced_accuracy,Kernel methods,0.14839843492079421,2
-medical_sers_serum,crr_snv,balanced_accuracy,Tree ensembles,-0.2212606514637334,2
-medical_sers_serum,emsc,balanced_accuracy,Chemometric,0.036033849915548054,2
-medical_sers_serum,emsc,balanced_accuracy,Kernel methods,0.5,2
-medical_sers_serum,emsc,balanced_accuracy,Tree ensembles,-0.10734031678968875,2
-medical_sers_serum,gcu,balanced_accuracy,Chemometric,-0.06096615008445196,2
-medical_sers_serum,gcu,balanced_accuracy,Kernel methods,0.0,2
-medical_sers_serum,gcu,balanced_accuracy,Tree ensembles,-0.12374907795130596,2
-medical_sers_serum,gcu_lvse,balanced_accuracy,Chemometric,0.1928210379752458,2
-medical_sers_serum,gcu_lvse,balanced_accuracy,Kernel methods,0.0,2
-medical_sers_serum,gcu_lvse,balanced_accuracy,Tree ensembles,-0.4099609503700748,2
-medical_sers_serum,lvse,balanced_accuracy,Chemometric,0.052226842613198425,2
-medical_sers_serum,lvse,balanced_accuracy,Kernel methods,0.30442087319039807,2
-medical_sers_serum,lvse,balanced_accuracy,Tree ensembles,-0.40256277386159517,2
-medical_sers_serum,msc,balanced_accuracy,Chemometric,0.010033849915547906,2
-medical_sers_serum,msc,balanced_accuracy,Kernel methods,0.35836177474402714,2
-medical_sers_serum,msc,balanced_accuracy,Tree ensembles,-0.129334829441148,2
-medical_sers_serum,prep_ensemble,balanced_accuracy,Chemometric,0.03903384991554804,2
-medical_sers_serum,prep_ensemble,balanced_accuracy,Kernel methods,0.0,2
-medical_sers_serum,prep_ensemble,balanced_accuracy,Tree ensembles,-0.39728849223898766,2
-medical_sers_serum,sg,balanced_accuracy,Chemometric,0.007547507874824418,2
-medical_sers_serum,sg,balanced_accuracy,Kernel methods,0.0,2
-medical_sers_serum,sg,balanced_accuracy,Tree ensembles,0.09003904962992515,2
-medical_sers_serum,sg_d1_snv,balanced_accuracy,Chemometric,0.3290547860299833,2
-medical_sers_serum,sg_d1_snv,balanced_accuracy,Kernel methods,0.0,2
-medical_sers_serum,sg_d1_snv,balanced_accuracy,Tree ensembles,0.06047324747390426,2
-medical_sers_serum,sg_d2_snv,balanced_accuracy,Chemometric,0.3504957601038056,2
-medical_sers_serum,sg_d2_snv,balanced_accuracy,Kernel methods,0.04554169241778167,2
-medical_sers_serum,sg_d2_snv,balanced_accuracy,Tree ensembles,-0.4099609503700748,2
-medical_sers_serum,sg_rubberband_snv,balanced_accuracy,Chemometric,0.3096723610391956,2
-medical_sers_serum,sg_rubberband_snv,balanced_accuracy,Kernel methods,0.4066359197870222,2
-medical_sers_serum,sg_rubberband_snv,balanced_accuracy,Tree ensembles,-0.28299800548250054,2
-medical_sers_serum,snv,balanced_accuracy,Chemometric,0.15868487659042518,2
-medical_sers_serum,snv,balanced_accuracy,Kernel methods,0.2333822800936826,2
-medical_sers_serum,snv,balanced_accuracy,Tree ensembles,-0.26938264332609807,2
-medical_sers_serum,stdscale,balanced_accuracy,Chemometric,0.17535393929535534,2
-medical_sers_serum,stdscale,balanced_accuracy,Kernel methods,0.5,2
-medical_sers_serum,stdscale,balanced_accuracy,Tree ensembles,-0.007422925707334438,2
-medical_sers_serum,wavelet_bc_snv,balanced_accuracy,Chemometric,0.036236170661279675,2
-medical_sers_serum,wavelet_bc_snv,balanced_accuracy,Kernel methods,0.2866894197952216,2
-medical_sers_serum,wavelet_bc_snv,balanced_accuracy,Tree ensembles,-0.27093260328079877,2
-mlrod_field_conditions,airpls_snv,balanced_accuracy,Chemometric,0.37628972384177495,1
-mlrod_field_conditions,airpls_snv,balanced_accuracy,Kernel methods,0.4974935203397903,1
-mlrod_field_conditions,airpls_snv,balanced_accuracy,Tree ensembles,0.16030963415689023,1
-mlrod_field_conditions,all,balanced_accuracy,Chemometric,0.579887962128328,1
-mlrod_field_conditions,all,balanced_accuracy,Kernel methods,0.7459829150944466,1
-mlrod_field_conditions,all,balanced_accuracy,Tree ensembles,0.1415144553626617,1
-mlrod_field_conditions,arpls_snv,balanced_accuracy,Chemometric,0.3684223801415446,1
-mlrod_field_conditions,arpls_snv,balanced_accuracy,Kernel methods,0.5293902314326748,1
-mlrod_field_conditions,arpls_snv,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,bc,balanced_accuracy,Chemometric,-0.09183033612245736,1
-mlrod_field_conditions,bc,balanced_accuracy,Kernel methods,0.22219032902753688,1
-mlrod_field_conditions,bc,balanced_accuracy,Tree ensembles,0.641805340005115,1
-mlrod_field_conditions,bc_sg,balanced_accuracy,Chemometric,-0.12231150185564052,1
-mlrod_field_conditions,bc_sg,balanced_accuracy,Kernel methods,0.16008859969247505,1
-mlrod_field_conditions,bc_sg,balanced_accuracy,Tree ensembles,0.4843687700978403,1
-mlrod_field_conditions,bc_sg_msc,balanced_accuracy,Chemometric,-0.1414530973120612,1
-mlrod_field_conditions,bc_sg_msc,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,bc_sg_msc,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,bc_sg_snv,balanced_accuracy,Chemometric,0.25424021251187356,1
-mlrod_field_conditions,bc_sg_snv,balanced_accuracy,Kernel methods,0.4618478605660066,1
-mlrod_field_conditions,bc_sg_snv,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,bc_snv,balanced_accuracy,Chemometric,0.3371330655938046,1
-mlrod_field_conditions,bc_snv,balanced_accuracy,Kernel methods,0.4703570405233187,1
-mlrod_field_conditions,bc_snv,balanced_accuracy,Tree ensembles,0.16379418993520234,1
-mlrod_field_conditions,crr_snv,balanced_accuracy,Chemometric,0.7566953159763947,1
-mlrod_field_conditions,crr_snv,balanced_accuracy,Kernel methods,1.0,1
-mlrod_field_conditions,crr_snv,balanced_accuracy,Tree ensembles,0.3191789542904692,1
-mlrod_field_conditions,emsc,balanced_accuracy,Chemometric,-0.1414530973120612,1
-mlrod_field_conditions,emsc,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,emsc,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,gcu,balanced_accuracy,Chemometric,0.049334456194616336,1
-mlrod_field_conditions,gcu,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,gcu,balanced_accuracy,Tree ensembles,0.01792702489285104,1
-mlrod_field_conditions,gcu_lvse,balanced_accuracy,Chemometric,0.042829542307141845,1
-mlrod_field_conditions,gcu_lvse,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,gcu_lvse,balanced_accuracy,Tree ensembles,1.0,1
-mlrod_field_conditions,lvse,balanced_accuracy,Chemometric,0.01748881788947394,1
-mlrod_field_conditions,lvse,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,lvse,balanced_accuracy,Tree ensembles,0.8841078277845879,1
-mlrod_field_conditions,msc,balanced_accuracy,Chemometric,-0.07067426336995442,1
-mlrod_field_conditions,msc,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,msc,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,prep_ensemble,balanced_accuracy,Chemometric,-0.12524274468297472,1
-mlrod_field_conditions,prep_ensemble,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,prep_ensemble,balanced_accuracy,Tree ensembles,0.8426188734824241,1
-mlrod_field_conditions,sg,balanced_accuracy,Chemometric,0.0007428655649449611,1
-mlrod_field_conditions,sg,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,sg,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,sg_d1_snv,balanced_accuracy,Chemometric,0.21605933030309413,1
-mlrod_field_conditions,sg_d1_snv,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,sg_d1_snv,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,sg_d2_snv,balanced_accuracy,Chemometric,-0.02793869462030189,1
-mlrod_field_conditions,sg_d2_snv,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,sg_d2_snv,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,sg_rubberband_snv,balanced_accuracy,Chemometric,0.35630771290666796,1
-mlrod_field_conditions,sg_rubberband_snv,balanced_accuracy,Kernel methods,0.6887064256852253,1
-mlrod_field_conditions,sg_rubberband_snv,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,snv,balanced_accuracy,Chemometric,0.41634310829887716,1
-mlrod_field_conditions,snv,balanced_accuracy,Kernel methods,0.7091954584469485,1
-mlrod_field_conditions,snv,balanced_accuracy,Tree ensembles,0.10075591884492213,1
-mlrod_field_conditions,stdscale,balanced_accuracy,Chemometric,0.005014079719975628,1
-mlrod_field_conditions,stdscale,balanced_accuracy,Kernel methods,0.0,1
-mlrod_field_conditions,stdscale,balanced_accuracy,Tree ensembles,0.0,1
-mlrod_field_conditions,wavelet_bc_snv,balanced_accuracy,Chemometric,0.33869481763227155,1
-mlrod_field_conditions,wavelet_bc_snv,balanced_accuracy,Kernel methods,0.46987582875113953,1
-mlrod_field_conditions,wavelet_bc_snv,balanced_accuracy,Tree ensembles,0.19400184652805863,1
-sugar_snr,airpls_snv,rmse,Chemometric,-0.4312824909776114,2
-sugar_snr,airpls_snv,rmse,Kernel methods,0.39141008268901,2
-sugar_snr,airpls_snv,rmse,Tree ensembles,0.04521262055386685,2
-sugar_snr,all,rmse,Chemometric,-0.454375122902408,2
-sugar_snr,all,rmse,Kernel methods,-0.02532910434953086,2
-sugar_snr,all,rmse,Tree ensembles,0.26060876271238265,2
-sugar_snr,arpls_snv,rmse,Chemometric,-0.4243400580923658,2
-sugar_snr,arpls_snv,rmse,Kernel methods,0.26163073011028254,2
-sugar_snr,arpls_snv,rmse,Tree ensembles,0.023188938071654175,2
-sugar_snr,bc,rmse,Chemometric,-0.01034542220804197,2
-sugar_snr,bc,rmse,Kernel methods,0.012259429219381147,2
-sugar_snr,bc,rmse,Tree ensembles,0.030979228369232878,2
-sugar_snr,bc_sg,rmse,Chemometric,-0.13379957315259028,2
-sugar_snr,bc_sg,rmse,Kernel methods,0.04351600002803209,2
-sugar_snr,bc_sg,rmse,Tree ensembles,0.08857194663595602,2
-sugar_snr,bc_sg_msc,rmse,Chemometric,-0.3601442429647367,2
-sugar_snr,bc_sg_msc,rmse,Kernel methods,0.5705202367002811,2
-sugar_snr,bc_sg_msc,rmse,Tree ensembles,0.25319422190733976,2
-sugar_snr,bc_sg_snv,rmse,Chemometric,-0.3556350769687825,2
-sugar_snr,bc_sg_snv,rmse,Kernel methods,0.6661049412654299,2
-sugar_snr,bc_sg_snv,rmse,Tree ensembles,0.27356488711848836,2
-sugar_snr,bc_snv,rmse,Chemometric,-0.4298281091193539,2
-sugar_snr,bc_snv,rmse,Kernel methods,0.301419238155656,2
-sugar_snr,bc_snv,rmse,Tree ensembles,0.07614099588076677,2
-sugar_snr,crr_snv,rmse,Chemometric,-0.1724656742515773,2
-sugar_snr,crr_snv,rmse,Kernel methods,0.3451065269600652,2
-sugar_snr,crr_snv,rmse,Tree ensembles,0.0919984572317421,2
-sugar_snr,emsc,rmse,Chemometric,-0.45022995008500144,2
-sugar_snr,emsc,rmse,Kernel methods,0.17703816269094963,2
-sugar_snr,emsc,rmse,Tree ensembles,0.06972766676943261,2
-sugar_snr,gcu,rmse,Chemometric,0.32203928696680284,2
-sugar_snr,gcu,rmse,Kernel methods,-0.02532910434953086,2
-sugar_snr,gcu,rmse,Tree ensembles,0.8147864845929778,2
-sugar_snr,gcu_lvse,rmse,Chemometric,0.02028225658850905,2
-sugar_snr,gcu_lvse,rmse,Kernel methods,-0.02532910434953086,2
-sugar_snr,gcu_lvse,rmse,Tree ensembles,0.8067056648230009,2
-sugar_snr,lvse,rmse,Chemometric,-0.2801431444282596,2
-sugar_snr,lvse,rmse,Kernel methods,-0.02532910434953086,2
-sugar_snr,lvse,rmse,Tree ensembles,0.0,2
-sugar_snr,msc,rmse,Chemometric,-0.4186015404575033,2
-sugar_snr,msc,rmse,Kernel methods,0.22141542551097843,2
-sugar_snr,msc,rmse,Tree ensembles,0.13134297441521176,2
-sugar_snr,prep_ensemble,rmse,Chemometric,-0.19454824285226885,2
-sugar_snr,prep_ensemble,rmse,Kernel methods,-0.02532910434953086,2
-sugar_snr,prep_ensemble,rmse,Tree ensembles,0.19341471111396044,2
-sugar_snr,sg,rmse,Chemometric,-0.03520664245446812,2
-sugar_snr,sg,rmse,Kernel methods,0.16205794966306158,2
-sugar_snr,sg,rmse,Tree ensembles,0.0019800485856710823,2
-sugar_snr,sg_d1_snv,rmse,Chemometric,-0.3766711428409788,2
-sugar_snr,sg_d1_snv,rmse,Kernel methods,0.21907882093691008,2
-sugar_snr,sg_d1_snv,rmse,Tree ensembles,0.27034941606879037,2
-sugar_snr,sg_d2_snv,rmse,Chemometric,-0.44454480908851657,2
-sugar_snr,sg_d2_snv,rmse,Kernel methods,0.2278275427882884,2
-sugar_snr,sg_d2_snv,rmse,Tree ensembles,0.08932831703370898,2
-sugar_snr,sg_rubberband_snv,rmse,Chemometric,-0.2822009655766117,2
-sugar_snr,sg_rubberband_snv,rmse,Kernel methods,0.44719721924302736,2
-sugar_snr,sg_rubberband_snv,rmse,Tree ensembles,0.26344356838030286,2
-sugar_snr,snv,rmse,Chemometric,-0.3217090681677796,2
-sugar_snr,snv,rmse,Kernel methods,0.19248864351734452,2
-sugar_snr,snv,rmse,Tree ensembles,0.09697352080077508,2
-sugar_snr,stdscale,rmse,Chemometric,-0.3052676403067853,2
-sugar_snr,stdscale,rmse,Kernel methods,-0.02532910434953086,2
-sugar_snr,stdscale,rmse,Tree ensembles,0.0,2
-sugar_snr,wavelet_bc_snv,rmse,Chemometric,-0.3334480141126063,2
-sugar_snr,wavelet_bc_snv,rmse,Kernel methods,0.6669578750385179,2
-sugar_snr,wavelet_bc_snv,rmse,Tree ensembles,0.19913061624626113,2
+hair_dyes_source_pipeline,sg,balanced_accuracy,Tree ensembles,-0.0004504466995106278,1
+hair_dyes_source_pipeline,sg_d1_snv,balanced_accuracy,Chemometric,0.08438249327092262,1
+hair_dyes_source_pipeline,sg_d1_snv,balanced_accuracy,Kernel methods,0.3785491790813672,1
+hair_dyes_source_pipeline,sg_d1_snv,balanced_accuracy,Tree ensembles,0.05160752893021503,1
+hair_dyes_source_pipeline,sg_d2_snv,balanced_accuracy,Chemometric,0.09267224360647908,1
+hair_dyes_source_pipeline,sg_d2_snv,balanced_accuracy,Kernel methods,0.3800255684536843,1
+hair_dyes_source_pipeline,sg_d2_snv,balanced_accuracy,Tree ensembles,0.05154737737955487,1
+hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,Chemometric,0.08818778859562286,1
+hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,Kernel methods,0.35015685866199675,1
+hair_dyes_source_pipeline,sg_rubberband_snv,balanced_accuracy,Tree ensembles,0.05370714069316429,1
+hair_dyes_source_pipeline,snv,balanced_accuracy,Chemometric,0.07239284606672028,1
+hair_dyes_source_pipeline,snv,balanced_accuracy,Kernel methods,0.34006164165379815,1
+hair_dyes_source_pipeline,snv,balanced_accuracy,Tree ensembles,0.049013703557669465,1
+hair_dyes_source_pipeline,stdscale,balanced_accuracy,Chemometric,-0.0009590408581333643,1
+hair_dyes_source_pipeline,stdscale,balanced_accuracy,Kernel methods,0.0011820557299190293,1
+hair_dyes_source_pipeline,stdscale,balanced_accuracy,Tree ensembles,-0.0010506089352243508,1
+hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,Chemometric,0.06234283215800542,1
+hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,Kernel methods,0.3624596580464693,1
+hair_dyes_source_pipeline,wavelet_bc_snv,balanced_accuracy,Tree ensembles,0.051936260028176785,1
+medical_sers_serum,airpls_snv,balanced_accuracy,Chemometric,0.022871554892087254,2
+medical_sers_serum,airpls_snv,balanced_accuracy,Kernel methods,0.024659217987309814,2
+medical_sers_serum,airpls_snv,balanced_accuracy,Tree ensembles,-0.01045463677791023,2
+medical_sers_serum,all,balanced_accuracy,Chemometric,0.03351894626617091,2
+medical_sers_serum,all,balanced_accuracy,Kernel methods,0.021422518252776038,2
+medical_sers_serum,all,balanced_accuracy,Tree ensembles,-0.007286649134308333,2
+medical_sers_serum,arpls_snv,balanced_accuracy,Chemometric,0.011936933871959897,2
+medical_sers_serum,arpls_snv,balanced_accuracy,Kernel methods,0.01615779669934883,2
+medical_sers_serum,arpls_snv,balanced_accuracy,Tree ensembles,-0.008585143576207868,2
+medical_sers_serum,avgpool,balanced_accuracy,Chemometric,0.001696832841502688,2
+medical_sers_serum,avgpool,balanced_accuracy,Kernel methods,0.0014621543178310464,2
+medical_sers_serum,avgpool,balanced_accuracy,Tree ensembles,0.009350502260421814,2
+medical_sers_serum,bc,balanced_accuracy,Chemometric,-0.0003502367761083786,2
+medical_sers_serum,bc,balanced_accuracy,Kernel methods,0.002903285440511022,2
+medical_sers_serum,bc,balanced_accuracy,Tree ensembles,-0.004231921418037354,2
+medical_sers_serum,bc_sg,balanced_accuracy,Chemometric,0.004363016713166668,2
+medical_sers_serum,bc_sg,balanced_accuracy,Kernel methods,0.007349789068181151,2
+medical_sers_serum,bc_sg,balanced_accuracy,Tree ensembles,0.006165806135671095,2
+medical_sers_serum,bc_sg_msc,balanced_accuracy,Chemometric,-0.030226382600440617,2
+medical_sers_serum,bc_sg_msc,balanced_accuracy,Kernel methods,-0.07033475306767777,2
+medical_sers_serum,bc_sg_msc,balanced_accuracy,Tree ensembles,-0.011133486651457341,2
+medical_sers_serum,bc_sg_snv,balanced_accuracy,Chemometric,0.026546799638495596,2
+medical_sers_serum,bc_sg_snv,balanced_accuracy,Kernel methods,0.022237365348292237,2
+medical_sers_serum,bc_sg_snv,balanced_accuracy,Tree ensembles,-0.008217237118528727,2
+medical_sers_serum,bc_snv,balanced_accuracy,Chemometric,0.022381976517996865,2
+medical_sers_serum,bc_snv,balanced_accuracy,Kernel methods,0.01947219652589617,2
+medical_sers_serum,bc_snv,balanced_accuracy,Tree ensembles,-0.010599290159954469,2
+medical_sers_serum,bc_snv_avgpool,balanced_accuracy,Chemometric,0.023316479251178447,2
+medical_sers_serum,bc_snv_avgpool,balanced_accuracy,Kernel methods,0.021886291858377996,2
+medical_sers_serum,bc_snv_avgpool,balanced_accuracy,Tree ensembles,-0.010274813773151864,2
+medical_sers_serum,crr_snv,balanced_accuracy,Chemometric,0.01977876254385142,2
+medical_sers_serum,crr_snv,balanced_accuracy,Kernel methods,0.01903210006257869,2
+medical_sers_serum,crr_snv,balanced_accuracy,Tree ensembles,-0.012896143448367389,2
+medical_sers_serum,decimate,balanced_accuracy,Chemometric,-0.003440973783237037,2
+medical_sers_serum,decimate,balanced_accuracy,Kernel methods,-0.01251719821563918,2
+medical_sers_serum,decimate,balanced_accuracy,Tree ensembles,-0.015664912863643306,2
+medical_sers_serum,emsc,balanced_accuracy,Chemometric,-0.05094367792451811,2
+medical_sers_serum,emsc,balanced_accuracy,Kernel methods,-0.06675133290443648,2
+medical_sers_serum,emsc,balanced_accuracy,Tree ensembles,-0.006844910498200296,2
+medical_sers_serum,gcu,balanced_accuracy,Chemometric,-0.029066336560121125,2
+medical_sers_serum,gcu,balanced_accuracy,Kernel methods,-0.04955609258904141,2
+medical_sers_serum,gcu,balanced_accuracy,Tree ensembles,-0.043120674188735914,2
+medical_sers_serum,gcu_lvse,balanced_accuracy,Chemometric,0.0040720559063276655,2
+medical_sers_serum,gcu_lvse,balanced_accuracy,Kernel methods,-0.0010357071905126858,2
+medical_sers_serum,gcu_lvse,balanced_accuracy,Tree ensembles,-0.02492579400003447,2
+medical_sers_serum,lvse,balanced_accuracy,Chemometric,0.005799119262123819,2
+medical_sers_serum,lvse,balanced_accuracy,Kernel methods,0.007561560037270987,2
+medical_sers_serum,lvse,balanced_accuracy,Tree ensembles,-0.022203781877747446,2
+medical_sers_serum,msc,balanced_accuracy,Chemometric,-0.00779411972376994,2
+medical_sers_serum,msc,balanced_accuracy,Kernel methods,0.01638098238583431,2
+medical_sers_serum,msc,balanced_accuracy,Tree ensembles,-0.009678919293084374,2
+medical_sers_serum,prep_ensemble,balanced_accuracy,Chemometric,-0.04821556055080301,2
+medical_sers_serum,prep_ensemble,balanced_accuracy,Kernel methods,-0.06473433456281133,2
+medical_sers_serum,prep_ensemble,balanced_accuracy,Tree ensembles,-0.024898951252869343,2
+medical_sers_serum,sg,balanced_accuracy,Chemometric,0.0021964043737613017,2
+medical_sers_serum,sg,balanced_accuracy,Kernel methods,0.001324880450432414,2
+medical_sers_serum,sg,balanced_accuracy,Tree ensembles,0.010579774318194079,2
+medical_sers_serum,sg_d1_snv,balanced_accuracy,Chemometric,0.021096745109017517,2
+medical_sers_serum,sg_d1_snv,balanced_accuracy,Kernel methods,0.012885915414599616,2
+medical_sers_serum,sg_d1_snv,balanced_accuracy,Tree ensembles,-0.0005624786603767168,2
+medical_sers_serum,sg_d2_snv,balanced_accuracy,Chemometric,0.008653964928312649,2
+medical_sers_serum,sg_d2_snv,balanced_accuracy,Kernel methods,0.014521437517582947,2
+medical_sers_serum,sg_d2_snv,balanced_accuracy,Tree ensembles,-0.0318319413339231,2
+medical_sers_serum,sg_rubberband_snv,balanced_accuracy,Chemometric,0.027073400588657922,2
+medical_sers_serum,sg_rubberband_snv,balanced_accuracy,Kernel methods,0.02550234776135185,2
+medical_sers_serum,sg_rubberband_snv,balanced_accuracy,Tree ensembles,-0.01748509360729332,2
+medical_sers_serum,snv,balanced_accuracy,Chemometric,0.021240737446087003,2
+medical_sers_serum,snv,balanced_accuracy,Kernel methods,0.020988146324251514,2
+medical_sers_serum,snv,balanced_accuracy,Tree ensembles,-0.012727843930609975,2
+medical_sers_serum,stdscale,balanced_accuracy,Chemometric,0.011385400753193338,2
+medical_sers_serum,stdscale,balanced_accuracy,Kernel methods,0.015007558936817184,2
+medical_sers_serum,stdscale,balanced_accuracy,Tree ensembles,-0.00011297776095598366,2
+medical_sers_serum,wavelet_bc_snv,balanced_accuracy,Chemometric,0.0006841424716767823,2
+medical_sers_serum,wavelet_bc_snv,balanced_accuracy,Kernel methods,0.020373634666898677,2
+medical_sers_serum,wavelet_bc_snv,balanced_accuracy,Tree ensembles,-0.009566483423748903,2
+mlrod_field_conditions,airpls_snv,balanced_accuracy,Chemometric,0.0808504830821628,1
+mlrod_field_conditions,airpls_snv,balanced_accuracy,Kernel methods,0.2739788360330975,1
+mlrod_field_conditions,airpls_snv,balanced_accuracy,Tree ensembles,0.006802500755520358,1
+mlrod_field_conditions,all,balanced_accuracy,Chemometric,0.11809700949722841,1
+mlrod_field_conditions,all,balanced_accuracy,Kernel methods,0.2945536667918698,1
+mlrod_field_conditions,all,balanced_accuracy,Tree ensembles,0.006671925313035436,1
+mlrod_field_conditions,arpls_snv,balanced_accuracy,Chemometric,0.07638743373478611,1
+mlrod_field_conditions,arpls_snv,balanced_accuracy,Kernel methods,0.27661987201431315,1
+mlrod_field_conditions,arpls_snv,balanced_accuracy,Tree ensembles,0.004507623008148405,1
+mlrod_field_conditions,avgpool,balanced_accuracy,Chemometric,0.006036176133977023,1
+mlrod_field_conditions,avgpool,balanced_accuracy,Kernel methods,-0.00010544045844640415,1
+mlrod_field_conditions,avgpool,balanced_accuracy,Tree ensembles,0.00013629670315244238,1
+mlrod_field_conditions,bc,balanced_accuracy,Chemometric,-0.019693681020368704,1
+mlrod_field_conditions,bc,balanced_accuracy,Kernel methods,0.2511838327526068,1
+mlrod_field_conditions,bc,balanced_accuracy,Tree ensembles,0.011314762606200826,1
+mlrod_field_conditions,bc_sg,balanced_accuracy,Chemometric,-0.019177769624999685,1
+mlrod_field_conditions,bc_sg,balanced_accuracy,Kernel methods,0.2460418323378304,1
+mlrod_field_conditions,bc_sg,balanced_accuracy,Tree ensembles,0.009828480040927809,1
+mlrod_field_conditions,bc_sg_msc,balanced_accuracy,Chemometric,-0.41029515076138356,1
+mlrod_field_conditions,bc_sg_msc,balanced_accuracy,Kernel methods,-0.46748587096936034,1
+mlrod_field_conditions,bc_sg_msc,balanced_accuracy,Tree ensembles,-0.0041230232518275995,1
+mlrod_field_conditions,bc_sg_snv,balanced_accuracy,Chemometric,0.07486426889086746,1
+mlrod_field_conditions,bc_sg_snv,balanced_accuracy,Kernel methods,0.2710273884759311,1
+mlrod_field_conditions,bc_sg_snv,balanced_accuracy,Tree ensembles,0.004475831335807867,1
+mlrod_field_conditions,bc_snv,balanced_accuracy,Chemometric,0.07585160986925055,1
+mlrod_field_conditions,bc_snv,balanced_accuracy,Kernel methods,0.27173194545587986,1
+mlrod_field_conditions,bc_snv,balanced_accuracy,Tree ensembles,0.006839659270924041,1
+mlrod_field_conditions,bc_snv_avgpool,balanced_accuracy,Chemometric,0.08455252764562808,1
+mlrod_field_conditions,bc_snv_avgpool,balanced_accuracy,Kernel methods,0.2831732428417255,1
+mlrod_field_conditions,bc_snv_avgpool,balanced_accuracy,Tree ensembles,0.007190026174613322,1
+mlrod_field_conditions,crr_snv,balanced_accuracy,Chemometric,0.11333462173698101,1
+mlrod_field_conditions,crr_snv,balanced_accuracy,Kernel methods,0.3155861882680022,1
+mlrod_field_conditions,crr_snv,balanced_accuracy,Tree ensembles,0.008322117003454088,1
+mlrod_field_conditions,decimate,balanced_accuracy,Chemometric,0.0035295027245401344,1
+mlrod_field_conditions,decimate,balanced_accuracy,Kernel methods,0.00043736625101631343,1
+mlrod_field_conditions,decimate,balanced_accuracy,Tree ensembles,-0.00011233944175355799,1
+mlrod_field_conditions,emsc,balanced_accuracy,Chemometric,-0.3672318655949813,1
+mlrod_field_conditions,emsc,balanced_accuracy,Kernel methods,-0.42240981584123716,1
+mlrod_field_conditions,emsc,balanced_accuracy,Tree ensembles,0.00273518636764869,1
+mlrod_field_conditions,gcu,balanced_accuracy,Chemometric,-0.04569241137341777,1
+mlrod_field_conditions,gcu,balanced_accuracy,Kernel methods,0.2158089989433689,1
+mlrod_field_conditions,gcu,balanced_accuracy,Tree ensembles,0.0048141750184414285,1
+mlrod_field_conditions,gcu_lvse,balanced_accuracy,Chemometric,0.010299289980230265,1
+mlrod_field_conditions,gcu_lvse,balanced_accuracy,Kernel methods,0.15382308197916894,1
+mlrod_field_conditions,gcu_lvse,balanced_accuracy,Tree ensembles,0.014618646648601833,1
+mlrod_field_conditions,lvse,balanced_accuracy,Chemometric,0.003528105978030616,1
+mlrod_field_conditions,lvse,balanced_accuracy,Kernel methods,0.005980629929618786,1
+mlrod_field_conditions,lvse,balanced_accuracy,Tree ensembles,0.01355535881916555,1
+mlrod_field_conditions,msc,balanced_accuracy,Chemometric,-0.42256464017931206,1
+mlrod_field_conditions,msc,balanced_accuracy,Kernel methods,-0.5152652773004008,1
+mlrod_field_conditions,msc,balanced_accuracy,Tree ensembles,0.004517160325315017,1
+mlrod_field_conditions,prep_ensemble,balanced_accuracy,Chemometric,-0.32335189415609444,1
+mlrod_field_conditions,prep_ensemble,balanced_accuracy,Kernel methods,-0.3486393938085363,1
+mlrod_field_conditions,prep_ensemble,balanced_accuracy,Tree ensembles,0.013180794306836793,1
+mlrod_field_conditions,sg,balanced_accuracy,Chemometric,0.001094798503976513,1
+mlrod_field_conditions,sg,balanced_accuracy,Kernel methods,9.563726201200495e-06,1
+mlrod_field_conditions,sg,balanced_accuracy,Tree ensembles,-0.00023021864673085832,1
+mlrod_field_conditions,sg_d1_snv,balanced_accuracy,Chemometric,0.04534296822601196,1
+mlrod_field_conditions,sg_d1_snv,balanced_accuracy,Kernel methods,0.2327865549915532,1
+mlrod_field_conditions,sg_d1_snv,balanced_accuracy,Tree ensembles,0.001058583464040382,1
+mlrod_field_conditions,sg_d2_snv,balanced_accuracy,Chemometric,-0.030566711523646116,1
+mlrod_field_conditions,sg_d2_snv,balanced_accuracy,Kernel methods,0.15511133732180904,1
+mlrod_field_conditions,sg_d2_snv,balanced_accuracy,Tree ensembles,-0.019631088958618054,1
+mlrod_field_conditions,sg_rubberband_snv,balanced_accuracy,Chemometric,0.09921024009718685,1
+mlrod_field_conditions,sg_rubberband_snv,balanced_accuracy,Kernel methods,0.28981119447342385,1
+mlrod_field_conditions,sg_rubberband_snv,balanced_accuracy,Tree ensembles,0.002141961772838911,1
+mlrod_field_conditions,snv,balanced_accuracy,Chemometric,0.09658082557633123,1
+mlrod_field_conditions,snv,balanced_accuracy,Kernel methods,0.2915076788722837,1
+mlrod_field_conditions,snv,balanced_accuracy,Tree ensembles,0.006253924604967764,1
+mlrod_field_conditions,stdscale,balanced_accuracy,Chemometric,0.007971735752384612,1
+mlrod_field_conditions,stdscale,balanced_accuracy,Kernel methods,0.008806679519119509,1
+mlrod_field_conditions,stdscale,balanced_accuracy,Tree ensembles,0.00012514836419837602,1
+mlrod_field_conditions,wavelet_bc_snv,balanced_accuracy,Chemometric,0.0759612835366515,1
+mlrod_field_conditions,wavelet_bc_snv,balanced_accuracy,Kernel methods,0.2716921012976151,1
+mlrod_field_conditions,wavelet_bc_snv,balanced_accuracy,Tree ensembles,0.007112695015383141,1
+sugar_snr,airpls_snv,rmse,Chemometric,-0.6863310615249784,2
+sugar_snr,airpls_snv,rmse,Kernel methods,0.057796873561974105,2
+sugar_snr,airpls_snv,rmse,Tree ensembles,0.12117099738949963,2
+sugar_snr,all,rmse,Chemometric,-0.6977758874326698,2
+sugar_snr,all,rmse,Kernel methods,-0.22172359271814085,2
+sugar_snr,all,rmse,Tree ensembles,0.16511715459285742,2
+sugar_snr,arpls_snv,rmse,Chemometric,-0.5371315124725141,2
+sugar_snr,arpls_snv,rmse,Kernel methods,0.04113859840770279,2
+sugar_snr,arpls_snv,rmse,Tree ensembles,0.13243010358046156,2
+sugar_snr,avgpool,rmse,Chemometric,-0.036641296507636006,2
+sugar_snr,avgpool,rmse,Kernel methods,0.019443119162378786,2
+sugar_snr,avgpool,rmse,Tree ensembles,-0.03527179097737304,2
+sugar_snr,bc,rmse,Chemometric,-0.002325991190521459,2
+sugar_snr,bc,rmse,Kernel methods,-0.04972830791745658,2
+sugar_snr,bc,rmse,Tree ensembles,0.07645080310297592,2
+sugar_snr,bc_sg,rmse,Chemometric,-0.11191947229446306,2
+sugar_snr,bc_sg,rmse,Kernel methods,-0.016626786561113494,2
+sugar_snr,bc_sg,rmse,Tree ensembles,0.084981438380308,2
+sugar_snr,bc_sg_msc,rmse,Chemometric,-0.7652887903593912,2
+sugar_snr,bc_sg_msc,rmse,Kernel methods,0.08002091470895556,2
+sugar_snr,bc_sg_msc,rmse,Tree ensembles,0.18000401718318243,2
+sugar_snr,bc_sg_snv,rmse,Chemometric,-0.5867801311055774,2
+sugar_snr,bc_sg_snv,rmse,Kernel methods,0.09445462153702666,2
+sugar_snr,bc_sg_snv,rmse,Tree ensembles,0.18732841117182059,2
+sugar_snr,bc_snv,rmse,Chemometric,-0.6229731267779018,2
+sugar_snr,bc_snv,rmse,Kernel methods,0.050606055202930766,2
+sugar_snr,bc_snv,rmse,Tree ensembles,0.13055070038399372,2
+sugar_snr,bc_snv_avgpool,rmse,Chemometric,-0.535140773986412,2
+sugar_snr,bc_snv_avgpool,rmse,Kernel methods,0.11002037933093778,2
+sugar_snr,bc_snv_avgpool,rmse,Tree ensembles,0.1671355305494351,2
+sugar_snr,crr_snv,rmse,Chemometric,-0.4218918454932994,2
+sugar_snr,crr_snv,rmse,Kernel methods,0.046273029070359684,2
+sugar_snr,crr_snv,rmse,Tree ensembles,0.11696406165425868,2
+sugar_snr,decimate,rmse,Chemometric,-0.4243970678357623,2
+sugar_snr,decimate,rmse,Kernel methods,0.05704284572664858,2
+sugar_snr,decimate,rmse,Tree ensembles,-0.10625957384335373,2
+sugar_snr,emsc,rmse,Chemometric,-0.6297966893510101,2
+sugar_snr,emsc,rmse,Kernel methods,0.02259480130301955,2
+sugar_snr,emsc,rmse,Tree ensembles,0.13576010285262718,2
+sugar_snr,gcu,rmse,Chemometric,0.10507375603513702,2
+sugar_snr,gcu,rmse,Kernel methods,-0.05513542807025118,2
+sugar_snr,gcu,rmse,Tree ensembles,0.3109307083107417,2
+sugar_snr,gcu_lvse,rmse,Chemometric,-0.12678199705896598,2
+sugar_snr,gcu_lvse,rmse,Kernel methods,-0.20420581875751925,2
+sugar_snr,gcu_lvse,rmse,Tree ensembles,0.3207006039274891,2
+sugar_snr,lvse,rmse,Chemometric,-0.5861468627907334,2
+sugar_snr,lvse,rmse,Kernel methods,-0.23953540956200103,2
+sugar_snr,lvse,rmse,Tree ensembles,-0.062330626522866917,2
+sugar_snr,msc,rmse,Chemometric,-0.5701234169258361,2
+sugar_snr,msc,rmse,Kernel methods,0.030342029044550356,2
+sugar_snr,msc,rmse,Tree ensembles,0.16008751146493205,2
+sugar_snr,prep_ensemble,rmse,Chemometric,-0.14589786638354235,2
+sugar_snr,prep_ensemble,rmse,Kernel methods,-0.16949352019904262,2
+sugar_snr,prep_ensemble,rmse,Tree ensembles,0.17115801726161986,2
+sugar_snr,sg,rmse,Chemometric,-0.06911650862077023,2
+sugar_snr,sg,rmse,Kernel methods,0.020523746838905954,2
+sugar_snr,sg,rmse,Tree ensembles,-0.02158146141152643,2
+sugar_snr,sg_d1_snv,rmse,Chemometric,-0.7424416228740915,2
+sugar_snr,sg_d1_snv,rmse,Kernel methods,0.029332894702799706,2
+sugar_snr,sg_d1_snv,rmse,Tree ensembles,0.18508859241182823,2
+sugar_snr,sg_d2_snv,rmse,Chemometric,-0.9041723388666641,2
+sugar_snr,sg_d2_snv,rmse,Kernel methods,0.0016573119833045435,2
+sugar_snr,sg_d2_snv,rmse,Tree ensembles,0.13927180671383121,2
+sugar_snr,sg_rubberband_snv,rmse,Chemometric,-0.4620511374195678,2
+sugar_snr,sg_rubberband_snv,rmse,Kernel methods,0.05586887851304895,2
+sugar_snr,sg_rubberband_snv,rmse,Tree ensembles,0.17914211309505496,2
+sugar_snr,snv,rmse,Chemometric,-0.483420034482346,2
+sugar_snr,snv,rmse,Kernel methods,0.026202622999650205,2
+sugar_snr,snv,rmse,Tree ensembles,0.14903768643589071,2
+sugar_snr,stdscale,rmse,Chemometric,-0.6613667710669641,2
+sugar_snr,stdscale,rmse,Kernel methods,-0.3611946952524685,2
+sugar_snr,stdscale,rmse,Tree ensembles,0.001262429725469712,2
+sugar_snr,wavelet_bc_snv,rmse,Chemometric,-0.5588714204044349,2
+sugar_snr,wavelet_bc_snv,rmse,Kernel methods,0.09125733562835586,2
+sugar_snr,wavelet_bc_snv,rmse,Tree ensembles,0.17455639213366064,2

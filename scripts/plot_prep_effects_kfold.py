@@ -66,7 +66,7 @@ import plot_style  # noqa: E402
 REPO_ROOT = SCRIPTS_DIR.parent
 STRATA = ["regression", "classification"]
 STRATUM_LABEL = {"regression": "Regression (RMSE)",
-                 "classification": "Classification (balanced accuracy)"}
+                 "classification": "Classification (BA)"}
 BLOCK_LABEL = {"model_target": "(model, target) blocks",
                "model_dataset": "(model, dataset) blocks",
                "dataset": "dataset blocks (ranks averaged over models and targets)"}
@@ -97,10 +97,13 @@ def plot_cd_diagrams(summary: pd.DataFrame, ranks: pd.DataFrame, out_dir: Path) 
         avg =(ranks[(ranks["task_type"] == task) & (ranks["blocking"] == blocking)]
                .set_index("recipe")["avg_rank"])
         # No title: block count, rank direction and the meaning of the bars are in the paper's
-        # captions, and the Friedman p-values in the ESI text (saves ~0.4 in per diagram).
+        # captions (saves ~0.4 in per diagram). One column of the main article:
+        # the mean ranks are read off the axis, as their values in the labels would leave the
+        # axis ~1.4 in.
         suffix = "" if blocking == PRIMARY_BLOCKING else f"_{blocking}"
         ppe.draw_cd_diagram(avg, float(row["cd"]), None, out_dir / f"cd_diagram_{task}{suffix}.pdf",
-                            n_blocks=int(row["n_blocks"]))
+                            n_blocks=int(row["n_blocks"]), width=plot_style.COLUMN_WIDTH,
+                            rank_values=False)
 
 
 def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
@@ -285,51 +288,65 @@ def _with_extra_cells(cells: pd.DataFrame, extra_paths: list[Path]) -> pd.DataFr
     return pd.concat([cells, extra], ignore_index=True)
 
 
-def plot_speed_vs_score(cells: pd.DataFrame, global_summary: pd.DataFrame, families: pd.Series,
+def pareto_front(pts: pd.DataFrame) -> pd.DataFrame:
+    """Models not dominated in (median time, score), both lower is better; sorted by time."""
+    pts = pts.sort_values(["median", "score"])
+    return pts[pts["score"] < pts["score"].cummin().shift(fill_value=np.inf)]
+
+
+def plot_speed_vs_score(cells: pd.DataFrame, model_gap: pd.DataFrame, families: pd.Series,
                         out_dir: Path, strata: list[str]) -> None:
     """Median training time per fit (cell_scores.csv time_train_s: AutoGluon fit time of one
-    (model, recipe, target, fold) run, all bag folds) vs mean global normalised score over all
-    recipes and targets (global_summary.csv, target level); one point per (model, stratum),
-    IQR whiskers on time, one panel per stratum, colour = model family."""
+    (model, recipe, target, fold) run, all bag folds) vs the model's median distance to each
+    target's best configuration over all its recipes and targets (native/model_gap.csv
+    ``gap_all_median_pct``: % RMSE above, pp of balanced accuracy below; the global score left the
+    paper); one point per (model, stratum), one panel per stratum, colour = model
+    family, better models higher; grey dotted staircase = Pareto frontier (no model is both faster
+    and closer to the best)."""
     timing = (cells.dropna(subset=["time_train_s"]).groupby(["model", "task_type"])["time_train_s"]
               .agg(median="median", p25=lambda s: s.quantile(0.25), p75=lambda s: s.quantile(0.75),
                    n="size"))
-    score = (global_summary[global_summary["agg_level"] == "target"]
-             .groupby(["model", "task_type"])["global_norm_score"].mean().rename("score"))
+    score = model_gap.set_index(["model", "task_type"])["gap_all_median_pct"].rename("score")
     df = timing.join(score, how="inner").reset_index()
     df = df[df["task_type"].isin(strata)]
     from adjustText import adjust_text
     from matplotlib.lines import Line2D
     tasks = [t for t in strata if t in set(df["task_type"])]
     fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.ESI_WIDTH, 3.3), sharex=True,
-                             sharey=True, layout="constrained")
+                             layout="constrained")
+    ylabel = {"regression": "RMSE above best (%)",
+              "classification": "BA below best (pp)"}
     for ax, task in zip(np.atleast_1d(axes), tasks):
         ax.set_xscale("log")
         texts = []
         for _, r in df[df["task_type"] == task].iterrows():
             color = plot_style.FAMILY_COLORS.get(families.get(r["model"]), "0.3")
-            ax.errorbar(r["median"], r["score"],
-                        xerr=[[r["median"] - r["p25"]], [r["p75"] - r["median"]]],
-                        fmt="o", ms=3.5, color=color, ecolor=color, elinewidth=0.7, alpha=0.9,
-                        capsize=2)
+            ax.plot(r["median"], r["score"], "o", ms=3.5, color=color, alpha=0.9, zorder=3)
             texts.append(ax.text(r["median"], r["score"], _mname(r["model"]), fontsize=5.5, color=color))
         ax.set_title(PANEL_LABEL[task])
         ax.set_xlabel("training time per fit (s)")
-        ax.set_xlim(0.5 * df["p25"].min(), 2 * df["p75"].max())
-        # y range from the data (shared by both panels), not the score's full 0-1 range
-        pad = 0.08 * (df["score"].max() - df["score"].min())
-        ax.set_ylim(df["score"].min() - pad, df["score"].max() + pad)
-        # Points to keep labels off: each marker and its interquartile bar, sampled on the log axis.
-        pts = df[df["task_type"] == task]
-        bx = np.concatenate([np.geomspace(a, b, 8) for a, b in zip(pts["p25"], pts["p75"])])
-        by = np.repeat(pts["score"].to_numpy(), 8)
-        adjust_text(texts, x=bx, y=by, ax=ax,
+        ax.set_xlim(0.5 * df["median"].min(), 2 * df["median"].max())
+        front = pareto_front(df[df["task_type"] == task])
+        ax.step(front["median"], front["score"], where="post", color="0.5", ls=":", lw=0.9, zorder=1)
+        sub = df[df["task_type"] == task]["score"]
+        pad = 0.08 * (sub.max() - sub.min())
+        ax.set_ylim(sub.max() + pad, sub.min() - pad)  # inverted: closer to the best is higher
+        ax.set_ylabel(ylabel[task])
+        pts = df[df["task_type"] == task]  # markers to keep labels off
+        adjust_text(texts, x=pts["median"].to_numpy(), y=pts["score"].to_numpy(), ax=ax,
                     expand=(1.3, 1.6), force_text=(0.3, 0.6), force_static=(0.4, 0.8), max_move=None, iter_lim=3000,
                     arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5))
-    np.atleast_1d(axes)[0].set_ylabel("global normalised score")
     fam_handles = [Line2D([], [], color=c, marker="o", ls="", label=f)
                    for f, c in plot_style.FAMILY_COLORS.items() if f in set(families.reindex(df["model"]))]
     fig.legend(handles=fam_handles, loc="outside lower center", ncols=len(fam_handles))
+    # faster (left) and closer to the best (top, inverted axis): the better corner is the top left;
+    # a short straight arrow into it, labeled next to its head
+    for ax in np.atleast_1d(axes):
+        ax.annotate("", xy=(0.035, 0.955), xytext=(0.15, 0.81), xycoords="axes fraction",
+                    arrowprops=dict(arrowstyle="-|>,head_length=0.5,head_width=0.22", color="0.3", lw=1.1,
+                                    shrinkA=0, shrinkB=0))
+        ax.text(0.075, 0.955, "better", transform=ax.transAxes, ha="left", va="center", fontsize=6.5,
+                color="0.3", style="italic")
     _save(fig, out_dir / "speed_vs_score.pdf")
     df.to_csv(out_dir / "speed_vs_score_points.csv", index=False)
 
@@ -364,8 +381,10 @@ def main() -> None:
     plot_within_norm_heatmaps(within, families, out_dir, STRATA)
     plot_oracle_vs_used(_load(analysis_dir, "oracle_vs_used.csv"), families, out_dir, STRATA)
     extra = [Path(p) for p in args.extra_cell_scores if Path(p).is_file()]
-    plot_speed_vs_score(_with_extra_cells(_load(analysis_dir, "cell_scores.csv"), extra),
-                        _load(analysis_dir, "global_summary.csv"), families, out_dir, STRATA)
+    cells = analysis_dir / "cell_scores.csv"   # in the published tree: the fold scores next to the analysis
+    cells = cells if cells.is_file() else analysis_dir.parent / "fold_scores.csv.gz"
+    plot_speed_vs_score(_with_extra_cells(pd.read_csv(cells, low_memory=False), extra),
+                        pd.read_csv(analysis_dir.parent / "native_effects" / "model_gap.csv"), families, out_dir, STRATA)
     print(f"Written figures to {out_dir}")
 
 

@@ -30,8 +30,8 @@ def study1_cells():
 
 # --- recipes ------------------------------------------------------------------------------------
 
-def test_23_primary_recipes_each_with_a_config():
-    assert len(PRIMARY_ANALYSIS_RECIPES) == len(set(PRIMARY_ANALYSIS_RECIPES)) == 23
+def test_26_primary_recipes_each_with_a_config():
+    assert len(PRIMARY_ANALYSIS_RECIPES) == len(set(PRIMARY_ANALYSIS_RECIPES)) == 26
     assert "none" in PRIMARY_ANALYSIS_RECIPES
     assert "crop_fp_sg_bc_vecnorm" not in PRIMARY_ANALYSIS_RECIPES  # deferred crop control
     for recipe in PRIMARY_ANALYSIS_RECIPES:

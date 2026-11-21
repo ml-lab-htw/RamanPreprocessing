@@ -3,7 +3,7 @@
 
 ``scripts/analyze_prep_effects_kfold.py`` reads per-fold scores in ``cell_scores.csv`` form
 (``--extra-cell-scores``). This script takes the main grid's file, replaces the cells a revision
-arm refitted with that arm's scores (from ``scripts/extract_kfold_fold_scores.py`` on HTW), and
+arm refitted with that arm's scores (from ``scripts/extract_kfold_fold_scores.py`` on the cluster), and
 writes a new file for the unchanged analysis to read. Which cells are replaced:
 
 G  subject-grouped folds: every cell of the targets in the G extraction (six subject-structured

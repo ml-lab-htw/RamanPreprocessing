@@ -1,29 +1,28 @@
-\begin{table*}[tbp]
+\begin{table}[tb]
 \centering
 \footnotesize
-\caption{\textbf{Choosing the recipe per task by cross-validation gains more than any fixed recipe, in regression about 1.6 times as much as the global recipe, and it is worse than \texttt{none} on fewer model--task pairs.}
-The choice on two folds gains a little more in regression, but the models that choose it were trained partly on the spectra of the fold it is scored on.
-Change against \texttt{none}, pooled over models, in \acrshort{rmse} (negative = better) and balanced accuracy (positive = better); rules as in \cref{sec:outcomes}.
-Med.: median over (model, target) pairs; Mean: mean over targets with 95\% bootstrap interval; Worse: share of pairs worse than \texttt{none} (\%); related datasets: instrument, substrate and acquisition variants of one sample set, held out together.}
+\caption{\textbf{Per-task \acrshort{cv} gains most among the selection rules and is worse than \texttt{none} on the fewest (model, target) pairs.}
+Change against \texttt{none} pooled over models: median over (model, target) pairs with its 95\% bootstrap interval (\acrshort{rmse}: negative = better), gray where it includes zero; bold: largest gain without the oracle; Worse: pairs worse than \texttt{none} (\%).
+Rules as in \cref{sec:outcomes}; other families: the target's dataset family held out as well.}
 \label{tab:selection_rules}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lllrlllr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llr@{}l@{\,}lrr@{}l@{\,}lr@{}}
 \toprule
- & \multicolumn{3}{c}{Regression (\%)} & \multicolumn{3}{c}{Classification (pp)} \\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Rule & Med. & Mean & Worse & Med. & Mean & Worse \\
+ & & \multicolumn{4}{c}{\acrshort{rmse} (\%)} & \multicolumn{4}{c}{\acrshort{ba} (pp)} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Rule & Chosen on & \multicolumn{3}{c}{Median} & Worse & \multicolumn{3}{c}{Median} & Worse \\
 \midrule
-Global recipe (\texttt{bc\_sg\_snv} / \texttt{snv}) & $-10$ & $-13_{[-20,\,-6]}$ & 27 & $+1.2$ & $+4.2_{[+1.6,\,+7.5]}$ & 30 \\
-Family recipe, chosen on the other datasets & $-11$ & $-17_{[-23,\,-11]}$ & 23 & $+1.2$ & $+4.4_{[+1.9,\,+7.7]}$ & 29 \\
-Family recipe, related datasets also held out & $-11$ & $-16_{[-22,\,-10]}$ & 22 & $+1.2$ & $+4.5_{[+1.9,\,+7.5]}$ & 29 \\
-Per-model recipe, chosen on the other datasets & $-10$ & $-14_{[-21,\,-8]}$ & 26 & $+1.2$ & $+4.5_{[+1.8,\,+7.8]}$ & 33 \\
-Per-model recipe, related datasets also held out & $-9$ & $-13_{[-18,\,-7]}$ & 28 & $+1.2$ & $+4.5_{[+1.9,\,+7.7]}$ & 32 \\
-Per-task \acrshort{cv} & $-16$ & $-23_{[-28,\,-19]}$ & 17 & $+1.8$ & $+6.1_{[+3.2,\,+9.7]}$ & 17 \\
+Global & all datasets & $-11$ &  & ${}_{[-16,\,-7]}$ & 29 & $+1$ & $.6$ & ${}_{[+0.6,\,+4.2]}$ & 28 \\
+\addlinespace[2pt]
+\multirow{2}{*}{Family} & other datasets & $-12$ &  & ${}_{[-17,\,-8]}$ & 23 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.4$} & \textcolor{gray}{${}_{[-0.3,\,+1.5]}$} & 43 \\
+ & other families & $-11$ &  & ${}_{[-16,\,-8]}$ & 25 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.4$} & \textcolor{gray}{${}_{[-0.3,\,+1.9]}$} & 42 \\
+\addlinespace[2pt]
+\multirow{2}{*}{Per-model} & other datasets & $-11$ &  & ${}_{[-17,\,-7]}$ & 26 & $+1$ & $.3$ & ${}_{[+0.4,\,+3.4]}$ & 31 \\
+ & other families & $-10$ &  & ${}_{[-15,\,-7]}$ & 25 & $+1$ & $.2$ & ${}_{[+0.4,\,+3.4]}$ & 32 \\
+\addlinespace[2pt]
+Per-task \acrshort{cv} & training folds & $\mathbf{-16}$ &  & ${}_{[-21,\,-11]}$ & 17 & $\mathbf{+1}$ & $\mathbf{.8}$ & ${}_{[+1.1,\,+3.8]}$ & 16 \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Optimistic: chosen in-sample or on folds whose models were trained on the scored spectra}} \\
-Model's best recipe, in-sample & $-11$ & $-16_{[-22,\,-10]}$ & 23 & $+1.3$ & $+5.0_{[+2.4,\,+8.3]}$ & 30 \\
-Per task, chosen on two folds, scored on the third & $-20$ & $-26_{[-32,\,-22]}$ & 15 & $+1.5$ & $+6.1_{[+3.2,\,+9.3]}$ & 26 \\
-Oracle, in-sample & $-24$ & $-32_{[-38,\,-27]}$ & 1 & $+3.9$ & $+8.0_{[+5.3,\,+11.2]}$ & 2 \\
+Oracle & test folds & $-24$ &  & ${}_{[-30,\,-20]}$ & 1 & $+3$ & $.9$ & ${}_{[+2.2,\,+6.8]}$ & 1 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}

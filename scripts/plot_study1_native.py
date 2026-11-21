@@ -6,11 +6,12 @@ Reads ``<analysis-dir>/native/*.csv`` and the normalised-score outputs of the sa
 
   effect_map.pdf               recipe x model family change against none, regression (% RMSE)
                                and classification (pp balanced accuracy), median over (model, target) pairs, with all-model intervals and cost
-  model_vs_recipe.pdf          error above each task's best configuration per model; variance
-                               shares of model, recipe, their interaction and fold noise
+  model_gap.pdf                error above each regression task's best configuration per model (one column)
+  variance_shares.pdf          ANOVA variance shares: model, recipe, interaction, fold noise (one column)
   evidence_ladder.pdf          regression effect by unit of analysis; recipes ranked above none
                                by blocking and test
   sensitivity_vs_heldout.pdf   in-sample fixed-best gain against the gain on held-out datasets
+  model_recipe_change_{regression,classification}.pdf   model x recipe median change against none (ESI)
   selection_by_size.pdf        selection rules on the tiny datasets and on the main grid
   subject_split.pdf            per-spectrum against subject-grouped folds on the six
                                subject-structured targets
@@ -74,6 +75,25 @@ def _save(fig, out: Path, name: str, png: bool) -> None:
 
 # ---------------------------------------------------------------------------------------------
 
+# Colour-bar ticks per task type in the task's own unit, with the worse/better ends labelled; shared
+# by the effect map (Fig. 1) and the recipe-by-model matrix (ESI) so both read the same way.
+CB_TICKS = {"regression": ([20, 10, 0, -10, -20], ["+20% (worse)", "+10", "0", "\u221210", "\u221220% (better)"]),
+            "classification": ([-8, -4, 0, 4, 8], ["\u22128 pp (worse)", "\u22124", "0", "+4", "+8 pp (better)"])}
+
+
+def _colorbar(fig, rect, task: str, sign: int, lim: float):
+    """Horizontal colour bar for a change against none, worse on the left, better on the right."""
+    cax = fig.add_axes(rect)
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim), cmap=CMAP),
+                      cax=cax, orientation="horizontal")
+    ticks, labels = CB_TICKS[task]
+    cb.set_ticks([sign * t for t in ticks])
+    cb.set_ticklabels(labels)
+    cb.ax.tick_params(labelsize=5.5, length=1.5, pad=1)
+    cb.outline.set_visible(False)
+    return cb
+
+
 def effect_map(nat: Path, out: Path, png: bool) -> None:
     fam = pd.read_csv(nat / "family_recipe_effects.csv")
     eff = pd.read_csv(nat / "recipe_effects.csv")
@@ -90,13 +110,11 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
     # balanced accuracy (positive = better).
     # Medians are smaller than the former target means: colour limits and label thresholds
     # follow (5% RMSE, 2 pp balanced accuracy, the MEANINGFUL levels of the analysis).
-    spec = {"regression": dict(sign=-1, lim=20, lab=5, white=15, xl=25, ticks=[-20, 0, 20], unit="%",
-                               cb=([20, 10, 0, -10, -20], ["+20% (worse)", "+10", "0", "−10", "−20% (better)"])),
-            "classification": dict(sign=1, lim=8, lab=2, white=6.5, xl=12, ticks=[-8, 0, 8], unit="pp",
-                                   cb=([-8, -4, 0, 4, 8], ["−8 pp (worse)", "−4", "0", "+4", "+8 pp (better)"]))}
+    spec = {"regression": dict(sign=-1, lim=20, lab=5, white=15, xl=25, ticks=[-20, 0, 20], unit="%"),
+            "classification": dict(sign=1, lim=8, lab=2, white=6.5, xl=12, ticks=[-8, 0, 8], unit="pp")}
     for k, (task, title, x_heat, x_wh) in enumerate([
-            ("regression", "Regression: change in RMSE", 0.15, 0.415),
-            ("classification", "Classification: change in balanced accuracy", 0.535, 0.80)]):
+            ("regression", "Regression: change in RMSE ↓", 0.15, 0.415),
+            ("classification", "Classification: change in BA ↑", 0.535, 0.80)]):
         sp = spec[task]
         lim = sp["lim"]
         t = fam[fam.task_type == task]
@@ -151,22 +169,16 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
         ax2.grid(axis="y", visible=False)
         _clean(ax2, keep=("bottom",))
         ax2.set_xlabel(sp["unit"], fontsize=6, labelpad=1)
-        cax = fig.add_axes([x_heat, 0.035, 0.255, 0.014])
-        cb = fig.colorbar(plt.cm.ScalarMappable(norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim), cmap=CMAP),
-                          cax=cax, orientation="horizontal")
-        ticks, labels = sp["cb"]
-        cb.set_ticks([sp["sign"] * t for t in ticks])
-        cb.set_ticklabels(labels)
-        cb.ax.tick_params(labelsize=5.5, length=1.5, pad=1)
-        cb.outline.set_visible(False)
+        _colorbar(fig, [x_heat, 0.035, 0.255, 0.014], task, sp["sign"], lim)
     ax3 = fig.add_axes([0.915, y0, 0.08, h])
     for i, r in enumerate(order):
         c = cost[r]
-        ax3.barh(i, np.log2(c), height=0.55, color=SKY, lw=0)
+        # two flat colours from the colour bar's ends: faster than none blue, slower orange
+        ax3.barh(i, np.log2(c), height=0.55, color=BETTER if c < 1 else WORSE, lw=0)
         ax3.text(max(np.log2(c), 0) + 0.15, i, f"×{c:.1f}", va="center", fontsize=5.5)
     ax3.set_ylim(len(order) - 0.5, -0.5)
     ax3.set_yticks([])
-    ax3.set_xlim(-0.5, 4.5)
+    ax3.set_xlim(-0.8, 4.2)
     ax3.set_xticks([])  # each bar carries its multiplier
     ax3.axvline(0, color="#555555", lw=0.5)
     ax3.set_title("training\ntime", fontsize=6, pad=3)
@@ -175,13 +187,14 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
     _save(fig, out, "effect_map", png)
 
 
-def model_vs_recipe(nat: Path, out: Path, png: bool) -> None:
+def model_gap_figure(nat: Path, out: Path, png: bool) -> None:
+    """Median RMSE of each model above each regression target's best configuration under none, the
+    global recipe and the per-target oracle (one column)."""
     gap = pd.read_csv(nat / "model_gap.csv")
-    var = pd.read_csv(nat / "variance_summary.csv")
     t = gap[gap.task_type == "regression"].sort_values("gap_none_median_pct").reset_index(drop=True)
     g_reg = pd.read_csv(nat / "global_recipe.csv").set_index("task_type").loc["regression", "recipe"]
-    fig = plt.figure(figsize=(plot_style.TEXT_WIDTH, 3.0))
-    ax = fig.add_axes([0.10, 0.16, 0.48, 0.72])
+    fig = plt.figure(figsize=(plot_style.COLUMN_WIDTH, 2.64))
+    ax = fig.add_axes([0.21, 0.145, 0.76, 0.82])
     for i, r in t.iterrows():
         col = plot_style.FAMILY_COLORS[r.family]
         ax.plot([r.gap_oracle_median_pct, r.gap_none_median_pct], [i, i], color=NEUTRAL, alpha=0.5, lw=1.6,
@@ -200,43 +213,50 @@ def model_vs_recipe(nat: Path, out: Path, png: bool) -> None:
     ax.set_xlim(-5, 290)
     ax.set_xticks([0, 50, 100, 150, 200, 250])
     ax.set_xticklabels(["0", "50", "100", "150", "200", "250"], fontsize=6.5)
-    ax.set_xlabel("RMSE above the task's best configuration (%)", fontsize=6.5)
+    ax.set_xlabel("RMSE ↓ above the task's best configuration (%)", fontsize=6.5)
     ax.grid(axis="y", visible=False)
-    ax.set_title("(a) Distance from the best configuration, per model", fontsize=7.5, loc="left")
     hs = [Line2D([], [], marker="o", ls="", mfc="white", mec=BLACK, ms=4.5, label="no preprocessing"),
           Line2D([], [], marker="o", ls="", color=BLACK, ms=4.5, label=f"global recipe ({g_reg})"),
           Line2D([], [], marker="D", ls="", color=plot_style.RULE_COLORS["oracle"], ms=3.6, label="oracle")]
     ax.legend(handles=hs, fontsize=6, loc="upper right", frameon=True, framealpha=0.95)
+    _save(fig, out, "model_gap", png)
+
+
+def variance_shares_figure(nat: Path, out: Path, png: bool) -> None:
+    """Median per-target shares of model, recipe, interaction and fold noise in the two-way ANOVA
+    (``variance_summary.csv``), for all models and the four TFMs (one column)."""
+    var = pd.read_csv(nat / "variance_summary.csv")
     rows = [("regression", "all", "Regression\nall, N = 14"),
             ("regression", "foundation", "Regression\nTFMs, N = 4"), ("classification", "all", "Classification\nall, N = 15"),
             ("classification", "foundation", "Classification\nTFMs, N = 4")]
-    ax2 = fig.add_axes([0.72, 0.16, 0.26, 0.72])
+    fig = plt.figure(figsize=(plot_style.COLUMN_WIDTH, 1.9))
+    ax2 = fig.add_axes([0.25, 0.24, 0.72, 0.74])
     # Fold noise: the part of the model x recipe sum of squares that fold-to-fold noise alone
     # would produce (df_mr * MS_e), split out of the interaction.
     cols = [BLACK, BETTER, SKY, NEUTRAL]
     names = ["model", "recipe", "model × recipe", "fold noise"]
     for i, (task, sub, lab) in enumerate(rows):
         v = var[(var.task_type == task) & (var.subset == sub)].iloc[0]
-        vals = [v.mean_share_model, v.mean_share_recipe, v.mean_share_interaction_net, v.mean_share_noise]
+        # medians over targets (the paper's summary); they need not sum to one
+        vals = [v.median_share_model, v.median_share_recipe, v.median_share_interaction_net, v.median_share_noise]
         left = 0.0
         for x, c, n in zip(vals, cols, names):
             ax2.barh(i, x, left=left, color=c, height=0.62, lw=0, label=n if i == 0 else None)
-            if x >= 0.08:
-                ax2.text(left + x / 2, i, f"{100 * x:.0f}", ha="center", va="center", fontsize=6,
+            if x >= 0.06:
+                ax2.text(left + x / 2, i, f"{100 * x:.0f}", ha="center", va="center", fontsize=6.5,
                          color="#1a1a1a" if c in (SKY, NEUTRAL) else "white")
             left += x + 0.006
     ax2.set_yticks(range(len(rows)))
-    ax2.set_yticklabels([r[2] for r in rows], fontsize=6)
+    ax2.set_yticklabels([r[2] for r in rows], fontsize=6.5)
     ax2.set_ylim(len(rows) - 0.5, -0.5)
     ax2.set_xlim(0, 1.03)
     ax2.set_xticks([0, 0.5, 1])
-    ax2.set_xticklabels(["0", "50", "100%"], fontsize=6.5)
+    ax2.set_xticklabels(["0%", "50%", "100%"], fontsize=6.5)
     ax2.grid(False)
-    ax2.set_title("(b) Variance shares per task", fontsize=7.5, loc="left")
-    ax2.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.4, -0.06), ncol=2, frameon=False,
-               handlelength=1.0, columnspacing=0.8)
+    ax2.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.42, -0.14), ncol=4, frameon=False,
+               handlelength=1.0, columnspacing=0.9)
     _clean(ax2)
-    _save(fig, out, "model_vs_recipe", png)
+    _save(fig, out, "variance_shares", png)
 
 
 def evidence_ladder(nat: Path, out: Path, png: bool) -> None:
@@ -268,22 +288,39 @@ def evidence_ladder(nat: Path, out: Path, png: bool) -> None:
 
 
 def sensitivity_vs_heldout(analysis_dir: Path, nat: Path, out: Path, png: bool) -> None:
-    # Halves of whole dataset families; the per-dataset split is
-    # heldout_fixed_best.csv.
+    # Halves of whole dataset families; the per-dataset split is heldout_fixed_best.csv. Change
+    # against none in the native metric.
     ho = pd.read_csv(analysis_dir / "heldout_fixed_best_family.csv")
+    # interval: dataset-clustered bootstrap that reruns the 200 splits in every resample
+    # (heldout_bootstrap.py)
+    hb = pd.read_csv(analysis_dir / "heldout_bootstrap.csv")
+    ho = ho.merge(hb[["task_type", "model", "heldout_median", "ci_lo", "ci_hi"]], on=["task_type", "model"])
+    assert np.allclose(ho["heldout_median"], ho["heldout_native_median_med"])
     gains = pd.read_csv(nat / "model_gains.csv")
     fam = {m: f for m, f in zip(gains.model, gains.family) if not m.startswith("[")}
-    fig, axes = plt.subplots(1, 3, figsize=(plot_style.TEXT_WIDTH, 3.0), gridspec_kw={"wspace": 0.75})
-    for ax, task, title in [(axes[0], "regression", "(a) Regression, global score"),
-                            (axes[1], "classification", "(b) Classification, global score")]:
-        t = ho[(ho.task_type == task) & ho.model.isin(list(fam))].sort_values("full_insample_gain_global_norm").reset_index(drop=True)
+    fig, axes = plt.subplots(1, 2, figsize=(plot_style.TEXT_WIDTH, 2.8), gridspec_kw={"wspace": 0.55})
+    # Native effects are stored lower = better: log RMSE ratio, minus the balanced-accuracy change.
+    conv = {"regression": lambda v: 100 * (np.exp(v) - 1), "classification": lambda v: -100 * np.asarray(v)}
+    panels = [
+        (axes[0], "regression", "(a) Regression, RMSE ↓", "change in RMSE against none (%)"),
+        (axes[1], "classification", "(b) Classification, BA ↑", "change in BA (pp)"),
+    ]
+    for ax, task, title, xlabel in panels:
+        t = ho[(ho.task_type == task) & ho.model.isin(list(fam))].copy()
+        f = conv[task]
+        # medians over the targets: in-sample over
+        # all targets; held out over the evaluation half's targets, summarized over the 200 splits
+        t["ins"], t["mean"] = f(t.full_insample_native_median), f(t.heldout_native_median_med)
+        lo, hi = f(t["ci_lo"]), f(t["ci_hi"])
+        t["lo"], t["hi"] = np.minimum(lo, hi), np.maximum(lo, hi)
+        # a gain is negative in RMSE, positive in balanced accuracy
+        t["stable"] = t["hi"] < 0 if task == "regression" else t["lo"] > 0
+        t = t.sort_values("ins", ascending=task != "regression").reset_index(drop=True)
         for i, r in t.iterrows():
-            stable = r["heldout_gain_global_norm_p2.5"] > 0
             col = plot_style.FAMILY_COLORS[fam[r.model]]
-            ax.plot([r["heldout_gain_global_norm_p2.5"], r["heldout_gain_global_norm_p97.5"]], [i, i],
-                    color=col, lw=1.0, alpha=0.9 if stable else 0.45, solid_capstyle="round")
-            ax.plot(r.heldout_gain_global_norm_mean, i, "o", ms=4, color=col if stable else "white", mec=col, mew=0.9)
-            ax.plot(r.full_insample_gain_global_norm, i, "|", ms=7, color=BLACK, mew=1.0)
+            ax.plot([r.lo, r.hi], [i, i], color=col, lw=1.0, alpha=0.9 if r.stable else 0.45, solid_capstyle="round")
+            ax.plot(r["mean"], i, "o", ms=4, color=col if r.stable else "white", mec=col, mew=0.9)
+            ax.plot(r.ins, i, "|", ms=7, color=BLACK, mew=1.0)
         ax.axvline(0, color="#444444", lw=0.6)
         ax.set_yticks(range(len(t)))
         ax.set_yticklabels([short(m) for m in t.model], fontsize=6)
@@ -291,39 +328,68 @@ def sensitivity_vs_heldout(analysis_dir: Path, nat: Path, out: Path, png: bool) 
             lab.set_color(plot_style.FAMILY_COLORS[fam[m]])
             lab.set_fontweight("bold")
         ax.set_ylim(len(t) - 0.5, -0.5)
-        ax.set_xlabel("gain over none", fontsize=6.5)
+        ax.set_xlabel(xlabel, fontsize=6.5)
         ax.tick_params(labelsize=6)
         ax.grid(axis="y", visible=False)
         ax.set_title(title, fontsize=7.5, loc="left")
-    # (c): same half-splits and the same fixed-best choice as (a), scored in RMSE.
-    pc = lambda v: 100 * (np.exp(v) - 1)
-    g = ho[(ho.task_type == "regression") & ho.model.isin(list(fam))].assign(family=lambda x: x.model.map(fam))
-    g = g.sort_values("full_insample_native_effect", ascending=False).reset_index(drop=True)
-    ax = axes[2]
-    for i, r in g.iterrows():
-        col = plot_style.FAMILY_COLORS[r.family]
-        stable = r["heldout_native_effect_p97.5"] < 0
-        ax.plot([pc(r["heldout_native_effect_p2.5"]), pc(r["heldout_native_effect_p97.5"])], [i, i], color=col, lw=1.0,
-                alpha=0.9 if stable else 0.45, solid_capstyle="round")
-        ax.plot(pc(r.heldout_native_effect_mean), i, "o", ms=4, color=col if stable else "white", mec=col, mew=0.9)
-        ax.plot(pc(r.full_insample_native_effect), i, "|", ms=7, color=BLACK, mew=1.0)
-    ax.axvline(0, color="#444444", lw=0.6)
-    ax.set_yticks(range(len(g)))
-    ax.set_yticklabels([short(m) for m in g.model], fontsize=6)
-    for lab, f in zip(ax.get_yticklabels(), g.family):
-        lab.set_color(plot_style.FAMILY_COLORS[f])
-        lab.set_fontweight("bold")
-    ax.set_ylim(len(g) - 0.5, -0.5)
-    ax.set_xlabel("change in RMSE against none (%)", fontsize=6.5)
-    ax.tick_params(labelsize=6)
-    ax.grid(axis="y", visible=False)
-    ax.set_title("(c) Regression, RMSE", fontsize=7.5, loc="left")
     hs = [Line2D([], [], marker="|", ls="", color=BLACK, ms=7, mew=1.0, label="in-sample"),
           Line2D([], [], marker="o", ls="", color=BLACK, ms=4, label="held out, interval excludes 0"),
           Line2D([], [], marker="o", ls="", mfc="white", mec=BLACK, ms=4, label="held out, interval includes 0")]
     fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01))
-    fig.subplots_adjust(left=0.09, right=0.99, top=0.9, bottom=0.25)
+    fig.subplots_adjust(left=0.11, right=0.99, top=0.91, bottom=0.24)
     _save(fig, out, "sensitivity_vs_heldout", png)
+
+
+def model_recipe_change(analysis_dir: Path, nat: Path, out: Path, png: bool) -> None:
+    """Model x recipe median change against none over the model's targets (ESI), one file per task
+    type; recipes in the order of the effect map, models grouped by family."""
+    from recipe_rule import median_points
+    w = pd.read_csv(analysis_dir / "within_cell_ranks.csv")
+    gains = pd.read_csv(nat / "model_gains.csv")
+    fam = {m: f for m, f in zip(gains.model, gains.family) if not m.startswith("[")}
+    allm = pd.read_csv(nat / "family_recipe_effects.csv")
+    allm = allm[allm.family == "All models"]
+    order = allm[allm.task_type == "regression"].sort_values("median_pct").recipe.tolist()
+    spec = {"regression": dict(sign=-1, lim=20, fmt="{:+.0f}", white=15, label="median change in RMSE ↓ against none (%)"),
+            "classification": dict(sign=1, lim=8, fmt="{:+.1f}", white=6.5,
+                                   label="median change in BA ↑ against none (pp)")}
+    for task, sp in spec.items():
+        rows = {}
+        for m, g in w[w.task_type == task].groupby("model"):
+            W = g.pivot_table(index="key", columns="recipe", values="score")
+            E = (np.log(W.div(W["none"], axis=0)) if task == "regression" else -(W.sub(W["none"], axis=0)))
+            pts = median_points(E.drop(columns="none"), task)  # lower = better
+            rows[m] = pts if task == "regression" else -pts  # % RMSE, or pp of balanced accuracy
+        M = pd.DataFrame(rows).T[order]
+        models = [m for f in plot_style.FAMILY_ORDER for m in M.index if fam[m] == f]
+        M = M.loc[models]
+        fig, ax = plt.subplots(figsize=(plot_style.TEXT_WIDTH, 0.19 * len(models) + 1.3))
+        lim = sp["lim"]
+        ax.imshow(sp["sign"] * np.clip(M.to_numpy(), -lim, lim), cmap=CMAP,
+                  norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim), aspect="auto")
+        for i in range(M.shape[0]):
+            for j in range(M.shape[1]):
+                v = M.iat[i, j]
+                ax.text(j, i, sp["fmt"].format(v).replace("-", "\u2212"), ha="center", va="center", fontsize=4.6,
+                        color="white" if abs(v) >= sp["white"] else "#1a1a1a")
+        ax.set_xticks(range(len(order)))
+        ax.set_xticklabels(order, rotation=60, ha="right", fontsize=5.5, family="monospace")
+        ax.set_yticks(range(len(models)))
+        ax.set_yticklabels([short(m) for m in models], fontsize=6)
+        for lab, m in zip(ax.get_yticklabels(), models):
+            lab.set_color(plot_style.FAMILY_COLORS[fam[m]])
+            lab.set_fontweight("bold")
+        ax.set_xticks(np.arange(-0.5, len(order)), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(models)), minor=True)
+        ax.grid(False)
+        ax.grid(which="minor", color="white", lw=0.6)
+        ax.tick_params(which="both", length=0)
+        _clean(ax, keep=())
+        ax.set_title(sp["label"], fontsize=7, loc="left")
+        fig.subplots_adjust(left=0.1, right=0.995, top=0.90, bottom=0.2)
+        cb = _colorbar(fig, [0.62, 0.955, 0.3, 0.016], task, sp["sign"], lim)
+        cb.ax.xaxis.set_ticks_position("top")
+        _save(fig, out, f"model_recipe_change_{task}", png)
 
 
 def target_medians(pairs: pd.DataFrame, rules: list[str]) -> pd.DataFrame:
@@ -369,7 +435,7 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
     ax.set_yticks(np.log(1 + np.array(ticks) / 100))
     ax.set_yticklabels([f"{v:+d}" if v else "0" for v in ticks])
     ax.set_ylim(bottom, top)
-    ax.set_ylabel("Δ RMSE vs. none (%)", fontsize=6.5)
+    ax.set_ylabel("Δ RMSE ↓ vs. none (%)", fontsize=6.5)
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels([f"{labels[g]}\nN = {(t.n_lo == g).sum()}" for g in groups], fontsize=6)
     ax.set_xlabel("spectra per task", fontsize=6.5)
@@ -403,7 +469,7 @@ def subject_split(nat: Path, per_spectrum_cd: Path, out: Path, png: bool) -> Non
     ax.set_yticks(range(len(mc)))
     ax.set_yticklabels([names[k] for k in mc.key], fontsize=6)
     ax.set_ylim(len(mc) - 0.5, -0.5)
-    ax.set_xlabel("median balanced accuracy over configurations", fontsize=6.5)
+    ax.set_xlabel("median BA over configurations", fontsize=6.5)
     ax.set_title("(a) Inner validation vs test", fontsize=7.5, loc="left")
     ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec="#333333", ms=4,
                               label="inner bagged validation (per spectrum)"),
@@ -445,9 +511,11 @@ def main() -> None:
     nat = args.native_dir or args.analysis_dir / "native"
     args.out_dir.mkdir(parents=True, exist_ok=True)
     effect_map(nat, args.out_dir, args.png)
-    model_vs_recipe(nat, args.out_dir, args.png)
+    model_gap_figure(nat, args.out_dir, args.png)
+    variance_shares_figure(nat, args.out_dir, args.png)
     evidence_ladder(nat, args.out_dir, args.png)
     sensitivity_vs_heldout(args.analysis_dir, nat, args.out_dir, args.png)
+    model_recipe_change(args.analysis_dir, nat, args.out_dir, args.png)
     selection_by_size(nat, args.out_dir, args.png)
     subject_split(nat, args.per_spectrum_cd, args.out_dir, args.png)
 

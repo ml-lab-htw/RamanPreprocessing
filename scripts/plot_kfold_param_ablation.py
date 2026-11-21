@@ -88,6 +88,10 @@ KNOB_SPECS = {
     "lvse": dict(title="LVSE local-region SVD features", primary="prep_lvse_n_regions",
                  primary_label="number of regions", log=False,
                  secondary="prep_lvse_k_per_region", secondary_label="components per region"),
+    "avgpool": dict(title="Average pooling", primary="prep_avgpool_size",
+                    primary_label="window (channels)", log=True, secondary=None, secondary_label=None),
+    "decimate": dict(title="Decimation", primary="prep_decimate_step",
+                     primary_label="stride (channels)", log=True, secondary=None, secondary_label=None),
 }
 
 TASK_TYPE_ORDER = ["classification", "regression"]

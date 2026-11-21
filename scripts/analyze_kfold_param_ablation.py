@@ -39,8 +39,7 @@ tuning them change Study 1's conclusions?". Primary outputs:
       protocol compatibility (split identity, bag folds, time limits).
 Audit only (earlier framing, unchanged): effects, aggregates, verdict, rank_flips
 (sign flip of the method-vs-none advantage across swept values, within-knob+none pool),
-method_vs_none, coverage. Study 8 (analyze_param_hpo_generalization.py) is the out-of-sample
-check of per-dataset tuning.
+method_vs_none, coverage.
 
 Repeats: only repeat 0 -- one 3-fold CV run, as in
 Study 1 -- is analysed by default (--repeats, default [0]). The filter is applied to every fold
@@ -50,7 +49,7 @@ repeats 1-2 exist on disk and are deliberately unused; pass --repeats 0 1 2 for 
 Standalone:
     python scripts/analyze_kfold_param_ablation.py \
         --fold-scores results/kfold/v1/analysis/study2/study2_fold_scores_htw_20261021.csv
-    (fold-score CSV written on HTW by scripts/extract_kfold_fold_scores.py; without
+    (fold-score CSV written where the fits are by scripts/extract_kfold_fold_scores.py; without
     --fold-scores the local pickles under --data-root are parsed instead)
 """
 
@@ -73,7 +72,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from analyze_param_ablation import (  # noqa: E402
     _variants, _effects, _aggregate, _verdicts, _json_params, _point, _default_mask,
 )
-from analyze_prep_effects import _dataset_cluster_resample, _rank_and_norm, median_rule_wide, recipe_cost  # noqa: E402
+from analyze_prep_effects import _dataset_cluster_resample, _rank_and_norm, median_rule_wide  # noqa: E402
 
 # AutoGluon/tabarena's default per-model framework name (the "<key>_c<config_index+1>_BAG_L<n>"
 # convention used for results/kfold/v1/data's directory names) does not match RamanBench's own
@@ -218,7 +217,7 @@ def _load_fold_table(data_root: Path, variants: pd.DataFrame, dataset_metadata: 
     """One row per (variant-or-none, model, key, repeat, fold) result, with protocol fields.
 
     Source is either ``--fold-scores`` CSVs written by ``scripts/extract_kfold_fold_scores.py``
-    where the pickles live (the complete Study 2 tree is HTW-only; see that script's docstring),
+    where the pickles live (the complete sweep tree is not published; see that script's docstring),
     or, with no CSV given, the local pickles parsed in-process with the same extractor. Either
     way every row passes the same checks the pickle loaders above apply: metric policy from the
     result's own problem_type, task name == path key, n_classes cross-check.
@@ -323,7 +322,7 @@ def _none_from_folds(folds: pd.DataFrame) -> pd.DataFrame:
 STUDY1_RECIPE_BY_GROUP = {
     "sg": "sg", "asls": "bc", "derivative": "sg_d1_snv", "airpls": "airpls_snv",
     "arpls": "arpls_snv", "emsc": "emsc", "wavelet": "wavelet_bc_snv", "crr": "crr_snv",
-    "gcu": "gcu", "lvse": "lvse",
+    "gcu": "gcu", "lvse": "lvse", "avgpool": "avgpool", "decimate": "decimate",
 }
 STUDY1_DIR = REPO_ROOT / "results" / "main_grid" / "analysis"
 # Published per-fold scores of the complete parameter sweep (swept variants and the method-alone
@@ -475,7 +474,7 @@ def _load_scores(data_root: Path, variants: pd.DataFrame, dataset_metadata: dict
 # two sides of the comparison, so for these groups only, "none" is restricted to repeat=0 --
 # matching the new groups' own single-repeat depth and leaving num_bag_folds (3 vs mostly 8) as
 # the one remaining, accepted difference.
-NEW_PROTOCOL_GROUPS = {"crr", "gcu", "lvse"}
+NEW_PROTOCOL_GROUPS = {"crr", "gcu", "lvse", "avgpool", "decimate"}  # pooling
 
 
 def _none_scores(data_root: Path, dataset_metadata: dict) -> pd.DataFrame:
@@ -607,11 +606,22 @@ def _rank_flips(scores: pd.DataFrame, none: pd.DataFrame) -> pd.DataFrame:
 
 AGG_UNITS = ("target", "dataset", "domain")
 SCALES = {  # scale name -> per-cell gain column (variant minus default variant, same model/target)
-    "s1_within": "gain_s1_within",   # Study 1 within-model pool, repeat 0 (Study 1's protocol)
+    "native": "gain_native",         # change against the default in the native metric, gain > 0:
+                                     # -log(RMSE ratio) or the balanced-accuracy difference (fraction)
+    "s1_within": "gain_s1_within",   # Study 1 within-model pool, repeat 0 (Study 1's protocol; audit)
     "s1_global": "gain_s1_global",   # Study 1 global pool, repeat 0
     "knob": "delta",                 # existing within-knob scale (_effects), --repeats (default 0)
 }
-SELECT_SCALE = "s1_within"  # Study 1's own fixed-best criterion is mean within-model norm
+# The paper's primary measure is the change in the native metric: the
+# best swept value is the one with the largest mean native gain over the default, targets weighted
+# equally (the target mean of tab:study1_recipe_ranks).
+SELECT_SCALE = "native"
+
+
+def native_gain(score: pd.Series, reference: pd.Series, direction: pd.Series) -> pd.Series:
+    """Gain of ``score`` over ``reference`` (same cell), higher = better: the balanced-accuracy
+    difference where higher is better (direction 1), minus the log ratio where lower is (RMSE)."""
+    return pd.Series(np.where(direction > 0, score - reference, -np.log(score / reference)), index=score.index)
 
 
 class _UnitPoint:
@@ -685,7 +695,7 @@ def _scope_best(frame: pd.DataFrame, unit: str, n_boot: int, seed_key: str, defa
         out[f"gain_{s}"] = float(point[s][best_i])
         out[f"default_check_{s}"] = float(point[s][variants.index(default_variant)]) if default_variant in variants else np.nan
     # The best variant per scale on its own (for audit: does the knob scale pick the same value?)
-    for s in ("knob", "s1_global"):
+    for s in ("knob", "s1_within", "s1_global"):
         if not np.all(np.isnan(point[s])):
             own = int(np.nanargmax(point[s]))
             out[f"best_variant_own_{s}"] = variants[own]
@@ -722,24 +732,34 @@ def _study1_reference(s1: pd.DataFrame, oracle: pd.DataFrame, models: list[str],
     sub = s1[(s1["task_type"] == task) & s1["model"].isin(models) & s1["key"].isin(keys)]
     if sub.empty:
         return {}
-    none = sub[sub["recipe"] == "none"].set_index(["model", "key"])[["within_norm_score", "global_norm_score"]]
+    none = sub[sub["recipe"] == "none"].set_index(["model", "key"])[["within_norm_score", "global_norm_score", "score"]]
+    direction = 1.0 if bool(sub["higher_better"].iloc[0]) else -1.0
 
-    def vs_none(rows: pd.DataFrame) -> tuple[float, float]:
+    def with_none(rows: pd.DataFrame) -> pd.DataFrame:
         rows = rows.join(none, on=["model", "key"], rsuffix="_none")
-        rows = rows.assign(dw=rows["within_norm_score"] - rows["within_norm_score_none"],
-                           dg=rows["global_norm_score"] - rows["global_norm_score_none"])
-        return (_point(rows.assign(delta=rows["dw"]), unit), _point(rows.assign(delta=rows["dg"]), unit))
+        return rows.assign(dw=rows["within_norm_score"] - rows["within_norm_score_none"],
+                           dg=rows["global_norm_score"] - rows["global_norm_score_none"],
+                           dn=native_gain(rows["score"], rows["score_none"], pd.Series(direction, index=rows.index)))
+
+    def vs_none(rows: pd.DataFrame) -> tuple[float, float, float]:
+        rows = with_none(rows)
+        return tuple(_point(rows.assign(delta=rows[c]), unit) for c in ("dn", "dw", "dg"))
 
     out = {}
     if recipe is not None:
-        out["s1_recipe_vs_none_within"], out["s1_recipe_vs_none_global"] = vs_none(sub[sub["recipe"] == recipe])
+        (out["s1_recipe_vs_none_native"], out["s1_recipe_vs_none_within"],
+         out["s1_recipe_vs_none_global"]) = vs_none(sub[sub["recipe"] == recipe])
     fb = oracle[(oracle["task_type"] == task)].set_index("model")["fixed_best_recipe"]
     fb_rows = sub[sub["recipe"] == sub["model"].map(fb)]
-    out["s1_fixed_best_vs_none_within"], out["s1_fixed_best_vs_none_global"] = vs_none(fb_rows)
-    # Leading recipe on these cells (pooled over the scope's models), minus none.
-    lead = sub.groupby("recipe")["within_norm_score"].mean().idxmax()
+    (out["s1_fixed_best_vs_none_native"], out["s1_fixed_best_vs_none_within"],
+     out["s1_fixed_best_vs_none_global"]) = vs_none(fb_rows)
+    # Leading recipe on these cells (pooled over the scope's models, largest mean native gain over
+    # none), minus none.
+    gains = with_none(sub[sub["recipe"] != "none"])
+    lead = gains.groupby("recipe").apply(lambda g: _point(g.assign(delta=g["dn"]), unit), include_groups=False).idxmax()
     out["s1_leading_recipe_here"] = lead
-    out["s1_leading_vs_none_within"], out["s1_leading_vs_none_global"] = vs_none(sub[sub["recipe"] == lead])
+    (out["s1_leading_vs_none_native"], out["s1_leading_vs_none_within"],
+     out["s1_leading_vs_none_global"]) = vs_none(sub[sub["recipe"] == lead])
     full = oracle[(oracle["task_type"] == task) & oracle["model"].isin(models)]
     out["s1_fixed_best_gain_within_full_corpus"] = float(full["gain_within_norm"].mean()) if not full.empty else np.nan
     return out
@@ -747,8 +767,8 @@ def _study1_reference(s1: pd.DataFrame, oracle: pd.DataFrame, models: list[str],
 
 def _best_by_family(cells: pd.DataFrame, variants: pd.DataFrame, parameter_cols: list[str],
                     s1: pd.DataFrame, oracle: pd.DataFrame, n_boot: int) -> pd.DataFrame:
-    """Primary Study 2 summary: per knob group x task stratum x
-    {overall, family, model} x aggregation unit -- default value, best swept value (on Study 1's
+    """Primary sweep summary: per knob group x task stratum x
+    {overall, family, model} x aggregation unit -- default value, best swept value (largest native gain; was Study 1's
     within-model scale), its gain over the default on the Study 1 within-model, Study 1 global
     and within-knob scales with dataset-clustered CIs, how many best-variant cells beat Study
     1's best recipe (unclipped > 1), and the Study 1 reference magnitudes on the same cells."""
@@ -811,6 +831,22 @@ def _global_table(pool: pd.DataFrame, higher_better: bool) -> pd.DataFrame:
     return pd.DataFrame(out, columns=["model", "key", "recipe", "global_norm_score"])
 
 
+def _native_recipe_order(pool: pd.DataFrame, keys_by_model: dict, higher_better: bool) -> pd.DataFrame:
+    """Per model: recipes ordered by the median native gain over none across the model's targets
+    (the order of the paper's change against none; none itself has gain 0), recipe name breaking
+    ties. Column ``norm`` holds the median gain (kept name: read by the rank-flip table)."""
+    out = []
+    for m, keys in keys_by_model.items():
+        w = pool[(pool["model"] == m) & pool["key"].isin(keys)].pivot_table(index="key", columns="recipe", values="score")
+        if w.empty:
+            continue
+        g = (w.sub(w["none"], axis=0) if higher_better else -np.log(w.div(w["none"], axis=0))).median()
+        agg = g.rename("norm").reset_index().assign(model=m).sort_values(["norm", "recipe"], ascending=[False, True], kind="stable")
+        agg["position"] = np.arange(1, len(agg) + 1)
+        out.append(agg)
+    return pd.concat(out, ignore_index=True)
+
+
 def _recipe_order(within: pd.DataFrame) -> pd.DataFrame:
     """Per model: recipes ordered by mean within-model norm (Study 1's fixed-best criterion),
     mean within-rank breaking ties, recipe name last."""
@@ -821,21 +857,37 @@ def _recipe_order(within: pd.DataFrame) -> pd.DataFrame:
     return agg
 
 
+def _median_choice(cells: pd.DataFrame, group: str, task: str, level: str, default_variant: str) -> dict:
+    """Best swept value per model family or model: the largest median native gain against the
+    default over its (model, target) pairs, a tie going to the default -- the selection of
+    tab:study2_best (sweep_best_median) (medians; the
+    largest mean over targets of best_by_family.csv before)."""
+    from sweep_best_median import pick_best
+    sub = cells[(cells["knob_group"] == group) & (cells["classification_subtype"] == task)]
+    out = {}
+    for label, s in sub.groupby("model_family" if level == "family" else "model"):
+        w = s.pivot_table(index=["model", "key"], columns="variant", values="gain_native")
+        assert not w.isna().any().any(), f"{group} {task} {label}: swept values cover different pairs"
+        variants = list(w.columns)
+        out[label] = variants[pick_best(np.median(w.to_numpy(), axis=0), variants, default_variant)]
+    return out
+
+
 def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame,
-                       cost: dict[str, pd.Series]) -> tuple[pd.DataFrame, pd.DataFrame]:
+                       cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Does replacing a Study 1 recipe's default parameters with the Study 2 best value change
     Study 1's conclusions? For each knob group with a Study 1 recipe R, task stratum and
-    selection (per-family best, per-model best; chosen on the Study 1 within-model scale at the
-    target aggregation unit), on the overlap targets:
+    selection (per-family best, per-model best; chosen by _median_choice, the largest median native
+    gain over the (model, target) pairs), on the overlap targets:
       s1      : Study 1 as published (restricted to these targets);
       default : R's scores replaced by Study 2's default-variant scores (repeat 0) -- a control
                 that isolates run-to-run/protocol differences (different runs, bag folds) from
                 tuning;
       tuned   : R's scores replaced by the best variant's scores (repeat 0).
-    Every recipe's within-model norm is recomputed per (model, target) after the replacement,
-    then recipes are reordered by mean within-model score. The model's best recipe ("fixed_best_*"
+    Every recipe's median native change against none is recomputed per model after the
+    replacement, and recipes are reordered by it. The model's best recipe ("fixed_best_*"
     columns) is chosen by the median rule (``recipe_rule.median_rule``, as in Study 1) on the arm's
-    raw scores, ``cost`` per task type breaking ties. Reported per model: R's
+    raw scores. Reported per model: R's
     position among the 23 recipes, the model's best recipe, Spearman of the 23-recipe order
     (tuned vs default), and -- second table -- the model order under R on the global scale
     (15 Study 1 models; GPU models keep their Study 1 R scores)."""
@@ -853,7 +905,7 @@ def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame,
         g_r0 = r0[r0["knob_group"] == group]
         default_variant = gsel["default_variant"].iloc[0]
         for level, lsel in gsel.groupby("aggregation_level"):
-            choice = dict(zip(lsel["model_family_or_model"], lsel["best_variant"]))
+            choice = _median_choice(cells, group, task, level, default_variant)
             models = sorted(g_r0["model"].unique())
             family_of = s1_task.drop_duplicates("model").set_index("model")["model_family"]
             pick = {m: choice.get(family_of.get(m) if level == "family" else m) for m in models}
@@ -885,9 +937,7 @@ def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame,
                 arms[arm] = arm_pool
             orders, globals_ = {}, {}
             for arm, pool in arms.items():
-                within = _within_table(pool[pool["model"].isin(models)], higher_better)
-                within = within[within.apply(lambda r: r["key"] in keys_by_model.get(r["model"], ()), axis=1)]
-                orders[arm] = _recipe_order(within)
+                orders[arm] = _native_recipe_order(pool[pool["model"].isin(models)], keys_by_model, higher_better)
                 glob = _global_table(pool, higher_better)
                 globals_[arm] = glob[glob["recipe"] == recipe].groupby("model")["global_norm_score"].mean()
             for m in models:
@@ -900,7 +950,7 @@ def _study1_rank_flips(s1: pd.DataFrame, r0: pd.DataFrame, best: pd.DataFrame,
                 for arm, pool in arms.items():
                     w = pool[(pool["model"] == m) & pool["key"].isin(keys_by_model[m])].pivot_table(
                         index="key", columns="recipe", values="score")
-                    fb[arm] = median_rule_wide(w, higher_better, cost[task])
+                    fb[arm] = median_rule_wide(w, higher_better)
                 recipe_rows.append({
                     "knob_group": group, "task_type": task, "selection": level, "model": m,
                     "model_family": family_of.get(m), "study1_recipe": recipe,
@@ -968,6 +1018,7 @@ def _default_vs_study1(folds: pd.DataFrame, r0: pd.DataFrame, s1: pd.DataFrame,
     cell["rel_diff"] = (cell["score_r0"] - cell["score"]).abs() / cell["score"].abs().clip(lower=1e-12)
     cell["identical"] = cell["rel_diff"] <= S1_TIE_RTOL
     cell["abs_diff_s1_within"] = (cell["s1_within"] - cell["within_norm_score"]).abs()
+    cell["abs_diff_native"] = native_gain(cell["score_r0"], cell["score"], cell["direction"]).abs()
     # Per-fold identity.
     f2 = folds[(folds["repeat"] == 0)][["variant", "model", "key", "fold", "score", "n_bag_folds"]]
     f1 = s1_cells[["recipe", "model", "key", "fold", "score", "n_bag_folds"]].rename(
@@ -986,6 +1037,7 @@ def _default_vs_study1(folds: pd.DataFrame, r0: pd.DataFrame, s1: pd.DataFrame,
                     frac_same_split=("same_split", "mean"),
                     median_rel_diff=("rel_diff", "median"),
                     mean_abs_diff_s1_within=("abs_diff_s1_within", "mean"),
+                    mean_abs_diff_native=("abs_diff_native", "mean"),
                     mean_signed_diff_s1_within=("s1_within", "mean"),
                     s1_within_study1=("within_norm_score", "mean"),
                     n_bag_folds_s2=("n_bag_folds_r0", lambda s: ";".join(sorted(set(";".join(s).split(";"))))))
@@ -1107,7 +1159,7 @@ def main() -> None:
                         help="Defaults to <results-root>/kfold/v1/data.")
     parser.add_argument("--fold-scores", nargs="*", default=_default_fold_scores(),
                         help="Per-fold score CSV(s) from scripts/extract_kfold_fold_scores.py, used "
-                             "INSTEAD of parsing local pickles (the complete Study 2 tree is HTW-only).")
+                             "INSTEAD of parsing local pickles (the complete sweep tree is not published).")
     parser.add_argument("--config-dir", default=str(REPO_ROOT / "configs" / "param_ablation"))
     parser.add_argument("--variant-prefix", default="paramabl_",
                         help="Prefix stripped from each config's output_dir to get its "
@@ -1230,7 +1282,9 @@ def main() -> None:
     # ---- Study 1 scale (primary) ----
     study1_dir = Path(args.study1_dir)
     s1 = pd.read_csv(study1_dir / "within_cell_ranks.csv")
-    s1_cells = pd.read_csv(study1_dir / "cell_scores.csv", low_memory=False)
+    s1_cells_path = study1_dir / "cell_scores.csv"   # in the published tree: the fold scores next to the analysis
+    s1_cells = pd.read_csv(s1_cells_path if s1_cells_path.is_file() else study1_dir.parent / "fold_scores.csv.gz",
+                           low_memory=False)
     s1_cells["n_train"] = s1_cells["rel_path"].map(train_sizes)
     oracle = pd.read_csv(study1_dir / "oracle_vs_used.csv")
     r0 = _repeat0_scores(folds[folds["variant"] != "none"])
@@ -1241,9 +1295,11 @@ def main() -> None:
         if mask.sum() == 1:
             default_of[group] = gv.loc[mask, "variant"].iloc[0]
     r0["is_default"] = r0["variant"] == r0["knob_group"].map(default_of)
-    base = (r0[r0["is_default"]][["knob_group", "model", "key", "s1_within", "s1_global"]]
-            .rename(columns={"s1_within": "default_s1_within", "s1_global": "default_s1_global"}))
+    base = (r0[r0["is_default"]][["knob_group", "model", "key", "s1_within", "s1_global", "score_r0"]]
+            .rename(columns={"s1_within": "default_s1_within", "s1_global": "default_s1_global",
+                             "score_r0": "default_score_r0"}))
     cells = r0.merge(base, on=["knob_group", "model", "key"], how="inner")
+    cells["gain_native"] = native_gain(cells["score_r0"], cells["default_score_r0"], cells["direction"])
     cells["gain_s1_within"] = cells["s1_within"] - cells["default_s1_within"]
     cells["gain_s1_global"] = cells["s1_global"] - cells["default_s1_global"]
     cells = cells.merge(effects[["variant", "model", "key", "delta"]], on=["variant", "model", "key"], how="left")
@@ -1277,10 +1333,7 @@ def main() -> None:
 
     best = _best_by_family(cells, variants, parameter_cols, s1, oracle, args.bootstrap)
     best.to_csv(out_dir / "kfold_param_ablation_best_by_family.csv", index=False)
-    s1_long = (s1_cells[s1_cells["repeat"] == 0].groupby(["task_type", "model", "key", "recipe"], as_index=False)
-               ["time_train_s"].mean())
-    cost = {t: recipe_cost(g) for t, g in s1_long.groupby("task_type")}
-    recipe_flips, model_flips = _study1_rank_flips(s1, r0[r0["s1_within"].notna()], best, cost)
+    recipe_flips, model_flips = _study1_rank_flips(s1, r0[r0["s1_within"].notna()], best, cells)
     recipe_flips.to_csv(out_dir / "kfold_param_ablation_study1_rank_flips.csv", index=False)
     model_flips.to_csv(out_dir / "kfold_param_ablation_study1_model_order.csv", index=False)
     agree_cells, agree = _default_vs_study1(folds, r0, s1, s1_cells, variants)

@@ -20,7 +20,10 @@ import json
 from functools import cache
 from importlib import resources
 
-FAMILIES = ("Chemometric", "Kernel methods", "Tree ensembles", "Deep learning", "Tabular foundation")
+# The model families as the paper names them; the keys are the names in the result files and configs.
+FAMILY_NAMES = {"Chemometric": "Chemometric", "Kernel methods": "Kernel method", "Tree ensembles": "Tree ensembles",
+                "Deep learning": "Deep networks", "Tabular foundation": "Tabular foundation models"}
+FAMILIES = tuple(FAMILY_NAMES.values())
 
 
 @cache
@@ -87,5 +90,6 @@ def default_recipe(task_type: str, *, family: str | None = None, model: str | No
 
 
 def model_family(model: str) -> str:
-    """The family of a benchmark model key (e.g. ``"PLS"`` -> ``"Chemometric"``)."""
+    """The family of a benchmark model key, as the paper names it (e.g. ``"TABICLV2"`` ->
+    ``"Tabular foundation models"``)."""
     return _data("defaults.json")["model_family"][model]

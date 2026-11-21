@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Scan Pipeline-B result trees for each fit's training and inference time (compute accounting).
 
-Runs on HTW, where the complete trees are; writes one CSV per call that
+Runs on the cluster, where the complete trees are; writes one CSV per call that
 the compute summaries are built from. Read-only on the trees.
 
 The per-study fold-score CSVs (``extract_kfold_fold_scores.py``) keep ``time_train_s`` only; this

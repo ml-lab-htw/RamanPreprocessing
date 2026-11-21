@@ -80,7 +80,7 @@ def test_ranking_agreement_detects_concordant_family():
         scores = np.arange(8, dtype=float) if family == "A" else rng.permutation(8).astype(float)
         for recipe, s in zip(recipes, scores):
             rows.append({"metric": "rmse", "dataset": f"D{d}", "family": family,
-                         "variant": recipe, "norm_score": s / 7.0})
+                         "variant": recipe, "nat": s / 7.0})
     out = s5.ranking_agreement(pd.DataFrame(rows))
     a = out[out["family"].eq("A")].iloc[0]
     assert a["kendalls_w"] == pytest.approx(1.0)

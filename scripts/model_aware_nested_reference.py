@@ -7,9 +7,9 @@ scored fold (the models scored on the other two folds were trained partly on its
 paper's headline per-task rule is the nested one: per (target, model, outer fold) the recipe with
 the best bagged out-of-fold validation score inside the training fold
 (``analyze_study1_native_effects.nested_pairs``). This script scores that nested pick on the same
-scale as the routers (the model's within-model score on the outer test fold, averaged over the
-three folds) and compares it with ``transferred`` from ``per_pair.csv``: targets weighted
-equally, family-clustered bootstrap intervals, as in ``select_recipe_model_aware.summarise``.
+scale as the routers (the model's gain against ``none`` on the outer test fold, averaged over the
+three folds) and compares it with ``transferred`` from ``per_pair.csv``: difference of the medians over
+the (model, target) pairs, family-clustered bootstrap.
 
     python scripts/model_aware_nested_reference.py
 """
@@ -27,13 +27,12 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
 from analyze_study1_native_effects import load_pred_metrics, tr  # noqa: E402
 from recipe_rule import nested_pick  # noqa: E402
-from select_recipe_from_descriptors import boot_ci  # noqa: E402
+from select_recipe_from_descriptors import median_boot_ci, with_points  # noqa: E402
 from select_recipe_model_aware import load_tensor  # noqa: E402
 
 
-
 def nested_scores(D: dict, pm: pd.DataFrame) -> pd.DataFrame:
-    """Within-model test score of the nested pick per (key, model), mean over the three folds."""
+    """Test gain of the nested pick per (key, model), mean over the three folds."""
     ki = {k: i for i, k in enumerate(D["keys"])}
     mi = {m: i for i, m in enumerate(D["models"])}
     ri = {r: i for i, r in enumerate(D["recipes"])}
@@ -83,17 +82,17 @@ def main() -> None:
 
     rows = []
     for g, pg in allp.groupby("group"):
-        tgt = pg.groupby(["method", "key", "unit"])["score"].mean().reset_index()
-        base = tgt[tgt["method"] == "transferred"].set_index("key")["score"]
-        for m, sub in tgt.groupby("method"):
-            s, un = sub.set_index("key")["score"], sub.set_index("key")["unit"]
-            d = s - base.loc[s.index]
-            lo, hi = boot_ci(d, un, args.bootstrap)
-            pairs = pg[pg["method"] == m]
-            rows.append(dict(group=g, method=m, n_targets=len(s), mean=s.mean(),
-                             worse_than_none=(pairs["score"] < pairs["none_score"] - 1e-12).mean(),
-                             vs_transferred=d.mean(), vs_transferred_lo=lo, vs_transferred_hi=hi))
-    summ = pd.DataFrame(rows).sort_values(["group", "mean"], ascending=[True, False])
+        # difference of the medians over the (model, target) pairs
+        base = pg[pg["method"] == "transferred"].set_index(["key", "model"])["score"]
+        for m, sub in pg.groupby("method"):
+            s = sub.set_index(["key", "model"])
+            assert not s.index.duplicated().any() and s.index.isin(base.index).all(), m
+            gain, lo, hi = median_boot_ci(s["score"], s["unit"], args.bootstrap, ref=base.loc[s.index])
+            rows.append(with_points(dict(group=g, method=m, n_targets=sub["key"].nunique(), n_pairs=len(s),
+                                         median=float(s["score"].median()),
+                                         worse_than_none=(sub["score"] < sub["none_score"] - 1e-12).mean(),
+                                         vs_transferred=gain, vs_transferred_lo=lo, vs_transferred_hi=hi), g))
+    summ = pd.DataFrame(rows).sort_values(["group", "median"], ascending=[True, False])
     summ.to_csv(out_dir / "nested_reference.csv", index=False)
     print(summ.round(3).to_string(index=False))
 

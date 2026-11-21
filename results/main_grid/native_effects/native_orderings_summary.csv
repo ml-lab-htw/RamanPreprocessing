@@ -1,0 +1,17 @@
+task_type,ordering,spearman_vs_reference,place_of_none,n_better_than_none,first,second,n_recipes
+regression,median_all,1.0,23,22,bc_snv_avgpool,bc_sg_snv,25
+regression,median_no_constant,0.9984615384615384,23,22,bc_snv_avgpool,bc_sg_snv,25
+regression,median_no_sers,0.9946153846153847,23,22,bc_snv_avgpool,bc_sg_snv,25
+regression,median_sers_only,0.7953846153846152,22,21,wavelet_bc_snv,bc_snv_avgpool,25
+regression,median_no_largest,1.0,23,22,bc_snv_avgpool,bc_sg_snv,25
+regression,mean_target,1.0,23,22,snv,bc_snv_avgpool,25
+regression,mean_dataset,0.9084615384615384,23,22,bc_snv_avgpool,sg_rubberband_snv,25
+regression,mean_domain,0.8869230769230768,23,22,bc_snv_avgpool,snv,25
+classification,median_all,1.0,21,20,sg_rubberband_snv,sg_d1_snv,25
+classification,median_no_constant,0.9953795789608034,22,21,sg_rubberband_snv,sg_d1_snv,25
+classification,median_no_sers,0.8256598111207881,21,20,sg_rubberband_snv,bc_snv_avgpool,25
+classification,median_sers_only,0.8271084470436386,19,18,sg_d1_snv,snv,25
+classification,median_no_largest,0.9269049632754798,21,20,sg_rubberband_snv,bc_snv_avgpool,25
+classification,mean_target,1.0,24,23,sg_rubberband_snv,bc_snv_avgpool,25
+classification,mean_dataset,1.0,24,23,sg_rubberband_snv,bc_snv_avgpool,25
+classification,mean_domain,0.936923076923077,21,20,sg_rubberband_snv,snv,25

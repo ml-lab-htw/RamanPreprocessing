@@ -27,7 +27,7 @@
 # observed for a specific model in this tier (tree ensembles RF/GBM/XGB on the largest datasets
 # are the most likely candidates, not PLS/RIDGE/KNN/PCALDA/SVM).
 
-# HTW SLURM worker for RamanPreprocessing's Pipeline B (repeated k-fold) jobs --
+# SLURM worker for RamanPreprocessing's Pipeline B (repeated k-fold) jobs --
 # BATCHED variant. One SLURM array TASK now processes BATCH_SIZE (default 50)
 # CONSECUTIVE jobspec lines in a sequential loop, instead of
 # cluster/run_kfold_experiment.sbatch's original one-line-per-task granularity.

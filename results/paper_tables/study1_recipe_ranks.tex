@@ -1,40 +1,43 @@
-\begin{table*}[tbp]
+\begin{table}[t]
 \centering
 \renewcommand{\baselinestretch}{1}\footnotesize
-\caption{\textbf{In regression nine recipes score clearly above no preprocessing, led by five with overlapping intervals; in classification no recipe's interval lies entirely above that of no preprocessing; in neither task type does one recipe stand out as best.}
-Recipes ending in \acrshort{snv} lead in both task types; training times relative to \texttt{none} are in \cref{fig:effect_map}.
-Score: mean within-model normalised score (\cref{sec:outcomes}); $^{*}$: not separated from the best-ranked recipe by the Nemenyi test; $\Delta$: change against \texttt{none}, mean over targets; Med.: median over (model, target) pairs; $\pm$: share of pairs at least 5\% or 2\,pp better / worse than \texttt{none}; subscripts: 95\% bootstrap intervals; rows sorted by regression score.}
+\caption{\textbf{Most recipes lower the regression error significantly, few raise \acrlong{ba}.}
+$\Delta$\acrshort{rmse}, $\Delta$\acrshort{ba}: median change against \texttt{none} over (model, target) pairs, as subscript the 25th--75th percentile of the pairs; gray where the 95\% bootstrap interval of the median includes zero (not significant); Worse: share of pairs at least 5\% or 2\,pp worse than \texttt{none}; rows sorted by $\Delta$\acrshort{rmse}.}
 \label{tab:study1_recipe_ranks}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lllll@{\hspace{18pt}}llll@{}}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lr@{}l@{\,}lr@{\hspace{8pt}}r@{}l@{\,}lr@{}}
 \toprule
- & \multicolumn{4}{c}{Regression (\acrshort{rmse})} & \multicolumn{4}{c}{Classification (balanced accuracy)} \\
+ & \multicolumn{4}{c}{Regression} & \multicolumn{4}{c}{Classification} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
-Recipe & Score $\uparrow$ & $\Delta$ (\%) $\downarrow$ & Med. & $\pm5\%$ & Score $\uparrow$ & $\Delta$ (pp) $\uparrow$ & Med. & $\pm2$\,pp \\
+Recipe & \multicolumn{3}{c}{$\Delta$\acrshort{rmse} (\%) $\downarrow$} & Worse (\%) & \multicolumn{3}{c}{$\Delta$\acrshort{ba} (pp) $\uparrow$} & Worse (\%) \\
 \midrule
-\texttt{wavelet\_bc\_snv} & $0.33_{[0.26,\,0.38]}^{*}$ & $-13_{[-20,\,-5]}$ & $-10$ & 60/21 & $0.30_{[0.20,\,0.40]}^{*}$ & $+4.5_{[+1.4,\,+8.2]}$ & $+1.3$ & 42/16 \\
-\texttt{bc\_sg\_snv} & $0.33_{[0.27,\,0.39]}^{*}$ & $-13_{[-20,\,-6]}$ & $-10$ & 61/20 & $0.30_{[0.21,\,0.41]}^{*}$ & $+4.5_{[+1.5,\,+8.0]}$ & $+1.5$ & 45/19 \\
-\texttt{emsc} & $0.32_{[0.24,\,0.37]}$ & $-11_{[-18,\,-3]}$ & $-7$ & 55/18 & $0.17_{[0.09,\,0.26]}$ & $+0.2_{[-3.1,\,+3.0]}$ & $+0.2$ & 33/28 \\
-\texttt{snv} & $0.31_{[0.26,\,0.36]}^{*}$ & $-14_{[-20,\,-9]}$ & $-8$ & 60/13 & $0.29_{[0.19,\,0.39]}^{*}$ & $+4.2_{[+1.6,\,+7.5]}$ & $+1.2$ & 44/12 \\
-\texttt{gcu\_lvse} & $0.31_{[0.23,\,0.42]}$ & $-10_{[-16,\,-5]}$ & $-6$ & 52/24 & $0.32_{[0.20,\,0.45]}^{*}$ & $+2.3_{[+0.9,\,+3.8]}$ & $+0.5$ & 32/16 \\
-\texttt{prep\_ensemble} & $0.30_{[0.25,\,0.36]}$ & $-9_{[-16,\,-4]}$ & $-5$ & 50/20 & $0.23_{[0.15,\,0.32]}$ & $+1.0_{[-1.6,\,+3.3]}$ & $+0.3$ & 31/19 \\
-\texttt{bc\_sg\_msc} & $0.30_{[0.24,\,0.34]}$ & $-7_{[-15,\,+2]}$ & $-9$ & 57/22 & $0.16_{[0.10,\,0.22]}$ & $+0.3_{[-3.5,\,+3.7]}$ & $+0.5$ & 36/31 \\
-\texttt{msc} & $0.29_{[0.23,\,0.34]}$ & $-11_{[-17,\,-5]}$ & $-8$ & 58/14 & $0.17_{[0.09,\,0.25]}$ & $-0.9_{[-4.6,\,+2.3]}$ & $+0.0$ & 31/29 \\
-\texttt{sg\_rubberband\_snv} & $0.28_{[0.23,\,0.33]}$ & $-14_{[-21,\,-8]}$ & $-8$ & 59/20 & $0.33_{[0.24,\,0.43]}^{*}$ & $+4.7_{[+2.0,\,+8.0]}$ & $+1.6$ & 48/13 \\
-\texttt{gcu} & $0.27_{[0.19,\,0.36]}$ & $-7_{[-12,\,-3]}$ & $-4$ & 49/29 & $0.21_{[0.10,\,0.35]}$ & $+0.6_{[-1.8,\,+2.7]}$ & $-0.1$ & 34/30 \\
-\texttt{bc\_snv} & $0.26_{[0.18,\,0.32]}$ & $-11_{[-18,\,-3]}$ & $-8$ & 58/21 & $0.27_{[0.18,\,0.39]}^{*}$ & $+4.3_{[+1.2,\,+7.8]}$ & $+1.3$ & 45/22 \\
-\texttt{all} & $0.24_{[0.18,\,0.32]}$ & $-8_{[-16,\,+1]}$ & $-7$ & 53/31 & $0.25_{[0.17,\,0.33]}$ & $+3.3_{[+0.2,\,+6.2]}$ & $+0.6$ & 40/31 \\
-\texttt{sg\_d1\_snv} & $0.24_{[0.18,\,0.28]}$ & $-8_{[-15,\,+0]}$ & $-7$ & 55/25 & $0.33_{[0.23,\,0.43]}^{*}$ & $+4.3_{[+1.0,\,+7.8]}$ & $+1.6$ & 47/20 \\
-\texttt{lvse} & $0.22_{[0.16,\,0.32]}$ & $-4_{[-11,\,+2]}$ & $-1$ & 42/36 & $0.25_{[0.17,\,0.35]}$ & $+1.7_{[+0.2,\,+3.1]}$ & $+0.0$ & 26/19 \\
-\texttt{crr\_snv} & $0.19_{[0.14,\,0.26]}$ & $-7_{[-14,\,-0]}$ & $-4$ & 49/24 & $0.29_{[0.17,\,0.42]}^{*}$ & $+3.1_{[-0.0,\,+6.3]}$ & $+0.8$ & 40/16 \\
-\texttt{arpls\_snv} & $0.19_{[0.10,\,0.27]}$ & $-7_{[-15,\,+3]}$ & $-6$ & 52/26 & $0.21_{[0.13,\,0.30]}$ & $+3.3_{[-0.4,\,+7.2]}$ & $+0.8$ & 43/25 \\
-\texttt{airpls\_snv} & $0.18_{[0.13,\,0.25]}$ & $-8_{[-16,\,+1]}$ & $-6$ & 53/25 & $0.28_{[0.18,\,0.40]}^{*}$ & $+4.5_{[+1.6,\,+8.0]}$ & $+1.3$ & 43/14 \\
-\texttt{sg} & $0.17_{[0.13,\,0.24]}$ & $-0_{[-1,\,+1]}$ & $+0$ & 13/10 & $0.19_{[0.12,\,0.29]}$ & $+0.1_{[-0.2,\,+0.3]}$ & $+0.0$ & 4/4 \\
-\texttt{bc\_sg} & $0.16_{[0.12,\,0.22]}$ & $-7_{[-13,\,-3]}$ & $-2$ & 42/22 & $0.21_{[0.12,\,0.29]}$ & $+1.9_{[+0.2,\,+3.7]}$ & $+0.6$ & 28/22 \\
-\texttt{none} & $0.15_{[0.11,\,0.21]}$ & -- & -- & -- & $0.19_{[0.11,\,0.28]}$ & -- & -- & -- \\
-\texttt{bc} & $0.14_{[0.09,\,0.20]}$ & $-6_{[-11,\,-2]}$ & $-2$ & 38/23 & $0.19_{[0.11,\,0.26]}$ & $+1.9_{[+0.2,\,+3.5]}$ & $+0.3$ & 27/21 \\
-\texttt{stdscale} & $0.14_{[0.10,\,0.19]}$ & $+2_{[-1,\,+6]}$ & $+0$ & 13/21 & $0.19_{[0.10,\,0.30]}$ & $+0.1_{[-0.3,\,+0.6]}$ & $-0.0$ & 8/12 \\
-\texttt{sg\_d2\_snv} & $0.12_{[0.07,\,0.17]}$ & $+5_{[-5,\,+19]}$ & $-1$ & 41/37 & $0.21_{[0.11,\,0.33]}$ & $+1.5_{[-2.6,\,+5.5]}$ & $+1.0$ & 39/33 \\
+\texttt{bc\_snv\_avgpool} & $-11$ &  & ${}_{\,-29\,\ldots\,+2}$ & 20 & $+1$ & $.3$ & ${}_{\,-0.9\,\ldots\,+8.9}$ & 19 \\
+\texttt{bc\_sg\_snv} & $-10$ &  & ${}_{\,-27\,\ldots\,+1}$ & 20 & \textcolor{gray}{$+1$} & \textcolor{gray}{$.4$} & \textcolor{gray}{${}_{\,-1.0\,\ldots\,+8.3}$} & 20 \\
+\texttt{wavelet\_bc\_snv} & $-10$ &  & ${}_{\,-27\,\ldots\,+2}$ & 21 & \textcolor{gray}{$+1$} & \textcolor{gray}{$.1$} & \textcolor{gray}{${}_{\,-0.9\,\ldots\,+8.7}$} & 17 \\
+\texttt{bc\_sg\_msc} & $-8$ &  & ${}_{\,-25\,\ldots\,+2}$ & 22 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{\,-3.1\,\ldots\,+5.0}$} & 31 \\
+\texttt{sg\_rubberband\_snv} & $-8$ &  & ${}_{\,-25\,\ldots\,+1}$ & 19 & $+1$ & $.6$ & ${}_{\,-0.1\,\ldots\,+6.9}$ & 13 \\
+\texttt{snv} & $-8$ &  & ${}_{\,-23\,\ldots\,-0}$ & 13 & $+1$ & $.3$ & ${}_{\,-0.2\,\ldots\,+6.2}$ & 11 \\
+\texttt{bc\_snv} & $-8$ &  & ${}_{\,-24\,\ldots\,+2}$ & 21 & $+1$ & $.3$ & ${}_{\,-1.4\,\ldots\,+8.0}$ & 22 \\
+\texttt{msc} & $-8$ &  & ${}_{\,-21\,\ldots\,+0}$ & 14 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{\,-2.8\,\ldots\,+3.0}$} & 30 \\
+\texttt{sg\_d1\_snv} & $-7$ &  & ${}_{\,-23\,\ldots\,+5}$ & 25 & \textcolor{gray}{$+1$} & \textcolor{gray}{$.5$} & \textcolor{gray}{${}_{\,-0.9\,\ldots\,+8.4}$} & 21 \\
+\texttt{emsc} & $-7$ &  & ${}_{\,-23\,\ldots\,+1}$ & 18 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{\,-2.3\,\ldots\,+3.3}$} & 28 \\
+\texttt{all} & $-6$ &  & ${}_{\,-24\,\ldots\,+10}$ & 31 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.6$} & \textcolor{gray}{${}_{\,-3.3\,\ldots\,+7.1}$} & 31 \\
+\texttt{airpls\_snv} & $-6$ &  & ${}_{\,-21\,\ldots\,+5}$ & 25 & $+1$ & $.3$ & ${}_{\,-0.9\,\ldots\,+7.7}$ & 14 \\
+\texttt{gcu\_lvse} & $-5$ &  & ${}_{\,-21\,\ldots\,+5}$ & 26 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.4$} & \textcolor{gray}{${}_{\,-1.1\,\ldots\,+3.5}$} & 18 \\
+\texttt{arpls\_snv} & $-5$ &  & ${}_{\,-20\,\ldots\,+5}$ & 26 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.8$} & \textcolor{gray}{${}_{\,-1.8\,\ldots\,+6.9}$} & 25 \\
+\texttt{prep\_ensemble} & $-5$ &  & ${}_{\,-20\,\ldots\,+2}$ & 20 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.3$} & \textcolor{gray}{${}_{\,-1.3\,\ldots\,+2.6}$} & 21 \\
+\texttt{crr\_snv} & $-4$ &  & ${}_{\,-18\,\ldots\,+5}$ & 25 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.8$} & \textcolor{gray}{${}_{\,-1.1\,\ldots\,+5.4}$} & 15 \\
+\texttt{gcu} & $-3$ &  & ${}_{\,-18\,\ldots\,+8}$ & 30 & \textcolor{gray}{$-0$} & \textcolor{gray}{$.1$} & \textcolor{gray}{${}_{\,-2.4\,\ldots\,+3.6}$} & 30 \\
+\texttt{bc\_sg} & $-2$ &  & ${}_{\,-15\,\ldots\,+3}$ & 21 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.5$} & \textcolor{gray}{${}_{\,-1.2\,\ldots\,+2.3}$} & 23 \\
+\texttt{bc} & $-2$ &  & ${}_{\,-12\,\ldots\,+3}$ & 22 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{\,-1.2\,\ldots\,+2.3}$} & 20 \\
+\texttt{sg\_d2\_snv} & \textcolor{gray}{$-1$} &  & \textcolor{gray}{${}_{\,-16\,\ldots\,+21}$} & 37 & \textcolor{gray}{$+1$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{\,-4.1\,\ldots\,+6.1}$} & 33 \\
+\texttt{lvse} & \textcolor{gray}{$-0$} &  & \textcolor{gray}{${}_{\,-15\,\ldots\,+12}$} & 38 & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{\,-1.5\,\ldots\,+1.7}$} & 21 \\
+\texttt{avgpool} & \textcolor{gray}{$-0$} &  & \textcolor{gray}{${}_{\,-5\,\ldots\,+2}$} & 14 & \textcolor{gray}{$+0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{\,-0.4\,\ldots\,+1.1}$} & 10 \\
+\texttt{sg} & \textcolor{gray}{$+0$} &  & \textcolor{gray}{${}_{\,-2\,\ldots\,+1}$} & 10 & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{\,-0.2\,\ldots\,+0.5}$} & 4 \\
+\texttt{stdscale} & \textcolor{gray}{$+0$} &  & \textcolor{gray}{${}_{\,-0\,\ldots\,+5}$} & 25 & \textcolor{gray}{$-0$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{\,-0.7\,\ldots\,+0.2}$} & 13 \\
+\texttt{decimate} & \textcolor{gray}{$+0$} &  & \textcolor{gray}{${}_{\,-2\,\ldots\,+5}$} & 25 & \textcolor{gray}{$-0$} & \textcolor{gray}{$.1$} & \textcolor{gray}{${}_{\,-1.3\,\ldots\,+0.5}$} & 17 \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}%
+}
+\end{table}
