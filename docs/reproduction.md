@@ -44,7 +44,7 @@ The descriptor-selector outputs (`results/descriptor_selector/`) were computed o
 
 ## 3. Refitting (cluster)
 
-The fits that enter the analyses took about 15,000 training hours (13,700 for the CPU models, 1,300 for the GPU models), of which the benchmark took about 1,200 CPU and 1,200 GPU hours (see `notebooks/00_overview.ipynb`). Most ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs.
+The fits that enter the analyses took about 15,100 training hours (13,800 for the CPU models, 1,300 for the GPU models), of which the benchmark took about 1,200 CPU and 1,200 GPU hours (see `notebooks/00_overview.ipynb`). Most ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs.
 
 ### Environment
 
