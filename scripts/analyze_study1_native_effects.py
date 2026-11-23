@@ -488,11 +488,12 @@ def variance_summary(dec: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def model_gap(cfg: pd.DataFrame, fixed_best: dict) -> pd.DataFrame:
+def model_gap(cfg: pd.DataFrame, fixed_best: dict, nested: pd.DataFrame | None = None) -> pd.DataFrame:
     """Distance to each target's best configuration (relative RMSE above it, balanced accuracy
     below it), median over the model's targets, under none, snv, the global recipe
-    (``global_recipe``), the model's best recipe (``fixed_best``) and the per-target oracle, and
-    over all its configurations (``gap_all``). The paper's cross-model measure."""
+    (``global_recipe``), the model's best recipe (``fixed_best``), per-task CV (``nested``: the
+    recipe chosen per training fold, its test-fold scores averaged over the folds) and the
+    per-target oracle, and over all its configurations (``gap_all``)."""
     rows = []
     for task in STRATA:
         g_task = global_recipe(cfg, task)
@@ -501,10 +502,17 @@ def model_gap(cfg: pd.DataFrame, fixed_best: dict) -> pd.DataFrame:
             best = d.groupby("key")["score"].min()
             d = d.assign(gap=d["score"] / d["key"].map(best) - 1.0)
             winners = d.loc[d.groupby("key")["score"].idxmin(), "model"].value_counts()
+            gap_of = lambda score, key: score / key.map(best) - 1.0  # noqa: E731
         else:  # balanced accuracy below the best configuration, as a fraction
             best = d.groupby("key")["score"].max()
             d = d.assign(gap=d["key"].map(best) - d["score"])
             winners = d.loc[d.groupby("key")["score"].idxmax(), "model"].value_counts()
+            gap_of = lambda score, key: key.map(best) - score  # noqa: E731
+        if nested is not None:
+            nt = nested[nested["task_type"] == task]
+            nt = nt.assign(gap=gap_of(nt["nested_score"], nt["key"]))
+            # can be slightly negative: the fold-wise choice may beat every single configuration's fold mean
+            assert nt["gap"].notna().all(), "per-task CV on a target without a best configuration"
         for m, g in d.groupby("model"):
             rows.append({"task_type": task, "model": m, "family": FAMILY[m],
                          "gap_none_median_pct": 100 * g[g.recipe == "none"].gap.median(),
@@ -513,6 +521,9 @@ def model_gap(cfg: pd.DataFrame, fixed_best: dict) -> pd.DataFrame:
                          "gap_fixed_best_median_pct": 100 * g[g.recipe == fixed_best[(task, m)]].gap.median(),
                          "gap_all_median_pct": 100 * g.gap.median(),
                          "gap_oracle_median_pct": 100 * g.groupby("key").gap.min().median(),
+                         **({} if nested is None else {
+                             "gap_nested_median_pct": 100 * nt[nt.model == m].gap.median(),
+                             "n_targets_nested": int((nt.model == m).sum())}),
                          "n_targets_best_config": int(winners.get(m, 0)), "n_targets": g.key.nunique()})
     return pd.DataFrame(rows)
 
@@ -820,7 +831,8 @@ def load_pred_metrics(paths: list[Path], cells: pd.DataFrame) -> pd.DataFrame:
 
 def nested_pairs(pm: pd.DataFrame) -> pd.DataFrame:
     """Per (model, target): the recipe with the best bagged out-of-fold validation score inside
-    each training fold, scored on that fold's test fold against ``none``, averaged over folds."""
+    each training fold, scored on that fold's test fold against ``none``, averaged over folds
+    (``nested``); ``nested_score``: the chosen recipes' test-fold scores averaged over folds."""
     pairs = []
     for task in STRATA:
         d = pm[pm["task_type"] == task]
@@ -830,8 +842,10 @@ def nested_pairs(pm: pd.DataFrame) -> pd.DataFrame:
                 continue
             pick = nested_pick(tr(x["val_score"], task))  # internal scale: lower is better
             pairs.append({"task_type": task, "model": m, "dataset": ds, "key": k, "fold": f, "pick": pick,
-                          "nested": float(tr(x.loc[pick, "score"], task) - tr(x.loc["none", "score"], task))})
-    return pd.DataFrame(pairs).groupby(["task_type", "model", "dataset", "key"], as_index=False)["nested"].mean()
+                          "nested": float(tr(x.loc[pick, "score"], task) - tr(x.loc["none", "score"], task)),
+                          "nested_score": float(x.loc[pick, "score"])})
+    return (pd.DataFrame(pairs).groupby(["task_type", "model", "dataset", "key"], as_index=False)
+            [["nested", "nested_score"]].mean())
 
 
 def nested_selection(P: pd.DataFrame, boot: Boot, out_dir: Path) -> pd.DataFrame:
@@ -924,7 +938,7 @@ def main() -> None:
     dec = variance_decomposition(cells, pd.read_csv(args.analysis_dir / "collapse_flags.csv"))
     dec.to_csv(out / "variance_decomposition.csv", index=False)
     variance_summary(dec).to_csv(out / "variance_summary.csv", index=False)
-    model_gap(cfg, info["fixed_best"]).to_csv(out / "model_gap.csv", index=False)
+    model_gap(cfg, info["fixed_best"], nested).to_csv(out / "model_gap.csv", index=False)
     strata(cfg, info, boot, out).to_csv(out / "strata.csv", index=False)
     noise_budget(cells).to_csv(out / "noise_budget.csv", index=False)
     many_to_one(long).to_csv(out / "many_to_one.csv", index=False)

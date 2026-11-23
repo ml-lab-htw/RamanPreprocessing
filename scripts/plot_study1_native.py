@@ -189,7 +189,9 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
 
 def model_gap_figure(nat: Path, out: Path, png: bool) -> None:
     """Median RMSE of each model above each regression target's best configuration under none, the
-    global recipe and the per-target oracle (one column)."""
+    global recipe, per-task CV and the per-target oracle (one column). Markers in the
+    family colour by shape (open circle none, filled circle global recipe, square per-task CV); the oracle
+    in its rule colour."""
     gap = pd.read_csv(nat / "model_gap.csv")
     t = gap[gap.task_type == "regression"].sort_values("gap_none_median_pct").reset_index(drop=True)
     g_reg = pd.read_csv(nat / "global_recipe.csv").set_index("task_type").loc["regression", "recipe"]
@@ -201,6 +203,7 @@ def model_gap_figure(nat: Path, out: Path, png: bool) -> None:
                 solid_capstyle="round", zorder=1)
         ax.plot(r.gap_none_median_pct, i, "o", ms=4.5, mfc="white", mec=col, mew=1.0, zorder=3)
         ax.plot(r.gap_global_median_pct, i, "o", ms=4.5, color=col, mec="white", mew=0.4, zorder=3)
+        ax.plot(r.gap_nested_median_pct, i, "s", ms=3.8, color=col, mec="white", mew=0.4, zorder=4)
         ax.plot(r.gap_oracle_median_pct, i, "D", ms=3.6, color=plot_style.RULE_COLORS["oracle"], mec="white", mew=0.3, zorder=3)
     ax.set_yticks(range(len(t)))
     ax.set_yticklabels([short(m) for m in t.model], fontsize=6.5)
@@ -217,6 +220,7 @@ def model_gap_figure(nat: Path, out: Path, png: bool) -> None:
     ax.grid(axis="y", visible=False)
     hs = [Line2D([], [], marker="o", ls="", mfc="white", mec=BLACK, ms=4.5, label="no preprocessing"),
           Line2D([], [], marker="o", ls="", color=BLACK, ms=4.5, label=f"global recipe ({g_reg})"),
+          Line2D([], [], marker="s", ls="", color=BLACK, ms=3.8, label="per-task CV"),
           Line2D([], [], marker="D", ls="", color=plot_style.RULE_COLORS["oracle"], ms=3.6, label="oracle")]
     ax.legend(handles=hs, fontsize=6, loc="upper right", frameon=True, framealpha=0.95)
     _save(fig, out, "model_gap", png)
