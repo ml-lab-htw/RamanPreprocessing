@@ -29,10 +29,10 @@ Every default input points to the published files, so a bare run reproduces the 
 | airPLS printed against reference form | `results/parameter_sweep/airpls_check/scores.csv` | `python scripts/airpls_check_summary.py --old <scores.csv> --out <new CSV>` |
 | airPLS form, tree ensembles | `results/design_checks/airpls_reference_trees/fold_scores.csv.gz`, `results/main_grid/prediction_metrics.csv.gz` | `python scripts/airpls_reference_trees.py --out-dir <new dir>` |
 | Small data | the `fold_scores*.csv.gz` files and `validation_scores.csv.gz` in `results/small_data/`, `configs/small_n_study/manifest_bench_v1.json` | `python scripts/analyze_small_n_study.py --out-dir <new dir>`; `python scripts/tiny_mechanism_check.py --out-dir <new dir>` |
-| Replicate averaging | `results/spectral_quality/replicate_averaging/scores.csv.gz` | `python scripts/analyze_replicate_averaging.py --scores <file> --out-dir <new dir>` |
-| Cross-instrument averaging | `results/spectral_quality/cross_instrument_averaging/scores.csv.gz` | `python scripts/analyze_cross_instrument_averaging.py --scores <file> --out-dir <new dir>` |
+| Replicate averaging | `results/spectral_quality/replicate_averaging/scores.csv.gz`, `scores_gpu.csv.gz` | `python scripts/analyze_replicate_averaging.py --scores <both files> --out-dir <new dir>` |
+| Cross-instrument averaging | `results/spectral_quality/cross_instrument_averaging/scores.csv.gz`, `scores_gpu.csv.gz` | `python scripts/analyze_cross_instrument_averaging.py --scores <both files> --out-dir <new dir>` |
 | Microgel fingerprint region | `results/region_and_family_checks/microgel_region/fingerprint_*fold_scores.csv.gz`, the benchmark's fold scores | `python scripts/analyze_microgel_fp_kfold.py --fp-scores <the two files> --out-dir <new dir>` |
-| Sugar acquisition time, Sugar range, MSC fitting region | the benchmark's fold scores, `results/region_and_family_checks/analysis/cell_scores.csv.gz`, `results/region_and_family_checks/fold_scores_gpu_regions.csv.gz` | `python scripts/analyze_region_checks_all_models.py --out-dir <new dir>` |
+| Sugar acquisition time, Sugar range, MSC fitting region | the benchmark's fold scores, `results/region_and_family_checks/analysis/cell_scores.csv.gz`, `results/region_and_family_checks/fold_scores_gpu_regions.csv.gz`, `fold_scores_gpu_pooling_refit.csv.gz` | `python scripts/analyze_region_checks_all_models.py --out-dir <new dir>` |
 | Dataset families (not in the paper) | `results/region_and_family_checks/fold_scores*.csv.gz` and the `refit_*` files | `python scripts/analyze_study5_kfold.py --refit-fold-scores <the refit and pooling files> --out-dir <new dir>` |
 | Descriptor selectors | `results/main_grid/fold_scores.csv.gz` and `analysis/degenerate_pools.csv`, `results/descriptor_selector/meta_features_{v3,v4}_benchmark.csv` and `fold_descriptors.csv` | `python scripts/select_recipe_from_descriptors.py --out-dir <new dir>` and `python scripts/select_recipe_model_aware.py --out-dir <new dir>` (both need the `selector` extra), then `model_aware_vs_family.py --per-pair <new dir>/per_pair.csv`, `model_aware_subset.py` and `model_aware_nested_reference.py --model-aware-dir <new dir>` |
 | Compute | `results/compute/fits.csv.gz` | `python scripts/collect_compute_used.py --out-dir <new dir>` |
@@ -44,7 +44,7 @@ The descriptor-selector outputs (`results/descriptor_selector/`) were computed o
 
 ## 3. Refitting (cluster)
 
-The fits that enter the analyses took about 15,100 training hours (13,800 for the CPU models, 1,300 for the GPU models), of which the benchmark took about 1,200 CPU and 1,200 GPU hours (see `notebooks/00_overview.ipynb`). Most ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs.
+The fits that enter the analyses took about 15,100 training hours (13,700 for the CPU models, 1,500 for the GPU models), of which the benchmark took about 1,200 CPU and 1,200 GPU hours (see `notebooks/00_overview.ipynb`). Most ran on a SLURM cluster with 64-core AMD EPYC nodes and NVIDIA A100 GPUs.
 
 ### Environment
 

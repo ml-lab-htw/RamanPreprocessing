@@ -1,8 +1,8 @@
 {
  "complete": {
   "status": "pass",
-  "valid_cells": 3744,
-  "expected_cells": 3744,
+  "valid_cells": 6552,
+  "expected_cells": 6552,
   "cells_with_errors": 0,
   "error_examples": []
  },

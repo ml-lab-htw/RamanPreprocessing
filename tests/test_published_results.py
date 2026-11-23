@@ -171,9 +171,9 @@ def test_study5_verdicts_use_known_labels():
 
 def test_compute_totals():
     fits = pd.read_csv(R.RESULTS / "compute" / "fits.csv.gz")
-    assert len(fits) == 401483  # the paper's compute table
+    assert len(fits) == 411959  # the paper's compute table
     hours = fits.groupby("device")["time_train_s"].sum() / 3600
-    assert (round(hours.sum()), round(hours["CPU"]), round(hours["GPU"])) == (15113, 13779, 1335)
+    assert (round(hours.sum()), round(hours["CPU"]), round(hours["GPU"])) == (15147, 13669, 1478)
     comp = R.load("compute", "compute_by_analysis")
     assert comp["n_fits"].sum() == len(fits)
 

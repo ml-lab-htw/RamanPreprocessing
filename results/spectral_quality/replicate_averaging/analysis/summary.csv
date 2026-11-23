@@ -1,97 +1,97 @@
 run,tier,recipe,measure,median,ci_lo,ci_hi,mean,n_datasets,n_targets,n_cells,share_cells_positive,verdict
-main,marginal,all,benefit_norm,-0.2188061979028715,,,-0.26647958819938283,1,4,96,0.1875,descriptive (fewer than 3 datasets)
-main,marginal,all,benefit_log,-0.01855331597389892,,,-0.09677983314414677,1,4,96,0.25,descriptive (fewer than 3 datasets)
-main,marginal,all,benefit_log_vs_spectrum,0.00023199755271098793,,,-0.06628672337799281,1,4,96,0.5208333333333334,descriptive (fewer than 3 datasets)
-main,marginal,all,pred_averaging_gain,0.016072883638353772,,,0.030493109766153954,1,4,96,0.96875,descriptive (fewer than 3 datasets)
-main,marginal,emsc,benefit_norm,-0.6947975734090881,,,-0.44992448299878657,1,4,32,0.125,descriptive (fewer than 3 datasets)
-main,marginal,emsc,benefit_log,-0.03468862229908607,,,-0.15273089788331512,1,4,32,0.15625,descriptive (fewer than 3 datasets)
-main,marginal,emsc,benefit_log_vs_spectrum,-0.0038225178781158002,,,-0.11930436099676481,1,4,32,0.4375,descriptive (fewer than 3 datasets)
-main,marginal,emsc,pred_averaging_gain,0.018960554571770157,,,0.0334265368865503,1,4,32,1.0,descriptive (fewer than 3 datasets)
-main,marginal,none,benefit_norm,0.0,,,-0.08060176424555951,1,4,32,0.25,descriptive (fewer than 3 datasets)
-main,marginal,none,benefit_log,-0.0052283309685736,,,-0.03886265360569124,1,4,32,0.40625,descriptive (fewer than 3 datasets)
-main,marginal,none,benefit_log_vs_spectrum,0.0022303764355506633,,,-0.014358833073177566,1,4,32,0.65625,descriptive (fewer than 3 datasets)
-main,marginal,none,pred_averaging_gain,0.014716966067024927,,,0.024503820532513657,1,4,32,0.9375,descriptive (fewer than 3 datasets)
-main,marginal,prep_ensemble,benefit_norm,-0.27156351529636485,,,-0.2689125173538025,1,4,32,0.1875,descriptive (fewer than 3 datasets)
-main,marginal,prep_ensemble,benefit_log,-0.02806493848029391,,,-0.09874594794343396,1,4,32,0.1875,descriptive (fewer than 3 datasets)
-main,marginal,prep_ensemble,benefit_log_vs_spectrum,-0.0025588639859747994,,,-0.06519697606403606,1,4,32,0.46875,descriptive (fewer than 3 datasets)
-main,marginal,prep_ensemble,pred_averaging_gain,0.01780495398197474,,,0.033548971879397906,1,4,32,0.96875,descriptive (fewer than 3 datasets)
-main,primary,all,benefit_norm,-0.043696665717566724,-0.08275132805821264,0.0,-0.17678469681699038,10,33,792,0.18686868686868688,inconclusive
-main,primary,all,benefit_log,-0.04243059651457945,-0.055979882242377536,-0.026253555237762984,-0.10013160725719376,10,33,792,0.2904040404040404,averaging hurts
-main,primary,all,benefit_log_vs_spectrum,-0.0035460816490682006,-0.015174747679313854,0.013781100416133011,-0.04078486468507888,10,33,792,0.48484848484848486,inconclusive
-main,primary,all,pred_averaging_gain,0.04283395570212989,0.03044979443324598,0.0673117120687601,0.05934674257211488,10,33,792,0.9255050505050505,averaging helps
-main,primary,emsc,benefit_norm,-0.21315210347125996,-0.29938883808655015,-0.11176500538962364,-0.229847917626534,10,33,264,0.20075757575757575,averaging hurts
-main,primary,emsc,benefit_log,-0.043027936706427704,-0.06593564944008781,-0.030738547521855075,-0.13605893864996216,10,33,264,0.24242424242424243,averaging hurts
-main,primary,emsc,benefit_log_vs_spectrum,-0.009181023814040512,-0.027146397293195394,0.012968534647135363,-0.07436767673159234,10,33,264,0.4431818181818182,inconclusive
-main,primary,emsc,pred_averaging_gain,0.041366142191396164,0.030941173175814032,0.06276288078538142,0.061691261918369836,10,33,264,0.9204545454545454,averaging helps
-main,primary,none,benefit_norm,0.0,0.0,0.0,-0.06016769587175462,10,33,264,0.11363636363636363,inconclusive
-main,primary,none,benefit_log,-0.035812318904941715,-0.07150381754770568,-0.0018637692556975423,-0.038878729266177706,10,33,264,0.3560606060606061,averaging hurts
-main,primary,none,benefit_log_vs_spectrum,-0.0008133873855601717,-0.026655018979588344,0.04007090417819064,0.012326464087303764,10,33,264,0.4962121212121212,inconclusive
-main,primary,none,pred_averaging_gain,0.03646145940889233,0.026862154848479997,0.06563125500021191,0.05120519335348146,10,33,264,0.9318181818181818,averaging helps
-main,primary,prep_ensemble,benefit_norm,-0.13612025212436238,-0.22715078852959997,-0.0725238072589025,-0.24033847695268248,10,33,264,0.24621212121212122,averaging hurts
-main,primary,prep_ensemble,benefit_log,-0.0477737153783323,-0.06141143983639414,-0.021023848210321737,-0.12545715385544143,10,33,264,0.2727272727272727,averaging hurts
-main,primary,prep_ensemble,benefit_log_vs_spectrum,0.004090126364110029,-0.01249826545681326,0.016620375566996103,-0.06031338141094805,10,33,264,0.5151515151515151,inconclusive
-main,primary,prep_ensemble,pred_averaging_gain,0.04958689559559418,0.038333943316476216,0.07218298140189458,0.06514377244449335,10,33,264,0.9242424242424242,averaging helps
-exclude_impure_targets,marginal,all,benefit_norm,-0.2188061979028715,,,-0.26647958819938283,1,4,96,0.1875,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,all,benefit_log,-0.01855331597389892,,,-0.09677983314414677,1,4,96,0.25,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,all,benefit_log_vs_spectrum,0.00023199755271098793,,,-0.06628672337799281,1,4,96,0.5208333333333334,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,all,pred_averaging_gain,0.016072883638353772,,,0.030493109766153954,1,4,96,0.96875,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,emsc,benefit_norm,-0.6947975734090881,,,-0.44992448299878657,1,4,32,0.125,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,emsc,benefit_log,-0.03468862229908607,,,-0.15273089788331512,1,4,32,0.15625,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,emsc,benefit_log_vs_spectrum,-0.0038225178781158002,,,-0.11930436099676481,1,4,32,0.4375,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,emsc,pred_averaging_gain,0.018960554571770157,,,0.0334265368865503,1,4,32,1.0,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,none,benefit_norm,0.0,,,-0.08060176424555951,1,4,32,0.25,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,none,benefit_log,-0.0052283309685736,,,-0.03886265360569124,1,4,32,0.40625,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,none,benefit_log_vs_spectrum,0.0022303764355506633,,,-0.014358833073177566,1,4,32,0.65625,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,none,pred_averaging_gain,0.014716966067024927,,,0.024503820532513657,1,4,32,0.9375,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,prep_ensemble,benefit_norm,-0.27156351529636485,,,-0.2689125173538025,1,4,32,0.1875,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,prep_ensemble,benefit_log,-0.02806493848029391,,,-0.09874594794343396,1,4,32,0.1875,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,prep_ensemble,benefit_log_vs_spectrum,-0.0025588639859747994,,,-0.06519697606403606,1,4,32,0.46875,descriptive (fewer than 3 datasets)
-exclude_impure_targets,marginal,prep_ensemble,pred_averaging_gain,0.01780495398197474,,,0.033548971879397906,1,4,32,0.96875,descriptive (fewer than 3 datasets)
-exclude_impure_targets,primary,all,benefit_norm,-0.043696665717566724,-0.08361336290225743,0.0,-0.17678469681699038,10,33,792,0.18686868686868688,inconclusive
-exclude_impure_targets,primary,all,benefit_log,-0.04243059651457945,-0.05566783530289924,-0.02441343706398886,-0.10013160725719376,10,33,792,0.2904040404040404,averaging hurts
-exclude_impure_targets,primary,all,benefit_log_vs_spectrum,-0.0035460816490682006,-0.015218887462709657,0.013202786841135144,-0.04078486468507888,10,33,792,0.48484848484848486,inconclusive
-exclude_impure_targets,primary,all,pred_averaging_gain,0.04283395570212989,0.03099194269578468,0.06690571565294634,0.05934674257211488,10,33,792,0.9255050505050505,averaging helps
-exclude_impure_targets,primary,emsc,benefit_norm,-0.21315210347125996,-0.29938883808655015,-0.11758539481655567,-0.229847917626534,10,33,264,0.20075757575757575,averaging hurts
-exclude_impure_targets,primary,emsc,benefit_log,-0.043027936706427704,-0.06364743982546225,-0.030657087398195337,-0.13605893864996216,10,33,264,0.24242424242424243,averaging hurts
-exclude_impure_targets,primary,emsc,benefit_log_vs_spectrum,-0.009181023814040512,-0.026462714697269504,0.012800515938061842,-0.07436767673159234,10,33,264,0.4431818181818182,inconclusive
-exclude_impure_targets,primary,emsc,pred_averaging_gain,0.041366142191396164,0.030713903166215098,0.06310577247587945,0.061691261918369836,10,33,264,0.9204545454545454,averaging helps
-exclude_impure_targets,primary,none,benefit_norm,0.0,0.0,0.0,-0.06016769587175462,10,33,264,0.11363636363636363,inconclusive
-exclude_impure_targets,primary,none,benefit_log,-0.035812318904941715,-0.06889322623227076,-0.0009481623295240479,-0.038878729266177706,10,33,264,0.3560606060606061,averaging hurts
-exclude_impure_targets,primary,none,benefit_log_vs_spectrum,-0.0008133873855601717,-0.026655018979588344,0.04432133229141733,0.012326464087303764,10,33,264,0.4962121212121212,inconclusive
-exclude_impure_targets,primary,none,pred_averaging_gain,0.03646145940889233,0.026861910911931706,0.06409869368713922,0.05120519335348146,10,33,264,0.9318181818181818,averaging helps
-exclude_impure_targets,primary,prep_ensemble,benefit_norm,-0.13612025212436238,-0.22320598579371387,-0.0708981150474389,-0.24033847695268248,10,33,264,0.24621212121212122,averaging hurts
-exclude_impure_targets,primary,prep_ensemble,benefit_log,-0.0477737153783323,-0.06141363594494435,-0.02122701000763308,-0.12545715385544143,10,33,264,0.2727272727272727,averaging hurts
-exclude_impure_targets,primary,prep_ensemble,benefit_log_vs_spectrum,0.004090126364110029,-0.012037155382649715,0.016092272515789593,-0.06031338141094805,10,33,264,0.5151515151515151,inconclusive
-exclude_impure_targets,primary,prep_ensemble,pred_averaging_gain,0.04958689559559418,0.0378311179839702,0.0698956141535347,0.06514377244449335,10,33,264,0.9242424242424242,averaging helps
-exclude_collapsed,marginal,all,benefit_norm,-0.2188061979028715,,,-0.26647958819938283,1,4,96,0.1875,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,all,benefit_log,-0.01855331597389892,,,-0.09677983314414677,1,4,96,0.25,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,all,benefit_log_vs_spectrum,0.00023199755271098793,,,-0.06628672337799281,1,4,96,0.5208333333333334,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,all,pred_averaging_gain,0.016072883638353772,,,0.030493109766153954,1,4,96,0.96875,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,emsc,benefit_norm,-0.6947975734090881,,,-0.44992448299878657,1,4,32,0.125,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,emsc,benefit_log,-0.03468862229908607,,,-0.15273089788331512,1,4,32,0.15625,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,emsc,benefit_log_vs_spectrum,-0.0038225178781158002,,,-0.11930436099676481,1,4,32,0.4375,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,emsc,pred_averaging_gain,0.018960554571770157,,,0.0334265368865503,1,4,32,1.0,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,none,benefit_norm,0.0,,,-0.08060176424555951,1,4,32,0.25,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,none,benefit_log,-0.0052283309685736,,,-0.03886265360569124,1,4,32,0.40625,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,none,benefit_log_vs_spectrum,0.0022303764355506633,,,-0.014358833073177566,1,4,32,0.65625,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,none,pred_averaging_gain,0.014716966067024927,,,0.024503820532513657,1,4,32,0.9375,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,prep_ensemble,benefit_norm,-0.27156351529636485,,,-0.2689125173538025,1,4,32,0.1875,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,prep_ensemble,benefit_log,-0.02806493848029391,,,-0.09874594794343396,1,4,32,0.1875,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,prep_ensemble,benefit_log_vs_spectrum,-0.0025588639859747994,,,-0.06519697606403606,1,4,32,0.46875,descriptive (fewer than 3 datasets)
-exclude_collapsed,marginal,prep_ensemble,pred_averaging_gain,0.01780495398197474,,,0.033548971879397906,1,4,32,0.96875,descriptive (fewer than 3 datasets)
-exclude_collapsed,primary,all,benefit_norm,-0.006704962499904363,-0.045061174760966514,0.0,-0.13614164924378566,10,33,738,0.2005420054200542,inconclusive
-exclude_collapsed,primary,all,benefit_log,-0.03567403024085755,-0.04933210401641192,-0.017115534197770763,-0.05120283045896569,10,33,738,0.3062330623306233,averaging hurts
-exclude_collapsed,primary,all,benefit_log_vs_spectrum,0.002412815750706581,-0.01131118893249154,0.01906014680203226,0.006387073648193671,10,33,738,0.513550135501355,inconclusive
-exclude_collapsed,primary,all,pred_averaging_gain,0.04176595437215379,0.028980207197492263,0.06240089276649361,0.05758990410715935,10,33,738,0.9254742547425474,averaging helps
-exclude_collapsed,primary,emsc,benefit_norm,-0.16534309137542239,-0.24009456196601514,-0.07677602555456141,-0.18335769056258439,10,33,246,0.21544715447154472,averaging hurts
-exclude_collapsed,primary,emsc,benefit_log,-0.03817522727271227,-0.05020318330581584,-0.028106518161193476,-0.07870431157993185,10,33,246,0.2601626016260163,averaging hurts
-exclude_collapsed,primary,emsc,benefit_log_vs_spectrum,-0.003622033252561284,-0.016531372891090582,0.01794630301703723,-0.01877603861995276,10,33,246,0.4715447154471545,inconclusive
-exclude_collapsed,primary,emsc,pred_averaging_gain,0.04086200918970882,0.03042758349159841,0.06209786758987028,0.05992827295997909,10,33,246,0.9227642276422764,averaging helps
-exclude_collapsed,primary,none,benefit_norm,0.0,0.0,0.0,-0.04360059797941174,10,33,246,0.12195121951219512,inconclusive
-exclude_collapsed,primary,none,benefit_log,-0.029215593922379882,-0.06979394875892389,-0.00020751493167342356,-0.015564153489650175,10,33,246,0.36585365853658536,averaging hurts
-exclude_collapsed,primary,none,benefit_log_vs_spectrum,0.0036761634040323302,-0.022490793234506253,0.04457369767802818,0.03497046686695172,10,33,246,0.516260162601626,inconclusive
-exclude_collapsed,primary,none,pred_averaging_gain,0.035934759130369906,0.026628648027466954,0.06031850060249806,0.050534620356601875,10,33,246,0.9308943089430894,averaging helps
-exclude_collapsed,primary,prep_ensemble,benefit_norm,-0.0918097347569217,-0.19025678656309555,-0.04839594581292944,-0.18146665918936092,10,33,246,0.26422764227642276,averaging hurts
-exclude_collapsed,primary,prep_ensemble,benefit_log,-0.04076685449646314,-0.052663316109556074,-0.01473538948383126,-0.05934002630731502,10,33,246,0.2926829268292683,averaging hurts
-exclude_collapsed,primary,prep_ensemble,benefit_log_vs_spectrum,0.009081405426504536,-0.0017818738017593937,0.023462119578832666,0.0029667926975820618,10,33,246,0.5528455284552846,inconclusive
-exclude_collapsed,primary,prep_ensemble,pred_averaging_gain,0.048012797186198414,0.03703632454897978,0.06775983993464782,0.06230681900489706,10,33,246,0.9227642276422764,averaging helps
+main,marginal,all,benefit_norm,-0.010411141854512614,,,-0.16293368790813406,1,4,168,0.23214285714285715,descriptive (fewer than 3 datasets)
+main,marginal,all,benefit_log,-0.01042893058627319,,,-0.059038184959614826,1,4,168,0.31547619047619047,descriptive (fewer than 3 datasets)
+main,marginal,all,benefit_log_vs_spectrum,0.0022303764355506633,,,-0.015027818229282725,1,4,168,0.625,descriptive (fewer than 3 datasets)
+main,marginal,all,pred_averaging_gain,0.02020827594750828,,,0.0440103667303321,1,4,168,0.9642857142857143,descriptive (fewer than 3 datasets)
+main,marginal,emsc,benefit_norm,-0.22259979163777746,,,-0.24928858881723157,1,4,56,0.26785714285714285,descriptive (fewer than 3 datasets)
+main,marginal,emsc,benefit_log,-0.014988884115132876,,,-0.08838698303312707,1,4,56,0.2857142857142857,descriptive (fewer than 3 datasets)
+main,marginal,emsc,benefit_log_vs_spectrum,0.0014663553897735038,,,-0.037718518933652904,1,4,56,0.625,descriptive (fewer than 3 datasets)
+main,marginal,emsc,pred_averaging_gain,0.029360195712265256,,,0.05066846409947416,1,4,56,0.9821428571428571,descriptive (fewer than 3 datasets)
+main,marginal,none,benefit_norm,0.0,,,-0.11007192939223373,1,4,56,0.23214285714285715,descriptive (fewer than 3 datasets)
+main,marginal,none,benefit_log,-0.005660807126173675,,,-0.02636731181340667,1,4,56,0.39285714285714285,descriptive (fewer than 3 datasets)
+main,marginal,none,benefit_log_vs_spectrum,0.009029707357038947,,,0.01394619761158071,1,4,56,0.7142857142857143,descriptive (fewer than 3 datasets)
+main,marginal,none,pred_averaging_gain,0.01826012219025689,,,0.04031350942498737,1,4,56,0.9464285714285714,descriptive (fewer than 3 datasets)
+main,marginal,prep_ensemble,benefit_norm,0.0,,,-0.12944054551493694,1,4,56,0.19642857142857142,descriptive (fewer than 3 datasets)
+main,marginal,prep_ensemble,benefit_log,-0.016184871900541988,,,-0.06236026003231075,1,4,56,0.26785714285714285,descriptive (fewer than 3 datasets)
+main,marginal,prep_ensemble,benefit_log_vs_spectrum,0.000820021737048806,,,-0.02131113336577598,1,4,56,0.5357142857142857,descriptive (fewer than 3 datasets)
+main,marginal,prep_ensemble,pred_averaging_gain,0.019754956311039053,,,0.04104912666653477,1,4,56,0.9642857142857143,descriptive (fewer than 3 datasets)
+main,primary,all,benefit_norm,0.0,0.0,0.0,-0.09653556808430254,10,33,1386,0.2857142857142857,inconclusive
+main,primary,all,benefit_log,-0.02119971043320453,-0.036078409114369436,-0.010426768650533883,-0.05628311788028122,10,33,1386,0.3968253968253968,averaging hurts
+main,primary,all,benefit_log_vs_spectrum,0.017760824805187845,0.004728288820811416,0.026943819131552565,0.002498967097533279,10,33,1386,0.5728715728715729,averaging helps
+main,primary,all,pred_averaging_gain,0.044397580137170475,0.03188312908064067,0.07030199183922667,0.05878208497781449,10,33,1386,0.9336219336219336,averaging helps
+main,primary,emsc,benefit_norm,-0.06574860133661503,-0.20941390764025627,0.0,-0.13280213895462392,10,33,462,0.3225108225108225,inconclusive
+main,primary,emsc,benefit_log,-0.027685586622263357,-0.04655564715848071,-0.00918853793757027,-0.07794910067434356,10,33,462,0.37662337662337664,averaging hurts
+main,primary,emsc,benefit_log_vs_spectrum,0.01608022952348104,-0.01653483108690246,0.030021914274733025,-0.016191266283887437,10,33,462,0.5584415584415584,inconclusive
+main,primary,emsc,pred_averaging_gain,0.0452751532568024,0.03237435439009161,0.06831902455798268,0.06175783439045612,10,33,462,0.935064935064935,averaging helps
+main,primary,none,benefit_norm,0.0,0.0,0.0,-0.08008896794397186,10,33,462,0.18181818181818182,inconclusive
+main,primary,none,benefit_log,-0.02052827298026335,-0.04341810438792902,-0.00032273572786294016,-0.034250975200187335,10,33,462,0.4134199134199134,averaging hurts
+main,primary,none,benefit_log_vs_spectrum,0.018821880912588414,-0.004721863478818124,0.04242058818888262,0.019599454617589728,10,33,462,0.5606060606060606,inconclusive
+main,primary,none,pred_averaging_gain,0.04255884801499127,0.028843496768522013,0.06876875564356459,0.05385042981777707,10,33,462,0.9415584415584416,averaging helps
+main,primary,prep_ensemble,benefit_norm,-0.01853973001793885,-0.06791905021562057,0.0,-0.07671559735431185,10,33,462,0.3528138528138528,inconclusive
+main,primary,prep_ensemble,benefit_log,-0.019429969285342238,-0.0334951440384574,-0.005498097593343488,-0.05664927776631275,10,33,462,0.4004329004329004,averaging hurts
+main,primary,prep_ensemble,benefit_log_vs_spectrum,0.018008879796713832,0.010891776524176533,0.02922892840528035,0.004088712958897546,10,33,462,0.5995670995670995,averaging helps
+main,primary,prep_ensemble,pred_averaging_gain,0.046057402455796766,0.035887041000083345,0.07162393712766094,0.06073799072521028,10,33,462,0.9242424242424242,averaging helps
+exclude_impure_targets,marginal,all,benefit_norm,-0.010411141854512614,,,-0.16293368790813406,1,4,168,0.23214285714285715,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,all,benefit_log,-0.01042893058627319,,,-0.059038184959614826,1,4,168,0.31547619047619047,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,all,benefit_log_vs_spectrum,0.0022303764355506633,,,-0.015027818229282725,1,4,168,0.625,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,all,pred_averaging_gain,0.02020827594750828,,,0.0440103667303321,1,4,168,0.9642857142857143,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,emsc,benefit_norm,-0.22259979163777746,,,-0.24928858881723157,1,4,56,0.26785714285714285,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,emsc,benefit_log,-0.014988884115132876,,,-0.08838698303312707,1,4,56,0.2857142857142857,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,emsc,benefit_log_vs_spectrum,0.0014663553897735038,,,-0.037718518933652904,1,4,56,0.625,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,emsc,pred_averaging_gain,0.029360195712265256,,,0.05066846409947416,1,4,56,0.9821428571428571,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,none,benefit_norm,0.0,,,-0.11007192939223373,1,4,56,0.23214285714285715,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,none,benefit_log,-0.005660807126173675,,,-0.02636731181340667,1,4,56,0.39285714285714285,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,none,benefit_log_vs_spectrum,0.009029707357038947,,,0.01394619761158071,1,4,56,0.7142857142857143,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,none,pred_averaging_gain,0.01826012219025689,,,0.04031350942498737,1,4,56,0.9464285714285714,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,prep_ensemble,benefit_norm,0.0,,,-0.12944054551493694,1,4,56,0.19642857142857142,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,prep_ensemble,benefit_log,-0.016184871900541988,,,-0.06236026003231075,1,4,56,0.26785714285714285,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,prep_ensemble,benefit_log_vs_spectrum,0.000820021737048806,,,-0.02131113336577598,1,4,56,0.5357142857142857,descriptive (fewer than 3 datasets)
+exclude_impure_targets,marginal,prep_ensemble,pred_averaging_gain,0.019754956311039053,,,0.04104912666653477,1,4,56,0.9642857142857143,descriptive (fewer than 3 datasets)
+exclude_impure_targets,primary,all,benefit_norm,0.0,-0.0023421069229845595,0.0,-0.09653556808430254,10,33,1386,0.2857142857142857,inconclusive
+exclude_impure_targets,primary,all,benefit_log,-0.02119971043320453,-0.03601721726229297,-0.010426768650533883,-0.05628311788028122,10,33,1386,0.3968253968253968,averaging hurts
+exclude_impure_targets,primary,all,benefit_log_vs_spectrum,0.017760824805187845,0.0038723200204283837,0.028152521986636276,0.002498967097533279,10,33,1386,0.5728715728715729,averaging helps
+exclude_impure_targets,primary,all,pred_averaging_gain,0.044397580137170475,0.03204463497362435,0.07046249584507142,0.05878208497781449,10,33,1386,0.9336219336219336,averaging helps
+exclude_impure_targets,primary,emsc,benefit_norm,-0.06574860133661503,-0.20941390764025627,0.0,-0.13280213895462392,10,33,462,0.3225108225108225,inconclusive
+exclude_impure_targets,primary,emsc,benefit_log,-0.027685586622263357,-0.04528677074685946,-0.009897428273230119,-0.07794910067434356,10,33,462,0.37662337662337664,averaging hurts
+exclude_impure_targets,primary,emsc,benefit_log_vs_spectrum,0.01608022952348104,-0.014280974180551053,0.030002572752150652,-0.016191266283887437,10,33,462,0.5584415584415584,inconclusive
+exclude_impure_targets,primary,emsc,pred_averaging_gain,0.0452751532568024,0.03137170930045425,0.06897140156382396,0.06175783439045612,10,33,462,0.935064935064935,averaging helps
+exclude_impure_targets,primary,none,benefit_norm,0.0,0.0,0.0,-0.08008896794397186,10,33,462,0.18181818181818182,inconclusive
+exclude_impure_targets,primary,none,benefit_log,-0.02052827298026335,-0.04512853334523959,-0.0002576462857073635,-0.034250975200187335,10,33,462,0.4134199134199134,averaging hurts
+exclude_impure_targets,primary,none,benefit_log_vs_spectrum,0.018821880912588414,-0.0025901959498007155,0.044367791931583835,0.019599454617589728,10,33,462,0.5606060606060606,inconclusive
+exclude_impure_targets,primary,none,pred_averaging_gain,0.04255884801499127,0.02886102738621814,0.06883790097509482,0.05385042981777707,10,33,462,0.9415584415584416,averaging helps
+exclude_impure_targets,primary,prep_ensemble,benefit_norm,-0.01853973001793885,-0.06319549548676336,0.0,-0.07671559735431185,10,33,462,0.3528138528138528,inconclusive
+exclude_impure_targets,primary,prep_ensemble,benefit_log,-0.019429969285342238,-0.03347422328566706,-0.005540361360736192,-0.05664927776631275,10,33,462,0.4004329004329004,averaging hurts
+exclude_impure_targets,primary,prep_ensemble,benefit_log_vs_spectrum,0.018008879796713832,0.010654375601348288,0.027248096000292158,0.004088712958897546,10,33,462,0.5995670995670995,averaging helps
+exclude_impure_targets,primary,prep_ensemble,pred_averaging_gain,0.046057402455796766,0.03536383331849025,0.07081100079900442,0.06073799072521028,10,33,462,0.9242424242424242,averaging helps
+exclude_collapsed,marginal,all,benefit_norm,-0.010411141854512614,,,-0.16293368790813406,1,4,168,0.23214285714285715,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,all,benefit_log,-0.01042893058627319,,,-0.059038184959614826,1,4,168,0.31547619047619047,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,all,benefit_log_vs_spectrum,0.0022303764355506633,,,-0.015027818229282725,1,4,168,0.625,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,all,pred_averaging_gain,0.02020827594750828,,,0.0440103667303321,1,4,168,0.9642857142857143,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,emsc,benefit_norm,-0.22259979163777746,,,-0.24928858881723157,1,4,56,0.26785714285714285,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,emsc,benefit_log,-0.014988884115132876,,,-0.08838698303312707,1,4,56,0.2857142857142857,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,emsc,benefit_log_vs_spectrum,0.0014663553897735038,,,-0.037718518933652904,1,4,56,0.625,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,emsc,pred_averaging_gain,0.029360195712265256,,,0.05066846409947416,1,4,56,0.9821428571428571,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,none,benefit_norm,0.0,,,-0.11007192939223373,1,4,56,0.23214285714285715,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,none,benefit_log,-0.005660807126173675,,,-0.02636731181340667,1,4,56,0.39285714285714285,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,none,benefit_log_vs_spectrum,0.009029707357038947,,,0.01394619761158071,1,4,56,0.7142857142857143,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,none,pred_averaging_gain,0.01826012219025689,,,0.04031350942498737,1,4,56,0.9464285714285714,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,prep_ensemble,benefit_norm,0.0,,,-0.12944054551493694,1,4,56,0.19642857142857142,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,prep_ensemble,benefit_log,-0.016184871900541988,,,-0.06236026003231075,1,4,56,0.26785714285714285,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,prep_ensemble,benefit_log_vs_spectrum,0.000820021737048806,,,-0.02131113336577598,1,4,56,0.5357142857142857,descriptive (fewer than 3 datasets)
+exclude_collapsed,marginal,prep_ensemble,pred_averaging_gain,0.019754956311039053,,,0.04104912666653477,1,4,56,0.9642857142857143,descriptive (fewer than 3 datasets)
+exclude_collapsed,primary,all,benefit_norm,0.0,0.0,0.0,-0.07168864044702798,10,33,1331,0.2975206611570248,inconclusive
+exclude_collapsed,primary,all,benefit_log,-0.016157879962321337,-0.028919094810697252,-0.008652018996647647,-0.02774145342347365,10,33,1331,0.41021788129226144,averaging hurts
+exclude_collapsed,primary,all,benefit_log_vs_spectrum,0.022605245191034882,0.011109234763231219,0.0297693280166671,0.030199305865474795,10,33,1331,0.5927873779113448,averaging helps
+exclude_collapsed,primary,all,pred_averaging_gain,0.04377270572549078,0.030456878984555548,0.06877690577293963,0.05794075928894845,10,33,1331,0.9338842975206612,averaging helps
+exclude_collapsed,primary,emsc,benefit_norm,-0.04691468017312007,-0.14826442265554185,0.0,-0.10356068222190314,10,33,444,0.3355855855855856,inconclusive
+exclude_collapsed,primary,emsc,benefit_log,-0.021889871541228654,-0.03913773691923847,-0.007357288187894969,-0.04366644075206742,10,33,444,0.3918918918918919,averaging hurts
+exclude_collapsed,primary,emsc,benefit_log_vs_spectrum,0.01957764971857052,-0.008606684590748714,0.03228342273916893,0.017203571808037367,10,33,444,0.5788288288288288,inconclusive
+exclude_collapsed,primary,emsc,pred_averaging_gain,0.04484360486009955,0.031381184143433154,0.06779023558831798,0.06087001256010478,10,33,444,0.9369369369369369,averaging helps
+exclude_collapsed,primary,none,benefit_norm,0.0,0.0,0.0,-0.07330773957489953,10,33,444,0.1891891891891892,inconclusive
+exclude_collapsed,primary,none,benefit_log,-0.016386032281334798,-0.03727692594564155,-0.0002563930018565219,-0.022290477781118763,10,33,444,0.42117117117117114,averaging hurts
+exclude_collapsed,primary,none,benefit_log_vs_spectrum,0.02205503539850946,0.002085839726460212,0.04665045357864774,0.03145549882259745,10,33,444,0.5743243243243243,averaging helps
+exclude_collapsed,primary,none,pred_averaging_gain,0.04255884801499127,0.028843496768522013,0.06704529963591763,0.05374597660371622,10,33,444,0.9414414414414415,averaging helps
+exclude_collapsed,primary,prep_ensemble,benefit_norm,0.0,-0.04674465241618509,0.0,-0.038213109799788,10,33,443,0.36794582392776526,inconclusive
+exclude_collapsed,primary,prep_ensemble,benefit_log,-0.011010702586712395,-0.02162839103751911,-0.003485996023339397,-0.017273329060428565,10,33,443,0.417607223476298,averaging hurts
+exclude_collapsed,primary,prep_ensemble,benefit_log_vs_spectrum,0.024434612391826857,0.016080313074462643,0.03317630001277906,0.04193462997411805,10,33,443,0.6252821670428894,averaging helps
+exclude_collapsed,primary,prep_ensemble,pred_averaging_gain,0.045302004637523346,0.03422413694026534,0.07010911504196311,0.05920795903454662,10,33,443,0.9232505643340858,averaging helps

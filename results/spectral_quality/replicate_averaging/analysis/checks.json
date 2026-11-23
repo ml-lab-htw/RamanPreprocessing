@@ -1,13 +1,13 @@
 {
  "complete": {
   "status": "pass",
-  "valid_cells": 888,
-  "expected_cells": 888,
+  "valid_cells": 1554,
+  "expected_cells": 1554,
   "cells_with_errors": 0,
   "error_examples": []
  },
  "impure_targets": [],
- "collapsed_cells": 54,
+ "collapsed_cells": 55,
  "dose_range": [
   1.162162162162162,
   5.0

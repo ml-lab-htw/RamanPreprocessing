@@ -39,7 +39,8 @@ Outputs in ``--out-dir``: cells.csv, summary.csv, by_dataset.csv, by_model_famil
 quality_link.csv, checks.json.
 
     python scripts/analyze_replicate_averaging.py \\
-        --scores results/spectral_quality/replicate_averaging/scores.csv.gz
+        --scores results/spectral_quality/replicate_averaging/scores.csv.gz \\
+                 results/spectral_quality/replicate_averaging/scores_gpu.csv.gz
 """
 
 from __future__ import annotations
@@ -61,14 +62,18 @@ from analyze_prep_effects import _rank_and_norm  # noqa: E402
 FRAMEWORK_TO_MODEL = {
     "PLS": "PLS", "PCR": "PCR", "Ridge": "RIDGE", "KNeighbors": "KNN", "SVM": "SVM",
     "RandomForest": "RF", "XGBoost": "XGB", "LightGBM": "GBM",
+    "DeepCNN": "DEEPCNN", "ReZeroNet": "REZERONET", "RamanPFN": "RAMANPFN", "TA-TabPFN-3.5": "TABPFN-V3.5",
+    "TA-TabICLv2": "TABICLV2", "TA-Kumo-Tabular": "KUMO-TABULAR",
 }
 MEASURES = ["benefit_norm", "benefit_log", "benefit_log_vs_spectrum", "pred_averaging_gain"]
-EXPECTED_CELLS = 888  # 37 targets x 8 models x 3 recipes (study3c_i_regression.txt / 3 folds)
+EXPECTED_CELLS = 1554  # 37 targets x 14 models x 3 recipes: 8 CPU models (study3c_i_regression.txt / 3 folds) and
+# the 6 GPU models (scores_gpu.csv.gz)
 N_PERMUTATIONS = 10000
 
 
-def load_cells(scores: Path, scaffold: dict, model_meta: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
-    raw = pd.read_csv(scores)
+def load_cells(scores: list[Path], scaffold: dict, model_meta: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+    raw = pd.concat([pd.read_csv(p) for p in scores], ignore_index=True)
+    assert not raw.duplicated(["framework", "recipe", "key"]).any(), "a cell appears in two score files"
     bad = raw[raw["err"].notna()]
     cells = raw[raw["err"].isna()].copy()
     cells["model"] = cells["framework"].map(FRAMEWORK_TO_MODEL)
@@ -187,7 +192,8 @@ def quality_link(datasets: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scores", required=True, help="CSV from extract_replicate_averaging_scores.py")
+    ap.add_argument("--scores", required=True, nargs="+",
+                    help="CSVs from extract_replicate_averaging_scores.py (CPU and GPU fits)")
     ap.add_argument("--scaffold", default=str(REPO_ROOT / "configs" / "dataset_specific_ablation"
                                               / "replicate_averaging_snr_scaffold.json"))
     ap.add_argument("--dataset-metadata", default=str(REPO_ROOT / "configs" / "dataset_metadata.json"))
@@ -201,7 +207,7 @@ def main() -> None:
     scaffold = json.loads(Path(args.scaffold).read_text())
     metadata = json.loads(Path(args.dataset_metadata).read_text())
     model_meta = json.loads(Path(args.model_metadata).read_text())
-    cells, bad = load_cells(Path(args.scores), scaffold, model_meta)
+    cells, bad = load_cells([Path(p) for p in args.scores], scaffold, model_meta)
     complete = len(cells) == EXPECTED_CELLS and bad.empty
     if not complete and not args.allow_incomplete:
         sys.exit(f"{len(cells)}/{EXPECTED_CELLS} valid cells, {len(bad)} with errors "

@@ -20,10 +20,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CASES = {
     "replicate_averaging": (["analyze_replicate_averaging.py", "--scores",
-                             "results/spectral_quality/replicate_averaging/scores.csv.gz"],
+                             "results/spectral_quality/replicate_averaging/scores.csv.gz",
+                             "results/spectral_quality/replicate_averaging/scores_gpu.csv.gz"],
                             "results/spectral_quality/replicate_averaging/analysis"),
     "cross_instrument_averaging": (["analyze_cross_instrument_averaging.py", "--scores",
-                                    "results/spectral_quality/cross_instrument_averaging/scores.csv.gz"],
+                                    "results/spectral_quality/cross_instrument_averaging/scores.csv.gz",
+                                    "results/spectral_quality/cross_instrument_averaging/scores_gpu.csv.gz"],
                                    "results/spectral_quality/cross_instrument_averaging/analysis"),
     "microgel_region": (["analyze_microgel_fp_kfold.py", "--fp-scores",
                          "results/region_and_family_checks/microgel_region/fingerprint_fold_scores.csv.gz",

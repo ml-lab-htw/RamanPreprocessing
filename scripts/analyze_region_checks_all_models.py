@@ -29,7 +29,8 @@ sugar_snr_contrast.csv, sugar_region.csv, lange_msc_region.csv (rows per subset 
 ``ALL``/model family/model).
 
     python scripts/analyze_region_checks_all_models.py \\
-        --gpu-scores results/region_and_family_checks/fold_scores_gpu_regions.csv.gz
+        --gpu-scores results/region_and_family_checks/fold_scores_gpu_regions.csv.gz \\
+        --gpu-replace results/region_and_family_checks/fold_scores_gpu_pooling_refit.csv.gz
 """
 from __future__ import annotations
 
@@ -95,8 +96,19 @@ def load_main(path: Path) -> pd.DataFrame:
     return c
 
 
-def load_gpu(paths: list[Path], fw_map: dict[str, str]) -> pd.DataFrame:
+def load_gpu(paths: list[Path], fw_map: dict[str, str], replace: list[Path]) -> pd.DataFrame:
+    """``replace``: refits whose fold rows replace the same (framework, recipe, key, repeat, fold) rows of
+    ``paths`` (the Sugar high-SNR pooling fits, first fitted without the pooling step and refitted with it);
+    every replacement must hit an existing row."""
     d = pd.concat([pd.read_csv(p, low_memory=False) for p in paths], ignore_index=True)
+    fit = ["framework", "recipe", "key", "repeat", "fold"]
+    if replace:
+        r = pd.concat([pd.read_csv(p, low_memory=False) for p in replace], ignore_index=True)
+        hit = d.set_index(fit).index.isin(r.set_index(fit).index)
+        assert hit.sum() == len(r), f"{len(r)} replacement rows, {hit.sum()} matched"
+        d = pd.concat([d[~hit], r[d.columns.intersection(r.columns)]], ignore_index=True)
+        print(f"GPU fits: {len(r)} rows replaced by refits", flush=True)
+    assert not d.duplicated(fit).any(), "a fit appears twice in the GPU scores"
     assert d["err"].isna().all(), d.loc[d["err"].notna(), ["framework", "recipe", "key", "fold", "err"]]
     d = d[d["repeat"].eq(0)].assign(model=lambda x: x["framework"].map(fw_map)).rename(columns={"recipe": "variant"})
     assert d["model"].notna().all() and set(d["model"]) == set(GPU), set(d["model"])
@@ -132,6 +144,9 @@ def main() -> None:
                     default=ROOT / "results/region_and_family_checks/analysis/cell_scores.csv.gz")
     ap.add_argument("--gpu-scores", type=Path, nargs="*",
                     default=[ROOT / "results/region_and_family_checks/fold_scores_gpu_regions.csv.gz"])
+    ap.add_argument("--gpu-replace", type=Path, nargs="*",
+                    default=[ROOT / "results/region_and_family_checks/fold_scores_gpu_pooling_refit.csv.gz"],
+                    help="refit fold scores that replace the same fits in --gpu-scores")
     ap.add_argument("--model-metadata", type=Path, default=ROOT / "configs/models/model_metadata.json")
     ap.add_argument("--out-dir", type=Path, default=ROOT / "results/region_and_family_checks/all_models")
     a = ap.parse_args()
@@ -169,7 +184,7 @@ def main() -> None:
     s5["nat"] = -np.log(s5["score"])
     parts = [s5.assign(source="study5")]
     if a.gpu_scores:
-        parts.append(load_gpu(a.gpu_scores, framework_to_model(a.main_cells)).assign(source="gpu_fits"))
+        parts.append(load_gpu(a.gpu_scores, framework_to_model(a.main_cells), a.gpu_replace).assign(source="gpu_fits"))
     restr = pd.concat(parts, ignore_index=True)
     models = CPU + (GPU if a.gpu_scores else [])
     subsets = [("cpu", CPU)] + ([("all", models)] if a.gpu_scores else [])

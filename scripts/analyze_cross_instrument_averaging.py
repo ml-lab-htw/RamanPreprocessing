@@ -34,7 +34,8 @@ Outputs in ``--out-dir``: cells.csv, summary.csv, by_target.csv, by_model_family
 by_recipe.csv, checks.json.
 
     python scripts/analyze_cross_instrument_averaging.py \\
-        --scores results/spectral_quality/cross_instrument_averaging/scores.csv.gz
+        --scores results/spectral_quality/cross_instrument_averaging/scores.csv.gz \\
+                 results/spectral_quality/cross_instrument_averaging/scores_gpu.csv.gz
 """
 
 from __future__ import annotations
@@ -55,16 +56,17 @@ from analyze_replicate_averaging import FRAMEWORK_TO_MODEL  # noqa: E402
 CORE_N = (1, 2, 4, 8)
 ARM_ROWS = {"xinstr_core_n1": 352, "xinstr_core_n2": 176, "xinstr_core_n4": 88, "xinstr_core_n8": 44,
             "xinstr_pair_n1": 156, "xinstr_pair_n2": 78}
-EXPECTED_CELLS = 3744  # 6 arms x 3 targets x 26 recipes x 8 models (23 from study3c_ii_shuffled.txt, 3 pooling
-# recipes from a later side check; fits / 3 folds)
+EXPECTED_CELLS = 6552  # 6 arms x 3 targets x 26 recipes x 14 models: 8 CPU models (23 recipes from
+# study3c_ii_shuffled.txt, 3 pooling recipes from a later side check) and 6 GPU models; fits / 3 folds
 MEASURES = ([f"dose_{n}" for n in CORE_N[1:]] + ["dose_slope"]
             + [f"spec_vs_pred_{n}" for n in CORE_N[1:]] + [f"pred_avg_gain_{n}" for n in CORE_N[1:]]
             + [f"benefit_norm_{n}" for n in CORE_N[1:]] + ["pair_dose", "pair_benefit_norm"])
 CELL = ["model", "recipe", "target_idx"]
 
 
-def load_cells(scores: Path, model_meta: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
-    raw = pd.read_csv(scores)
+def load_cells(scores: list[Path], model_meta: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+    raw = pd.concat([pd.read_csv(p) for p in scores], ignore_index=True)
+    assert not raw.duplicated(["framework", "recipe", "arm", "target_idx"]).any(), "a cell appears in two score files"
     bad = raw[raw["err"].notna()]
     cells = raw[raw["err"].isna()].copy()
     cells["model"] = cells["framework"].map(FRAMEWORK_TO_MODEL)
@@ -173,7 +175,7 @@ def checks(cells: pd.DataFrame, bad: pd.DataFrame) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scores", required=True, help="CSV from extract_cross_instrument_scores.py")
+    ap.add_argument("--scores", required=True, nargs="+", help="CSVs from extract_cross_instrument_scores.py (CPU and GPU fits)")
     ap.add_argument("--model-metadata", default=str(REPO_ROOT / "configs" / "models" / "model_metadata.json"))
     ap.add_argument("--allow-incomplete", action="store_true",
                     help="analyse even if cells are missing or failed (otherwise abort)")
@@ -181,7 +183,7 @@ def main() -> None:
     args = ap.parse_args()
 
     model_meta = json.loads(Path(args.model_metadata).read_text())
-    cells, bad = load_cells(Path(args.scores), model_meta)
+    cells, bad = load_cells([Path(p) for p in args.scores], model_meta)
     report = checks(cells, bad)
     failed = [k for k, v in report.items() if isinstance(v, dict) and v["status"] == "fail"]
     if failed and not args.allow_incomplete:
