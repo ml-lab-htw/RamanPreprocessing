@@ -7,6 +7,7 @@ Reads ``<analysis-dir>/native/*.csv`` and the normalised-score outputs of the sa
   effect_map.pdf               recipe x model family change against none, regression (% RMSE)
                                and classification (pp balanced accuracy), median over (model, target) pairs, with all-model intervals and cost
   model_gap.pdf                error above each regression task's best configuration per model (one column)
+  absolute_performance.pdf     R^2 / balanced accuracy of the best model without preprocessing per target (one column)
   variance_shares.pdf          ANOVA variance shares: model, recipe, interaction, fold noise (one column)
   evidence_ladder.pdf          regression effect by unit of analysis; recipes ranked above none
                                by blocking and test
@@ -49,6 +50,11 @@ CMAP = plot_style.DIVERGING
 BLACK, SKY = plot_style.OKABE_ITO[7], plot_style.OKABE_ITO[1]
 LADDER_RECIPES = ["snv", "sg_rubberband_snv", "bc_sg_snv", "wavelet_bc_snv", "msc", "emsc", "gcu_lvse",
                   "prep_ensemble", "stdscale", "sg_d2_snv"]
+
+
+# family names as in the paper's tables (tab:family_recipes)
+FAMILY_LABEL = {"Chemometric": "Chemometric", "Kernel methods": "SVM", "Tree ensembles": "Tree ensembles",
+                "Deep learning": "Deep networks", "Tabular foundation": "TFMs"}
 
 
 def short(m: str) -> str:
@@ -222,8 +228,100 @@ def model_gap_figure(nat: Path, out: Path, png: bool) -> None:
           Line2D([], [], marker="o", ls="", color=BLACK, ms=4.5, label=f"global recipe ({g_reg})"),
           Line2D([], [], marker="s", ls="", color=BLACK, ms=3.8, label="per-task CV"),
           Line2D([], [], marker="D", ls="", color=plot_style.RULE_COLORS["oracle"], ms=3.6, label="oracle")]
-    ax.legend(handles=hs, fontsize=6, loc="upper right", frameon=True, framealpha=0.95)
+    leg = ax.legend(handles=hs, fontsize=6, loc="upper right", frameon=True, framealpha=0.95)
+    ax.add_artist(leg)
+    # family colours of the model names; labels as in tab:family_recipes
+    fams = [f for f in plot_style.FAMILY_ORDER if f in set(t.family)]
+    fh = [Line2D([], [], marker="s", ls="", color=plot_style.FAMILY_COLORS[f], ms=4.5, label=FAMILY_LABEL[f]) for f in fams]
+    ax.legend(handles=fh, fontsize=6, loc="upper right", bbox_to_anchor=(1.0, 0.71), frameon=True, framealpha=0.95,
+              title="Model family", title_fontsize=6)
     _save(fig, out, "model_gap", png)
+
+
+def absolute_figure(nat: Path, out: Path, png: bool, by_dataset: bool = False, median_model: bool = False) -> None:
+    """Main text (full width): how well the targets are predicted
+    without preprocessing. One bar per target, the same width for every target in both panels, so the two axes
+    are as wide as their target counts: (a) R^2 of the best model without preprocessing per regression target,
+    sorted, with a line at 0.90 (counts not printed); (b) its balanced accuracy per classification
+    target, sorted, as a bar from chance (1/K, ticked) up to it, and the 0.80 line. Classification datasets are not named.
+    Source: native/absolute_performance.csv (per dataset in the ESI table tab:absolute).
+    by_dataset (the paper's version; plain blue, no tinted bands): one regression bar per dataset at its median R^2 over targets, the targets
+    as dots; classification has one target per dataset already, so panel (b) is unchanged.
+    median_model (the paper's version): an orange dash per bar for the median model without preprocessing (per
+    dataset: median over its targets), R^2 = 0 (predicting the test mean) as the regression chance line, no target
+    dots."""
+    a = pd.read_csv(nat / "absolute_performance.csv")
+    reg_t = a[a.task_type == "regression"]
+    if by_dataset:
+        reg = reg_t.groupby("dataset", as_index=False)[["r2_none", "r2_median_none"]].median()
+    else:
+        reg = reg_t[["dataset", "r2_none", "r2_median_none"]]
+    reg = reg.sort_values("r2_none", ascending=False).reset_index(drop=True)
+    cls = a[a.task_type == "classification"].sort_values("ba_none", ascending=False).reset_index(drop=True)
+    n_reg, n_cls = len(reg), len(cls)
+    fig = plt.figure(figsize=(plot_style.TEXT_WIDTH, 1.9))
+    # equal bar width: each axis spans (n + 1) target slots; the gap holds the second y axis
+    left, right, gap, bottom, height = 0.075, 0.985, 0.085, 0.17, 0.66
+    unit = (right - left - gap) / (n_reg + 1 + n_cls + 1)
+    ax = fig.add_axes([left, bottom, unit * (n_reg + 1), height])
+    bx = fig.add_axes([left + unit * (n_reg + 1) + gap, bottom, unit * (n_cls + 1), height])
+    lo = -0.3 if median_model else -0.2
+    mid = plot_style.OKABE_ITO[0]  # orange: the median model, apart from the black chance marks
+    base = 0.0 if median_model else lo  # median variant: bars rise from chance (R^2 = 0), as in panel (b)
+    ax.bar(range(n_reg), reg.r2_none.clip(lower=lo) - base, bottom=base, width=0.75, color=BETTER, lw=0, zorder=2)
+    if median_model:
+        xr = np.arange(n_reg)
+        ax.hlines(reg.r2_median_none.clip(lower=lo), xr - 0.375, xr + 0.375, color=mid, lw=1.6, zorder=4)
+        ax.axhline(0.0, color=BLACK, lw=0.8, zorder=3)
+        clipped = np.flatnonzero(reg.r2_none < lo)
+    elif by_dataset:
+        pos = dict(zip(reg.dataset, range(n_reg)))
+        multi = reg_t[reg_t.groupby("dataset").r2_none.transform("size") > 1]
+        ax.plot(multi.dataset.map(pos), multi.r2_none.clip(lower=lo + 0.03), "o", ms=2.4, color="white", mec=BLACK,
+                mew=0.45, ls="", zorder=4)
+        clipped = multi.dataset.map(pos)[multi.r2_none < lo]
+    else:
+        clipped = np.flatnonzero(reg.r2_none < lo)
+    ax.plot(clipped, [lo + 0.03] * len(clipped), "v", color=BLACK, ms=3, zorder=5)
+    ax.axhline(0.90, color=BLACK, lw=0.6, ls="--", zorder=3)
+    ax.set_xlim(-1, n_reg)
+    ax.set_ylim(lo, 1.0)
+    ax.set_ylabel("$R^2$", fontsize=6.5)
+    ax.set_title("(a) Regression", fontsize=7, loc="left")
+    # bars run from chance up to the balanced accuracy, the tick marks where each ends
+    bx.bar(range(n_cls), cls.ba_none - cls.chance_ba, bottom=cls.chance_ba, width=0.75, color=BETTER,
+           lw=0, zorder=2)
+    x = np.arange(n_cls)
+    bx.hlines(cls.chance_ba, x - 0.375, x + 0.375, color=BLACK, lw=1.4, zorder=3)  # bar-wide, so equal neighbours stay apart
+    if median_model:
+        bx.hlines(cls.ba_median_none, x - 0.375, x + 0.375, color=mid, lw=1.6, zorder=4)
+    bx.axhline(0.80, color=BLACK, lw=0.6, ls="--", zorder=3)
+    bx.set_xlim(-1, n_cls)
+    bx.set_ylim(0, 1.0)
+    bx.set_ylabel("balanced accuracy", fontsize=6.5)
+    bx.set_title("(b) Classification", fontsize=7, loc="left")
+    unit_label = "datasets, sorted" if by_dataset else "targets, sorted"  # classification: one target per dataset
+    for axis, label in ((ax, unit_label), (bx, unit_label)):
+        axis.set_xticks([])
+        axis.set_xlabel(label, fontsize=6.5)
+        axis.tick_params(labelsize=6)
+        axis.grid(axis="x", visible=False)
+        axis.grid(axis="y", color="#e6e6e6", lw=0.5, zorder=0)
+        axis.tick_params(axis="y", length=0)
+        _clean(axis, keep=("bottom",))
+    handles = [Line2D([], [], marker="s", ls="", color=BETTER, ms=5,
+                      label="best model without preprocessing" + (", dataset median" if by_dataset else ""))]
+    if median_model:
+        handles.append(Line2D([], [], marker="_", ls="", color=mid, ms=6, mew=1.6, label="median model"))
+    elif by_dataset:
+        handles.append(Line2D([], [], marker="o", ls="", color="white", mec=BLACK, mew=0.5, ms=3, label="single target"))
+    handles.append(Line2D([], [], marker="_", ls="", color=BLACK, ms=6, mew=1.2,
+                          label="chance ($R^2 = 0$; 1/K)" if median_model else "chance (1/K)"))
+    fig.legend(handles=handles, fontsize=6, loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=len(handles),
+               frameon=False)
+    name = ("absolute_performance" if median_model else "absolute_performance_dots") if by_dataset \
+        else "absolute_performance_by_target"
+    _save(fig, out, name, png)
 
 
 def variance_shares_figure(nat: Path, out: Path, png: bool) -> None:
@@ -302,7 +400,7 @@ def sensitivity_vs_heldout(analysis_dir: Path, nat: Path, out: Path, png: bool) 
     assert np.allclose(ho["heldout_median"], ho["heldout_native_median_med"])
     gains = pd.read_csv(nat / "model_gains.csv")
     fam = {m: f for m, f in zip(gains.model, gains.family) if not m.startswith("[")}
-    fig, axes = plt.subplots(1, 2, figsize=(plot_style.TEXT_WIDTH, 2.8), gridspec_kw={"wspace": 0.55})
+    fig, axes = plt.subplots(1, 2, figsize=(plot_style.TEXT_WIDTH, 2.6), gridspec_kw={"wspace": 0.30})
     # Native effects are stored lower = better: log RMSE ratio, minus the balanced-accuracy change.
     conv = {"regression": lambda v: 100 * (np.exp(v) - 1), "classification": lambda v: -100 * np.asarray(v)}
     panels = [
@@ -339,16 +437,19 @@ def sensitivity_vs_heldout(analysis_dir: Path, nat: Path, out: Path, png: bool) 
     hs = [Line2D([], [], marker="|", ls="", color=BLACK, ms=7, mew=1.0, label="in-sample"),
           Line2D([], [], marker="o", ls="", color=BLACK, ms=4, label="held out, interval excludes 0"),
           Line2D([], [], marker="o", ls="", mfc="white", mec=BLACK, ms=4, label="held out, interval includes 0")]
-    fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01))
-    fig.subplots_adjust(left=0.11, right=0.99, top=0.91, bottom=0.24)
+    fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 0.065))
+    # one family legend for both panels, labels and colours as in model_gap
+    fams = [f for f in plot_style.FAMILY_ORDER if f in set(fam.values())]
+    fh = [Line2D([], [], marker="s", ls="", color=plot_style.FAMILY_COLORS[f], ms=4.5, label=FAMILY_LABEL[f]) for f in fams]
+    fig.legend(handles=fh, loc="lower center", ncol=len(fh), fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01))
+    fig.subplots_adjust(left=0.10, right=0.99, top=0.91, bottom=0.30)
     _save(fig, out, "sensitivity_vs_heldout", png)
 
 
 def model_recipe_change(analysis_dir: Path, nat: Path, out: Path, png: bool) -> None:
     """Model x recipe median change against none over the model's targets (ESI), one file per task
     type; recipes in the order of the effect map, models grouped by family."""
-    from recipe_rule import median_points
-    w = pd.read_csv(analysis_dir / "within_cell_ranks.csv")
+    from recipe_rule import model_recipe_matrix
     gains = pd.read_csv(nat / "model_gains.csv")
     fam = {m: f for m, f in zip(gains.model, gains.family) if not m.startswith("[")}
     allm = pd.read_csv(nat / "family_recipe_effects.csv")
@@ -358,13 +459,7 @@ def model_recipe_change(analysis_dir: Path, nat: Path, out: Path, png: bool) -> 
             "classification": dict(sign=1, lim=8, fmt="{:+.1f}", white=6.5,
                                    label="median change in BA ↑ against none (pp)")}
     for task, sp in spec.items():
-        rows = {}
-        for m, g in w[w.task_type == task].groupby("model"):
-            W = g.pivot_table(index="key", columns="recipe", values="score")
-            E = (np.log(W.div(W["none"], axis=0)) if task == "regression" else -(W.sub(W["none"], axis=0)))
-            pts = median_points(E.drop(columns="none"), task)  # lower = better
-            rows[m] = pts if task == "regression" else -pts  # % RMSE, or pp of balanced accuracy
-        M = pd.DataFrame(rows).T[order]
+        M = model_recipe_matrix(analysis_dir, task)[order]  # % RMSE, or pp of balanced accuracy
         models = [m for f in plot_style.FAMILY_ORDER for m in M.index if fam[m] == f]
         M = M.loc[models]
         fig, ax = plt.subplots(figsize=(plot_style.TEXT_WIDTH, 0.19 * len(models) + 1.3))
@@ -407,8 +502,11 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
     (median over its models), a bar for each group's median and, above each rule, the share of
     targets worse than ``none``. The axis ends at -75 and +100%; points beyond
     are drawn at the edge."""
-    pairs = pd.concat([pd.read_csv(nat / "tiny_selection_pairs.csv").assign(n_lo=0),
-                       pd.read_csv(nat / "selection_by_size_pairs.csv")], ignore_index=True)
+    sized = pd.read_csv(nat / "selection_by_size_pairs.csv")
+    if (sized["n_lo"] == 0).any():  # the <50 group is part of the main grid
+        pairs = sized
+    else:
+        pairs = pd.concat([pd.read_csv(nat / "tiny_selection_pairs.csv").assign(n_lo=0), sized], ignore_index=True)
     # The paper's rules: global recipe, family recipe, per-task CV; no
     # preprocessing is the zero line. The oracle, the per-model recipe and the choice on two folds
     # are left out (Table S9 reports them).
@@ -439,7 +537,8 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
     ax.set_yticks(np.log(1 + np.array(ticks) / 100))
     ax.set_yticklabels([f"{v:+d}" if v else "0" for v in ticks])
     ax.set_ylim(bottom, top)
-    ax.set_ylabel("Δ RMSE ↓ vs. none (%)", fontsize=6.5)
+    # log-ratio axis, labeled as such
+    ax.set_ylabel("Δ RMSE ↓ vs. none (%, log scale)", fontsize=6.5)
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels([f"{labels[g]}\nN = {(t.n_lo == g).sum()}" for g in groups], fontsize=6)
     ax.set_xlabel("spectra per task", fontsize=6.5)
@@ -516,6 +615,8 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     effect_map(nat, args.out_dir, args.png)
     model_gap_figure(nat, args.out_dir, args.png)
+    # paper figure: per dataset, with the median model and R^2 = 0 as chance
+    absolute_figure(nat, args.out_dir, args.png, by_dataset=True, median_model=True)
     variance_shares_figure(nat, args.out_dir, args.png)
     evidence_ladder(nat, args.out_dir, args.png)
     sensitivity_vs_heldout(args.analysis_dir, nat, args.out_dir, args.png)

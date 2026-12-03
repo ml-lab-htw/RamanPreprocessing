@@ -102,7 +102,12 @@
       "name": "Small data",
       "criterion": "Fewer than 50 labeled spectra",
       "ablation": "small-data ablation",
-      "ref": "sec:tiny_setup"
+      "ref": "sec:tiny_setup",
+      "in_benchmark": true,
+      "_in_benchmark": "The small-data targets are part of the main benchmark (scripts/merge_small_data_targets.py); the step still writes tiny.json, the tables leave it out."
     }
+  },
+  "not_learnable_grouped": {
+    "serum_alzheimer_disease": "subject-grouped folds: best balanced accuracy over all 390 (model, recipe) configurations 0.311, majority-class baseline 0.333"
   }
 }

@@ -26,12 +26,15 @@
             "microgel_size_mm_lf_fingerprint",
             "microgel_size_mm_lf_global",
             "microgel_size_mm_rb_fingerprint",
+            "microgel_size_raw_fingerprint",
+            "microgel_size_raw_global",
             "microgel_size_rb_fingerprint",
             "microgel_size_snv_lf_global"
         ],
         "adenine": [
             "adenine_colloidal_gold",
             "adenine_colloidal_silver",
+            "adenine_solid_gold",
             "adenine_solid_silver"
         ],
         "amino_acids": [
@@ -45,6 +48,19 @@
         "pd_ad_saliva": [
             "alzheimer",
             "parkinson"
+        ],
+        "ecoli": [
+            "ecoli_fermentation",
+            "ecoli_metabolites",
+            "ecoli_metabolites_dig4bio"
+        ],
+        "acid_titrations": [
+            "acetic_acid_species",
+            "citric_acid_species",
+            "formic_acid_species",
+            "itaconic_acid_species",
+            "levulinic_acid_species",
+            "succinic_acid_species"
         ]
     },
     "_pd_ad_saliva_note": "alzheimer and parkinson both come from pd_ad_dataset and share the same 876 control spectra (RamanBench issue #7).",

@@ -174,16 +174,14 @@ def main() -> None:
     tex = [r"\begin{table*}[tbp]", r"\centering",
            r"\renewcommand{\baselinestretch}{1}\footnotesize",
            rf"\caption{{\textbf{{Tuning a preprocessing parameter raises \acrshort{{ba}} by at most {max_cls:.1f}~pp and lowers the regression error by at most {max_reg:.1f}\% against its default, less than the choice of recipe gains.}}",
-           r"Default: the benchmark's value (\cref{sec:appendix_theory}); best: the tested value with the largest median change against the default per step and task type, pooled over models (\cref{sec:appendix_protocols}) on the \numStudyOneTargets{} benchmark targets.",
-           r"$\Delta$: median change of the best against the default value over the (model, target) pairs in \acrlong{ba} (pp, positive = better) or \acrshort{rmse} (\%, negative = better); subscripts: 95\% bootstrap intervals that re-select the best value in every resample, so the interval cannot extend to the side of a loss; gray where the interval includes zero; bold: largest gain per column.",
-           r"--: the default is itself the best value.",
-           r"The best value is the best on the test folds, an upper bound for a value chosen on the training folds.",
-           rf"\acrshort{{gcu}} $\rho$: refits of \acrshort{{gcu}} on identical folds do not reproduce the score exactly; they differ by a median of {noise['classification_median']:.2f}~pp and {noise['regression_median']:.2f}\% (mean {noise['classification_mean']:.1f}~pp and {noise['regression_mean']:.1f}\% \acrshort{{rmse}}), less than a tenth of the largest change in this table.}}",
+           r"Default: the benchmark's value (\cref{sec:appendix_theory}); best: the tested value with the largest median change against the default on the test folds, an upper bound, per step and task type, pooled over models, on the \numStudyOneTargets{} benchmark targets (\cref{sec:appendix_protocols}).",
+           r"$\Delta$: median change of the best against the default value over the (model, target) pairs; subscripts: 95\% bootstrap intervals that re-select the best value in every resample; gray: the interval includes zero; bold: largest gain per column; --: the default is itself the best value.",
+           rf"\acrshort{{gcu}} $\rho$: refits on identical folds differ by a median of {noise['classification_median']:.2f}~pp and {noise['regression_median']:.2f}\%.}}",
            r"\label{tab:study2_best}", r"\setlength{\tabcolsep}{3pt}",
            rf"\begin{{tabularx}}{{\textwidth}}{{@{{}}lll>{{\raggedright\arraybackslash}}Xl{CHG_COLS}l{CHG_COLS}@{{}}}}", r"\toprule",
            r" & & & & \multicolumn{4}{c}{Classification} & \multicolumn{4}{c}{Regression} \\",
            r"\cmidrule(lr){5-8}\cmidrule(lr){9-12}",
-           r"Step & Parameter & Default & Candidate values & Best & \multicolumn{3}{c}{$\Delta$\,\acrshort{ba} (pp)} & Best & \multicolumn{3}{c}{$\Delta$\,\acrshort{rmse} (\%)} \\",
+           r"Step & Parameter & Default & Candidate values & Best & \multicolumn{3}{c}{$\Delta$\,\acrshort{ba} (pp) $\uparrow$} & Best & \multicolumn{3}{c}{$\Delta$\,\acrshort{rmse} (\%) $\downarrow$} \\",
            r"\midrule", *rows, r"\bottomrule", r"\end{tabularx}", r"\end{table*}", ""]
     args.out.write_text("\n".join(tex))
     print("wrote", args.out)

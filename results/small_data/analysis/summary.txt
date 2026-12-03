@@ -23,96 +23,98 @@ regression     RAMANPFN                0.000      390                0       15 
 regression    REZERONET                0.003      390                1       15                   0
 regression           RF                0.000      390                0       15                   0
 regression        RIDGE                0.000      390                0       15                   0
-regression          SVM                0.533      390              208       15                   8
+regression          SVM                0.000      390                0       15                   0
 regression     TABICLV2                0.000      390                0       15                   0
 regression  TABPFN-V3.5                0.000      390                0       15                   0
 regression          XGB                0.002      390                2       15                   0
-Degenerate (model, target) pools -- all 23 recipes tie: 23 (dropped from the recipe analysis); GBM: 15, SVM: 8
+Degenerate (model, target) pools -- all 23 recipes tie: 15 (dropped from the recipe analysis); GBM: 15
 
 ==================== regression (rmse, lower is better) ====================
-15 targets, 9 datasets, 13 models (DEEPCNN, KNN, KUMO-TABULAR, PCR, PLS, RAMANPFN, REZERONET, RF, RIDGE, SVM, TABICLV2, TABPFN-V3.5, XGB); bootstrap draws: 1000
+15 targets, 5 datasets, 13 models (DEEPCNN, KNN, KUMO-TABULAR, PCR, PLS, RAMANPFN, REZERONET, RF, RIDGE, SVM, TABICLV2, TABPFN-V3.5, XGB); bootstrap draws: 1000
 
 -- Recipe ranking: mean within-model normalised score, target level, pooled over models (95% dataset-bootstrap CI) --
-   1. emsc               0.508 [0.345, 0.649]   win rate vs none 0.71
-   2. bc_snv_avgpool     0.391 [0.294, 0.526]   win rate vs none 0.62
-   3. snv                0.374 [0.239, 0.464]   win rate vs none 0.64
-   4. sg_rubberband_snv  0.361 [0.262, 0.453]   win rate vs none 0.64
-   5. msc                0.357 [0.211, 0.463]   win rate vs none 0.65
-   6. wavelet_bc_snv     0.357 [0.267, 0.479]   win rate vs none 0.63
-   7. bc_snv             0.341 [0.253, 0.466]   win rate vs none 0.62
-   8. bc_sg_msc          0.338 [0.244, 0.457]   win rate vs none 0.60
-   9. bc_sg_snv          0.327 [0.231, 0.450]   win rate vs none 0.59
-  10. prep_ensemble      0.322 [0.227, 0.428]   win rate vs none 0.72
-  11. gcu_lvse           0.267 [0.170, 0.360]   win rate vs none 0.57
-  12. decimate           0.255 [0.139, 0.388]   win rate vs none 0.55
-  13. avgpool            0.253 [0.138, 0.388]   win rate vs none 0.43
-  14. gcu                0.253 [0.172, 0.332]   win rate vs none 0.53
-  15. airpls_snv         0.240 [0.184, 0.324]   win rate vs none 0.52
-  16. lvse               0.234 [0.136, 0.328]   win rate vs none 0.53
-  17. none               0.228 [0.109, 0.361]   win rate vs none 0.00
-  18. arpls_snv          0.227 [0.158, 0.289]   win rate vs none 0.52
-  19. sg                 0.208 [0.093, 0.338]   win rate vs none 0.39
-  20. stdscale           0.194 [0.090, 0.303]   win rate vs none 0.39
-  21. bc                 0.178 [0.091, 0.273]   win rate vs none 0.51
-  22. bc_sg              0.176 [0.093, 0.269]   win rate vs none 0.49
-  23. sg_d1_snv          0.160 [0.121, 0.204]   win rate vs none 0.44
-  24. all                0.140 [0.076, 0.229]   win rate vs none 0.42
-  25. crr_snv            0.110 [0.064, 0.178]   win rate vs none 0.36
-  26. sg_d2_snv          0.086 [0.055, 0.124]   win rate vs none 0.27
-  [dataset level] top 3: emsc, bc_snv_avgpool, wavelet_bc_snv; none at 17/26
-  [domain level] top 3: prep_ensemble, wavelet_bc_snv, lvse; none at 4/26
-  Friedman (model_target, n=187): p=1.6e-90, CD=2.91; best emsc (9.26), none 14.57 (position 18); separated better than none: emsc;bc_snv_avgpool;wavelet_bc_snv;bc_snv;bc_sg_snv;bc_sg_msc;sg_rubberband_snv;prep_ensemble; worse: crr_snv;sg_d2_snv
-  Friedman (model_dataset, n=113): p=1.4e-49, CD=3.74; best emsc (9.78), none 14.56 (position 17); separated better than none: emsc;bc_snv_avgpool;wavelet_bc_snv;bc_snv;bc_sg_snv; worse: sg_d2_snv
-  Friedman (dataset, n=9): p=8.6e-07, CD=13.26; best emsc (6.11), none 15.78 (position 19); separated better than none: -; worse: -
-  Friedman (family, n=9): p=8.6e-07, CD=13.26; best emsc (6.11), none 15.78 (position 19); separated better than none: -; worse: -
+   1. emsc               0.480 [0.138, 0.572]   win rate vs none 0.69
+   2. bc_snv_avgpool     0.373 [0.260, 0.410]   win rate vs none 0.63
+   3. snv                0.355 [0.102, 0.438]   win rate vs none 0.62
+   4. sg_rubberband_snv  0.345 [0.138, 0.403]   win rate vs none 0.64
+   5. wavelet_bc_snv     0.342 [0.291, 0.385]   win rate vs none 0.64
+   6. msc                0.337 [0.073, 0.423]   win rate vs none 0.63
+   7. bc_snv             0.326 [0.262, 0.367]   win rate vs none 0.63
+   8. bc_sg_msc          0.323 [0.253, 0.351]   win rate vs none 0.61
+   9. bc_sg_snv          0.313 [0.225, 0.347]   win rate vs none 0.61
+  10. prep_ensemble      0.310 [0.180, 0.422]   win rate vs none 0.71
+  11. gcu_lvse           0.286 [0.188, 0.321]   win rate vs none 0.59
+  12. gcu                0.273 [0.195, 0.329]   win rate vs none 0.54
+  13. lvse               0.264 [0.158, 0.345]   win rate vs none 0.54
+  14. decimate           0.243 [0.147, 0.345]   win rate vs none 0.55
+  15. avgpool            0.241 [0.150, 0.365]   win rate vs none 0.44
+  16. airpls_snv         0.233 [0.201, 0.343]   win rate vs none 0.53
+  17. stdscale           0.225 [0.128, 0.359]   win rate vs none 0.42
+  18. none               0.219 [0.184, 0.382]   win rate vs none 0.00
+  19. arpls_snv          0.217 [0.125, 0.259]   win rate vs none 0.53
+  20. sg                 0.199 [0.129, 0.364]   win rate vs none 0.37
+  21. bc                 0.177 [0.116, 0.384]   win rate vs none 0.53
+  22. bc_sg              0.175 [0.112, 0.380]   win rate vs none 0.51
+  23. sg_d1_snv          0.155 [0.137, 0.207]   win rate vs none 0.46
+  24. all                0.151 [0.111, 0.366]   win rate vs none 0.45
+  25. crr_snv            0.106 [0.066, 0.271]   win rate vs none 0.37
+  26. sg_d2_snv          0.083 [0.056, 0.152]   win rate vs none 0.28
+  [dataset level] top 3: wavelet_bc_snv, bc_snv_avgpool, bc_snv; none at 11/26
+  [domain level] top 3: prep_ensemble, lvse, wavelet_bc_snv; none at 5/26
+  Friedman (model_target, n=195): p=1.1e-85, CD=2.85; best emsc (9.80), none 14.74 (position 20); separated better than none: emsc;bc_snv_avgpool;wavelet_bc_snv;bc_sg_snv;bc_snv;bc_sg_msc;sg_rubberband_snv;prep_ensemble; worse: sg_d2_snv
+  Friedman (model_dataset, n=65): p=3.1e-19, CD=4.93; best wavelet_bc_snv (9.27), none 14.30 (position 15); separated better than none: wavelet_bc_snv; worse: -
+  Friedman (model_family, n=65): p=3.1e-19, CD=4.93; best wavelet_bc_snv (9.27), none 14.30 (position 15); separated better than none: wavelet_bc_snv; worse: -
+  Friedman (dataset, n=5): p=0.062, CD=17.79; best wavelet_bc_snv (6.00), none 15.00 (position 16); separated better than none: -; worse: -
+  Friedman (family, n=5): p=0.062, CD=17.79; best wavelet_bc_snv (6.00), none 15.00 (position 16); separated better than none: -; worse: -
 
 -- Used (none) / Study 9 fixed-best / oracle, global normalised score; gain = fixed-best minus none (within-model normalised score) --
-  DEEPCNN fixed-best bc_snv_avgpool     gain within +0.213 [-0.062, +0.482]  global +0.028 [-0.074, +0.099]  | used 0.051 fixed 0.079 oracle 0.140
-  KNN     fixed-best sg_rubberband_snv  gain within +0.490 [+0.036, +0.838]  global +0.051 [-0.031, +0.153]  | used 0.101 fixed 0.151 oracle 0.282
-  KUMO-TABULAR fixed-best prep_ensemble      gain within +0.276 [-0.036, +0.613]  global +0.168 [+0.021, +0.356]  | used 0.626 fixed 0.794 oracle 0.939
-  PCR     fixed-best bc_snv_avgpool     gain within +0.355 [+0.041, +0.743]  global +0.237 [+0.063, +0.479]  | used 0.129 fixed 0.366 oracle 0.608
-  PLS     fixed-best bc_snv_avgpool     gain within +0.354 [+0.024, +0.734]  global +0.239 [+0.044, +0.470]  | used 0.127 fixed 0.366 oracle 0.601
-  RAMANPFN fixed-best emsc               gain within +0.393 [+0.027, +0.658]  global +0.151 [-0.061, +0.287]  | used 0.369 fixed 0.519 oracle 0.674
-  REZERONET fixed-best gcu                gain within +0.376 [+0.120, +0.670]  global +0.114 [-0.122, +0.275]  | used 0.092 fixed 0.206 oracle 0.282
-  RF      fixed-best emsc               gain within +0.509 [+0.003, +0.825]  global +0.012 [-0.131, +0.126]  | used 0.102 fixed 0.114 oracle 0.208
-  RIDGE   fixed-best bc_sg_msc          gain within +0.291 [+0.019, +0.663]  global +0.210 [-0.012, +0.442]  | used 0.135 fixed 0.345 oracle 0.578
-  SVM     fixed-best gcu                gain within +0.509 [+0.120, +0.875]  global +0.046 [+0.000, +0.180]  | used 0.000 fixed 0.046 oracle 0.046
-  TABICLV2 fixed-best emsc               gain within +0.344 [-0.051, +0.687]  global +0.242 [+0.018, +0.469]  | used 0.410 fixed 0.653 oracle 0.859
-  TABPFN-V3.5 fixed-best prep_ensemble      gain within +0.145 [-0.079, +0.596]  global +0.086 [-0.034, +0.238]  | used 0.553 fixed 0.640 oracle 0.904
-  XGB     fixed-best lvse               gain within +0.222 [-0.010, +0.584]  global +0.028 [-0.030, +0.126]  | used 0.013 fixed 0.042 oracle 0.124
+  DEEPCNN fixed-best bc_snv_avgpool     gain within +0.213 [+0.007, +0.754]  global +0.027 [-0.004, +0.220]  | used 0.050 fixed 0.077 oracle 0.138
+  KNN     fixed-best sg_rubberband_snv  gain within +0.490 [+0.008, +0.670]  global +0.066 [-0.034, +0.370]  | used 0.112 fixed 0.179 oracle 0.302
+  KUMO-TABULAR fixed-best prep_ensemble      gain within +0.276 [-0.228, +0.763]  global +0.156 [-0.085, +0.376]  | used 0.638 fixed 0.795 oracle 0.939
+  PCR     fixed-best bc_snv_avgpool     gain within +0.355 [+0.201, +0.631]  global +0.227 [+0.099, +0.405]  | used 0.139 fixed 0.366 oracle 0.616
+  PLS     fixed-best bc_snv_avgpool     gain within +0.354 [+0.096, +0.631]  global +0.229 [+0.072, +0.369]  | used 0.137 fixed 0.366 oracle 0.609
+  RAMANPFN fixed-best emsc               gain within +0.393 [+0.098, +0.571]  global +0.138 [-0.048, +0.207]  | used 0.387 fixed 0.525 oracle 0.678
+  REZERONET fixed-best gcu                gain within +0.376 [-0.107, +0.504]  global +0.113 [-0.274, +0.202]  | used 0.090 fixed 0.204 oracle 0.295
+  RF      fixed-best emsc               gain within +0.509 [+0.001, +0.668]  global +0.013 [-0.186, +0.107]  | used 0.119 fixed 0.132 oracle 0.223
+  RIDGE   fixed-best bc_sg_msc          gain within +0.291 [+0.013, +0.606]  global +0.199 [+0.014, +0.398]  | used 0.145 fixed 0.344 oracle 0.587
+  SVM     fixed-best lvse               gain within +0.723 [+0.125, +0.918]  global +0.054 [-0.131, +0.138]  | used 0.042 fixed 0.096 oracle 0.137
+  TABICLV2 fixed-best emsc               gain within +0.344 [-0.106, +0.664]  global +0.230 [-0.003, +0.571]  | used 0.422 fixed 0.652 oracle 0.864
+  TABPFN-V3.5 fixed-best prep_ensemble      gain within +0.145 [-0.137, +0.494]  global +0.084 [-0.007, +0.213]  | used 0.565 fixed 0.649 oracle 0.906
+  XGB     fixed-best lvse               gain within +0.222 [+0.028, +0.619]  global +0.031 [-0.060, +0.084]  | used 0.014 fixed 0.045 oracle 0.143
 
 -- Held-out fixed-best (200 random dataset halves; select on one half, gain over none on the other; within-model normalised score, 2.5-97.5% over splits) --
-  DEEPCNN               held-out -0.046 [-0.450, +0.320]  in-sample (eval half) +0.168  P(held-out>0)=0.48  match full fixed-best 0.23
-  KNN                   held-out +0.366 [-0.148, +0.797]  in-sample (eval half) +0.455  P(held-out>0)=0.95  match full fixed-best 0.25
-  KUMO-TABULAR          held-out +0.208 [-0.233, +0.529]  in-sample (eval half) +0.293  P(held-out>0)=0.85  match full fixed-best 0.63
-  PCR                   held-out +0.302 [-0.014, +0.735]  in-sample (eval half) +0.401  P(held-out>0)=0.95  match full fixed-best 0.27
-  PLS                   held-out +0.277 [-0.017, +0.646]  in-sample (eval half) +0.390  P(held-out>0)=0.92  match full fixed-best 0.27
-  RAMANPFN              held-out +0.232 [-0.053, +0.445]  in-sample (eval half) +0.340  P(held-out>0)=0.94  match full fixed-best 0.57
-  REZERONET             held-out +0.204 [+0.003, +0.493]  in-sample (eval half) +0.370  P(held-out>0)=0.97  match full fixed-best 0.25
-  RF                    held-out +0.415 [-0.126, +0.824]  in-sample (eval half) +0.472  P(held-out>0)=0.92  match full fixed-best 0.83
-  RIDGE                 held-out +0.206 [-0.081, +0.569]  in-sample (eval half) +0.342  P(held-out>0)=0.86  match full fixed-best 0.23
-  SVM                   held-out +0.369 [+0.029, +0.677]  in-sample (eval half) +0.528  P(held-out>0)=0.97  match full fixed-best 0.23
-  TABICLV2              held-out +0.235 [-0.195, +0.629]  in-sample (eval half) +0.301  P(held-out>0)=0.90  match full fixed-best 0.72
-  TABPFN-V3.5           held-out +0.078 [-0.237, +0.415]  in-sample (eval half) +0.197  P(held-out>0)=0.70  match full fixed-best 0.32
-  XGB                   held-out +0.106 [-0.159, +0.327]  in-sample (eval half) +0.279  P(held-out>0)=0.74  match full fixed-best 0.20
-  __mean_over_models__  held-out +0.227 [+0.091, +0.406]  in-sample (eval half) +0.349  P(held-out>0)=1.00  match full fixed-best 0.38
+  (fewer than 3 datasets per half: ANECDOTAL)
+  DEEPCNN               held-out +0.096 [-0.299, +0.536]  in-sample (eval half) +0.203  P(held-out>0)=0.58  match full fixed-best 0.51
+  KNN                   held-out +0.190 [-0.247, +0.568]  in-sample (eval half) +0.444  P(held-out>0)=0.61  match full fixed-best 0.69
+  KUMO-TABULAR          held-out +0.109 [-0.229, +0.606]  in-sample (eval half) +0.233  P(held-out>0)=0.48  match full fixed-best 0.49
+  PCR                   held-out +0.344 [+0.158, +0.547]  in-sample (eval half) +0.394  P(held-out>0)=1.00  match full fixed-best 0.39
+  PLS                   held-out +0.260 [+0.025, +0.547]  in-sample (eval half) +0.385  P(held-out>0)=1.00  match full fixed-best 0.39
+  RAMANPFN              held-out +0.068 [-0.275, +0.360]  in-sample (eval half) +0.361  P(held-out>0)=0.52  match full fixed-best 0.39
+  REZERONET             held-out +0.041 [-0.201, +0.407]  in-sample (eval half) +0.292  P(held-out>0)=0.61  match full fixed-best 0.00
+  RF                    held-out +0.179 [-0.280, +0.595]  in-sample (eval half) +0.470  P(held-out>0)=0.70  match full fixed-best 0.57
+  RIDGE                 held-out +0.174 [+0.018, +0.402]  in-sample (eval half) +0.279  P(held-out>0)=1.00  match full fixed-best 0.39
+  SVM                   held-out +0.417 [+0.000, +0.771]  in-sample (eval half) +0.648  P(held-out>0)=1.00  match full fixed-best 0.61
+  TABICLV2              held-out -0.109 [-0.501, +0.107]  in-sample (eval half) +0.304  P(held-out>0)=0.43  match full fixed-best 0.39
+  TABPFN-V3.5           held-out -0.024 [-0.238, +0.221]  in-sample (eval half) +0.161  P(held-out>0)=0.41  match full fixed-best 0.41
+  XGB                   held-out +0.087 [-0.415, +0.272]  in-sample (eval half) +0.272  P(held-out>0)=0.81  match full fixed-best 0.52
+  __mean_over_models__  held-out +0.141 [+0.033, +0.229]  in-sample (eval half) +0.342  P(held-out>0)=1.00  match full fixed-best 0.44
 
 -- Per-dataset recipe selection (pick on 2 folds of repeat 0, score on the 3rd), vs the model's Study 1 fixed-best recipe and vs none; within-model normalised score --
-  DEEPCNN               bc_snv_avgpool     n= 15  sel-default -0.084 [-0.392, +0.275]  sel-none +0.129 [-0.142, +0.468]  default-none +0.213 [+0.037, +0.456]  worse than default 73% (tied 0%), worse than none 33%
-  KNN                   bc_sg_snv          n= 15  sel-default +0.251 [-0.025, +0.518]  sel-none +0.527 [+0.211, +0.884]  default-none +0.275 [-0.135, +0.673]  worse than default 20% (tied 0%), worse than none 27%
-  KUMO-TABULAR          snv                n= 15  sel-default +0.024 [-0.226, +0.222]  sel-none +0.137 [-0.185, +0.420]  default-none +0.113 [-0.290, +0.421]  worse than default 40% (tied 0%), worse than none 40%
-  PCR                   bc_sg_snv          n= 15  sel-default -0.029 [-0.408, +0.307]  sel-none +0.318 [+0.115, +0.569]  default-none +0.347 [-0.037, +0.716]  worse than default 67% (tied 0%), worse than none 20%
-  PLS                   bc_sg_snv          n= 15  sel-default +0.021 [-0.375, +0.310]  sel-none +0.366 [+0.137, +0.628]  default-none +0.345 [+0.000, +0.725]  worse than default 60% (tied 0%), worse than none 27%
-  RAMANPFN              msc                n= 15  sel-default +0.209 [-0.018, +0.471]  sel-none +0.304 [+0.063, +0.549]  default-none +0.095 [-0.145, +0.334]  worse than default 33% (tied 0%), worse than none 33%
-  REZERONET             bc_snv_avgpool     n= 15  sel-default +0.072 [-0.273, +0.336]  sel-none +0.255 [-0.022, +0.463]  default-none +0.183 [-0.097, +0.492]  worse than default 47% (tied 0%), worse than none 33%
-  RF                    prep_ensemble      n= 15  sel-default +0.402 [+0.182, +0.608]  sel-none +0.458 [+0.089, +0.812]  default-none +0.056 [-0.168, +0.278]  worse than default 20% (tied 0%), worse than none 33%
-  RIDGE                 wavelet_bc_snv     n= 15  sel-default +0.006 [-0.310, +0.286]  sel-none +0.301 [+0.075, +0.582]  default-none +0.294 [-0.036, +0.649]  worse than default 67% (tied 0%), worse than none 27%
-  SVM                   all                n=  7  sel-default +0.241 [-0.198, +0.726]  sel-none +0.633 [+0.335, +0.887]  default-none +0.392 [-0.329, +0.783]  worse than default 14% (tied 0%), worse than none 0%
-  TABICLV2              emsc               n= 15  sel-default -0.189 [-0.344, -0.004]  sel-none +0.155 [-0.211, +0.454]  default-none +0.344 [-0.085, +0.702]  worse than default 67% (tied 13%), worse than none 33%
-  TABPFN-V3.5           prep_ensemble      n= 15  sel-default -0.016 [-0.300, +0.208]  sel-none +0.129 [-0.250, +0.495]  default-none +0.145 [-0.050, +0.380]  worse than default 40% (tied 0%), worse than none 47%
-  XGB                   prep_ensemble      n= 15  sel-default +0.127 [-0.152, +0.429]  sel-none +0.192 [-0.163, +0.495]  default-none +0.064 [-0.338, +0.376]  worse than default 33% (tied 0%), worse than none 40%
-  __mean_over_models__                     n=187  sel-default +0.073 [-0.031, +0.154]  sel-none +0.286 [+0.114, +0.476]  default-none +0.213 [+0.040, +0.390]  worse than default 46% (tied 1%), worse than none 32%
-  Study 1 reference (n >= 50; same models, same procedure; S1 fixed-best is in-sample there; 2 degenerate pools dropped):
+  DEEPCNN               bc_snv_avgpool     n= 15  sel-default -0.084 [-0.510, +0.248]  sel-none +0.129 [-0.094, +0.559]  default-none +0.213 [+0.086, +0.639]  worse than default 73% (tied 0%), worse than none 33%
+  KNN                   bc_sg_snv          n= 15  sel-default +0.251 [-0.370, +0.600]  sel-none +0.527 [+0.040, +0.677]  default-none +0.275 [-0.394, +0.490]  worse than default 20% (tied 0%), worse than none 27%
+  KUMO-TABULAR          snv                n= 15  sel-default +0.024 [-0.067, +0.334]  sel-none +0.137 [-0.354, +0.273]  default-none +0.113 [-0.718, +0.338]  worse than default 40% (tied 0%), worse than none 40%
+  PCR                   bc_sg_snv          n= 15  sel-default -0.029 [-0.291, +0.357]  sel-none +0.318 [+0.169, +0.472]  default-none +0.347 [-0.108, +0.635]  worse than default 67% (tied 0%), worse than none 20%
+  PLS                   bc_sg_snv          n= 15  sel-default +0.021 [-0.316, +0.220]  sel-none +0.366 [+0.053, +0.472]  default-none +0.345 [-0.121, +0.635]  worse than default 60% (tied 0%), worse than none 27%
+  RAMANPFN              msc                n= 15  sel-default +0.209 [+0.100, +0.549]  sel-none +0.304 [-0.150, +0.403]  default-none +0.095 [-0.515, +0.236]  worse than default 33% (tied 0%), worse than none 33%
+  REZERONET             bc_snv_avgpool     n= 15  sel-default +0.072 [-0.218, +0.422]  sel-none +0.255 [-0.505, +0.407]  default-none +0.183 [-0.475, +0.360]  worse than default 47% (tied 0%), worse than none 33%
+  RF                    prep_ensemble      n= 15  sel-default +0.402 [+0.088, +0.498]  sel-none +0.458 [-0.017, +0.555]  default-none +0.056 [-0.356, +0.135]  worse than default 20% (tied 0%), worse than none 33%
+  RIDGE                 wavelet_bc_snv     n= 15  sel-default +0.006 [-0.158, +0.413]  sel-none +0.301 [+0.114, +0.689]  default-none +0.294 [-0.102, +0.560]  worse than default 67% (tied 0%), worse than none 27%
+  SVM                   all                n= 15  sel-default +0.317 [-0.232, +0.659]  sel-none +0.672 [+0.153, +0.803]  default-none +0.355 [-0.379, +0.548]  worse than default 27% (tied 0%), worse than none 7%
+  TABICLV2              emsc               n= 15  sel-default -0.189 [-0.288, +0.265]  sel-none +0.155 [-0.680, +0.409]  default-none +0.344 [-0.660, +0.631]  worse than default 67% (tied 13%), worse than none 33%
+  TABPFN-V3.5           prep_ensemble      n= 15  sel-default -0.016 [-0.583, +0.154]  sel-none +0.129 [-0.539, +0.336]  default-none +0.145 [-0.113, +0.360]  worse than default 40% (tied 0%), worse than none 47%
+  XGB                   prep_ensemble      n= 15  sel-default +0.127 [-0.334, +0.236]  sel-none +0.192 [-0.560, +0.355]  default-none +0.064 [-0.524, +0.266]  worse than default 33% (tied 0%), worse than none 40%
+  __mean_over_models__                     n=195  sel-default +0.086 [+0.025, +0.105]  sel-none +0.303 [-0.046, +0.391]  default-none +0.218 [-0.091, +0.299]  worse than default 46% (tied 1%), worse than none 31%
+  Study 1 reference (n >= 50; same models, same procedure; S1 fixed-best is in-sample there; 0 degenerate pools dropped):
   DEEPCNN               bc_snv_avgpool     n= 91  sel-default +0.037 [-0.092, +0.159]  sel-none +0.471 [+0.315, +0.618]  default-none +0.434 [+0.260, +0.597]  worse than default 51% (tied 4%), worse than none 24%
   KNN                   bc_sg_snv          n= 91  sel-default +0.299 [+0.156, +0.479]  sel-none +0.700 [+0.572, +0.813]  default-none +0.401 [+0.218, +0.532]  worse than default 30% (tied 1%), worse than none 8%
   KUMO-TABULAR          snv                n= 91  sel-default +0.162 [-0.001, +0.329]  sel-none +0.316 [+0.199, +0.443]  default-none +0.154 [+0.037, +0.251]  worse than default 41% (tied 0%), worse than none 30%
@@ -122,27 +124,27 @@ Degenerate (model, target) pools -- all 23 recipes tie: 23 (dropped from the rec
   REZERONET             bc_snv_avgpool     n= 91  sel-default +0.170 [+0.054, +0.304]  sel-none +0.511 [+0.328, +0.671]  default-none +0.341 [+0.125, +0.520]  worse than default 37% (tied 8%), worse than none 19%
   RF                    prep_ensemble      n= 91  sel-default +0.281 [+0.169, +0.402]  sel-none +0.708 [+0.630, +0.788]  default-none +0.428 [+0.306, +0.544]  worse than default 29% (tied 1%), worse than none 4%
   RIDGE                 wavelet_bc_snv     n= 91  sel-default +0.380 [+0.201, +0.569]  sel-none +0.541 [+0.422, +0.683]  default-none +0.160 [-0.086, +0.393]  worse than default 19% (tied 8%), worse than none 12%
-  SVM                   all                n= 89  sel-default +0.256 [+0.148, +0.363]  sel-none +0.841 [+0.735, +0.936]  default-none +0.585 [+0.416, +0.731]  worse than default 13% (tied 31%), worse than none 4%
+  SVM                   all                n= 91  sel-default +0.249 [+0.144, +0.363]  sel-none +0.745 [+0.519, +0.919]  default-none +0.496 [+0.229, +0.726]  worse than default 15% (tied 29%), worse than none 11%
   TABICLV2              emsc               n= 91  sel-default +0.151 [+0.012, +0.302]  sel-none +0.457 [+0.349, +0.595]  default-none +0.307 [+0.197, +0.418]  worse than default 36% (tied 2%), worse than none 14%
   TABPFN-V3.5           prep_ensemble      n= 91  sel-default +0.208 [+0.055, +0.349]  sel-none +0.415 [+0.287, +0.550]  default-none +0.207 [+0.116, +0.316]  worse than default 40% (tied 1%), worse than none 21%
   XGB                   prep_ensemble      n= 91  sel-default +0.125 [-0.002, +0.244]  sel-none +0.553 [+0.450, +0.654]  default-none +0.428 [+0.341, +0.518]  worse than default 40% (tied 0%), worse than none 7%
-  __mean_over_models__                     n=1181  sel-default +0.214 [+0.140, +0.302]  sel-none +0.512 [+0.442, +0.592]  default-none +0.298 [+0.192, +0.383]  worse than default 34% (tied 5%), worse than none 17%
+  __mean_over_models__                     n=1183  sel-default +0.214 [+0.140, +0.298]  sel-none +0.506 [+0.426, +0.591]  default-none +0.292 [+0.180, +0.384]  worse than default 34% (tied 5%), worse than none 17%
 
--- Per-dataset selection by per-task CV: sel-none +0.311 [+0.141, +0.507], sel-default +0.098 [-0.025, +0.225], worse than none 27% --
-  Study 1 reference: sel-none +0.435 [+0.344, +0.533], worse than none 19%
+-- Per-dataset selection by per-task CV: sel-none +0.337 [+0.057, +0.413], sel-default +0.120 [+0.061, +0.226], worse than none 27% --
+  Study 1 reference: sel-none +0.423 [+0.326, +0.525], worse than none 20%
 
 -- Study 1 (91 targets) vs Study 9: Spearman of the 23-recipe ordering, Study 1 fixed-best's position and gain over none in Study 9 --
-  DEEPCNN               rho -0.10 [-0.22, +0.31]  S9 best bc_snv_avgpool (S1 pos 1); none S1 21 / S9 4  S1 fixed-best bc_snv_avgpool -> S9 position 1/23, gain vs none +0.213 [+0.027, +0.450]
-  KNN                   rho +0.66 [-0.18, +0.88]  S9 best sg_rubberband_snv (S1 pos 4); none S1 21 / S9 14  S1 fixed-best bc_sg_snv -> S9 position 5/23, gain vs none +0.275 [-0.125, +0.672]
-  KUMO-TABULAR          rho +0.65 [+0.17, +0.73]  S9 best emsc (S1 pos 4); none S1 17 / S9 14  S1 fixed-best snv -> S9 position 3/23, gain vs none +0.113 [-0.252, +0.428]
-  PCR                   rho +0.77 [+0.51, +0.83]  S9 best wavelet_bc_snv (S1 pos 4); none S1 19 / S9 17  S1 fixed-best bc_sg_snv -> S9 position 6/23, gain vs none +0.347 [-0.017, +0.724]
-  PLS                   rho +0.73 [+0.46, +0.78]  S9 best wavelet_bc_snv (S1 pos 4); none S1 19 / S9 17  S1 fixed-best bc_sg_snv -> S9 position 5/23, gain vs none +0.345 [-0.017, +0.725]
-  RAMANPFN              rho +0.35 [-0.08, +0.71]  S9 best emsc (S1 pos 4); none S1 3 / S9 14  S1 fixed-best msc -> S9 position 10/23, gain vs none +0.095 [-0.176, +0.332]
-  REZERONET             rho +0.57 [+0.33, +0.64]  S9 best gcu (S1 pos 8); none S1 22 / S9 16  S1 fixed-best bc_snv_avgpool -> S9 position 7/23, gain vs none +0.183 [-0.106, +0.480]
-  RF                    rho +0.46 [-0.12, +0.75]  S9 best emsc (S1 pos 6); none S1 26 / S9 16  S1 fixed-best prep_ensemble -> S9 position 6/23, gain vs none +0.056 [-0.185, +0.272]
-  RIDGE                 rho +0.61 [+0.37, +0.70]  S9 best airpls_snv (S1 pos 13); none S1 16 / S9 18  S1 fixed-best wavelet_bc_snv -> S9 position 3/23, gain vs none +0.294 [-0.045, +0.651]
-  SVM                   rho +0.06 [-0.22, +0.70]  S9 best gcu (S1 pos 2); none S1 25 / S9 8  S1 fixed-best all -> S9 position 5/23, gain vs none +0.392 [-0.373, +0.872]
-  TABICLV2              rho +0.68 [-0.13, +0.78]  S9 best emsc (S1 pos 3); none S1 25 / S9 15  S1 fixed-best emsc -> S9 position 1/23, gain vs none +0.344 [-0.086, +0.686]
-  TABPFN-V3.5           rho +0.41 [-0.25, +0.68]  S9 best emsc (S1 pos 6); none S1 23 / S9 14  S1 fixed-best prep_ensemble -> S9 position 2/23, gain vs none +0.145 [-0.062, +0.386]
-  XGB                   rho +0.48 [-0.32, +0.62]  S9 best emsc (S1 pos 6); none S1 23 / S9 17  S1 fixed-best prep_ensemble -> S9 position 13/23, gain vs none +0.064 [-0.345, +0.370]
-  __mean_over_models__  rho +0.80 [+0.18, +0.88]  S9 best emsc (S1 pos 5); none S1 23 / S9 17  
+  DEEPCNN               rho -0.10 [-0.16, +0.39]  S9 best bc_snv_avgpool (S1 pos 1); none S1 21 / S9 4  S1 fixed-best bc_snv_avgpool -> S9 position 1/23, gain vs none +0.213 [+0.096, +0.664]
+  KNN                   rho +0.66 [-0.66, +0.77]  S9 best sg_rubberband_snv (S1 pos 4); none S1 21 / S9 14  S1 fixed-best bc_sg_snv -> S9 position 5/23, gain vs none +0.275 [-0.394, +0.475]
+  KUMO-TABULAR          rho +0.65 [-0.13, +0.71]  S9 best emsc (S1 pos 4); none S1 17 / S9 14  S1 fixed-best snv -> S9 position 3/23, gain vs none +0.113 [-0.718, +0.338]
+  PCR                   rho +0.77 [+0.27, +0.80]  S9 best wavelet_bc_snv (S1 pos 4); none S1 19 / S9 17  S1 fixed-best bc_sg_snv -> S9 position 6/23, gain vs none +0.347 [-0.104, +0.635]
+  PLS                   rho +0.73 [+0.18, +0.78]  S9 best wavelet_bc_snv (S1 pos 4); none S1 19 / S9 17  S1 fixed-best bc_sg_snv -> S9 position 5/23, gain vs none +0.345 [-0.099, +0.635]
+  RAMANPFN              rho +0.35 [-0.39, +0.63]  S9 best emsc (S1 pos 4); none S1 3 / S9 14  S1 fixed-best msc -> S9 position 10/23, gain vs none +0.095 [-0.550, +0.221]
+  REZERONET             rho +0.57 [-0.21, +0.62]  S9 best gcu (S1 pos 8); none S1 22 / S9 16  S1 fixed-best bc_snv_avgpool -> S9 position 7/23, gain vs none +0.183 [-0.476, +0.358]
+  RF                    rho +0.46 [-0.22, +0.56]  S9 best emsc (S1 pos 6); none S1 26 / S9 16  S1 fixed-best prep_ensemble -> S9 position 6/23, gain vs none +0.056 [-0.356, +0.135]
+  RIDGE                 rho +0.61 [+0.34, +0.66]  S9 best airpls_snv (S1 pos 13); none S1 16 / S9 18  S1 fixed-best wavelet_bc_snv -> S9 position 3/23, gain vs none +0.294 [-0.102, +0.535]
+  SVM                   rho +0.23 [-0.09, +0.82]  S9 best lvse (S1 pos 11); none S1 18 / S9 9  S1 fixed-best all -> S9 position 5/23, gain vs none +0.355 [-0.379, +0.543]
+  TABICLV2              rho +0.68 [-0.36, +0.75]  S9 best emsc (S1 pos 3); none S1 25 / S9 15  S1 fixed-best emsc -> S9 position 1/23, gain vs none +0.344 [-0.660, +0.631]
+  TABPFN-V3.5           rho +0.41 [-0.37, +0.64]  S9 best emsc (S1 pos 6); none S1 23 / S9 14  S1 fixed-best prep_ensemble -> S9 position 2/23, gain vs none +0.145 [-0.134, +0.360]
+  XGB                   rho +0.48 [-0.63, +0.60]  S9 best emsc (S1 pos 6); none S1 23 / S9 17  S1 fixed-best prep_ensemble -> S9 position 13/23, gain vs none +0.064 [-0.524, +0.263]
+  __mean_over_models__  rho +0.80 [-0.27, +0.85]  S9 best emsc (S1 pos 5); none S1 22 / S9 18  

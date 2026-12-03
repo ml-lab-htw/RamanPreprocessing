@@ -1564,7 +1564,7 @@
   "microgel_size_raw_global": {
     "classes_filtered": false,
     "dataset_id": "microgel_size_raw_global",
-    "display_name": "Microgel Size (Raw, Global)",
+    "display_name": "Microgel Size",
     "domain": "Chemical",
     "freq_max": 3424.8001321196557,
     "freq_min": 99.89999999999999,
@@ -1956,7 +1956,7 @@
   "rruff_mineral_raw": {
     "classes_filtered": true,
     "dataset_id": "rruff_mineral_raw",
-    "display_name": "RRUFF Minerals (Raw)",
+    "display_name": "RRUFF Minerals",
     "domain": "MaterialScience",
     "freq_max": 853.1719000000317,
     "freq_min": 303.2099,
@@ -3857,7 +3857,7 @@
   "synthetic_organic_pigments_raw": {
     "classes_filtered": true,
     "dataset_id": "synthetic_organic_pigments_raw",
-    "display_name": "Synthetic Organic Pigments (Raw)",
+    "display_name": "Synthetic Organic Pigments",
     "domain": "MaterialScience",
     "freq_max": 1650.5809217414426,
     "freq_min": 1188.7613525390625,

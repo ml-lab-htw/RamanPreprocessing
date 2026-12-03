@@ -30,7 +30,7 @@ def test_funnel_counts():
     assert F.loc["ramanbench_v1", ["left_datasets", "left_targets"]].tolist() == [70, 162]
     assert list(F.index) == ["ramanbench_v1", "provider_preprocessed", "trivial", "not_learnable", "tiny"]
     assert F.loc["provider_preprocessed", ["removed_datasets", "removed_targets"]].tolist() == [19, 31]
-    assert F.loc["not_learnable", "removed_targets"] == 7
+    assert F.loc["not_learnable", "removed_targets"] == 8  # incl. serum_alzheimer_disease
     # Tiny ablation: no provider-preprocessed target, regression only, with the two MON targets.
     assert F.loc["tiny", ["removed_datasets", "removed_targets"]].tolist() == [8, 15]
     T = targets()
@@ -38,7 +38,7 @@ def test_funnel_counts():
     assert (tiny.task_type == "regression").all() and {"fuel_benchtop", "fuel_handheld"} <= set(tiny.dataset)
     last = F.loc["tiny"]
     assert last[["left_datasets", "left_targets", "left_classification_targets", "left_regression_targets"]].tolist() == \
-        [39, 104, 13, 91]
+        [38, 103, 12, 91]
 
 
 def test_benchmark_is_fitted_grid_plus_new_targets():
@@ -54,7 +54,7 @@ def test_benchmark_is_fitted_grid_plus_new_targets():
     new = {(d, i) for task in ("classification", "regression") for d, idx in new[task].items() for i in idx}
     assert not new & grid
     assert bench == (grid & bench) | new
-    assert len(grid & bench) == 87
+    assert len(grid & bench) == 86
 
 
 def test_provider_list_matches_raman_data_where_the_loader_names_steps():
@@ -76,10 +76,10 @@ def test_latex_table_matches_the_paper_file_format():
     assert t.startswith("\\begin{tabularx}") and t.rstrip().endswith("\\end{tabularx}")
     assert "RamanBench v1 & " in t and "& -- & -- & 70 & 162 & 27 & 135 \\\\" in t
     assert "Provider preprocessing & " in t and "& 19 & 31 & 51 & 131 & 16 & 115 \\\\" in t
-    assert "& 8 & 15 & 39 & 104 & 13 & 91 \\\\" in t  # tiny, the last step
+    assert "& 2 & 8 & 46 & 118 & 12 & 106 \\\\" in t  # not learnable, the last step since the merge
     assert "funnelbar" not in t
-    assert "\\rowcolor{stagefill}\\textbf{Main benchmark}" in t
-    assert t.count("$\\rightarrow$") == 1  # only the tiny row points to an ablation
+    assert "\\textbf{Main benchmark}" in t and "rowcolor" not in t
+    assert t.count("$\\rightarrow$") == 0  # the small-data step (the only ablation pointer) is merged
 
 
 def test_excluded_table_counts_match_the_funnel():
@@ -91,7 +91,7 @@ def test_excluded_table_counts_match_the_funnel():
     t = excluded_table(T, CFG["steps"])
     F = funnel(T).set_index("step")
     for key, s in CFG["steps"].items():
-        if key == "ramanbench_v1":
+        if key == "ramanbench_v1" or s.get("in_benchmark"):
             continue
         m = re.search(rf"^{re.escape(s['name'])} & (\d+) & ", t, re.M)
         assert m and int(m.group(1)) == F.loc[key, "removed_targets"], key
@@ -110,4 +110,12 @@ def test_main_grid_scope_is_the_benchmark():
     for b in (stored, fresh):
         assert scope == {(d, i, task) for task in ("classification", "regression") for d, idx in b[task].items()
                          for i in idx}
-    assert len(scope) == 104
+    assert len(scope) == 103
+
+
+def test_table_leaves_out_merged_small_data_step():
+    """The small-data step removes nothing (its targets are in the benchmark): the table ends at 46 / 118."""
+    from build_benchmark_funnel import latex_table
+    t = latex_table(funnel(targets()), CFG["steps"])
+    assert "Small data" not in t and "sec:tiny_setup" not in t
+    assert "\\textbf{46} & \\textbf{118} & \\textbf{12} & \\textbf{106}" in t

@@ -69,8 +69,13 @@ STRATUM_LABEL = {"regression": "Regression (RMSE)",
                  "classification": "Classification (BA)"}
 BLOCK_LABEL = {"model_target": "(model, target) blocks",
                "model_dataset": "(model, dataset) blocks",
-               "dataset": "dataset blocks (ranks averaged over models and targets)"}
-PRIMARY_BLOCKING = "model_target"
+               "model_family": "(model, dataset family) blocks",
+               "dataset": "dataset blocks (ranks averaged over models and targets)",
+               "family": "dataset-family blocks (ranks averaged over models and targets)"}
+# (model, dataset family): (model, target) blocks share spectra across
+# the targets of one dataset and across the datasets of one family, so their Nemenyi test overstates
+# the evidence; the old primary diagram is still written as cd_diagram_<task>_model_target.pdf.
+PRIMARY_BLOCKING = "model_family"
 # Strata drawn without bootstrap whiskers: too few datasets for a dataset-clustered interval.
 NO_CI_STRATA: set = set()
 MODEL_NAMES = {k: v for k, v in json.loads(
@@ -107,7 +112,7 @@ def plot_cd_diagrams(summary: pd.DataFrame, ranks: pd.DataFrame, out_dir: Path) 
 
 
 def plot_recipe_elo(elo: pd.DataFrame, out_dir: Path) -> None:
-    elo = elo[elo["blocking"] == PRIMARY_BLOCKING]
+    elo = elo[elo["blocking"] == "model_target"]  # Elo is computed on (model, target) blocks only; CD uses PRIMARY_BLOCKING
     tasks = [t for t in STRATA if t in set(elo["task_type"])]
     ci = elo[~elo["task_type"].isin(NO_CI_STRATA)]
     lo = min(ci["elo_ci_low"].fillna(ci["elo"]).min(), elo["elo"].min()) - 30
@@ -296,14 +301,21 @@ def pareto_front(pts: pd.DataFrame) -> pd.DataFrame:
 
 def plot_speed_vs_score(cells: pd.DataFrame, model_gap: pd.DataFrame, families: pd.Series,
                         out_dir: Path, strata: list[str]) -> None:
-    """Median training time per fit (cell_scores.csv time_train_s: AutoGluon fit time of one
-    (model, recipe, target, fold) run, all bag folds) vs the model's median distance to each
-    target's best configuration over all its recipes and targets (native/model_gap.csv
-    ``gap_all_median_pct``: % RMSE above, pp of balanced accuracy below; the global score left the
-    paper); one point per (model, stratum), one panel per stratum, colour = model
-    family, better models higher; grey dotted staircase = Pareto frontier (no model is both faster
-    and closer to the best)."""
-    timing = (cells.dropna(subset=["time_train_s"]).groupby(["model", "task_type"])["time_train_s"]
+    """Median time per 1,000 spectra: per cell (model, recipe, target, fold), training plus inference time
+    (all bag folds, test fold) over its training plus test spectra, times 1,000 (native_effects/fit_times.csv.gz,
+    read from each fit's results.pkl), vs the model's median distance to each target's best configuration over
+    all its recipes and targets (native_effects/model_gap.csv ``gap_all_median_pct``: % RMSE above, pp of
+    balanced accuracy below); one point per (model, stratum), one panel per stratum, colour = model family,
+    better models higher; grey dotted staircase = Pareto frontier (no model is both faster and closer to the
+    best)."""
+    cells = cells.assign(per_1k_s=1000 * (cells["time_train_s"] + cells["time_infer_s"]) / (cells["n_train"] + cells["n_test"]))
+    # the 11 failed DeepCNN/ReZeroNet gcu fits of the small-data targets are scored as the model's none fit and
+    # have no fit of their own, so no time; they are left out of the timing
+    gap = cells[cells["per_1k_s"].isna()]
+    assert len(gap) <= 11 and set(gap["recipe"]) <= {"gcu"} and set(gap["model"]) <= {"DEEPCNN", "REZERONET"}, \
+        f"cells without fit times: {gap.groupby(['model', 'recipe']).size().to_dict()}"
+    cells = cells.dropna(subset=["per_1k_s"])
+    timing = (cells.groupby(["model", "task_type"])["per_1k_s"]
               .agg(median="median", p25=lambda s: s.quantile(0.25), p75=lambda s: s.quantile(0.75),
                    n="size"))
     score = model_gap.set_index(["model", "task_type"])["gap_all_median_pct"].rename("score")
@@ -324,7 +336,7 @@ def plot_speed_vs_score(cells: pd.DataFrame, model_gap: pd.DataFrame, families: 
             ax.plot(r["median"], r["score"], "o", ms=3.5, color=color, alpha=0.9, zorder=3)
             texts.append(ax.text(r["median"], r["score"], _mname(r["model"]), fontsize=5.5, color=color))
         ax.set_title(PANEL_LABEL[task])
-        ax.set_xlabel("training time per fit (s)")
+        ax.set_xlabel("training + prediction time per 1,000 spectra (s)")
         ax.set_xlim(0.5 * df["median"].min(), 2 * df["median"].max())
         front = pareto_front(df[df["task_type"] == task])
         ax.step(front["median"], front["score"], where="post", color="0.5", ls=":", lw=0.9, zorder=1)
@@ -383,8 +395,13 @@ def main() -> None:
     extra = [Path(p) for p in args.extra_cell_scores if Path(p).is_file()]
     cells = analysis_dir / "cell_scores.csv"   # in the published tree: the fold scores next to the analysis
     cells = cells if cells.is_file() else analysis_dir.parent / "fold_scores.csv.gz"
-    plot_speed_vs_score(_with_extra_cells(pd.read_csv(cells, low_memory=False), extra),
-                        pd.read_csv(analysis_dir.parent / "native_effects" / "model_gap.csv"), families, out_dir, STRATA)
+    cells = _with_extra_cells(pd.read_csv(cells, low_memory=False), extra)
+    times = pd.read_csv(analysis_dir.parent / "native_effects" / "fit_times.csv.gz",
+                        usecols=["rel_path", "time_train_s", "time_infer_s", "n_train", "n_test"])
+    assert set(times["rel_path"]) == set(cells["rel_path"]), "fit_times.csv.gz is not for this cell file"
+    cells = cells.drop(columns=["time_train_s", "time_infer_s"]).merge(times, on="rel_path", validate="1:1")
+    plot_speed_vs_score(cells, pd.read_csv(analysis_dir.parent / "native_effects" / "model_gap.csv"),
+                        families, out_dir, STRATA)
     print(f"Written figures to {out_dir}")
 
 

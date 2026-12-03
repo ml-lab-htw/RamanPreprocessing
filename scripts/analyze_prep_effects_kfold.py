@@ -314,7 +314,8 @@ def _model_families(path: Path, models: list[str]) -> dict[str, str]:
 #                  dataset, so their n overstates the number of independent observations.
 # "family": datasets sharing a FAMILY_PREFIXES prefix (same lab/sample source, e.g. the seven
 # bioprocess instruments) form one block.
-CD_BLOCKINGS = ("model_target", "model_dataset", "dataset", "family")
+# model_family: ranks averaged within (model, dataset family) blocks, so related datasets count once
+CD_BLOCKINGS = ("model_target", "model_dataset", "model_family", "dataset", "family")
 PRIMARY_BLOCKING = "model_target"
 
 
@@ -325,6 +326,9 @@ def _block_ranks(long: pd.DataFrame, blocking: str) -> pd.DataFrame:
     elif blocking == "model_dataset":
         vals = (long.groupby(["model", "dataset", "recipe"])["within_rank"].mean()
                 .unstack("recipe"))
+    elif blocking == "model_family":
+        vals = (long.assign(family=long["dataset"].map(_family))
+                .groupby(["model", "family", "recipe"])["within_rank"].mean().unstack("recipe"))
     elif blocking == "dataset":
         vals = long.groupby(["dataset", "recipe"])["within_rank"].mean().unstack("recipe")
     elif blocking == "family":

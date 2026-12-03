@@ -53,14 +53,22 @@ SUGAR = {"high_snr": "sugar_mixtures_high_snr", "low_snr": "sugar_mixtures_low_s
 LANGE = "bioprocess_substrates"
 LANGE_RESTRICTED = {"lange_msc_1500_2000": "msc", "lange_bc_sg_msc_1500_2000": "bc_sg_msc"}
 N_FOLDS, N_RECIPES = 3, 26
-# The dataset-family analysis's CPU-only numbers (ALL rows)
-STUDY5 = {"contrast": (-0.015680226208988568, 0.46625, 800),
-          "region": {"high_snr": (-0.041972963643130745, 0.37259615384615385, 832),
-                     "low_snr": (-0.020118802212236275, 0.3894230769230769, 832)},
-          "lange": {"msc": (-0.04017625265328395, 1), "bc_sg_msc": (-0.03831308300436587, 0)}}
 TOL_MEDIAN, TOL_SHARE = 0.005, 0.03
 TIE_RTOL = 1e-6
 NO_CROP = "prep_ensemble"  # ensemble blocks run without the crop (see docstring)
+
+
+def study5_reference(study5_dir: Path) -> dict:
+    """The dataset-family analysis's CPU-only numbers (its ALL rows) that the CPU subset here must reproduce."""
+    c = pd.read_csv(study5_dir / "sugar_snr_contrast.csv").set_index("recipe").loc["ALL"]
+    r = pd.read_csv(study5_dir / "sugar_region_effect.csv")
+    r = r[r["level"].eq("ALL")].set_index("snr_arm")
+    l = pd.read_csv(study5_dir / "lange_msc_region.csv").set_index("contrast")
+    return {"contrast": (float(c.median_delta_low_minus_high), float(c.share_cells_delta_pos), int(c.n_cells)),
+            "region": {arm: (float(r.loc[arm, "median_region_benefit"]), float(r.loc[arm, "share_cells_crop_better"]),
+                             int(r.loc[arm, "n_cells"])) for arm in ("high_snr", "low_snr")},
+            "lange": {ctx: (float(l.loc[f"{ctx}_1500_2000_vs_full", "median_delta"]),
+                            int(l.loc[f"{ctx}_1500_2000_vs_full", "targets_pos_median"])) for ctx in ("msc", "bc_sg_msc")}}
 
 
 def pct(x):
@@ -150,6 +158,7 @@ def main() -> None:
     ap.add_argument("--model-metadata", type=Path, default=ROOT / "configs/models/model_metadata.json")
     ap.add_argument("--out-dir", type=Path, default=ROOT / "results/region_and_family_checks/all_models")
     a = ap.parse_args()
+    STUDY5 = study5_reference(Path(a.study5_cells).parent)
     family = {m: v["family"] for m, v in json.loads(a.model_metadata.read_text()).items()}
     a.out_dir.mkdir(parents=True, exist_ok=True)
 

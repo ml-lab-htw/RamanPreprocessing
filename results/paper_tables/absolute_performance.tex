@@ -1,0 +1,74 @@
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{\textbf{Most targets are predicted well; the relative effects of the main article are measured on accurate models.}
+$R^2$ averaged over the three outer folds; \texttt{none}: the best model without preprocessing; $R^2 \geq 0.90$: targets of the dataset on which it reaches that value; $\Delta$\acrshort{rmse}, oracle: median change in \acrshort{rmse} over the dataset's (model, target) pairs from the model without preprocessing to the model with its best recipe on the test folds (the oracle of the main article), the largest gain preprocessing can give; $\Delta$\acrshort{ba}, oracle: the same in percentage points of \acrshort{ba}, over the target's models; chance: $1/K$ for $K$ classes.}
+\label{tab:absolute}
+\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{0.52\linewidth}\centering
+\begin{tabular}[t]{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Regression, medians per dataset}} \\
+Dataset & Targets & $R^2 \geq 0.90$ & $R^2$ & $\Delta$\acrshort{rmse} (\%) \\
+ & & & \texttt{none} & oracle \\
+\midrule
+Succinic Concentration & 2 & 2 & $1.00$ & $-35$ \\
+Sugar Mixtures (High SNR) & 4 & 4 & $1.00$ & $-35$ \\
+Citric Concentration & 1 & 1 & $0.99$ & $-58$ \\
+Itaconic Concentration & 2 & 2 & $0.99$ & $-47$ \\
+R. eutropha Copolymer Fermentations & 6 & 6 & $0.99$ & $-30$ \\
+Acetic Concentration & 2 & 2 & $0.98$ & $-71$ \\
+\textit{Streptococcus thermophilus} Fermentations Kaiser & 1 & 1 & $0.98$ & $-21$ \\
+Sugar Mixtures (Low SNR) & 4 & 4 & $0.97$ & $-27$ \\
+Bioprocess Monitoring & 8 & 8 & $0.97$ & $-24$ \\
+Formic Concentration & 3 & 3 & $0.97$ & $-41$ \\
+Levulinic Concentration & 2 & 2 & $0.97$ & $-52$ \\
+Gasoline Properties (Benchtop) & 12 & 7 & $0.94$ & $-17$ \\
+Bioprocess Analytes E. Coli Metabolites & 2 & 2 & $0.93$ & $-17$ \\
+Bioprocess Analytes Metrohm & 3 & 3 & $0.93$ & $-49$ \\
+Bioprocess Analytes Kaiser & 3 & 3 & $0.93$ & $-28$ \\
+Adenine (Colloidal Gold) & 1 & 1 & $0.92$ & $-44$ \\
+Microgel Synthesis in Flow & 1 & 1 & $0.91$ & $-24$ \\
+Bioprocess Analytes Timegate & 3 & 3 & $0.91$ & $-54$ \\
+Bioprocess Analytes Anton 785 & 3 & 2 & $0.91$ & $-35$ \\
+E. Coli Metabolites Dig4Bio & 3 & 2 & $0.90$ & $-21$ \\
+Bioprocess Analytes Anton 532 & 3 & 2 & $0.90$ & $-22$ \\
+Bioprocess Analytes Tec5 & 3 & 1 & $0.86$ & $-38$ \\
+Gasoline Properties (Handheld) & 12 & 6 & $0.86$ & $-16$ \\
+Bioprocess Analytes Mettler Toledo & 3 & 1 & $0.84$ & $-36$ \\
+Bioprocess Analytes Tornado & 3 & 0 & $0.84$ & $-58$ \\
+Yeast Fermentation & 4 & 1 & $0.84$ & $-9$ \\
+Adenine (Colloidal Silver) & 1 & 0 & $0.83$ & $-25$ \\
+Bio-Catalysis Monitoring of AXP & 4 & 1 & $0.80$ & $-27$ \\
+Adenine (Solid Silver) & 1 & 0 & $0.77$ & $-15$ \\
+E. Coli Fermentation & 2 & 1 & $0.71$ & $-25$ \\
+Adenine (Solid Gold) & 1 & 0 & $0.63$ & $-16$ \\
+Microgel Size & 1 & 0 & $0.20$ & $-8$ \\
+AIT Blood Glucose (SERS) & 1 & 0 & $0.04$ & $-27$ \\
+Microgel Synthesis Flow vs. Batch & 1 & 0 & $-0.38$ & $-33$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\centering
+\begin{tabular}[t]{@{}lrrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textit{Classification, per target}} \\
+Dataset & \multicolumn{2}{c}{\acrshort{ba}} & $\Delta$\acrshort{ba} (pp) \\
+ & chance & \texttt{none} & oracle \\
+\midrule
+CSPP Serum Metabolites & $0.33$ & $0.99$ & $+3.3$ \\
+ML Raman Open Dataset (MLROD) & $0.06$ & $0.99$ & $+1.5$ \\
+Chlorinated Sample Identification & $0.50$ & $0.98$ & $+2.3$ \\
+RRUFF Minerals & $0.01$ & $0.96$ & $+17.6$ \\
+Mutant Wheat & $0.25$ & $0.93$ & $+1.3$ \\
+Locust Phase State (Hemolymph) & $0.50$ & $0.92$ & $+3.6$ \\
+Stroke SERS Serum & $0.50$ & $0.91$ & $+3.2$ \\
+Saliva Alzheimer & $0.50$ & $0.88$ & $+14.3$ \\
+Saliva Parkinson & $0.50$ & $0.83$ & $+6.8$ \\
+Saliva COVID-19 & $0.33$ & $0.77$ & $+6.2$ \\
+Prostate Cancer SERS Serum & $0.33$ & $0.69$ & $+1.5$ \\
+Synthetic Organic Pigments & $0.20$ & $0.59$ & $+16.1$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table*}

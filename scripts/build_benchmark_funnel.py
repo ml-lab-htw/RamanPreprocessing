@@ -81,6 +81,8 @@ def assign_steps(T: pd.DataFrame, cfg: dict, labelled: dict) -> pd.Series:
     step[(step == "") & (reason == "not_learnable")] = "not_learnable"
     assert (T[(step == "") & T.excluded].target_name == "time_h").all(), "unexpected v1 exclusion"
     step[(step == "") & T.excluded] = "not_learnable"
+    # subject-structured targets that are not learnable on subject-grouped folds
+    step[(step == "") & T.dataset.isin(cfg.get("not_learnable_grouped", {}))] = "not_learnable"
     few = np.array([labelled.get((d, t), n) < cfg["min_labelled"] for d, t, n in zip(T.dataset, T.target_idx, T.num_instances)])
     step[(step == "") & few] = "tiny"
     return step
@@ -89,7 +91,8 @@ def assign_steps(T: pd.DataFrame, cfg: dict, labelled: dict) -> pd.Series:
 def latex_table(F: pd.DataFrame, steps: dict) -> str:
     """Tabular of tab:benchmark_funnel: one row per step with the datasets and targets it removes and
     what is left, per task type."""
-    F = F.fillna(0)
+    # a step marked in_benchmark removes nothing (the small-data targets)
+    F = F[[not steps[k].get("in_benchmark") for k in F.step]].fillna(0)
     rows = []
     for r in F.itertuples():
         s = steps[r.step]
@@ -100,7 +103,7 @@ def latex_table(F: pd.DataFrame, steps: dict) -> str:
         rows.append(f"{s['name']} & {crit} & {removed} & {int(r.left_datasets)} & {int(r.left_targets)} & "
                     f"{int(r.left_classification_targets)} & {int(r.left_regression_targets)} \\\\")
     last = F.iloc[-1]
-    total = (f"\\rowcolor{{stagefill}}\\textbf{{Main benchmark}} & & & & \\textbf{{{int(last.left_datasets)}}} & "
+    total = (f"\\textbf{{Main benchmark}} & & & & \\textbf{{{int(last.left_datasets)}}} & "
              f"\\textbf{{{int(last.left_targets)}}} & \\textbf{{{int(last.left_classification_targets)}}} & "
              f"\\textbf{{{int(last.left_regression_targets)}}} \\\\")
     head = ("\\begin{tabularx}{\\textwidth}{l>{\\raggedright\\arraybackslash}Xrrrrrr}\n\\toprule\n"
@@ -118,7 +121,7 @@ def excluded_table(T: pd.DataFrame, steps: dict) -> str:
     rows = []
     for key, s in steps.items():
         g = T[T.step == key]
-        if g.empty:
+        if g.empty or s.get("in_benchmark"):
             continue
         items = []
         for d, h in g.groupby("dataset", sort=True):

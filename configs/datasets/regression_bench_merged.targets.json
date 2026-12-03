@@ -1,0 +1,15 @@
+{
+  "_comment": "Target restriction of regression_bench_merged.json (build_kfold_jobspecs_study1.dataset_targets), written by scripts/merge_small_data_targets.py from results/benchmark_funnel/{benchmark,tiny}.json: the benchmark's regression targets with the 15 small-data targets.",
+  "targets": {
+    "citric_acid_species": [
+      1
+    ],
+    "itaconic_acid_species": [
+      0,
+      1
+    ],
+    "streptococcus_thermophilus_fermentation_kaiser": [
+      1
+    ]
+  }
+}

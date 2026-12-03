@@ -1,52 +1,64 @@
 \begin{table*}[tbp]
 \centering
-\caption{\textbf{The benchmark's 39 datasets and 104 targets, grouped by source and ordered by application domain.}
-Descriptions of the datasets, their acquisition and their targets are in the cited publications and in RamanBench~\citep{koddenbrock2026ramanbench}.
-$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra; $^{c}$~split by subject or specimen; $^{d}$~channels not equally spaced in Raman shift, in at least one dataset of the row.}
+\caption{\textbf{The benchmark's 46 datasets and 118 targets.}
+Descriptions of the datasets, their acquisition and their targets are in the cited publications.
+Family: datasets that share samples or a measurement campaign form one dataset family (--: a family of one dataset).
+$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra;
+$^{c}$~split by subject or specimen;
+$^{d}$~channels not equally spaced in Raman shift;
+$^{e}$~surface-enhanced Raman scattering.
+}
 \label{tab:datasets}
-\small
-\begin{tabular}{@{}lcrrrrcl@{}}
+\footnotesize
+\begin{tabular}{@{}lclrrrrcl@{}}
 \toprule
-Dataset & Task & Datasets & Targets & Spectra & Features & Range (cm$^{-1}$) & Ref. \\
+Dataset & Task & Family & Datasets & Targets & Spectra & Features & Range (cm$^{-1}$) & Ref. \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Materials science}} \\
-ML Raman Open Dataset (MLROD)$^{b}$ & Class. & 1 & 1 & 130{,}061 & 1{,}836 & 141--1100 & \citep{berlanga2022convolutional} \\
-RRUFF Minerals (Raw)$^{a}$ & Class. & 1 & 1 & 1{,}162 & 1{,}142 & 303--853 & \citep{lafuentepower} \\
-Synthetic Organic Pigments (Raw)$^{a}$ & Class. & 1 & 1 & 325 & 561 & 1189--1651 & \citep{fremout2012identification} \\
+\multicolumn{9}{@{}l}{\textit{Materials science}} \\
+ML Raman Open Dataset (MLROD)$^{b}$ & Class. & -- & 1 & 1 & 130{,}061 & 1{,}836 & 141--1100 & \citep{berlanga2022convolutional} \\
+RRUFF Minerals$^{a}$ & Class. & -- & 1 & 1 & 1{,}162 & 1{,}142 & 303--853 & \citep{lafuentepower} \\
+Synthetic Organic Pigments$^{a}$ & Class. & -- & 1 & 1 & 325 & 561 & 1189--1651 & \citep{fremout2012identification} \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Biology}} \\
-\textit{E.~coli} Fermentation$^{d}$ & Regr. & 1 & 2 & 379 & 1{,}870 & 391--3385 & \citep{lange2025setup} \\
-\textit{E.~coli} Metabolites Dig4Bio$^{d}$ & Regr. & 1 & 3 & 384 & 1{,}869 & 391--3384 & \citep{lange2025setup} \\
-\textit{R.~eutropha} Copolymer Fermentations & Regr. & 1 & 6 & 82 & 2{,}776 & 405--3180 & \citep{lange2024data} \\
-Bio-Catalysis Monitoring of AXP$^{d}$ & Regr. & 1 & 4 & 344 & 2{,}048 & $-32$ to 3385 & \citep{koddenbrock2026ramanbench} \\
-Bioprocess Analytes$^{d}$ & Regr. & 8 & 24 & 2{,}261 & 486--5{,}472 & 300--3500 & \citep{lange2025comparing} \\
-Bioprocess Analytes \textit{E.~coli} Metabolites$^{d}$ & Regr. & 1 & 2 & 1{,}920 & 594 & 402--1599 & \citep{lange2025setup} \\
-Bioprocess Monitoring$^{d}$ & Regr. & 1 & 8 & 6{,}960 & 1{,}870 & 391--3385 & \citep{lange2026deep} \\
-Locust Phase State (Hemolymph)$^{c,d}$ & Class. & 1 & 1 & 5{,}000 & 855 & 928--2269 & \citep{holman2026datasets} \\
-Mutant Wheat$^{b}$ & Class. & 1 & 1 & 53{,}134 & 1{,}748 & 296--2043 & \citep{sen2023differentiation} \\
-Yeast Fermentation & Regr. & 1 & 4 & 58 & 1{,}900 & 401--2300 & \citep{legner2019application} \\
+\multicolumn{9}{@{}l}{\textit{Biology}} \\
+\textit{E.~coli} Fermentation$^{d}$ & Regr. & \textit{E.~coli} & 1 & 2 & 379 & 1{,}870 & 391--3385 & \citep{lange2025setup} \\
+\textit{E.~coli} Metabolites Dig4Bio$^{d}$ & Regr. & \textit{E.~coli} & 1 & 3 & 384 & 1{,}869 & 391--3384 & \citep{lange2025setup} \\
+\textit{R.~eutropha} Copolymer Fermentations & Regr. & -- & 1 & 6 & 82 & 2{,}776 & 405--3180 & \citep{lange2024data} \\
+\textit{Streptococcus thermophilus} Fermentations Kaiser & Regr. & -- & 1 & 1 & 14 & 1{,}501 & 300--1800 & \citep{streptococcus2026kaiser} \\
+Bio-Catalysis Monitoring of AXP$^{d}$ & Regr. & -- & 1 & 4 & 344 & 2{,}048 & $-32$ to 3385 & \citep{koddenbrock2026ramanbench} \\
+Bioprocess Analytes$^{d}$ & Regr. & Bioprocess & 8 & 24 & 2{,}261 & 486--5{,}472 & 300--3500 & \citep{lange2025comparing} \\
+Bioprocess Analytes \textit{E.~coli} Metabolites$^{d}$ & Regr. & \textit{E.~coli} & 1 & 2 & 1{,}920 & 594 & 402--1599 & \citep{lange2025setup} \\
+Bioprocess Monitoring$^{d}$ & Regr. & Bioprocess & 1 & 8 & 6{,}960 & 1{,}870 & 391--3385 & \citep{lange2026deep} \\
+Locust Phase State (Hemolymph)$^{c,d}$ & Class. & -- & 1 & 1 & 5{,}000 & 855 & 928--2269 & \citep{holman2026datasets} \\
+Mutant Wheat$^{b}$ & Class. & -- & 1 & 1 & 53{,}134 & 1{,}748 & 296--2043 & \citep{sen2023differentiation} \\
+Yeast Fermentation & Regr. & -- & 1 & 4 & 58 & 1{,}900 & 401--2300 & \citep{legner2019application} \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Medicine}} \\
-Alzheimer's SERS Serum$^{c}$ & Class. & 1 & 1 & 3{,}417 & 724 & 0--723 & \citep{xue2025deep} \\
-CSPP Serum Metabolites$^{c,d}$ & Class. & 1 & 1 & 150 & 2{,}048 & $-310$ to 3271 & \citep{esposito2021label} \\
-Prostate Cancer SERS Serum$^{c}$ & Class. & 1 & 1 & 12{,}601 & 725 & 0--724 & \citep{xue2025deep,bi2024sersomes} \\
-Saliva Alzheimer$^{c}$ & Class. & 1 & 1 & 1{,}151 & 885 & 401--1598 & \citep{bertazioli2024integrated} \\
-Saliva COVID-19$^{c}$ & Class. & 1 & 1 & 2{,}501 & 885 & 401--1598 & \citep{bertazioli2024integrated} \\
-Saliva Parkinson$^{c}$ & Class. & 1 & 1 & 1{,}476 & 885 & 401--1598 & \citep{bertazioli2024integrated} \\
-Stroke SERS Serum$^{c,d}$ & Class. & 1 & 1 & 4{,}020 & 724 & 200--2000 & \citep{xue2025deep} \\
+\multicolumn{9}{@{}l}{\textit{Medicine}} \\
+AIT Blood Glucose (SERS)$^{c,d,e}$ & Regr. & -- & 1 & 1 & 35 & 1{,}999 & $-1392$ to 2746 & \citep{ait2024glucose} \\
+CSPP Serum Metabolites$^{c,d,e}$ & Class. & -- & 1 & 1 & 150 & 2{,}048 & $-310$ to 3271 & \citep{esposito2021label} \\
+Prostate Cancer SERS Serum$^{c,e}$ & Class. & -- & 1 & 1 & 12{,}601 & 725 & -- & \citep{xue2025deep,bi2024sersomes} \\
+Saliva Alzheimer$^{c}$ & Class. & Saliva & 1 & 1 & 1{,}151 & 885 & 401--1598 & \citep{bertazioli2024integrated} \\
+Saliva COVID-19$^{c}$ & Class. & -- & 1 & 1 & 2{,}501 & 885 & 401--1598 & \citep{bertazioli2024integrated} \\
+Saliva Parkinson$^{c}$ & Class. & Saliva & 1 & 1 & 1{,}476 & 885 & 401--1598 & \citep{bertazioli2024integrated} \\
+Stroke SERS Serum$^{c,d,e}$ & Class. & -- & 1 & 1 & 4{,}020 & 724 & 200--2000 & \citep{xue2025deep} \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Chemistry}} \\
-Adenine SERS Trial & Regr. & 4 & 4 & 3{,}516 & 534 & 400--1999 & \citep{fornasaro2020surface} \\
-Chlorinated Sample Identification$^{d}$ & Class. & 1 & 1 & 230 & 2{,}473 & 350--3500 & \citep{flanagan2023comparative} \\
-Gasoline Properties (Benchtop) & Regr. & 1 & 11 & 179 & 961 & 98--3801 & \citep{voigt2019using,legner2019using} \\
-Gasoline Properties (Handheld) & Regr. & 1 & 11 & 179 & 1{,}901 & 400--2300 & \citep{voigt2019using,legner2019using} \\
-Microgel Size (Raw, Global) & Regr. & 1 & 1 & 235 & 11{,}084 & 100--3425 & \citep{koronaki2024nonlinear} \\
-Microgel Synthesis in Flow & Regr. & 1 & 1 & 86 & 11{,}084 & 100--3425 & \citep{kaven2024data} \\
-Succinic Concentration & Regr. & 1 & 2 & 70 & 11{,}567 & $-20$ to 3450 & \citep{echtermeyer2021inline} \\
-Sugar Mixtures (High SNR)$^{d}$ & Regr. & 1 & 4 & 1{,}960 & 2{,}000 & 142--3685 & \citep{georgiev2024hyperspectral} \\
-Sugar Mixtures (Low SNR)$^{d}$ & Regr. & 1 & 4 & 7{,}840 & 2{,}000 & 142--3685 & \citep{georgiev2024hyperspectral} \\
+\multicolumn{9}{@{}l}{\textit{Chemistry}} \\
+Acetic Concentration & Regr. & Acid titration & 1 & 2 & 42 & 11{,}084 & 100--3425 & \citep{echtermeyer2021inline} \\
+Adenine SERS Trial$^{e}$ & Regr. & Adenine & 4 & 4 & 3{,}516 & 534 & 400--1999 & \citep{fornasaro2020surface} \\
+Chlorinated Sample Identification$^{d}$ & Class. & -- & 1 & 1 & 230 & 2{,}473 & 350--3500 & \citep{flanagan2023comparative} \\
+Citric Concentration & Regr. & Acid titration & 1 & 1 & 45 & 11{,}084 & 100--3425 & \citep{echtermeyer2021inline} \\
+Formic Concentration & Regr. & Acid titration & 1 & 3 & 24 & 11{,}084 & 100--3425 & \citep{echtermeyer2021inline} \\
+Gasoline Properties (Benchtop) & Regr. & Gasoline & 1 & 12 & 179 & 961 & 98--3801 & \citep{voigt2019using,legner2019using} \\
+Gasoline Properties (Handheld) & Regr. & Gasoline & 1 & 12 & 179 & 1{,}901 & 400--2300 & \citep{voigt2019using,legner2019using} \\
+Itaconic Concentration & Regr. & Acid titration & 1 & 2 & 21 & 11{,}689 & $-37$ to 3470 & \citep{echtermeyer2021inline} \\
+Levulinic Concentration & Regr. & Acid titration & 1 & 2 & 36 & 11{,}084 & 100--3425 & \citep{echtermeyer2021inline} \\
+Microgel Size & Regr. & -- & 1 & 1 & 235 & 11{,}084 & 100--3425 & \citep{koronaki2024nonlinear} \\
+Microgel Synthesis Flow vs. Batch & Regr. & -- & 1 & 1 & 14 & 11{,}084 & 100--3425 & \citep{kaven2021line} \\
+Microgel Synthesis in Flow & Regr. & -- & 1 & 1 & 86 & 11{,}084 & 100--3425 & \citep{kaven2024data} \\
+Succinic Concentration & Regr. & Acid titration & 1 & 2 & 70 & 11{,}567 & $-20$ to 3450 & \citep{echtermeyer2021inline} \\
+Sugar Mixtures (High SNR)$^{d}$ & Regr. & Sugar & 1 & 4 & 1{,}960 & 2{,}000 & 142--3685 & \citep{georgiev2024hyperspectral} \\
+Sugar Mixtures (Low SNR)$^{d}$ & Regr. & Sugar & 1 & 4 & 7{,}840 & 2{,}000 & 142--3685 & \citep{georgiev2024hyperspectral} \\
 \midrule
-Total & & 39 & 104 & 241{,}681 & & & \\
+Total & & & 46 & 118 & 238{,}495 & & & \\
 \bottomrule
 \end{tabular}
 \end{table*}

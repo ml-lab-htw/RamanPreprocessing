@@ -5,7 +5,7 @@ fixed,acid_titrations,rmse,PCR,364,14,0
 fixed,acid_titrations,rmse,PLS,364,14,0
 fixed,acid_titrations,rmse,RF,364,14,0
 fixed,acid_titrations,rmse,RIDGE,364,14,0
-fixed,acid_titrations,rmse,SVM,364,14,260
+fixed,acid_titrations,rmse,SVM,364,14,0
 fixed,acid_titrations,rmse,XGB,364,14,1
 fixed,adenine_sers_substrates,rmse,GBM,104,4,0
 fixed,adenine_sers_substrates,rmse,KNN,104,4,0

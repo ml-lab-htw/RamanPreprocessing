@@ -1,6 +1,6 @@
 # Using the recipes, and testing a new model or recipe
 
-`ramanprep` ships the benchmark's 26 preprocessing recipes as scikit-learn transformers. It also ships the outer folds of the paper's 104 targets and the score of every configuration in the paper (15 models × 26 recipes).
+`ramanprep` ships the benchmark's 26 preprocessing recipes as scikit-learn transformers. It also ships the outer folds of the paper's 118 targets and the score of every configuration in the paper (15 models × 26 recipes).
 Install it with RamanBench's preprocessing transformers:
 
 ```bash
@@ -39,7 +39,7 @@ The family recipe is the paper's recommended default. For each task type it is t
 ## Load a target with the paper's folds
 
 ```python
-ramanprep.targets("regression")          # 91 regression and 13 classification targets
+ramanprep.targets("regression")          # 106 regression and 12 classification targets
 t = ramanprep.load_target("sugar_mixtures_low_snr__0")
 X_train, X_test, y_train, y_test = t.split(fold=0)
 ```
@@ -99,5 +99,5 @@ evaluate_estimator("MY-SVR-SNV", regressor=make_pipeline(ramanprep.recipe("snv")
 evaluate_estimator("MY-SVR-SNV2", regressor=SVR(C=10), hyperparameters=recipe_hyperparameters("snv"))
 ```
 
-This runs RamanBench v1's protocol. Its folds equal the paper's on 98 of the 104 targets. The exceptions are the six subject-grouped datasets, whose grouped split RamanBench changed after the paper's fits.
+This runs RamanBench v1's protocol. Its folds equal the paper's on 113 of the 118 targets. The exceptions are the five subject-grouped datasets, whose grouped split RamanBench changed after the paper's fits.
 `docs/reproduction.md` describes how to rerun the paper's own fits with the settings they used.

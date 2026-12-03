@@ -53,8 +53,8 @@ def report(df: pd.DataFrame, out: Path, out_table: Path) -> None:
         r"Analysis & Fits & CPU hours & GPU hours \\", r"\midrule"]
     # One row each for the benchmark, the parameter sweep and the small-data ablation, the other
     # analyses pooled; CPU and GPU training hours in separate columns.
-    main_rows = ["Benchmark", "Parameter sweep", "Small data"]
-    assert set(main_rows) <= set(order), order
+    main_rows = [r for r in ["Benchmark", "Parameter sweep", "Small data"] if r in order]  # merged: no small-data row
+    assert {"Benchmark", "Parameter sweep"} <= set(main_rows), order
     row_of = df["analysis"].where(df["analysis"].isin(main_rows), "Other checks")
     per = df.groupby(row_of).agg(n_fits=("key", "size"))
     hours = df.pivot_table(index=row_of, columns="device", values="time_train_s", aggfunc="sum") / 3600

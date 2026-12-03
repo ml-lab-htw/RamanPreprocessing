@@ -22,9 +22,7 @@ CONFIGS = REPO_ROOT / "configs"
 ANALYSIS_DIRS = {
     # Main grid: subject-grouped folds (the paper's primary results)
     "main_grid": RESULTS / "main_grid" / "analysis",
-    "main_grid_exclude_collapsed": RESULTS / "main_grid" / "analysis_exclude_collapsed",
     "native_effects": RESULTS / "main_grid" / "native_effects",
-    "sers_sensitivity": RESULTS / "main_grid" / "sers_sensitivity",
     # Design checks of the main grid (ESI)
     "tuned_models": RESULTS / "design_checks" / "tuned_models" / "analysis",
     "tuned_models_main_grid": RESULTS / "design_checks" / "tuned_models" / "main_grid_analysis",

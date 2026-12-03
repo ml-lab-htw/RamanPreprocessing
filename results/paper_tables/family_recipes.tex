@@ -1,9 +1,9 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{\textbf{In regression choosing per task by \acrshort{cv} beats both fixed recipes in every family except the deep networks, where the global recipe (\texttt{bc\_snv\_avgpool}) does better.}
+\caption{\textbf{In regression choosing per task by \acrshort{cv} beats both the family and the global recipe in every family.}
 Rules as in \cref{sec:outcomes}.
-Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets, which include variants of its sample set.
+Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets.
 Median: change in \acrshort{rmse} against no preprocessing, in \% (negative = better), median over the family's (model, target) pairs with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle.
 Worse: share of pairs with higher \acrshort{rmse} than no preprocessing.}
 \label{tab:family_recipes}
@@ -14,13 +14,13 @@ Worse: share of pairs with higher \acrshort{rmse} than no preprocessing.}
 \cmidrule(lr){2-5}\cmidrule(lr){6-10}\cmidrule(lr){11-14}\cmidrule(lr){15-17}
 Family (models) & \multicolumn{3}{c}{Median} & Worse (\%) & Recipe & \multicolumn{3}{c}{Median} & Worse (\%) & \multicolumn{3}{c}{Median} & Worse (\%) & \multicolumn{3}{c}{Median} \\
 \midrule
-Chemometric (4) & $-10$ & $.7$ & ${}_{[-17.6,\,-3.5]}$ & 33 & \texttt{snv} & $-10$ & $.3$ & ${}_{[-17.6,\,-2.1]}$ & 31 & $\mathbf{-16}$ & $\mathbf{.6}$ & ${}_{[-22.2,\,-10.7]}$ & 16 & $-23$ & $.0$ & ${}_{[-28.9,\,-19.1]}$ \\
-\acrshort{svm} (1) & $-7$ & $.9$ & ${}_{[-19.0,\,-1.3]}$ & 18 & \texttt{all} & $-18$ & $.8$ & ${}_{[-28.7,\,-9.4]}$ & 15 & $\mathbf{-27}$ & $\mathbf{.0}$ & ${}_{[-34.2,\,-19.6]}$ & 0 & $-27$ & $.1$ & ${}_{[-36.9,\,-22.0]}$ \\
-Tree ensembles (3) & $-23$ & $.2$ & ${}_{[-31.9,\,-16.7]}$ & 8 & \texttt{prep\_ensemble} & $-24$ & $.2$ & ${}_{[-32.8,\,-18.1]}$ & 4 & $\mathbf{-32}$ & $\mathbf{.4}$ & ${}_{[-39.6,\,-25.3]}$ & 3 & $-38$ & $.5$ & ${}_{[-46.7,\,-29.9]}$ \\
-Deep networks (2) & $\mathbf{-11}$ & $\mathbf{.7}$ & ${}_{[-20.2,\,-4.2]}$ & 27 & \texttt{bc\_snv\_avgpool} & $\mathbf{-11}$ & $\mathbf{.7}$ & ${}_{[-20.2,\,-4.2]}$ & 27 & $-10$ & $.7$ & ${}_{[-21.0,\,-4.1]}$ & 22 & $-20$ & $.8$ & ${}_{[-31.6,\,-13.2]}$ \\
-\acrshortpl{tfm} (4) & \textcolor{gray}{$-3$} & \textcolor{gray}{$.0$} & \textcolor{gray}{${}_{[-8.2,\,+0.7]}$} & 43 & \texttt{msc} & $-5$ & $.4$ & ${}_{[-8.6,\,-3.1]}$ & 29 & $\mathbf{-6}$ & $\mathbf{.1}$ & ${}_{[-10.7,\,-3.2]}$ & 31 & $-16$ & $.1$ & ${}_{[-25.4,\,-11.6]}$ \\
+Chemometric (4) & $-12$ & $.1$ & ${}_{[-20.7,\,-5.1]}$ & 33 & \texttt{snv} & $-9$ & $.5$ & ${}_{[-17.6,\,-2.6]}$ & 33 & $\mathbf{-18}$ & $\mathbf{.2}$ & ${}_{[-25.3,\,-13.0]}$ & 18 & $-25$ & $.0$ & ${}_{[-31.6,\,-20.3]}$ \\
+\acrshort{svm} (1) & $-4$ & $.9$ & ${}_{[-14.6,\,-0.3]}$ & 29 & \texttt{all} & $-23$ & $.3$ & ${}_{[-34.3,\,-13.0]}$ & 15 & $\mathbf{-34}$ & $\mathbf{.1}$ & ${}_{[-42.7,\,-22.9]}$ & 8 & $-35$ & $.3$ & ${}_{[-43.1,\,-24.5]}$ \\
+Tree ensembles (3) & $-22$ & $.0$ & ${}_{[-29.9,\,-16.3]}$ & 10 & \texttt{prep\_ensemble} & $-24$ & $.1$ & ${}_{[-31.7,\,-18.1]}$ & 6 & $\mathbf{-31}$ & $\mathbf{.7}$ & ${}_{[-38.4,\,-23.6]}$ & 4 & $-37$ & $.5$ & ${}_{[-45.3,\,-30.2]}$ \\
+Deep networks (2) & $-10$ & $.8$ & ${}_{[-19.2,\,-4.2]}$ & 29 & \texttt{bc\_snv\_avgpool} & $-6$ & $.2$ & ${}_{[-12.8,\,-1.9]}$ & 33 & $\mathbf{-12}$ & $\mathbf{.3}$ & ${}_{[-23.8,\,-6.4]}$ & 20 & $-21$ & $.5$ & ${}_{[-32.1,\,-14.9]}$ \\
+\acrshortpl{tfm} (4) & \textcolor{gray}{$-3$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[-9.0,\,+0.5]}$} & 43 & \texttt{msc} & $-5$ & $.8$ & ${}_{[-9.5,\,-3.2]}$ & 30 & $\mathbf{-6}$ & $\mathbf{.4}$ & ${}_{[-10.7,\,-3.4]}$ & 32 & $-18$ & $.5$ & ${}_{[-30.9,\,-13.5]}$ \\
 \midrule
-All models (14) & $-10$ & $.7$ & ${}_{[-15.9,\,-6.9]}$ & 29 & \emph{per family} & $-11$ & $.8$ & ${}_{[-17.4,\,-8.1]}$ & 23 & $\mathbf{-15}$ & $\mathbf{.9}$ & ${}_{[-21.3,\,-11.4]}$ & 17 & $-23$ & $.8$ & ${}_{[-30.3,\,-19.8]}$ \\
+All models (14) & $-10$ & $.8$ & ${}_{[-15.8,\,-6.4]}$ & 30 & \emph{per family} & $-11$ & $.3$ & ${}_{[-16.1,\,-8.3]}$ & 26 & $\mathbf{-16}$ & $\mathbf{.9}$ & ${}_{[-22.8,\,-12.8]}$ & 19 & $-25$ & $.8$ & ${}_{[-32.7,\,-21.3]}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

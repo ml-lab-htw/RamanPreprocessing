@@ -1,27 +1,28 @@
 \begin{table*}[tbp]
 \centering
 \renewcommand{\baselinestretch}{1}\footnotesize
-\caption{\textbf{Tuning helps the \acrshort{svm} most, raising \acrshort{ba} by 6.3~pp and lowering \acrshort{rmse} by 18.3\%; the linear models change by at most 2.3~pp and 3.7\%.}
-Default: the benchmark's fixed value (\cref{sec:models} of the main article).
-The grids in braces are searched completely by an inner five-fold \acrshort{cv} on each training fold; the \acrshort{svm} draws ten random configurations of $C$ and $\gamma$.
-$\Delta$: median change of the tuned against the default fit over the (recipe, target) pairs in \acrlong{ba} (pp, positive = better) or \acrshort{rmse} (\%, negative = better), as in \cref{tab:study2_best}; subscripts: 95\% dataset-clustered bootstrap intervals; gray where the interval includes zero; bold: largest gain per column; --: \acrshort{pcalda} only classifies.}
+\caption{\textbf{Tuning helps the \acrshort{svm} most, raising \acrshort{ba} by 7.4~pp and lowering \acrshort{rmse} by 20.3\%; the linear models by at most 2.6~pp and 2.7\%; in regression the best tuned model still trails the best \acrshort{tfm} on the raw spectra.}
+Default: the benchmark's value (\cref{sec:models} of the main article); the grids in braces are searched by an inner five-fold \acrshort{cv} on each training fold, the \acrshort{svm} draws ten random configurations of $C$ and $\gamma$.
+$\Delta$: median change of the tuned against the default fit over the (recipe, target) pairs; subscripts, gray and bold as in \cref{tab:study2_best}; --: \acrshort{pcalda} only classifies. Best tuned: the best tuned model of each target with its best recipe against the best \acrshort{tfm} without preprocessing, median over the targets.}
 \label{tab:tuned_hyperparameters}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llllr@{}l@{\,}lr@{}l@{\,}l@{}}
 \toprule
-Model & Hyperparameter & Default & Candidate values & \multicolumn{3}{c}{$\Delta$\,\acrshort{ba} (pp)} & \multicolumn{3}{c}{$\Delta$\,\acrshort{rmse} (\%)} \\
+Model & Hyperparameter & Default & Candidate values & \multicolumn{3}{c}{$\Delta$\,\acrshort{ba} (pp) $\uparrow$} & \multicolumn{3}{c}{$\Delta$\,\acrshort{rmse} (\%) $\downarrow$} \\
 \midrule
-\acrshort{pls} & latent components & 10 & $\{1, \ldots, 30\}$ & $+0$ & $.8$ & ${}_{[+0.3,\,+2.3]}$ & $-2$ & $.2$ & ${}_{[-3.4,\,-1.3]}$ \\
+\acrshort{pls} & latent components & 10 & $\{1, \ldots, 30\}$ & $+1$ & $.0$ & ${}_{[+0.4,\,+2.8]}$ & $-1$ & $.7$ & ${}_{[-2.9,\,-0.7]}$ \\
 \addlinespace[3pt]
-\acrshort{pcr} & principal components & 20 & $\{1, \ldots, 50\}$ & $+2$ & $.3$ & ${}_{[+0.7,\,+3.8]}$ & $-0$ & $.9$ & ${}_{[-1.7,\,-0.3]}$ \\
+\acrshort{pcr} & principal components & 20 & $\{1, \ldots, 50\}$ & $+2$ & $.6$ & ${}_{[+0.6,\,+3.9]}$ & $-0$ & $.7$ & ${}_{[-1.5,\,-0.1]}$ \\
 \addlinespace[3pt]
-\acrshort{pcalda} & principal components & 30 & $\{1, \ldots, 60\}$ & \textcolor{gray}{$0$} &  & \textcolor{gray}{${}_{[-1.6,\,+0.6]}$} & \multicolumn{3}{c}{--} \\
+\acrshort{pcalda} & principal components & 30 & $\{1, \ldots, 60\}$ & \textcolor{gray}{$0$} &  & \textcolor{gray}{${}_{[-2.6,\,+0.7]}$} & \multicolumn{3}{c}{--} \\
 \addlinespace[3pt]
-Ridge & penalty $\alpha$ & 1 & $\{10^{-6}, 10^{-5.5}, \ldots, 10^{6}\}$ & \textcolor{gray}{$+0$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[0,\,+0.9]}$} & $-3$ & $.7$ & ${}_{[-6.0,\,-1.6]}$ \\
+Ridge & penalty $\alpha$ & 1 & $\{10^{-6}, 10^{-5.5}, \ldots, 10^{6}\}$ & \textcolor{gray}{$+0$} & \textcolor{gray}{$.4$} & \textcolor{gray}{${}_{[0,\,+1.1]}$} & $-2$ & $.7$ & ${}_{[-4.7,\,-1.0]}$ \\
 \addlinespace[3pt]
-\multirow[t]{3}{*}{\acrshort{svm}} & penalty $C$ & 1 & log-uniform on $[10^{-2}, 10^{2}]$ & $\mathbf{+6}$ & $\mathbf{.3}$ & ${}_{[+2.8,\,+8.8]}$ & $\mathbf{-18}$ & $\mathbf{.3}$ & ${}_{[-24.2,\,-10.5]}$ \\
+\multirow[t]{3}{*}{\acrshort{svm}} & penalty $C$ & 1 & log-uniform on $[10^{-2}, 10^{2}]$ & $\mathbf{+7}$ & $\mathbf{.4}$ & ${}_{[+3.6,\,+9.8]}$ & $\mathbf{-20}$ & $\mathbf{.3}$ & ${}_{[-26.2,\,-15.1]}$ \\
  & kernel width $\gamma$ & \texttt{"scale"} & $\{$\texttt{"scale"}, \texttt{"auto"}$\}$ &  &  &  &  \\
  & tube width $\varepsilon$ (\acrshort{svr}) & 0.1 & -- &  &  &  &  \\
+\midrule
+Best tuned & \multicolumn{3}{l}{against the best \acrshort{tfm} on the raw spectra} & \textcolor{gray}{$-1$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[-2.8,\,+0.3]}$} & $+11$ & $.1$ & ${}_{[+4.5,\,+19.8]}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -119,6 +119,30 @@ def resolution(p: pd.DataFrame, boot) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(rows), pd.DataFrame(bins)
 
 
+# Savitzky-Golay steps by point spacing: their windows are set in channels
+# (RamanBench defaults: smoothing 9, first derivative 11, second derivative 15), so on coarse axes they
+# span more cm^-1. contrast -> (recipe, reference, window in channels)
+SG_CONTRASTS = {"sg_alone": ("sg", "none", 9), "sg_after_bc": ("bc_sg", "bc", 9),
+                "first_derivative": ("sg_d1_snv", "snv", 11), "second_derivative": ("sg_d2_snv", "snv", 15)}
+
+
+def sg_resolution(cfg: pd.DataFrame, boot) -> pd.DataFrame:
+    """The SG contrasts in the a-priori spacing bins, with the window each bin spans in cm^-1."""
+    rows = []
+    sp = spacing(cfg["dataset"].unique())
+    for task in ne.STRATA:
+        E = ne.effect_matrix(cfg, task).assign(none=0.0)
+        d = pd.DataFrame({c: E[a] - E[b] for c, (a, b, _) in SG_CONTRASTS.items()}).reset_index()
+        d = d.merge(sp, left_on="dataset", right_index=True).dropna(subset=["spacing"])
+        d["spacing_bin"] = pd.cut(d["spacing"], SPACING_BINS, right=False, labels=SPACING_LABELS)
+        for c, (_, _, w) in SG_CONTRASTS.items():
+            for bname, xb in d.groupby("spacing_bin", observed=True):
+                rows.append({"task_type": task, "contrast": c, "spacing_bin": bname,
+                             "window_cm1": f"{w * xb['spacing'].min():.1f}-{w * xb['spacing'].max():.1f}",
+                             **_summary(boot, xb, c, task)})
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--analysis-dir", type=Path, required=True)
@@ -134,7 +158,9 @@ def main() -> None:
     p.to_csv(out / "pairs.csv", index=False)
     con, tim = contrasts(p, boot), times(p)
     res, bins = resolution(p, boot)
-    for name, df in (("contrasts", con), ("time", tim), ("resolution", res), ("resolution_bins", bins)):
+    sgb = sg_resolution(cfg, boot)
+    for name, df in (("contrasts", con), ("time", tim), ("resolution", res), ("resolution_bins", bins),
+                     ("sg_resolution_bins", sgb)):
         df.to_csv(out / f"{name}.csv", index=False)
     show = ["task_type", "contrast", "dsw_pct", "dsw_lo_pct", "dsw_hi_pct", "median_pct",
             "share_meaningfully_better", "share_meaningfully_worse", "n_targets"]
@@ -147,6 +173,9 @@ def main() -> None:
         print(res.to_string(index=False), flush=True)
         print(bins[["task_type", "contrast", "spacing_bin", "window_cm1", "dsw_pct", "dsw_lo_pct", "dsw_hi_pct",
                     "n_targets"]].to_string(index=False), flush=True)
+        print("\nSavitzky-Golay steps by point spacing:", flush=True)
+        print(sgb[["task_type", "contrast", "spacing_bin", "window_cm1", "median_pct", "median_lo_pct",
+                   "median_hi_pct", "n_targets"]].to_string(index=False), flush=True)
     print(f"-> {out}", flush=True)
 
 

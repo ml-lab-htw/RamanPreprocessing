@@ -483,8 +483,11 @@ def lange_region(cells: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 # added with the 104-target benchmark were fitted on that cluster as well; 12 of them also have
 # dataset-family fits.
 _NEW = json.loads((REPO_ROOT / "configs/datasets/bench_v1_new_targets.json").read_text())
+# The small-data targets are in the main grid with the small-data ablation's fits, separate from this study's.
+_SMALL = json.loads((REPO_ROOT / "results/benchmark_funnel/tiny.json").read_text())
 SEPARATELY_FITTED_KEYS = ("ecoli_metabolites_dig4bio__1",) + tuple(
-    sorted(f"{d}__{i}" for task in ("classification", "regression") for d, idx in _NEW[task].items() for i in idx))
+    sorted(f"{d}__{i}" for part in (_NEW, _SMALL) for task in ("classification", "regression")
+           for d, idx in part[task].items() for i in idx))
 
 
 def check_study1_agreement(cells: pd.DataFrame, study1_cells: Path) -> dict:

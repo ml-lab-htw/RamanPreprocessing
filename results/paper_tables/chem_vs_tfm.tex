@@ -1,0 +1,29 @@
+\begin{table}[tbp]
+\centering
+\renewcommand{\baselinestretch}{1}\footnotesize
+\caption{\textbf{Without preprocessing the best \acrshort{tfm} of each target is at least as good as the best other model with its recipe: ahead in regression under every rule but the oracle, on par or ahead in classification.}
+Rule: how the other models' recipes are chosen (\cref{sec:outcomes}); the \acrshortpl{tfm} of the first two columns are without preprocessing.
+Best other: how far the best of the eleven other models lies behind the best \acrshort{tfm} of each target, median over targets with its 95\% interval (positive: the \acrshort{tfm} is better; gray: the interval includes zero); Wins: targets on which the other model is better.
+\acrshort{tfm} best: targets whose best model is a \acrshort{tfm} when all models follow the rule; Chemometric: median distance of the best chemometric model to the best model family.}
+\label{tab:chem_vs_tfm}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Rule & Best other & Wins & \acrshort{tfm} best & Chemometric \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Regression: \acrshort{rmse}, \%}} \\[0.1em]
+None & $+29.9_{[+16.7,\,+44.5]}$ & 14/106 & 92/106 & 63.9 \\
+Global & $+14.2_{[+5.9,\,+26.2]}$ & 27/106 & 96/106 & 51.4 \\
+Family & $+14.1_{[+8.8,\,+26.6]}$ & 24/106 & 96/106 & 54.9 \\
+Per-task \acrshort{cv} & $+10.2_{[+6.2,\,+16.0]}$ & 22/106 & 90/106 & 37.0 \\
+Oracle & \textcolor{gray}{$+4.7_{[-0.6,\,+8.6]}$} & 40/106 & 99/106 & 49.0 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Classification: \acrshort{ba}, pp}} \\[0.1em]
+None & \textcolor{gray}{$+1.5_{[0,\,+3.4]}$} & 3/12 & 9/12 & 7.1 \\
+Global & \textcolor{gray}{$+1.3_{[-0.7,\,+2.0]}$} & 4/12 & 8/12 & 4.8 \\
+Family & $+1.1_{[+0.2,\,+4.1]}$ & 3/12 & 5/12 & 5.0 \\
+Per-task \acrshort{cv} & \textcolor{gray}{$-0.4_{[-0.6,\,+0.8]}$} & 7/12 & 7/12 & 5.2 \\
+Oracle & \textcolor{gray}{$-0.6_{[-2.3,\,+0.2]}$} & 8/12 & 7/12 & 5.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

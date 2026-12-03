@@ -11,9 +11,9 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import plot_style  # noqa: E402
 
-# Ink for text and reference lines, and pale fills behind data; none of these mark data.
+# Ink for text and reference lines, pale grid lines and fills behind data; none of these mark data.
 INK_AND_BACKGROUND = {"#111111", "#1A1A1A", "#222222", "#333333", "#444444", "#555555",
-                      "#ECECEC", "#F2F2F2", "#F7F7F7", "#FFFFFF"}
+                      "#E6E6E6", "#ECECEC", "#F2F2F2", "#F7F7F7", "#FFFFFF"}
 ALLOWED = {c.upper() for c in plot_style.OKABE_ITO} | {plot_style.NEUTRAL.upper()} | INK_AND_BACKGROUND
 STOCK_MAPS = re.compile(r'cmap\s*=\s*"(?!None)[^"]+"')
 

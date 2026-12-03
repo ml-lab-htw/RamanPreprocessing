@@ -2,9 +2,9 @@
  "family": {
   "classification": {
    "Chemometric": "sg_rubberband_snv",
-   "Deep networks": "avgpool",
+   "Deep networks": "sg",
    "Kernel method": "all",
-   "Tabular foundation models": "sg_d1_snv",
+   "Tabular foundation models": "avgpool",
    "Tree ensembles": "bc_sg_msc"
   },
   "regression": {
@@ -27,26 +27,26 @@
    "KUMO-TABULAR": "gcu_lvse",
    "PCALDA": "sg_rubberband_snv",
    "PCR": "all",
-   "PLS": "all",
-   "RAMANPFN": "airpls_snv",
+   "PLS": "sg_rubberband_snv",
+   "RAMANPFN": "sg_rubberband_snv",
    "REZERONET": "bc_snv_avgpool",
    "RF": "wavelet_bc_snv",
-   "RIDGE": "sg_d1_snv",
+   "RIDGE": "snv",
    "SVM": "all",
-   "TABICLV2": "gcu_lvse",
-   "TABPFN-V3.5": "avgpool",
-   "XGB": "airpls_snv"
+   "TABICLV2": "bc_snv",
+   "TABPFN-V3.5": "gcu_lvse",
+   "XGB": "all"
   },
   "regression": {
-   "DEEPCNN": "bc_snv_avgpool",
+   "DEEPCNN": "avgpool",
    "GBM": "prep_ensemble",
    "KNN": "bc_sg_snv",
    "KUMO-TABULAR": "snv",
    "PCR": "bc_sg_snv",
-   "PLS": "bc_sg_snv",
+   "PLS": "bc_snv_avgpool",
    "RAMANPFN": "msc",
    "REZERONET": "bc_snv_avgpool",
-   "RF": "prep_ensemble",
+   "RF": "emsc",
    "RIDGE": "wavelet_bc_snv",
    "SVM": "all",
    "TABICLV2": "emsc",

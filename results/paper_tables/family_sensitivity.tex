@@ -1,0 +1,27 @@
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{\textbf{With dataset families as the unit the regression gains of the recipes chosen in advance shrink and the intervals widen; per-task \acrshort{cv} still gains most of the three rules.}
+Change against \texttt{none}. Datasets: median over (model, target) pairs with the 95\% interval of a bootstrap over datasets, as in the main article; families: median with every dataset family weighted equally and the 95\% interval of a bootstrap over families (14 regression and 11 classification families). Gray: interval includes zero.}
+\label{tab:family_sensitivity}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlrl@{}}
+\toprule
+ & \multicolumn{2}{c}{Datasets} & \multicolumn{2}{c}{Families} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Rule & Median & 95\% interval & Median & 95\% interval \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Regression: \acrshort{rmse} (\%) $\downarrow$}} \\[0.1em]
+Global recipe & $-10.8$ & $[-15.8,\,-6.4]$ & $-4.5$ & $[-10.2,\,-0.1]$ \\
+Family recipe & $-11.3$ & $[-16.1,\,-8.3]$ & $-4.1$ & $[-9.8,\,-0.4]$ \\
+Per-task \acrshort{cv} & $-16.9$ & $[-22.8,\,-12.8]$ & $-9.5$ & $[-17.4,\,-5.9]$ \\
+Oracle & $-25.8$ & $[-32.7,\,-21.3]$ & $-21.4$ & $[-27.7,\,-15.8]$ \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Classification: \acrshort{ba} (pp) $\uparrow$}} \\[0.1em]
+Global recipe & $+1.6$ & $[+0.4,\,+5.0]$ & $+1.3$ & $[+0.3,\,+5.0]$ \\
+Family recipe & \textcolor{gray}{$+0.6$} & \textcolor{gray}{$[-0.0,\,+1.9]$} & \textcolor{gray}{$+0.6$} & \textcolor{gray}{$[-0.1,\,+1.8]$} \\
+Per-task \acrshort{cv} & $+1.8$ & $[+1.1,\,+5.9]$ & $+1.7$ & $[+1.0,\,+4.0]$ \\
+Oracle & $+3.6$ & $[+2.2,\,+7.0]$ & $+3.2$ & $[+2.1,\,+7.9]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

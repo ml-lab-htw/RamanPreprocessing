@@ -17,7 +17,7 @@ microplastics_weathered,0,target,classification,97,97,trivial
 parkinson,0,target,classification,1476,1476,
 pharmaceutical_ingredients,0,target,classification,3510,3510,trivial
 wheat_lines,0,target,classification,53134,53134,
-serum_alzheimer_disease,0,target,classification,3417,3417,
+serum_alzheimer_disease,0,target,classification,3417,3417,not_learnable
 serum_prostate_cancer,0,target,classification,12601,12601,
 rruff_mineral_raw,0,target,classification,5244,5244,
 mlrod,0,target,classification,130061,130061,

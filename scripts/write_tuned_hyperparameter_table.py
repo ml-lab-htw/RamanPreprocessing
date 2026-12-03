@@ -127,14 +127,30 @@ def main() -> None:
             body.append(f"{name} & {hp} & {default} & {values} & {chg[0]} & {chg[1]} \\\\")
         body.append(r"\addlinespace[3pt]")
     body = body[:-1]
+    # the best tuned model of each
+    # target, recipe chosen in hindsight, against the best TFM of the target on the raw spectra
+    # (chemometric_vs_foundation.py -> native/tuned_vs_tfm.csv: RMSE ratio tuned/TFM, BA difference in pp)
+    tv = pd.read_csv(ROOT / "results/main_grid/native_effects/tuned_vs_tfm.csv")
+    tv = tv[(tv.foundation == "best") & (tv.tuned_rule == "oracle")].set_index("task_type")
+    vs = []
+    for task in TASKS:
+        x = tv.loc[task]
+        if task == "regression":  # gain scale of the rows above: minus the log RMSE ratio
+            g = {"gain_native_median": -np.log(x["median"]), "gain_native_median_ci_lo": -np.log(x.median_hi),
+                 "gain_native_median_ci_hi": -np.log(x.median_lo)}
+        else:
+            g = {"gain_native_median": x["median"] / 100, "gain_native_median_ci_lo": x.median_lo / 100,
+                 "gain_native_median_ci_hi": x.median_hi / 100}
+        vs.append(_chg_ci(pd.Series(g), task, False))
+    body += [r"\midrule",
+             rf"Best tuned & \multicolumn{{3}}{{l}}{{against the best \acrshort{{tfm}} on the raw spectra}} & {vs[0]} & {vs[1]} \\"]
     tex = [r"\begin{table*}[tbp]", r"\centering", r"\renewcommand{\baselinestretch}{1}\footnotesize",
-           rf"\caption{{\textbf{{Tuning helps the \acrshort{{svm}} most, raising \acrshort{{ba}} by {abs(pct('classification', 'SVM')):.1f}~pp and lowering \acrshort{{rmse}} by {abs(pct('regression', 'SVM')):.1f}\%; the linear models change by at most {lin_cls:.1f}~pp and {lin_reg:.1f}\%.}}",
-           r"Default: the benchmark's fixed value (\cref{sec:models} of the main article).",
-           r"The grids in braces are searched completely by an inner five-fold \acrshort{cv} on each training fold; the \acrshort{svm} draws ten random configurations of $C$ and $\gamma$.",
-           r"$\Delta$: median change of the tuned against the default fit over the (recipe, target) pairs in \acrlong{ba} (pp, positive = better) or \acrshort{rmse} (\%, negative = better), as in \cref{tab:study2_best}; subscripts: 95\% dataset-clustered bootstrap intervals; gray where the interval includes zero; bold: largest gain per column; --: \acrshort{pcalda} only classifies.}",
+           rf"\caption{{\textbf{{Tuning helps the \acrshort{{svm}} most, raising \acrshort{{ba}} by {abs(pct('classification', 'SVM')):.1f}~pp and lowering \acrshort{{rmse}} by {abs(pct('regression', 'SVM')):.1f}\%; the linear models by at most {lin_cls:.1f}~pp and {lin_reg:.1f}\%; in regression the best tuned model still trails the best \acrshort{{tfm}} on the raw spectra.}}",
+           r"Default: the benchmark's value (\cref{sec:models} of the main article); the grids in braces are searched by an inner five-fold \acrshort{cv} on each training fold, the \acrshort{svm} draws ten random configurations of $C$ and $\gamma$.",
+           r"$\Delta$: median change of the tuned against the default fit over the (recipe, target) pairs; subscripts, gray and bold as in \cref{tab:study2_best}; --: \acrshort{pcalda} only classifies. Best tuned: the best tuned model of each target with its best recipe against the best \acrshort{tfm} without preprocessing, median over the targets.}",
            r"\label{tab:tuned_hyperparameters}", r"\setlength{\tabcolsep}{3pt}",
            rf"\begin{{tabular}}{{@{{}}llll{CHG_COLS}{CHG_COLS}@{{}}}}", r"\toprule",
-           r"Model & Hyperparameter & Default & Candidate values & \multicolumn{3}{c}{$\Delta$\,\acrshort{ba} (pp)} & \multicolumn{3}{c}{$\Delta$\,\acrshort{rmse} (\%)} \\",
+           r"Model & Hyperparameter & Default & Candidate values & \multicolumn{3}{c}{$\Delta$\,\acrshort{ba} (pp) $\uparrow$} & \multicolumn{3}{c}{$\Delta$\,\acrshort{rmse} (\%) $\downarrow$} \\",
            r"\midrule", *body, r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
     a.out.write_text("\n".join(tex))
     print(f"-> {a.out}", flush=True)

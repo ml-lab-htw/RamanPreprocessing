@@ -35,7 +35,7 @@ def test_fixed_recipes():
 
 def test_targets_folds_and_scores_agree():
     t = rp.targets()
-    assert len(t) == 104 and t["task_type"].value_counts().to_dict() == {"regression": 91, "classification": 13}
+    assert len(t) == 118 and t["task_type"].value_counts().to_dict() == {"regression": 106, "classification": 12}
     f = rp.paper_folds()
     assert f.groupby("task").size().to_dict() == t.set_index("task")["n_spectra"].to_dict()
     assert not f.duplicated(["task", "spectrum_id"]).any() and set(f["fold"]) == {0, 1, 2}

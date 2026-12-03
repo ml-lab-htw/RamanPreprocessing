@@ -25,8 +25,11 @@ Regression, the 13 models fitted on both the main grid and the tiny datasets. Wr
   targets (``per_dataset_selection_nested.csv`` of the small-data analysis), all and split as above.
 
 All intervals: dataset-cluster bootstrap, 95%.
+With ``--merged`` (the small-data targets are part of the benchmark, as in the paper) the small-data
+targets are the main grid's group below 50 spectra, with the global and family recipes chosen on all 118
+targets; "main grid" then means the targets from 50 spectra on.
 
-    python scripts/tiny_mechanism_check.py
+    python scripts/tiny_mechanism_check.py --merged
 """
 from __future__ import annotations
 
@@ -107,7 +110,7 @@ def composition_rows(pairs: pd.DataFrame, cube: np.ndarray, cube_ds: np.ndarray,
     rows = []
     for part, in_acid in (("acid titrations", True), ("other", False)):
         p = pairs[pairs.dataset.isin(acids) == in_acid]
-        for r in ("snv", "global", "family", "nested"):
+        for r in [r for r in ("snv", "global", "family", "nested") if r in pairs]:
             rows.append(dict(part=part, kind="rule", name=r, n_targets=p.key.nunique(), n_pairs=len(p),
                              median_pct=pct(p[r].median()), share_worse_pct=100 * (p[r] > 0).mean()))
         c = cube[np.isin(cube_ds, list(acids)) == in_acid]
@@ -237,13 +240,23 @@ def main() -> None:
     ap.add_argument("--study1-dir", type=Path, default=s1)
     ap.add_argument("--study9-dir", type=Path, default=s9)
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results/small_data/mechanism_check")
+    ap.add_argument("--merged", action="store_true",
+                    help="--study1-dir holds the small-data targets (analyze_study1_native_effects --small-data-merged): "
+                         "they are its group below 50 spectra, 'main grid' its targets from 50 on; "
+                         "--study9-dir only supplies PLS's per-task CV choice for tfm_gap.csv")
     ap.add_argument("--bootstrap", type=int, default=2000)
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     n = args.bootstrap
 
     main_pairs = pd.read_csv(args.study1_dir / "native_effects/selection_by_size_pairs.csv")
-    tiny_pairs = pd.read_csv(args.study1_dir / "native_effects/tiny_selection_pairs.csv").assign(n_lo=0)
+    if args.merged:
+        assert (main_pairs.n_lo == 0).any(), "no group below 50 spectra: not a merged analysis"
+        tiny_pairs, main_pairs = main_pairs[main_pairs.n_lo == 0], main_pairs[main_pairs.n_lo > 0]
+        # sample series as the small-data unit (acid titrations, fuel)
+        tiny_pairs = tiny_pairs.assign(dataset=to_unit(tiny_pairs["dataset"]))
+    else:
+        tiny_pairs = pd.read_csv(args.study1_dir / "native_effects/tiny_selection_pairs.csv").assign(n_lo=0)
     models = sorted(main_pairs.model.unique())
     assert sorted(tiny_pairs.model.unique()) == models and "GBM" not in models, models
     print(f"{len(models)} models; {tiny_pairs.key.nunique()} tiny and {main_pairs.key.nunique()} main targets", flush=True)
@@ -274,17 +287,25 @@ def main() -> None:
     contrast.to_csv(args.out_dir / "size_contrast.csv", index=False)
     print(contrast.round(2).to_string(index=False), flush=True)
 
-    tails = pd.DataFrame(tail_rows(tiny_pairs, "small data", ["snv", "global", "family", "transferred", "nested"], n)
+    small_rules = [r for r in ("snv", "global", "family", "transferred", "nested") if r in tiny_pairs]  # merged: no snv, transferred
+    tails = pd.DataFrame(tail_rows(tiny_pairs, "small data", small_rules, n)
                          + tail_rows(main_pairs, "main grid", ["global", "family", "nested"], n))
     tails.to_csv(args.out_dir / "tail_shares.csv", index=False)
     print(tails.round(1).to_string(index=False), flush=True)
 
-    tiny = load_cells(args.study9_dir / "cell_scores.csv.gz", models, args.study9_dir / "degenerate_pools.csv")
-    tiny = tiny.assign(dataset=to_unit(tiny["dataset"]))   # sample series as the unit (sample_series.py)
     grid = load_cells(args.study1_dir / "fold_scores.csv.gz", models, args.study1_dir / "analysis/degenerate_pools.csv")
+    grid_flags = pd.read_csv(args.study1_dir / "analysis/collapse_flags.csv")
+    if args.merged:
+        small_keys = set(tiny_pairs.key)
+        tiny, grid = grid[grid.key.isin(small_keys)], grid[~grid.key.isin(small_keys)]
+        tiny_flags = grid_flags
+    else:
+        tiny = load_cells(args.study9_dir / "cell_scores.csv.gz", models, args.study9_dir / "degenerate_pools.csv")
+        tiny_flags = pd.read_csv(args.study9_dir / "collapse_flags.csv")
+    tiny = tiny.assign(dataset=to_unit(tiny["dataset"]))   # sample series as the unit (sample_series.py)
     print("variance shares ...", flush=True)
-    var = pd.DataFrame(variance_rows(tiny, pd.read_csv(args.study9_dir / "collapse_flags.csv"), "tiny", n)
-                       + variance_rows(grid, pd.read_csv(args.study1_dir / "analysis/collapse_flags.csv"), "main grid", n))
+    var = pd.DataFrame(variance_rows(tiny, tiny_flags, "tiny", n)
+                       + variance_rows(grid, grid_flags, "main grid", n))
     var.to_csv(args.out_dir / "variance_shares.csv", index=False)
     print(var.round(3).to_string(index=False), flush=True)
 
@@ -316,7 +337,8 @@ def main() -> None:
     print(carry.round(2).to_string(index=False))
 
     fams = json.loads((REPO_ROOT / "configs/dataset_specific_ablation/manifest.json").read_text())["families"]
-    acids = set(fams["acid_titrations"]["datasets"])
+    # every input above is labelled by sample series (to_unit), so the acid titrations are one series id
+    acids = set(to_unit(pd.Series(fams["acid_titrations"]["datasets"])))
     comp = pd.DataFrame(composition_rows(tiny_pairs, ct, dt, recipes, acids))
     comp.to_csv(args.out_dir / "composition.csv", index=False)
     print(comp[comp.kind == "rule"].round(1).to_string(index=False), flush=True)

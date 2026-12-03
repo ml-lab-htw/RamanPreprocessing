@@ -49,6 +49,7 @@ Outputs (``--out-dir``, default ``results/main_grid/native_effects``):
   recipe_effects_by_unit.csv mean effect per recipe with pairs, targets or datasets weighted
                              equally (bootstrap over that unit)
   nested_selection.csv       per-task selection by the inner (bagged out-of-fold) validation
+  rules_vs_family.csv        every rule paired against the family recipe on the same pairs
                              score, scored on the outer test fold, against the cross-fitted pick
                              (needs ``--pred-metrics``)
   calibration_check.csv      classification recipe effects in raw log loss, temperature-scaled log
@@ -135,12 +136,17 @@ def unit_mean(E: pd.DataFrame) -> pd.Series:
 
 
 class Boot:
-    """Dataset-cluster bootstrap. Each call draws from a generator seeded by ``seed`` and a hash of
-    the values it resamples, so an interval does not depend on which other intervals were computed
-    before it (dropping or adding a stratum or rule leaves every other interval unchanged)."""
+    """Cluster bootstrap over datasets or, with ``unit_of`` (dataset -> unit, e.g.
+    ``study10_meta_learning._family``; ``--cluster family``), over dataset
+    families. Each call draws from a generator seeded by ``seed`` and a hash of the values it
+    resamples, so an interval does not depend on which other intervals were computed before it
+    (dropping or adding a stratum or rule leaves every other interval unchanged)."""
 
-    def __init__(self, n: int, seed: int):
-        self.n, self.seed = n, seed
+    def __init__(self, n: int, seed: int, unit_of=None):
+        self.n, self.seed, self.unit_of = n, seed, unit_of
+
+    def _unit(self, datasets):
+        return datasets if self.unit_of is None else pd.Index(datasets).map(self.unit_of)
 
     def rng_for(self, *arrays: np.ndarray) -> np.random.Generator:
         h = zlib.crc32(b"".join(np.ascontiguousarray(a, dtype=float).tobytes() for a in arrays))
@@ -152,7 +158,7 @@ class Boot:
         tm = _target_means(df, col)
         if len(tm) == 0:
             return np.nan, np.nan, np.nan, 0
-        g = tm.groupby(level="dataset")
+        g = tm.groupby(self._unit(tm.index.get_level_values("dataset")))
         s, c = g.sum().to_numpy(), g.size().to_numpy().astype(float)
         if WEIGHTING == "dataset":
             s, c = s / c, np.ones_like(c)
@@ -168,7 +174,7 @@ class Boot:
         d = df[["dataset", col]].dropna()
         if len(d) == 0:
             return np.nan, np.nan
-        groups = [g[col].to_numpy() for _, g in d.groupby("dataset")]
+        groups = [g[col].to_numpy() for _, g in d.groupby(self._unit(d["dataset"]).to_numpy())]
         rng = self.rng_for(d[col].to_numpy(), np.array([1.0]))
         idx = rng.integers(0, len(groups), size=(self.n, len(groups)))
         bs = np.array([np.median(np.concatenate([groups[i] for i in row])) for row in idx])
@@ -255,8 +261,9 @@ def crossfit_selection(cells: pd.DataFrame, task: str) -> pd.DataFrame:
             pick = cand.drop(index=f).mean().idxmin()
             held.append(g.loc[f, pick] - g.loc[f, "none"])
         full = g.mean()
+        # the oracle may pick ``none``, so it is never worse than ``none``
         rows.append({"model": m, "dataset": ds, "key": k, "per_task": float(np.mean(held)),
-                     "oracle": float((full.drop("none") - full["none"]).min())})
+                     "oracle": float(min(0.0, (full.drop("none") - full["none"]).min()))})
     return pd.DataFrame(rows)
 
 
@@ -424,6 +431,8 @@ def variance_decomposition(cells: pd.DataFrame, flags: pd.DataFrame) -> pd.DataF
     rows = []
     subsets = {"all": None, "all_but_svm": [m for m in FAMILY if m != "SVM"],
                "all_but_svm_gbm": [m for m in FAMILY if m not in ("SVM", "GBM")],
+               # the two weakest models at default settings left out
+               "all_but_svm_knn": [m for m in FAMILY if m not in ("SVM", "KNN")],
                "without_collapsed": "flags", "foundation": FOUNDATION}
     flagged = flags[flags["constant_prediction"]].groupby("key")["model"].agg(set)
     for (task, key), d in cells[cells["task_type"].isin(STRATA)].groupby(["task_type", "key"]):
@@ -645,7 +654,10 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
     extract with ``val_score``), also the nested per-task pick. ``*_related_out`` holds
     out datasets that share samples together, on both suites by ``related_main``
     (``sample_series.json``; among the small-data targets the two fuel instruments). ``global``
-    applies ``g_main``, the main grid's global regression recipe (``global_recipe``), to both."""
+    applies ``g_main``, the main grid's global regression recipe (``global_recipe``), to both;
+    ``family`` and ``transferred`` apply each model's family and
+    per-model recipe chosen on the whole benchmark (all models of the main grid, not only these), the
+    recipes a practitioner would take to a new small dataset."""
     s9 = pd.read_csv(study9_cells)
     s9 = s9[(s9["repeat"] == 0) & (s9["task_type"] == "regression")]
     # small data: the sample series is the unit (fuel instruments together) for the held-out
@@ -664,6 +676,13 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
         v = v[pd.MultiIndex.from_frame(v[["model", "key"]]).isin(
             pd.MultiIndex.from_frame(s9[["model", "key"]].drop_duplicates()))]
         nested9 = nested_pairs(v[v["model"].isin(models)])
+    cfg_main = cells_main.groupby(["task_type", "dataset", "key", "model", "recipe"], as_index=False).agg(
+        score=("score", "mean"), t_train=("time_train_s", "sum"))
+    E_main = effect_matrix(cfg_main, "regression")
+    mm = E_main.index.get_level_values("model")
+    bench_family = {f: median_rule(E_main[mm.map(FAMILY) == f], "regression") for f in set(mm.map(FAMILY))}
+    bench_model = {m: median_rule(E_main[mm == m], "regression") for m in models}
+    print(f"[small data] recipes chosen on the benchmark: family {bench_family}, per model {bench_model}", flush=True)
     rows = []
     for label, c in [("n<50 (Study 9)", s9), ("n>=50 (main grid)",
                                                 cells_main[cells_main["model"].isin(models)])]:
@@ -673,13 +692,19 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
         E = effect_matrix(cfg, "regression")
         sel = sel.set_index(["model", "dataset", "key"]).join(E["snv"].rename("snv")).reset_index()
         idx = pd.MultiIndex.from_frame(sel[["model", "dataset", "key"]])
-        for name, group in (("global_heldout", "all"), ("family", "family"), ("transferred", "model")):
+        # Small data: ``family`` and ``transferred`` are the recipes chosen on the
+        # whole benchmark, the ones a practitioner takes to a new small dataset; the same rules chosen within
+        # the suite on the other datasets are kept as ``*_within`` (audit only).
+        for name, group in (("global_heldout", "all"), ("family_within", "family"), ("transferred_within", "model")):
             sel[name] = heldout_rule(E, "regression", group)[0].reindex(idx).to_numpy()
             sel[f"{name}_related_out"] = heldout_rule(E, "regression", group, related_main)[0].reindex(idx).to_numpy()
         sel["global"] = E[g_main].reindex(idx).to_numpy()  # the main grid's global recipe
+        for name, choice in (("family", lambda m: bench_family[FAMILY[m]]), ("transferred", bench_model.get)):
+            sel[name] = [0.0 if choice(m) == "none" else E.loc[(m, d, k), choice(m)]
+                         for m, d, k in zip(sel["model"], sel["dataset"], sel["key"])]
         nst = nested9 if label.startswith("n<50") else nested_main
-        rules = ["snv", "global", "global_heldout", "family", "family_related_out", "transferred",
-                 "transferred_related_out", "per_task"]
+        rules = ["snv", "global", "global_heldout", "family", "transferred", "family_within",
+                 "family_within_related_out", "transferred_within", "transferred_within_related_out", "per_task"]
         if nst is not None:
             nst = nst[(nst["task_type"] == "regression") & nst["model"].isin(models)]
             sel = sel.merge(nst[["model", "key", "nested"]], on=["model", "key"], how="left")
@@ -693,7 +718,8 @@ def tiny_selection(cells_main: pd.DataFrame, study9_cells: Path, boot: Boot,
     return pd.DataFrame(rows)
 
 
-SIZE_BINS = [(50, 100), (100, 200), (200, 500), (500, np.inf)]
+# (0, 50): the small-data targets, part of the main grid (empty before)
+SIZE_BINS = [(0, 50), (50, 100), (100, 200), (200, 500), (500, np.inf)]
 
 
 def selection_by_target_size(pm: pd.DataFrame, out_dir: Path, boot: Boot, models: list[str]) -> pd.DataFrame:
@@ -719,6 +745,18 @@ def selection_by_target_size(pm: pd.DataFrame, out_dir: Path, boot: Boot, models
                     rows.append({"task_type": task, "models": subset, "n_lo": lo, "n_hi": hi, "rule": rule,
                                  **_row(boot, b, rule, task=task), **_target_row(boot, b, rule, task)})
     return pd.DataFrame(rows)
+
+
+def models_on_small_targets(pm: pd.DataFrame, out_dir: Path) -> list[str]:
+    """Merged benchmark: Fig. 5's models are those with a selection pair on every target with
+    fewer than 50 labelled spectra, so every size group holds the same models (GBM is all-tied there)."""
+    n = (pm[pm["recipe"] == "none"].groupby(["key", "model"])["n_test"].sum().groupby("key").median())
+    small = set(n[n < 50].index)
+    assert small, "no target with fewer than 50 labelled spectra: run without --small-data-merged"
+    q = pd.read_csv(out_dir / "selection_pairs_regression.csv")
+    models = sorted(m for m, g in q.groupby("model") if small <= set(g["key"]))
+    print(f"Fig. 5 models (pairs on all {len(small)} small-data targets): {len(models)} {models}", flush=True)
+    return models
 
 
 def gbm_without_tied(analysis_dir: Path, out_dir: Path, boot: Boot) -> pd.DataFrame:
@@ -757,6 +795,48 @@ def recipe_effects_by_unit(cfg: pd.DataFrame, boot: Boot) -> pd.DataFrame:
                 mm, lo, hi = _conv_ci(v.mean(), np.percentile(bs, 2.5), np.percentile(bs, 97.5), task)
                 rows.append({"task_type": task, "recipe": r, "unit": unit, "n_units": len(v),
                              "mean_pct": mm, "lo_pct": lo, "hi_pct": hi})
+    return pd.DataFrame(rows)
+
+
+def _weighted_median(v: np.ndarray, w: np.ndarray) -> float:
+    o = np.argsort(v)
+    cw = np.cumsum(w[o])
+    return float(v[o][np.searchsorted(cw, 0.5 * cw[-1])])
+
+
+def family_weighted(cfg: pd.DataFrame, boot: Boot, out_dir: Path) -> pd.DataFrame:
+    """Sensitivity of the main summaries to the few large sample series:
+    the median over (model, target) pairs with every dataset family (``study10_meta_learning._family``)
+    carrying the same total weight, for each recipe and each selection rule, with a family-cluster
+    bootstrap 95% interval. Bioprocess (24 targets) and the gasoline pair (22) then count as two of
+    the 11 regression families instead of 46 of 91 targets."""
+    from study10_meta_learning import _family
+    rng_boot = Boot(boot.n, boot.seed, _family)
+    rows = []
+
+    def summarize(task, kind, name, d):
+        d = d.dropna(subset=["v"])
+        fam = d["dataset"].map(_family).to_numpy()
+        w = 1.0 / pd.Series(fam).map(pd.Series(fam).value_counts()).to_numpy()
+        v = d["v"].to_numpy()
+        units = np.unique(fam)
+        idx_of = {u: np.flatnonzero(fam == u) for u in units}
+        rng = rng_boot.rng_for(v, np.array([2.0]))
+        bs = []
+        for row in rng.integers(0, len(units), size=(boot.n, len(units))):
+            ii = np.concatenate([idx_of[units[i]] for i in row])
+            bs.append(_weighted_median(v[ii], w[ii]))
+        med, lo, hi = _conv_ci(_weighted_median(v, w), np.percentile(bs, 2.5), np.percentile(bs, 97.5), task)
+        rows.append({"task_type": task, "kind": kind, "name": name, "family_weighted_median_pct": med,
+                     "lo_pct": lo, "hi_pct": hi, "n_families": len(units), "n_pairs": len(v)})
+
+    for task in STRATA:
+        E = effect_matrix(cfg, task)
+        for r in E.columns:
+            summarize(task, "recipe", r, E[r].rename("v").reset_index())
+        P = pd.read_csv(out_dir / f"selection_pairs_{task}.csv")
+        for rule in [c for c in P.columns if c not in ("model", "dataset", "key")]:
+            summarize(task, "rule", rule, P[["dataset", rule]].rename(columns={rule: "v"}))
     return pd.DataFrame(rows)
 
 
@@ -862,6 +942,24 @@ def nested_selection(P: pd.DataFrame, boot: Boot, out_dir: Path) -> pd.DataFrame
     return pd.DataFrame(rows)
 
 
+def rules_vs_family(boot: Boot, out_dir: Path) -> pd.DataFrame:
+    """Each rule paired against the family recipe on the same (model, target) pairs: median of the per-pair difference with its dataset-cluster
+    interval, in % RMSE or pp of BA relative to the family recipe (``median_pct``; negative = better
+    in regression, positive = better in classification), and the share of pairs on which the rule
+    beats the family recipe (``share_better_than_family``; ties count as not better)."""
+    rows = []
+    for task in STRATA:
+        P = pd.read_csv(out_dir / f"selection_pairs_{task}.csv")
+        for rule in ["global", "transferred", "nested", "oracle", "snv"]:
+            d = P[["model", "dataset", "key"]].copy()
+            d["diff"] = P[rule] - P["family"]
+            r = _row(boot, d, "diff", task=task)
+            r.pop("share_worse_than_none")
+            rows.append({"task_type": task, "rule": rule, **r,
+                         "share_better_than_family": float((d["diff"].dropna() < 0).mean())})
+    return pd.DataFrame(rows)
+
+
 def calibration_check(pm: pd.DataFrame, boot: Boot) -> pd.DataFrame:
     """Classification recipe effects in raw and temperature-scaled log loss next to the balanced-
     accuracy effects of the main analysis (all classification targets, binary and multiclass)."""
@@ -903,6 +1001,9 @@ def main() -> None:
                     default=[REPO_ROOT / "results/main_grid/prediction_metrics.csv.gz"],
                     help="extract_kfold_fold_scores.py --prediction-metrics outputs, later files "
                          "replacing earlier ones (main grid, then the subject-grouped refit, ...)")
+    ap.add_argument("--small-data-merged", action="store_true",
+                    help="the small-data targets are in the main cells: no separate small-data "
+                         "comparison; Fig. 5's <50 group comes from the main grid")
     ap.add_argument("--study9-val", type=Path, default=REPO_ROOT / "results/small_data/validation_scores.csv.gz",
                     help="Small-data fold extract with val_score (extract_kfold_fold_scores.py, repeat 0); "
                          "adds the nested rule to tiny_selection.csv")
@@ -913,12 +1014,16 @@ def main() -> None:
     ap.add_argument("--weighting", choices=["target", "dataset"], default="target",
                     help="Unit weighted equally in the means (the bootstrap always resamples datasets)")
     ap.add_argument("--seed", type=int, default=20261101)
+    ap.add_argument("--cluster", choices=["dataset", "family"], default="dataset",
+                    help="bootstrap unit: datasets, or dataset families (study10_meta_learning._family)")
     args = ap.parse_args()
     out = args.out_dir or args.analysis_dir / "native"
     out.mkdir(parents=True, exist_ok=True)
     global WEIGHTING
     WEIGHTING = args.weighting
-    boot = Boot(args.n_bootstrap, args.seed)
+    if args.cluster == "family":
+        from study10_meta_learning import _family
+    boot = Boot(args.n_bootstrap, args.seed, _family if args.cluster == "family" else None)
 
     cells, cfg, info = load(args.analysis_dir, args.cells)
     long = pd.read_csv(args.analysis_dir / "within_cell_ranks.csv")
@@ -943,7 +1048,11 @@ def main() -> None:
     noise_budget(cells).to_csv(out / "noise_budget.csv", index=False)
     many_to_one(long).to_csv(out / "many_to_one.csv", index=False)
     subsample_sensitivity(long).to_csv(out / "subsample_sensitivity.csv", index=False)
-    if args.study9_cells.exists():
+    if args.small_data_merged:
+        if pm is not None:
+            selection_by_target_size(pm, out, boot, models_on_small_targets(pm, out)).to_csv(
+                out / "selection_by_target_size.csv", index=False)
+    elif args.study9_cells.exists():
         tiny = tiny_selection(cells, args.study9_cells, boot, nested, args.study9_val, info["related"],
                               g_main=global_recipe(cfg, "regression"), pairs_out=out / "tiny_selection_pairs.csv")
         tiny.to_csv(out / "tiny_selection.csv", index=False)
@@ -951,8 +1060,10 @@ def main() -> None:
             selection_by_target_size(pm, out, boot, tiny["models"].iloc[0].split(";")).to_csv(
                 out / "selection_by_target_size.csv", index=False)
     recipe_effects_by_unit(cfg, boot).to_csv(out / "recipe_effects_by_unit.csv", index=False)
+    family_weighted(cfg, boot, out).to_csv(out / "family_weighted.csv", index=False)
     if pm is not None:
         nested_selection(nested, boot, out).to_csv(out / "nested_selection.csv", index=False)
+        rules_vs_family(boot, out).to_csv(out / "rules_vs_family.csv", index=False)
         gbm_without_tied(args.analysis_dir, out, boot).to_csv(out / "gbm_without_tied.csv", index=False)
         calibration_check(pm, boot).to_csv(out / "calibration_check.csv", index=False)
     if args.per_spectrum_cells.exists():

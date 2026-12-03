@@ -84,7 +84,7 @@ bym[["model", "device", "n_targets", "n_fits", "train_h"]].round(2)'''),
 NOTEBOOKS["01_main_grid"] = [
     (M, """# Main grid
 
-The benchmark crosses **26 preprocessing recipes** with **15 models** from five families on **104 Raman prediction targets from 39 datasets** (91 regression, 13 classification).
+The benchmark crosses **26 preprocessing recipes** with **15 models** from five families on **118 Raman prediction targets from 46 datasets** (106 regression, 12 classification).
 Every model–recipe–target configuration is scored on the first repeat of three-fold cross-validation (114,582 fits).
 The measure is the change against no preprocessing (`none`) for the same model and target: % change in RMSE (regression, lower is better) and percentage points (pp) of balanced accuracy (classification, higher is better).
 Summaries are medians over (model, target) pairs with 95% dataset-clustered bootstrap intervals; regression and classification are never pooled.
@@ -180,17 +180,13 @@ pool["median change"] = [pct(m, l, h) for m, l, h in zip(pool.median_pct, pool.m
 pool[["task_type", "contrast", "models", "median change", "share_worse_than_none", "n_pairs"]].round(2)'''),
     (M, "## Speed and the distance to the best configuration"),
     (C, 'display(Image(R.figure("main_grid", "speed_vs_score")))'),
-    (M, """## Sensitivity: SERS datasets
-
-The recipe orderings with and without the eight SERS datasets."""),
-    (C, 'R.load("sers_sensitivity", "sers_sensitivity_summary").round(2)'),
 ]
 
 NOTEBOOKS["02_robustness_checks"] = [
     (M, """# Robustness checks
 
 * **Model hyperparameters:** PLS, PCR and PCA-LDA choose their number of components and ridge its penalty by inner CV; the SVM is tuned by random search. The tuned fits are compared with the benchmark's default fits on all 104 targets.
-* **Preprocessing parameters:** 12 parameter groups are swept around the benchmark's defaults on the 104 targets.
+* **Preprocessing parameters:** 12 parameter groups are swept around the benchmark's defaults on the 118 targets.
 * **airPLS weight update:** the printed form of Zhang et al. (2010), which RamanBench implements, against the authors' reference code.
 
 Changes are % RMSE (regression) and pp of balanced accuracy (classification), medians over (model, target) pairs with dataset-clustered 95% intervals."""),
@@ -202,11 +198,9 @@ tc["change (tuned vs default)"] = [f"{gain_to_change(m, t):.1f} ({gain_to_change
                                    for m, lo, hi, t in zip(tc.gain_native_median, tc.gain_native_median_ci_lo,
                                                            tc.gain_native_median_ci_hi, tc.task_type)]
 tc.assign(model=tc.model.map(NAMES))[["task_type", "model", "change (tuned vs default)", "n_pairs"]]'''),
-    (M, "Recipe orderings by median change against `none`, default against tuned hyperparameters, and the best recipe of each model:"),
+    (M, "Recipe orderings by median change against `none`, default against tuned hyperparameters:"),
     (C, '''no = R.load("tuned_models_comparison", "native_orderings_A")
-display(no.groupby("task_type").spearman.first().round(2))
-best = R.load("tuned_models_comparison", "native_best_recipes")
-best[best.best != best.best_A][["task_type", "model", "best", "best_A"]].rename(columns={"best": "default", "best_A": "tuned"})'''),
+no.groupby("task_type").spearman.first().round(2)'''),
     (M, "## Preprocessing parameters\n\nThe best swept value per parameter group, by the median change against the group's default; the interval re-selects the best value in every bootstrap resample."),
     (C, '''import json
 b = R.load("parameter_sweep", "kfold_param_ablation_best_median")
@@ -310,9 +304,9 @@ lm[["subset", "context", "contrast", "median_pct_rmse", "targets_pos_median", "n
 NOTEBOOKS["05_small_data"] = [
     (M, """# Small data
 
-The benchmark leaves out targets with fewer than 50 labeled spectra.
-The small-data ablation repeats the comparison on the 15 such regression targets from 10 datasets that pass the benchmark's other filters (14–45 labeled spectra), with the 26 recipes and all models.
-The two gasoline instruments record the same samples, so they form one sample series: fixed recipes are chosen on the other series and the bootstrap resamples series.
+The benchmark includes 15 regression targets from 10 datasets with fewer than 50 labeled spectra (14–45).
+This notebook looks at them as a group: the selection rules on these targets, with the global and family recipes chosen on the whole benchmark.
+The two gasoline instruments record the same samples, so they form one sample series, and the bootstrap resamples series.
 
 Sources: `scripts/analyze_small_n_study.py` (`results/small_data/analysis/`), the small-data rows of `scripts/analyze_study1_native_effects.py` and `scripts/tiny_mechanism_check.py`."""),
     (C, SETUP),
@@ -321,10 +315,11 @@ Sources: `scripts/analyze_small_n_study.py` (`results/small_data/analysis/`), th
 deg = R.load("small_data", "degenerate_pools")
 print(f"folds {cov.n_folds_present.sum():,} of {cov.n_folds_expected.sum():,}; {len(deg)} all-tied (model, target) pools left out")
 deg.groupby("model").size().rename("pools")'''),
-    (M, "## Selection rules on small data\n\nMedian change in RMSE against `none` over (model, target) pairs, small-data targets against the benchmark's targets."),
-    (C, '''ts = R.load("native_effects", "tiny_selection")
-ts["median change"] = [pct(m, l, h) for m, l, h in zip(ts.median_pct, ts.median_lo_pct, ts.median_hi_pct)]
-ts.pivot(index="rule", columns="sample_size", values="median change")'''),
+    (M, "## Selection rules by dataset size\n\nMedian change in RMSE against `none` per target (median over the models), then over the targets of each size group; the first group holds the small-data targets."),
+    (C, '''ts = R.load("native_effects", "selection_by_target_size")
+ts = ts[(ts.task_type == "regression") & (ts.models == "all")]
+ts["spectra"] = [f"{lo:.0f}-{hi:.0f}" if hi == hi else f">={lo:.0f}" for lo, hi in zip(ts.n_lo, ts.n_hi)]
+ts.pivot(index="rule", columns="spectra", values="target_median_pct")[ts.spectra.unique()].round(1)'''),
     (M, "## Recipe ordering against the benchmark"),
     (C, '''no = R.load("small_data", "native_orderings_vs_benchmark")
 print(f"Spearman correlation of the orderings: {no.spearman.iloc[0]:.2f} ({no.spearman_lo.iloc[0]:.2f} to {no.spearman_hi.iloc[0]:.2f})")

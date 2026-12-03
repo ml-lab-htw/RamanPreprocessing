@@ -127,11 +127,11 @@ def main() -> None:
     # are named (the deep networks under bc_snv_avgpool).
     exceptions = [f for f, _ in FAMILIES if deploy[f]["nested"] >= min(deploy[f]["global"], deploy[f]["family"])]
     if not exceptions:
-        cv = "choosing per task by \\acrshort{cv} beats both fixed recipes in every family"
+        cv = "choosing per task by \\acrshort{cv} beats both the family and the global recipe in every family"
     else:
         parts = [prose[f] + (f", where the global recipe ({glob}) does better" if deploy[f]["global"] <= deploy[f]["family"]
                              else ", where the family recipe does better") for f in exceptions]
-        cv = "choosing per task by \\acrshort{cv} beats both fixed recipes in every family except " + join(parts)
+        cv = "choosing per task by \\acrshort{cv} beats both the family and the global recipe in every family except " + join(parts)
     headline = rf"In regression {cv}."
     # models whose own best recipe differs from the family recipe: named in the Results text
     print("models whose best recipe differs from the family recipe: " + ", ".join(others), flush=True)
@@ -141,7 +141,7 @@ def main() -> None:
         r"\footnotesize",
         r"\caption{\textbf{" + headline + "}",
         r"Rules as in \cref{sec:outcomes}.",
-        r"Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets, which include variants of its sample set.",
+        r"Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets.",
         r"Median: change in \acrshort{rmse} against no preprocessing, in \% (negative = better), median over the family's (model, target) pairs with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle.",
         r"Worse: share of pairs with higher \acrshort{rmse} than no preprocessing.}",
         r"\label{tab:family_recipes}",

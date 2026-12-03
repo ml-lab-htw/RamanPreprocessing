@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering
+\renewcommand{\baselinestretch}{1}\footnotesize
+\caption{\textbf{On small data per-task \acrshort{cv} keeps its lead over the family recipe and avoids most large failures.}
+The 15 benchmark targets (all regression) with fewer than 50 labeled spectra, 13 models; global and family recipes as in the benchmark (\cref{sec:outcomes} of the main article).
+Median: change in \acrshort{rmse} against \texttt{none} (\%), median over the models, then over the targets; Titrations, Other: median over the (model, target) pairs of the ten acid titrations and of the other five targets; \acrshort{cv} better: targets on which per-task \acrshort{cv} beats the rule; $>$50\% worse: share of pairs whose \acrshort{rmse} the rule raises by more than 50\%.
+The model explains a median of 79\% of the variance in log \acrshort{rmse} across a target's configurations, the recipe 6\%; without preprocessing, Kumo and TabPFN-3.5 each beat \acrshort{pls} with its per-task \acrshort{cv} recipe on 10 of the 15 targets.}
+\label{tab:small_data}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & Median & Titrations & Other & \acrshort{cv} better & $>$50\% worse \\
+\midrule
+Global & $-10.2$ & $-20.2$ & $-0.2$ & 10/15 & 15.9 \\
+Family & $-12.1$ & $-22.4$ & $+1.3$ & 9/15 & 9.7 \\
+Per-task \acrshort{cv} & $-25.3$ & $-33.7$ & $-6.6$ & -- & 5.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

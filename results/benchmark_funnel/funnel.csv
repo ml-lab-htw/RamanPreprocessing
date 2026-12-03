@@ -2,5 +2,5 @@ step,left_datasets,left_targets,left_classification_datasets,left_classification
 ramanbench_v1,70,162,27,27,43,135,0,0,0,0,0,0
 provider_preprocessed,51,131,16,16,35,115,19,31,11,11,8,20
 trivial,48,126,13,13,35,113,3,5,3,3,2,2
-not_learnable,47,119,13,13,34,106,1,7,0,0,2,7
-tiny,39,104,13,13,26,91,8,15,0,0,10,15
+not_learnable,46,118,12,12,34,106,2,8,1,1,2,7
+tiny,38,103,12,12,26,91,8,15,0,0,10,15

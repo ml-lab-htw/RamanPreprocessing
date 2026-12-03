@@ -17,9 +17,15 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+import sys
+
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from generate_revision_configs import NO_PHYSICAL_AXIS  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
+SERS = set(json.loads((REPO_ROOT / "configs/datasets/sers_study1.json").read_text())["datasets"])
 
 # Source publication(s) per dataset group, keyed by the two-token prefix or the dataset id. Taken
 # from the RamanBench paper's DATASET_CITATIONS; keys renamed where the paper's references.bib
@@ -27,6 +33,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # RamanBench. The three serum SERS sets are the Figshare deposits that Xue et al. 2025 cites as its
 # data; both fuel sets cite both papers, as their dataset cards ask.
 CITATIONS = {
+    # titrations (small-data targets, main benchmark), as succinic acid
+    "acetic_acid_species": "echtermeyer2021inline",
+    "citric_acid_species": "echtermeyer2021inline",
+    "formic_acid_species": "echtermeyer2021inline",
+    "itaconic_acid_species": "echtermeyer2021inline",
+    "levulinic_acid_species": "echtermeyer2021inline",
+    "microgel_synthesis": "kaven2021line",
+    # no publication: data records
+    "streptococcus_thermophilus_fermentation_kaiser": "streptococcus2026kaiser",
+    "ait_glucose_blood_sers": "ait2024glucose",
     "adenine": "fornasaro2020surface",
     "alzheimer": "bertazioli2024integrated",
     "amino_acids": "rini2020efficient",
@@ -77,7 +93,8 @@ SUBSAMPLED = {"mlrod", "wheat_lines"}   # 30,000 spectra, see Methods
 # k-fold); the last two are new in the RamanBench v1 benchmark (group ids from raman_data).
 SUBJECT_GROUPED = {"alzheimer", "parkinson", "covid19_salvia", "comfile_stroke",
                    "serum_alzheimer_disease", "serum_prostate_cancer",
-                   "cspp_serum_metabolites", "locust_phase_hemolymph"}
+                   "cspp_serum_metabolites", "locust_phase_hemolymph",
+                   "ait_glucose_blood_sers"}  # regression, folds grouped by blood sample
 
 
 def _group_key(ds: str, datasets: list[str]) -> str:
@@ -111,8 +128,20 @@ def _span(lo: float, hi: float) -> str:
     return _num(lo) if lo == hi else f"{_num(lo)}--{_num(hi)}"
 
 
+# Dataset families (sample_series.json): the column names the family of a
+# row whose datasets share samples or a measurement campaign with other datasets of the benchmark.
+FAMILY_NAMES = {"fuel": "Gasoline", "bioprocess": "Bioprocess", "sugar_mixtures": "Sugar", "microgel_size": "Microgel",
+                "adenine": "Adenine", "amino_acids": "Amino acids", "cancer_cell": "Cancer cell",
+                "pd_ad_saliva": "Saliva", "ecoli": r"\textit{E.~coli}", "acid_titrations": "Acid titration"}
+
+
 def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
     """``uneven``: datasets whose channels are not equally spaced in Raman shift (mark d)."""
+    from sample_series import series_map
+    series = series_map()
+    fam_size = defaultdict(int)
+    for d in cells["dataset"].unique():
+        fam_size[series.get(d, d)] += 1
     targets = cells.groupby("dataset")["key"].nunique()
     datasets = sorted(targets.index)
     groups: dict[str, list[str]] = defaultdict(list)
@@ -128,6 +157,7 @@ def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
         name = GROUP_NAMES.get(g) if len(ds) > 1 else None
         name = name or _esc(m[0]["display_name"]).replace("R. eutropha", r"\textit{R.~eutropha}")
         name = name.replace("E. Coli", r"\textit{E.~coli}")
+        name = name.replace("Streptococcus thermophilus", r"\textit{Streptococcus thermophilus}")
         marks = []
         if any(x["classes_filtered"] for x in m):
             marks.append("a")
@@ -138,12 +168,19 @@ def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
             marks.append("c")
         if set(ds) & uneven:
             marks.append("d")
+        if set(ds) & SERS:  # mark the SERS datasets
+            assert set(ds) <= SERS, g
+            marks.append("e")
         marks = f"$^{{{','.join(marks)}}}$" if marks else ""
         task = "Class." if m[0]["task_type"] == "Classification" else "Regr."
+        fams = {series.get(d, d) for d in ds}
+        assert len(fams) == 1, (g, fams)
+        fam = fams.pop()
+        family = FAMILY_NAMES[fam] if fam_size[fam] > 1 else "--"
         feats = [x["n_features"] for x in m]
-        row = (f"{name}{marks} & {task} & {len(ds)} & {int(targets[ds].sum())} & "
+        row = (f"{name}{marks} & {task} & {family} & {len(ds)} & {int(targets[ds].sum())} & "
                f"{_num(sum(x['n_samples'] for x in m))} & {_span(min(feats), max(feats))} & "
-               f"{_range(min(x['freq_min'] for x in m), max(x['freq_max'] for x in m))} & "
+               f"{'--' if set(ds) <= NO_PHYSICAL_AXIS else _range(min(x['freq_min'] for x in m), max(x['freq_max'] for x in m))} & "
                f"\\citep{{{CITATIONS[g]}}} \\\\")
         rows_by_domain[m[0]["domain"]].append((name.lower(), row))
 
@@ -152,15 +189,20 @@ def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
     lines = [
         r"\begin{table*}[tbp]",
         r"\centering",
-        r"\caption{\textbf{The benchmark's " + str(n_ds) + " datasets and " + str(n_tg)
-        + r" targets, grouped by source and ordered by application domain.}",
-        r"Descriptions of the datasets, their acquisition and their targets are in the cited publications and in RamanBench~\citep{koddenbrock2026ramanbench}.",
-        r"$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra; $^{c}$~split by subject or specimen; $^{d}$~channels not equally spaced in Raman shift, in at least one dataset of the row.}",
+        # caption as in the paper
+        r"\caption{\textbf{The benchmark's " + str(n_ds) + " datasets and " + str(n_tg) + r" targets.}",
+        r"Descriptions of the datasets, their acquisition and their targets are in the cited publications.",
+        r"Family: datasets that share samples or a measurement campaign form one dataset family (--: a family of one dataset).",
+        r"$^{a}$~Classes with fewer than nine spectra dropped; $^{b}$~subsampled to 30{,}000 spectra;",
+        r"$^{c}$~split by subject or specimen;",
+        r"$^{d}$~channels not equally spaced in Raman shift;",
+        r"$^{e}$~surface-enhanced Raman scattering.",
+        r"}",
         r"\label{tab:datasets}",
-        r"\small",
-        r"\begin{tabular}{@{}lcrrrrcl@{}}",
+        r"\footnotesize",  # \small is 42 pt too wide since the Family column
+        r"\begin{tabular}{@{}lclrrrrcl@{}}",
         r"\toprule",
-        r"Dataset & Task & Datasets & Targets & Spectra & Features & Range (cm$^{-1}$) & Ref. \\",
+        r"Dataset & Task & Family & Datasets & Targets & Spectra & Features & Range (cm$^{-1}$) & Ref. \\",
         r"\midrule",
     ]
     first = True
@@ -170,12 +212,12 @@ def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
         if not first:
             lines.append(r"\midrule")
         first = False
-        lines.append(r"\multicolumn{8}{@{}l}{\textit{" + label + r"}} \\")
+        lines.append(r"\multicolumn{9}{@{}l}{\textit{" + label + r"}} \\")
         lines += [r for _, r in sorted(rows_by_domain[dom])]
     unknown = set(rows_by_domain) - {d for d, _ in DOMAINS}
     assert not unknown, unknown
     lines += [r"\midrule",
-              rf"Total & & {n_ds} & {n_tg} & {_num(n_sp)} & & & \\",
+              rf"Total & & & {n_ds} & {n_tg} & {_num(n_sp)} & & & \\",
               r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
     return "\n".join(lines)
 
@@ -183,14 +225,16 @@ def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--benchmark", default=str(REPO_ROOT / "results/benchmark_funnel/benchmark.json"))
+    ap.add_argument("--add", nargs="*", default=[str(REPO_ROOT / "results/benchmark_funnel/tiny.json")],
+                    help="targets added to --benchmark (default: the small-data targets, part of the benchmark)")
     ap.add_argument("--metadata", default=str(REPO_ROOT / "configs/dataset_metadata.json"))
     ap.add_argument("--axis-spacing", default=str(REPO_ROOT / "results/benchmark_funnel/axis_spacing.csv"),
                     help="scripts/check_axis_spacing.py output; spacing CV above 1%% marks a dataset as uneven")
     ap.add_argument("--out", default=str(REPO_ROOT / "results/paper_tables/datasets.tex"))
     args = ap.parse_args()
-    bench = json.loads(Path(args.benchmark).read_text())
-    cells = pd.DataFrame([{"dataset": d, "key": f"{d}__{i}"} for task in ("classification", "regression")
-                          for d, idx in bench[task].items() for i in idx])
+    parts = [json.loads(Path(p).read_text()) for p in [args.benchmark, *args.add]]
+    cells = pd.DataFrame([{"dataset": d, "key": f"{d}__{i}"} for b in parts for task in ("classification", "regression")
+                          for d, idx in b[task].items() for i in idx]).drop_duplicates()
     meta = json.loads(Path(args.metadata).read_text())
     ax = pd.read_csv(args.axis_spacing)
     missing = set(cells["dataset"]) - set(ax["dataset"])

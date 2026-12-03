@@ -1,0 +1,52 @@
+\begin{table*}[tbp]
+\centering
+\renewcommand{\baselinestretch}{1}\footnotesize
+\caption{\textbf{A model's best recipe improves most models.}
+Typical: median of the model's 25 recipe effects against \texttt{none}; Better: recipes better than \texttt{none}; Model's best: the recipe chosen for the model on all datasets; Change: its median change against \texttt{none}.
+Distance to best: median \acrshort{rmse} above (\acrshort{ba} below) each target's best configuration, under the rules of \cref{sec:outcomes}.
+Held-out: Change when the recipe is chosen on seven of 14 regression and five of 11 classification dataset families and scored on the rest (median over 200 random splits); subscripts: 95\% bootstrap intervals; Wins: targets on which the model has the best configuration; bold: best per column and task type.}
+\label{tab:oracle_vs_used}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllrlllllllr@{}}
+\toprule
+ & & & & & & \multicolumn{4}{c}{Distance to best $\downarrow$} & & \\
+\cmidrule(lr){7-10}
+Family & Model & Typical & Better & Model's best recipe & Change & None & Best & Per-task \acrshort{cv} & Oracle & Held-out & Wins \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Regression: \acrshort{rmse} (\%) $\downarrow$}} \\[0.1em]
+Chemometric & \acrshort{pls} & $-3.2$ & 16 & \texttt{bc\_snv\_avgpool} & $-10.5_{[-19.4,\,+0.7]}$ & 111.5 & 119.5 & 62.7 & 49.0 & $-8.4_{[-16.1,\,+1.2]}$ & 2 \\
+ & \acrshort{pcr} & $-3.9$ & 17 & \texttt{bc\_sg\_snv} & $-9.9_{[-16.3,\,-3.5]}$ & 119.3 & 114.8 & 73.9 & 56.1 & $-6.9_{[-14.2,\,+2.3]}$ & 3 \\
+ & Ridge & $-3.8$ & 17 & \texttt{wavelet\_bc\_snv} & $-11.4_{[-34.5,\,+2.9]}$ & 135.8 & 110.6 & 70.8 & 48.7 & $-4.1_{[-24.7,\,+7.8]}$ & 1 \\
+ & \acrshort{knn} & $-10.1$ & 20 & \texttt{bc\_sg\_snv} & $-18.3_{[-22.9,\,-12.2]}$ & 261.6 & 173.0 & 126.1 & 118.2 & $-16.2_{[-21.2,\,-9.4]}$ & 0 \\
+Kernel method & \acrshort{svm} & $-4.1$ & 20 & \texttt{all} & $-23.3_{[-34.3,\,-13.0]}$ & 264.0 & 159.0 & 115.1 & 108.2 & $-18.0_{[-31.6,\,-5.3]}$ & 1 \\
+Tree ensembles & \acrshort{rf} & $-19.8$ & 24 & \texttt{emsc} & $-23.9_{[-34.8,\,-16.4]}$ & 186.4 & 97.4 & 79.0 & 66.5 & $-19.5_{[-26.6,\,-14.7]}$ & 1 \\
+ & \acrshort{gbm} & $-23.0$ & 23 & \texttt{prep\_ensemble} & $-26.9_{[-41.3,\,-20.7]}$ & 152.5 & 53.2 & 63.6 & 43.5 & $-20.9_{[-31.4,\,-16.9]}$ & 0 \\
+ & \acrshort{xgb} & $-17.0$ & 21 & \texttt{prep\_ensemble} & $-23.4_{[-30.5,\,-14.9]}$ & 201.0 & 96.7 & 93.7 & 67.0 & $-21.5_{[-25.7,\,-13.0]}$ & 0 \\
+Deep networks & DeepCNN & $-0.3$ & 16 & \texttt{avgpool} & $-10.4_{[-17.9,\,-1.2]}$ & 118.7 & 77.7 & 73.3 & 43.1 & $-6.2_{[-15.7,\,-0.3]}$ & 0 \\
+ & ReZeroNet & $-3.2$ & 20 & \texttt{bc\_snv\_avgpool} & $-10.9_{[-20.7,\,-4.4]}$ & 85.4 & 55.5 & 56.0 & 32.6 & $-7.2_{[-13.4,\,-1.3]}$ & 1 \\
+\acrshort{tfm} & TabPFN-3.5 & $-3.9$ & 23 & \texttt{prep\_ensemble} & $-7.9_{[-14.2,\,-4.1]}$ & 40.0 & 22.4 & 26.6 & 6.2 & $-5.1_{[-9.8,\,-2.3]}$ & 29 \\
+ & TabICLv2 & $-7.2$ & 24 & \texttt{emsc} & $-15.7_{[-30.9,\,-5.8]}$ & 69.0 & 30.8 & 36.1 & 13.7 & $-12.3_{[-21.3,\,-4.9]}$ & 9 \\
+ & Kumo & $-0.2$ & 14 & \texttt{snv} & $-4.3_{[-9.1,\,-1.9]}$ & \textbf{24.0} & \textbf{21.1} & \textbf{18.2} & \textbf{1.5} & $-2.8_{[-7.1,\,+0.9]}$ & 47 \\
+ & RamanPFN & $+5.9$ & 3 & \texttt{msc} & $-0.8_{[-4.1,\,+1.7]}$ & 36.6 & 28.2 & 31.1 & 14.7 & $+0.5_{[-2.8,\,+3.1]}$ & 12 \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Classification: \acrshort{ba} (pp) $\uparrow$}} \\[0.1em]
+Chemometric & \acrshort{pls} & $-0.0$ & 11 & \texttt{sg\_rubberband\_snv} & $+1.9_{[+0.8,\,+5.9]}$ & 11.6 & 11.6 & 8.0 & 6.2 & $+1.3_{[-1.1,\,+7.6]}$ & 1 \\
+ & \acrshort{pcr} & $-0.3$ & 12 & \texttt{all} & $+1.8_{[-4.6,\,+11.7]}$ & 13.5 & 10.5 & 11.0 & 8.9 & $+0.2_{[-2.5,\,+7.9]}$ & 0 \\
+ & Ridge & $+1.4$ & 20 & \texttt{snv} & $+5.8_{[+1.0,\,+9.5]}$ & 13.6 & 9.4 & 7.1 & 5.4 & $+3.3_{[+0.4,\,+9.9]}$ & 0 \\
+ & \acrshort{knn} & $+5.9$ & 20 & \texttt{wavelet\_bc\_snv} & $+11.2_{[-0.5,\,+17.1]}$ & 18.6 & 11.5 & 10.4 & 8.3 & $+4.6_{[-0.3,\,+14.0]}$ & 0 \\
+ & \acrshort{pcalda} & $+0.2$ & 17 & \texttt{sg\_rubberband\_snv} & $+2.4_{[+0.9,\,+7.9]}$ & 12.9 & 7.8 & 7.4 & 6.2 & $+2.0_{[-2.6,\,+6.5]}$ & 0 \\
+Kernel method & \acrshort{svm} & $+2.4$ & 18 & \texttt{all} & $+14.1_{[+1.7,\,+31.4]}$ & 33.4 & 8.2 & 7.2 & 6.4 & $+11.0_{[+0.7,\,+24.2]}$ & 0 \\
+Tree ensembles & \acrshort{rf} & $+6.9$ & 22 & \texttt{wavelet\_bc\_snv} & $+10.3_{[+0.7,\,+13.2]}$ & 14.1 & 8.4 & 7.5 & 4.5 & $+7.3_{[+0.3,\,+12.3]}$ & 0 \\
+ & \acrshort{gbm} & $+7.4$ & 25 & \texttt{prep\_ensemble} & $+10.1_{[+1.7,\,+12.6]}$ & 13.0 & 7.9 & 4.7 & 3.7 & $+7.2_{[+0.2,\,+13.4]}$ & 0 \\
+ & \acrshort{xgb} & $+6.9$ & 23 & \texttt{all} & $+9.7_{[-3.2,\,+14.1]}$ & 14.2 & 9.7 & 5.3 & 4.4 & $+7.2_{[-0.1,\,+13.3]}$ & 0 \\
+Deep networks & DeepCNN & $-0.3$ & 7 & \texttt{bc\_sg\_snv} & $+0.5_{[-2.0,\,+1.6]}$ & 5.2 & 4.1 & 3.6 & 2.3 & $-0.3_{[-2.1,\,+1.4]}$ & 2 \\
+ & ReZeroNet & $-0.5$ & 2 & \texttt{bc\_snv\_avgpool} & $+0.2_{[-1.4,\,+2.4]}$ & 4.5 & 4.2 & 2.8 & 1.9 & $-0.4_{[-2.4,\,+0.8]}$ & 2 \\
+\acrshort{tfm} & TabPFN-3.5 & $+0.0$ & 14 & \texttt{gcu\_lvse} & $+1.5_{[-0.3,\,+7.3]}$ & 4.6 & 2.5 & 2.7 & 1.0 & $+0.9_{[-0.6,\,+5.6]}$ & 1 \\
+ & TabICLv2 & $+1.0$ & 21 & \texttt{bc\_snv} & $+2.1_{[-1.7,\,+4.2]}$ & 5.4 & 3.5 & 3.5 & 1.5 & $+1.6_{[-0.4,\,+3.9]}$ & 0 \\
+ & Kumo & $-0.1$ & 8 & \texttt{gcu\_lvse} & $+0.1_{[-0.5,\,+0.6]}$ & \textbf{2.7} & \textbf{2.2} & 2.6 & \textbf{0.5} & $-0.1_{[-1.3,\,+0.7]}$ & 5 \\
+ & RamanPFN & $-0.2$ & 7 & \texttt{sg\_rubberband\_snv} & $+0.4_{[-0.5,\,+1.1]}$ & 2.9 & 2.7 & \textbf{2.0} & 1.4 & $-0.2_{[-1.7,\,+0.6]}$ & 1 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

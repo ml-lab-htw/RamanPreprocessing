@@ -43,6 +43,22 @@ def median_points(E: pd.DataFrame, task: str) -> pd.Series:
     return med.dropna()
 
 
+def model_recipe_matrix(analysis_dir, task: str) -> pd.DataFrame:
+    """Model x recipe median change against ``none`` over each model's targets, from
+    ``<analysis_dir>/within_cell_ranks.csv``: % RMSE in regression (negative = better), pp of
+    balanced accuracy in classification (positive = better); ``none`` itself at 0. The matrix of the
+    ESI figure model_recipe_change and of the per-model table (typical recipe, recipes better than none)."""
+    from pathlib import Path
+    w = pd.read_csv(Path(analysis_dir) / "within_cell_ranks.csv")
+    rows = {}
+    for m, g in w[w.task_type == task].groupby("model"):
+        W = g.pivot_table(index="key", columns="recipe", values="score")
+        E = (np.log(W.div(W[NONE], axis=0)) if task == "regression" else -(W.sub(W[NONE], axis=0)))
+        pts = median_points(E.drop(columns=NONE), task)  # lower = better
+        rows[m] = pts if task == "regression" else -pts
+    return pd.DataFrame(rows).T
+
+
 def median_rule(E: pd.DataFrame, task: str) -> str:
     """Recipe chosen by the median rule on the pairs (rows) of ``E`` (columns = recipes)."""
     med = median_points(E, task)

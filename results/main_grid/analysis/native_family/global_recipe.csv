@@ -1,0 +1,3 @@
+task_type,recipe
+regression,bc_snv_avgpool
+classification,sg_rubberband_snv

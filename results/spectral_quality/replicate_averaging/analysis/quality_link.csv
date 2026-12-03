@@ -1,5 +1,5 @@
 measure,covariate,spearman_rho,p_permutation,n_datasets,expected_sign_if_3a_holds
-benefit_norm,quality_proxy_db,0.32121212121212117,0.36706329367063295,10,negative
-benefit_norm,dose,-0.18293022999573122,0.6160383961603839,10,positive
+benefit_norm,quality_proxy_db,0.38181818181818183,0.2743725627437256,10,negative
+benefit_norm,dose,-0.15244185832977605,0.678032196780322,10,positive
 benefit_log,quality_proxy_db,0.06666666666666665,0.8706129387061294,10,negative
 benefit_log,dose,-0.24390697332764166,0.4881511848815118,10,positive

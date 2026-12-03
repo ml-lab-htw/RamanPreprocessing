@@ -14,16 +14,26 @@
  },
  "3_study1_agreement": {
   "status": "pass",
-  "n_compared": 6942,
+  "n_compared": 6708,
   "separately_fitted_keys": {
    "ecoli_metabolites_dig4bio__1": {
     "n_compared": 208,
-    "n_differ": 63,
+    "n_differ": 62,
     "max_rel_diff": 0.04991479262190056
+   },
+   "acetic_acid_species__0": {
+    "n_compared": 208,
+    "n_differ": 5,
+    "max_rel_diff": 0.061849332346051944
+   },
+   "acetic_acid_species__1": {
+    "n_compared": 208,
+    "n_differ": 6,
+    "max_rel_diff": 0.04498674077907123
    },
    "adenine_solid_gold__0": {
     "n_compared": 208,
-    "n_differ": 76,
+    "n_differ": 72,
     "max_rel_diff": 0.3239154436783546
    },
    "bioprocess_analytes_tec5__0": {
@@ -33,47 +43,87 @@
    },
    "bioprocess_analytes_tec5__1": {
     "n_compared": 208,
-    "n_differ": 67,
+    "n_differ": 60,
     "max_rel_diff": 0.07324450445183761
    },
    "bioprocess_analytes_tec5__2": {
     "n_compared": 208,
-    "n_differ": 61,
+    "n_differ": 56,
     "max_rel_diff": 0.03256488223927772
+   },
+   "citric_acid_species__1": {
+    "n_compared": 208,
+    "n_differ": 5,
+    "max_rel_diff": 0.05286151173694465
    },
    "ecoli_metabolites__0": {
     "n_compared": 208,
-    "n_differ": 68,
+    "n_differ": 65,
     "max_rel_diff": 0.053437503809704245
    },
    "ecoli_metabolites__1": {
     "n_compared": 208,
-    "n_differ": 72,
+    "n_differ": 67,
     "max_rel_diff": 0.05294929521108354
    },
    "ecoli_metabolites_dig4bio__0": {
     "n_compared": 208,
-    "n_differ": 66,
+    "n_differ": 63,
     "max_rel_diff": 0.048604509091651295
    },
    "ecoli_metabolites_dig4bio__2": {
     "n_compared": 208,
-    "n_differ": 60,
+    "n_differ": 58,
     "max_rel_diff": 0.036694127187348616
+   },
+   "formic_acid_species__0": {
+    "n_compared": 208,
+    "n_differ": 3,
+    "max_rel_diff": 2.1188976685165067e-05
+   },
+   "formic_acid_species__1": {
+    "n_compared": 208,
+    "n_differ": 2,
+    "max_rel_diff": 8.828339013821767e-05
+   },
+   "formic_acid_species__2": {
+    "n_compared": 208,
+    "n_differ": 4,
+    "max_rel_diff": 5.572452989121142e-05
+   },
+   "itaconic_acid_species__0": {
+    "n_compared": 208,
+    "n_differ": 3,
+    "max_rel_diff": 0.000792886471111459
+   },
+   "itaconic_acid_species__1": {
+    "n_compared": 208,
+    "n_differ": 3,
+    "max_rel_diff": 0.00024292813820837083
+   },
+   "levulinic_acid_species__0": {
+    "n_compared": 208,
+    "n_differ": 3,
+    "max_rel_diff": 0.00020303647021047697
+   },
+   "levulinic_acid_species__1": {
+    "n_compared": 208,
+    "n_differ": 4,
+    "max_rel_diff": 0.00016295990054442458
    },
    "sugar_mixtures_high_snr__0": {
     "n_compared": 208,
-    "n_differ": 63,
+    "n_differ": 61,
     "max_rel_diff": 0.03562113135387902
    },
    "sugar_mixtures_high_snr__1": {
     "n_compared": 208,
-    "n_differ": 70,
+    "n_differ": 69,
     "max_rel_diff": 0.03754758331906639
    },
    "sugar_mixtures_high_snr__2": {
     "n_compared": 208,
-    "n_differ": 70,
+    "n_differ": 68,
     "max_rel_diff": 0.0570807186249922
    },
    "sugar_mixtures_high_snr__3": {
@@ -82,7 +132,7 @@
     "max_rel_diff": 0.06267034474037832
    }
   },
-  "n_targets": 33,
+  "n_targets": 32,
   "n_mismatch": 0,
   "max_rel_diff": 3.786834404720112e-16,
   "mismatch_examples": []
@@ -93,7 +143,7 @@
    "n_cells": 1664,
    "share_identical": 0.7926682692307693,
    "median_rel_diff": 0.0,
-   "p95_rel_diff": 0.0003080863810893009,
+   "p95_rel_diff": 0.0003127842461456286,
    "max_rel_diff": 0.07066205888197291
   },
   "different_bag_folds": {
@@ -107,7 +157,7 @@
  },
  "6_sensitivity": {
   "status": "pass",
-  "n_collapsed_cells": 627,
+  "n_collapsed_cells": 367,
   "n_fragile_verdicts": 0,
   "n_fragile_collapse": 0,
   "n_fragile_bagging": 0

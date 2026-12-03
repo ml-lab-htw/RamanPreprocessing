@@ -5,7 +5,7 @@ Code, configurations and analysis outputs for the paper
 > **Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models**
 > Mario Koddenbrock, Christoph Lange, Erik Rodner
 
-The study crosses 26 preprocessing recipes with 15 models from five families (chemometric models, a kernel method, tree ensembles, deep networks, tabular foundation models) on 104 Raman prediction targets from 39 public datasets, the targets of RamanBench v1 that remain after removing provider-preprocessed, trivial and not-learnable targets and those with fewer than 50 labeled spectra. It checks the result against tuned model hyperparameters, preprocessing parameters, small data (the 15 targets with fewer than 50 labeled spectra), spectral quality and spectral regions.
+The study crosses 26 preprocessing recipes with 15 models from five families (chemometric models, a kernel method, tree ensembles, deep networks, tabular foundation models) on 118 Raman prediction targets from 46 public datasets, the targets of RamanBench v1 that remain after removing provider-preprocessed, trivial and not-learnable targets; 15 of them have fewer than 50 labeled spectra. It checks the result against tuned model hyperparameters, preprocessing parameters, small data (those 15 targets), spectral quality and spectral regions.
 It is built on [RamanBench](https://github.com/ml-lab-htw/RamanBench), which provides the datasets, models, preprocessing methods and the cross-validation runner.
 
 ## Use the recipes
@@ -83,7 +83,7 @@ With this repository installed (`pip install "ramanprep[bench] @ git+https://git
 
 `recipe_description(name)` prints the steps, `recipe_definition(name)` the parameters. Each step is also its own transformer (`raman_bench.preprocessing.SNV`, `AsLSBaseline`, `SavitzkyGolaySmoothing`, `AveragePooling`, ...) to chain in any order or tune with `GridSearchCV`.
 
-`ramanprep` also scores a new model or recipe on the paper's 104 targets and folds and compares it with the paper's 15 models; see [below](#score-a-model-or-recipe-on-the-papers-targets).
+`ramanprep` also scores a new model or recipe on the paper's 118 targets and folds and compares it with the paper's 15 models; see [below](#score-a-model-or-recipe-on-the-papers-targets).
 
 ## Reproduce the paper's tables and figures
 
@@ -98,7 +98,7 @@ The base install needs only the scientific Python stack. `requirements-lock.txt`
 
 ## Score a model or recipe on the paper's targets
 
-The package `ramanprep` gives the benchmark's 26 recipes as scikit-learn transformers, the outer folds of its 104 targets, and the score of every configuration in the paper. With these you can preprocess your own spectra the way the benchmark did, or test a new model or recipe on the paper's folds and compare it with the paper's models:
+The package `ramanprep` gives the benchmark's 26 recipes as scikit-learn transformers, the outer folds of its 118 targets, and the score of every configuration in the paper. With these you can preprocess your own spectra the way the benchmark did, or test a new model or recipe on the paper's folds and compare it with the paper's models:
 
 ```python
 import ramanprep
@@ -140,7 +140,7 @@ configs/      dataset lists, model rosters, dataset metadata and one JSON per pr
   param_ablation/              parameter-sweep variants and manifest
   dataset_specific_ablation/   region checks (Sugar acquisition time and range, MSC fitting region) and dataset families
   revision/                    tuned-model check
-  small_n_study/               small-data ablation
+  small_n_study/               small-data targets (their own fits)
   datasets/                    benchmark scope, the RamanBench v1 target list and the funnel config
 scripts/      standalone config generators, jobspec builders, runners, analyses and plots (each has --help)
 cluster/      SLURM workers and submission scripts

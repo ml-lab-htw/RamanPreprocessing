@@ -63,8 +63,8 @@ def test_recipe_configs_carry_no_machine_specific_paths():
 def test_benchmark_dataset_lists_match_metadata(metadata):
     regression = _json("datasets/regression_bench_v1.json")
     classification = _json("datasets/classification_bench_v1.json")
-    assert (len(regression), len(classification)) == (26, 13)
-    assert len(set(regression) | set(classification)) == 39
+    assert (len(regression), len(classification)) == (26, 12)
+    assert len(set(regression) | set(classification)) == 38
     assert all(metadata[d]["task_type"] == "Regression" for d in regression)
     assert all(metadata[d]["task_type"] == "Classification" for d in classification)
     assert all(metadata[d]["n_samples"] >= 50 for d in regression + classification)
@@ -75,12 +75,13 @@ def test_benchmark_dataset_lists_match_metadata(metadata):
 
 
 def test_published_study1_grid_matches_the_configured_scope(study1_cells, metadata):
-    regression = set(_json("datasets/regression_bench_v1.json"))
+    # the benchmark with the small-data targets (regression_bench_merged.json, merge_small_data_targets.py)
+    regression = set(_json("datasets/regression_bench_merged.json"))
     classification = set(_json("datasets/classification_bench_v1.json"))
     roster = _json("models/study1_active.json")
 
     assert set(study1_cells["dataset"]) == regression | classification
-    assert study1_cells["key"].nunique() == 104
+    assert study1_cells["key"].nunique() == 118
     assert set(study1_cells["model"]) == set(roster) and len(roster) == 15
     assert set(study1_cells["recipe"]) == set(PRIMARY_ANALYSIS_RECIPES)
 
@@ -135,13 +136,13 @@ def test_study2_scope(metadata):
     assert not datasets & set(manifest["excluded_datasets"])
 
 
-def test_small_data_scope_is_disjoint_from_the_benchmark(metadata, study1_cells):
+def test_small_data_scope_is_part_of_the_benchmark(metadata, study1_cells):
     manifest = _json("small_n_study/manifest_bench_v1.json")
     keys = {f"{e['dataset_id']}__{i}" for e in manifest["selection_table"]
             for i in e.get("targets", range(e["n_targets"]))}
     assert (len({e["dataset_id"] for e in manifest["selection_table"]}), len(keys)) == (10, 15)
     assert (manifest["n_datasets"], manifest["n_targets"]) == (10, 15)
-    assert not keys & set(study1_cells["key"])
+    assert keys <= set(study1_cells["key"])
     # Below 50 spectra, except the octane number of the two gasoline datasets (22 labelled spectra).
     assert all(metadata[e["dataset_id"]]["n_samples"] < 50 for e in manifest["selection_table"]
                if not e["dataset_id"].startswith("fuel_"))
