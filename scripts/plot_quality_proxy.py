@@ -115,7 +115,7 @@ def main() -> None:
                      lw=0.5, zorder=4)
     ax_q.axhline(0, color="0.3", lw=0.8)
     ax_q.set_xlabel("Quality proxy (dB)")
-    ax_q.set_ylabel("$\\Delta$RMSE \u2193 (%)")
+    ax_q.set_ylabel("$\\Delta$RMSE (%, \u2193)")
     ax_q.set_title("(b) Deep networks, decimate", loc="left")
 
     fig.tight_layout(w_pad=1.0)

@@ -573,9 +573,9 @@ def calibration_table(analysis: Path) -> str:
 
 def absolute_table(analysis: Path) -> str:
     """ESI: how well the targets are predicted at all. Regression per dataset: the
-    median R^2 of the best model without preprocessing, and the median maximum gain, the change in
+    median Q^2 of the best model without preprocessing, and the median maximum gain, the change in
     RMSE from that model to the best (model, recipe) configuration (chosen on the test folds, the oracle;
-    the R^2 of the best configuration would round the near-perfect targets to 1.00); classification per target: chance level and balanced accuracy of the same two
+    the Q^2 of the best configuration would round the near-perfect targets to 1.00); classification per target: chance level and balanced accuracy of the same two
     configurations (``native/absolute_performance.csv``)."""
     a = pd.read_csv(analysis.parent / "native_effects" / "absolute_performance.csv")
     meta = json.loads((REPO_ROOT / "configs/dataset_metadata.json").read_text())
@@ -585,7 +585,7 @@ def absolute_table(analysis: Path) -> str:
     # oracle of the main article: per (model, target) pair the best recipe on its test folds (log RMSE ratio vs none)
     P = pd.read_csv(analysis.parent / "native_effects" / "selection_pairs_regression.csv")
     P = P[P["key"].isin(r_all["key"])]
-    # targets with R^2 >= 0.90 per dataset: the main text quotes the per-target count
+    # targets with Q^2 >= 0.90 per dataset: the main text quotes the per-target count
     reg = r_all.groupby("dataset").agg(n=("key", "size"), none=("r2_none", "median"),
                                        hi=("r2_none", lambda s: int((s >= 0.90).sum())))
     reg["gain"] = 100 * np.expm1(P.groupby("dataset")["oracle"].median())
@@ -605,11 +605,11 @@ def absolute_table(analysis: Path) -> str:
     return "\n".join([
         r"\begin{table*}[tbp]", r"\centering", r"\footnotesize",
         r"\caption{\textbf{Most targets are predicted well; the relative effects of the main article are measured on accurate models.}",
-        r"$R^2$ averaged over the three outer folds; \texttt{none}: the best model without preprocessing; $R^2 \geq 0.90$: targets of the dataset on which it reaches that value; $\Delta$\acrshort{rmse}, oracle: median change in \acrshort{rmse} over the dataset's (model, target) pairs from the model without preprocessing to the model with its best recipe on the test folds (the oracle of the main article), the largest gain preprocessing can give; $\Delta$\acrshort{ba}, oracle: the same in percentage points of \acrshort{ba}, over the target's models; chance: $1/K$ for $K$ classes.}",
+        r"$Q^2$: cross-validated $R^2$ over the out-of-fold predictions of the three outer folds; \texttt{none}: the best model without preprocessing; $Q^2 \geq 0.90$: targets of the dataset on which it reaches that value; $\Delta$\acrshort{rmse}, oracle: median change in \acrshort{rmse} over the dataset's (model, target) pairs from the model without preprocessing to the model with its best recipe on the test folds (the oracle of the main article), the largest gain preprocessing can give; $\Delta$\acrshort{ba}, oracle: the same in percentage points of \acrshort{ba}, over the target's models; chance: $1/K$ for $K$ classes.}",
         r"\label{tab:absolute}", r"\setlength{\tabcolsep}{4pt}",
         r"\begin{minipage}[t]{0.52\linewidth}\centering", r"\begin{tabular}[t]{@{}lrrrr@{}}", r"\toprule",
         r"\multicolumn{5}{@{}l}{\textit{Regression, medians per dataset}} \\",
-        r"Dataset & Targets & $R^2 \geq 0.90$ & $R^2$ & $\Delta$\acrshort{rmse} (\%) \\",
+        r"Dataset & Targets & $Q^2 \geq 0.90$ & $Q^2$ & $\Delta$\acrshort{rmse} (\%) \\",
         r" & & & \texttt{none} & oracle \\", r"\midrule", *rrows, r"\bottomrule", r"\end{tabular}", r"\end{minipage}\hfill",
         r"\begin{minipage}[t]{0.46\linewidth}\centering", r"\begin{tabular}[t]{@{}lrrr@{}}", r"\toprule",
         r"\multicolumn{4}{@{}l}{\textit{Classification, per target}} \\",

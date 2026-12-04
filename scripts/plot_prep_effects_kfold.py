@@ -326,8 +326,8 @@ def plot_speed_vs_score(cells: pd.DataFrame, model_gap: pd.DataFrame, families: 
     tasks = [t for t in strata if t in set(df["task_type"])]
     fig, axes = plt.subplots(1, len(tasks), figsize=(plot_style.ESI_WIDTH, 3.3), sharex=True,
                              layout="constrained")
-    ylabel = {"regression": "RMSE above best (%)",
-              "classification": "BA below best (pp)"}
+    ylabel = {"regression": "RMSE above best (%, ↓)",
+              "classification": "BA below best (pp, ↓)"}
     for ax, task in zip(np.atleast_1d(axes), tasks):
         ax.set_xscale("log")
         texts = []

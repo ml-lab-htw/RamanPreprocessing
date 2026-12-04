@@ -7,7 +7,7 @@ Reads ``<analysis-dir>/native/*.csv`` and the normalised-score outputs of the sa
   effect_map.pdf               recipe x model family change against none, regression (% RMSE)
                                and classification (pp balanced accuracy), median over (model, target) pairs, with all-model intervals and cost
   model_gap.pdf                error above each regression task's best configuration per model (one column)
-  absolute_performance.pdf     R^2 / balanced accuracy of the best model without preprocessing per target (one column)
+  absolute_performance.pdf     Q^2 (cross-validated R^2) / balanced accuracy of the best model without preprocessing per target (one column)
   variance_shares.pdf          ANOVA variance shares: model, recipe, interaction, fold noise (one column)
   evidence_ladder.pdf          regression effect by unit of analysis; recipes ranked above none
                                by blocking and test
@@ -119,8 +119,8 @@ def effect_map(nat: Path, out: Path, png: bool) -> None:
     spec = {"regression": dict(sign=-1, lim=20, lab=5, white=15, xl=25, ticks=[-20, 0, 20], unit="%"),
             "classification": dict(sign=1, lim=8, lab=2, white=6.5, xl=12, ticks=[-8, 0, 8], unit="pp")}
     for k, (task, title, x_heat, x_wh) in enumerate([
-            ("regression", "Regression: change in RMSE ↓", 0.15, 0.415),
-            ("classification", "Classification: change in BA ↑", 0.535, 0.80)]):
+            ("regression", "Regression: change in RMSE (↓)", 0.15, 0.415),
+            ("classification", "Classification: change in BA (↑)", 0.535, 0.80)]):
         sp = spec[task]
         lim = sp["lim"]
         t = fam[fam.task_type == task]
@@ -222,7 +222,7 @@ def model_gap_figure(nat: Path, out: Path, png: bool) -> None:
     ax.set_xlim(-5, 290)
     ax.set_xticks([0, 50, 100, 150, 200, 250])
     ax.set_xticklabels(["0", "50", "100", "150", "200", "250"], fontsize=6.5)
-    ax.set_xlabel("RMSE ↓ above the task's best configuration (%)", fontsize=6.5)
+    ax.set_xlabel("RMSE above best (%, ↓)", fontsize=6.5)
     ax.grid(axis="y", visible=False)
     hs = [Line2D([], [], marker="o", ls="", mfc="white", mec=BLACK, ms=4.5, label="no preprocessing"),
           Line2D([], [], marker="o", ls="", color=BLACK, ms=4.5, label=f"global recipe ({g_reg})"),
@@ -241,14 +241,14 @@ def model_gap_figure(nat: Path, out: Path, png: bool) -> None:
 def absolute_figure(nat: Path, out: Path, png: bool, by_dataset: bool = False, median_model: bool = False) -> None:
     """Main text (full width): how well the targets are predicted
     without preprocessing. One bar per target, the same width for every target in both panels, so the two axes
-    are as wide as their target counts: (a) R^2 of the best model without preprocessing per regression target,
+    are as wide as their target counts: (a) Q^2 of the best model without preprocessing per regression target,
     sorted, with a line at 0.90 (counts not printed); (b) its balanced accuracy per classification
     target, sorted, as a bar from chance (1/K, ticked) up to it, and the 0.80 line. Classification datasets are not named.
     Source: native/absolute_performance.csv (per dataset in the ESI table tab:absolute).
-    by_dataset (the paper's version; plain blue, no tinted bands): one regression bar per dataset at its median R^2 over targets, the targets
+    by_dataset (the paper's version; plain blue, no tinted bands): one regression bar per dataset at its median Q^2 over targets, the targets
     as dots; classification has one target per dataset already, so panel (b) is unchanged.
     median_model (the paper's version): an orange dash per bar for the median model without preprocessing (per
-    dataset: median over its targets), R^2 = 0 (predicting the test mean) as the regression chance line, no target
+    dataset: median over its targets), Q^2 = 0 (predicting the mean of all test targets) as the regression chance line, no target
     dots."""
     a = pd.read_csv(nat / "absolute_performance.csv")
     reg_t = a[a.task_type == "regression"]
@@ -267,7 +267,7 @@ def absolute_figure(nat: Path, out: Path, png: bool, by_dataset: bool = False, m
     bx = fig.add_axes([left + unit * (n_reg + 1) + gap, bottom, unit * (n_cls + 1), height])
     lo = -0.3 if median_model else -0.2
     mid = plot_style.OKABE_ITO[0]  # orange: the median model, apart from the black chance marks
-    base = 0.0 if median_model else lo  # median variant: bars rise from chance (R^2 = 0), as in panel (b)
+    base = 0.0 if median_model else lo  # median variant: bars rise from chance (Q^2 = 0), as in panel (b)
     ax.bar(range(n_reg), reg.r2_none.clip(lower=lo) - base, bottom=base, width=0.75, color=BETTER, lw=0, zorder=2)
     if median_model:
         xr = np.arange(n_reg)
@@ -286,7 +286,7 @@ def absolute_figure(nat: Path, out: Path, png: bool, by_dataset: bool = False, m
     ax.axhline(0.90, color=BLACK, lw=0.6, ls="--", zorder=3)
     ax.set_xlim(-1, n_reg)
     ax.set_ylim(lo, 1.0)
-    ax.set_ylabel("$R^2$", fontsize=6.5)
+    ax.set_ylabel("$Q^2$ (↑)", fontsize=6.5)
     ax.set_title("(a) Regression", fontsize=7, loc="left")
     # bars run from chance up to the balanced accuracy, the tick marks where each ends
     bx.bar(range(n_cls), cls.ba_none - cls.chance_ba, bottom=cls.chance_ba, width=0.75, color=BETTER,
@@ -298,7 +298,7 @@ def absolute_figure(nat: Path, out: Path, png: bool, by_dataset: bool = False, m
     bx.axhline(0.80, color=BLACK, lw=0.6, ls="--", zorder=3)
     bx.set_xlim(-1, n_cls)
     bx.set_ylim(0, 1.0)
-    bx.set_ylabel("balanced accuracy", fontsize=6.5)
+    bx.set_ylabel("balanced accuracy (↑)", fontsize=6.5)
     bx.set_title("(b) Classification", fontsize=7, loc="left")
     unit_label = "datasets, sorted" if by_dataset else "targets, sorted"  # classification: one target per dataset
     for axis, label in ((ax, unit_label), (bx, unit_label)):
@@ -316,7 +316,7 @@ def absolute_figure(nat: Path, out: Path, png: bool, by_dataset: bool = False, m
     elif by_dataset:
         handles.append(Line2D([], [], marker="o", ls="", color="white", mec=BLACK, mew=0.5, ms=3, label="single target"))
     handles.append(Line2D([], [], marker="_", ls="", color=BLACK, ms=6, mew=1.2,
-                          label="chance ($R^2 = 0$; 1/K)" if median_model else "chance (1/K)"))
+                          label="chance ($Q^2 = 0$; 1/K)" if median_model else "chance (1/K)"))
     fig.legend(handles=handles, fontsize=6, loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=len(handles),
                frameon=False)
     name = ("absolute_performance" if median_model else "absolute_performance_dots") if by_dataset \
@@ -404,8 +404,8 @@ def sensitivity_vs_heldout(analysis_dir: Path, nat: Path, out: Path, png: bool) 
     # Native effects are stored lower = better: log RMSE ratio, minus the balanced-accuracy change.
     conv = {"regression": lambda v: 100 * (np.exp(v) - 1), "classification": lambda v: -100 * np.asarray(v)}
     panels = [
-        (axes[0], "regression", "(a) Regression, RMSE ↓", "change in RMSE against none (%)"),
-        (axes[1], "classification", "(b) Classification, BA ↑", "change in BA (pp)"),
+        (axes[0], "regression", "(a) Regression", "change in RMSE against none (%, ↓)"),
+        (axes[1], "classification", "(b) Classification", "change in BA (pp, ↑)"),
     ]
     for ax, task, title, xlabel in panels:
         t = ho[(ho.task_type == task) & ho.model.isin(list(fam))].copy()
@@ -455,9 +455,9 @@ def model_recipe_change(analysis_dir: Path, nat: Path, out: Path, png: bool) -> 
     allm = pd.read_csv(nat / "family_recipe_effects.csv")
     allm = allm[allm.family == "All models"]
     order = allm[allm.task_type == "regression"].sort_values("median_pct").recipe.tolist()
-    spec = {"regression": dict(sign=-1, lim=20, fmt="{:+.0f}", white=15, label="median change in RMSE ↓ against none (%)"),
+    spec = {"regression": dict(sign=-1, lim=20, fmt="{:+.0f}", white=15, label="median change in RMSE against none (%, ↓)"),
             "classification": dict(sign=1, lim=8, fmt="{:+.1f}", white=6.5,
-                                   label="median change in BA ↑ against none (pp)")}
+                                   label="median change in BA against none (pp, ↑)")}
     for task, sp in spec.items():
         M = model_recipe_matrix(analysis_dir, task)[order]  # % RMSE, or pp of balanced accuracy
         models = [m for f in plot_style.FAMILY_ORDER for m in M.index if fam[m] == f]
@@ -538,7 +538,7 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
     ax.set_yticklabels([f"{v:+d}" if v else "0" for v in ticks])
     ax.set_ylim(bottom, top)
     # log-ratio axis, labeled as such
-    ax.set_ylabel("Δ RMSE ↓ vs. none (%, log scale)", fontsize=6.5)
+    ax.set_ylabel("Δ RMSE vs. none (%, log scale, ↓)", fontsize=6.5)
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels([f"{labels[g]}\nN = {(t.n_lo == g).sum()}" for g in groups], fontsize=6)
     ax.set_xlabel("spectra per task", fontsize=6.5)
@@ -615,7 +615,7 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     effect_map(nat, args.out_dir, args.png)
     model_gap_figure(nat, args.out_dir, args.png)
-    # paper figure: per dataset, with the median model and R^2 = 0 as chance
+    # paper figure: per dataset, with the median model and Q^2 = 0 as chance
     absolute_figure(nat, args.out_dir, args.png, by_dataset=True, median_model=True)
     variance_shares_figure(nat, args.out_dir, args.png)
     evidence_ladder(nat, args.out_dir, args.png)

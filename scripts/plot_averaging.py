@@ -80,7 +80,7 @@ def main() -> None:
     fams_b = [f for f in plot_style.FAMILY_ORDER if (f, "spec_vs_pred_2") in fam_tab.index]
 
     plot_style.apply()
-    ylabel = "$\\Delta$RMSE \u2193 (%)"
+    ylabel = "$\\Delta$RMSE (%, \u2193)"
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(plot_style.ESI_WIDTH, 2.6), sharey=True,
                                      gridspec_kw={"width_ratios": [1, 1.15]})
     xa = np.arange(len(rows))

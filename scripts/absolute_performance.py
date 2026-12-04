@@ -2,12 +2,14 @@
 """Absolute performance per benchmark target: how well each target is
 predicted at all, next to the relative effects the paper reports.
 
-Regression: RMSE / SD of the test targets per outer fold, averaged over the three folds (1 = the
-error of predicting the test mean), and R^2 = 1 - (RMSE / SD)^2 of that average, for the best model
-without preprocessing and for the best configuration (model and recipe) of the target. Classification:
+Regression: the cross-validated R^2, Q^2 = 1 - PRESS / TSS, pooled over the out-of-fold predictions of
+the three outer folds (PRESS: sum of squared prediction errors; TSS: sum of squares of all test
+targets around their overall mean, so 0 = predicting that mean), for the best model without
+preprocessing and for the best configuration (model and recipe) of the target. Both follow exactly from
+the stored per-fold RMSE and the per-fold size, mean and SD (ddof 0) of the test targets. Classification:
 balanced accuracy of the same two configurations and the chance level 1 / K (K classes in the test
 folds). Also the median model without preprocessing: the median over models of each model's
-fold-averaged R^2 or balanced accuracy (``r2_median_none``, ``ba_median_none``). "Best" is chosen on the mean score over the three folds, as everywhere in the paper.
+Q^2 or fold-averaged balanced accuracy (``r2_median_none``, ``ba_median_none``). "Best" is chosen on the mean score over the three folds, as everywhere in the paper.
 
 Inputs: ``results/main_grid/fold_scores.csv.gz`` (repeat 0), its ``analysis/degenerate_pools.csv`` and
 ``results/main_grid/target_spread.csv`` (mean, SD and classes of the test targets per outer fold, read from
@@ -28,6 +30,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze_prep_effects_kfold import drop_degenerate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def pooled_q2(rmse: pd.Series, spread: pd.DataFrame) -> float:
+    """Q^2 from per-fold RMSE (indexed by fold) and the folds' ``n_test``, ``y_test_mean``, ``y_test_sd``."""
+    s = spread.loc[rmse.index]
+    assert len(s) == len(spread), "a fold has no score"
+    n = s["n_test"].to_numpy(float)
+    press = float((n * rmse.to_numpy(float) ** 2).sum())
+    grand = float((n * s["y_test_mean"]).sum() / n.sum())
+    tss = float((n * (s["y_test_sd"] ** 2 + (s["y_test_mean"] - grand) ** 2)).sum())
+    return 1.0 - press / tss
 
 
 def main() -> None:
@@ -52,14 +65,13 @@ def main() -> None:
         for name, (m, r) in (("none", best_none), ("best", best_all)):
             f = g[(g["model"] == m) & (g["recipe"] == r)].set_index("fold")["score"]
             if reg:
-                rel = float((f / s.loc[f.index, "y_test_sd"]).mean())
-                row.update({f"rel_rmse_{name}": rel, f"r2_{name}": 1.0 - rel ** 2})
+                row[f"r2_{name}"] = pooled_q2(f, s)
             else:
                 row[f"ba_{name}"] = float(f.mean())
         raw_folds = g[g["recipe"] == "none"].set_index("fold")
         if reg:
-            rel_m = (raw_folds["score"] / s.loc[raw_folds.index, "y_test_sd"]).groupby(raw_folds["model"]).mean()
-            row["r2_median_none"] = float((1.0 - rel_m ** 2).median())
+            q2 = [pooled_q2(f["score"], s) for _, f in raw_folds.groupby("model")]
+            row["r2_median_none"] = float(np.median(q2))
         else:
             row["ba_median_none"] = float(raw.median())
         if not reg:
@@ -69,8 +81,8 @@ def main() -> None:
     path = a.main_grid / "native_effects/absolute_performance.csv"
     out.to_csv(path, index=False)
     r, c = out[out.task_type == "regression"], out[out.task_type == "classification"]
-    print(f"regression: {len(r)} targets, median R^2 best {r.r2_best.median():.2f} (none {r.r2_none.median():.2f}), "
-          f"R^2 < 0.5 at best: {(r.r2_best < 0.5).sum()}", flush=True)
+    print(f"regression: {len(r)} targets, median Q^2 best {r.r2_best.median():.2f} (none {r.r2_none.median():.2f}), "
+          f"Q^2 < 0.5 at best: {(r.r2_best < 0.5).sum()}", flush=True)
     print(f"classification: {len(c)} targets, median BA best {c.ba_best.median():.3f} (none {c.ba_none.median():.3f}), "
           f"within 10 pp of chance at best: {(c.ba_best - c.chance_ba < 0.10).sum()} -> {path}", flush=True)
 
