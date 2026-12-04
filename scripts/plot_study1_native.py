@@ -546,8 +546,9 @@ def selection_by_size(nat: Path, out: Path, png: bool) -> None:
     ax.grid(axis="x", visible=False)
     _clean(ax)
     hs = [Line2D([], [], marker=mk, ls="", ms=4, color=col, label=lab) for _, lab, col, mk in rules]
-    fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01))
-    fig.subplots_adjust(left=0.08, right=0.985, top=0.92, bottom=0.25)
+    ax.legend(handles=hs, loc="lower center", ncol=3, fontsize=6, frameon=True, framealpha=0.9, edgecolor="none",
+              borderaxespad=0.3, handletextpad=0.3, columnspacing=1.2)
+    fig.subplots_adjust(left=0.08, right=0.985, top=0.92, bottom=0.17)
     _save(fig, out, "selection_by_size", png)
 
 
