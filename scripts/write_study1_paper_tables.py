@@ -378,7 +378,7 @@ def selection_rules_table(analysis: Path) -> str:
 def chem_vs_tfm_table(analysis: Path) -> str:
     """ESI: the TFMs without preprocessing against the other models with preprocessing, per recipe rule
     (only what the text argues). Per rule and task type: the best of the
-    eleven other models per target against the best TFM without preprocessing (``native/raw_tfm_vs_rest.csv``),
+    other models (ten in regression, eleven in classification) per target against the best TFM without preprocessing (``native/raw_tfm_vs_rest.csv``),
     the targets whose best model is a TFM when every model's recipe follows the rule, and the median
     distance of the best chemometric model to the best family (``native/family_wins.csv``)."""
     fw = pd.read_csv(analysis.parent / "native_effects" / "family_wins.csv")
@@ -387,7 +387,7 @@ def chem_vs_tfm_table(analysis: Path) -> str:
     lines = [r"\begin{table}[tbp]", r"\centering", r"\renewcommand{\baselinestretch}{1}\footnotesize",
              r"\caption{\textbf{Without preprocessing the best \acrshort{tfm} of each target is at least as good as the best other model with its recipe: ahead in regression under every rule but the oracle, on par or ahead in classification.}",
              r"Rule: how the other models' recipes are chosen (\cref{sec:outcomes}); the \acrshortpl{tfm} of the first two columns are without preprocessing.",
-             r"Best other: how far the best of the eleven other models lies behind the best \acrshort{tfm} of each target, median over targets with its 95\% interval (positive: the \acrshort{tfm} is better; gray: the interval includes zero); Wins: targets on which the other model is better.",
+             r"Best other: how far the best of the other models (ten in regression, eleven in classification) lies behind the best \acrshort{tfm} of each target, median over targets with its 95\% interval (positive: the \acrshort{tfm} is better; gray: the interval includes zero); Wins: targets on which the other model is better.",
              r"\acrshort{tfm} best: targets whose best model is a \acrshort{tfm} when all models follow the rule; Chemometric: median distance of the best chemometric model to the best model family.}",
              r"\label{tab:chem_vs_tfm}", r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{@{}llrrr@{}}", r"\toprule",
