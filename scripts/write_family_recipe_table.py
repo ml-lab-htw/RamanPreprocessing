@@ -99,24 +99,46 @@ def main() -> None:
     # All models: the pooled rows of the selection table (native/selection_rules.csv), so the interval is the one quoted in the Results and the selection table (a
     # bootstrap here would draw another stream: Boot seeds on the values, which the CSV round trip
     # changes in the last bits)
-    sel = pd.read_csv(nat / "selection_rules.csv")  # holds the nested row too
-    sel = sel[sel["task_type"] == "regression"].set_index("rule")
+    # The pooled row of each task type closes its block, classification as its own block with the pooled row only
+    sel_all = pd.read_csv(nat / "selection_rules.csv")  # holds the nested row too
 
-    def pooled(rule: str, bold: bool = False) -> str:
-        x = sel.loc[rule]
-        assert abs(x["median_pct"] - med(P[rule])) < 1e-9, (rule, x["median_pct"], med(P[rule]))
-        lo, hi = x["median_lo_pct"], x["median_hi_pct"]
-        return aligned(f1(x["median_pct"]), f"[{f1(lo)},\\,{f1(hi)}]", gray=lo <= 0 <= hi, bold=bold)
+    def pooled_row(task: str, n_models: int) -> str:
+        sel = sel_all[sel_all["task_type"] == task].set_index("rule")
+        sign = -1 if task == "regression" else 1  # bold: the largest gain (lowest RMSE change, highest BA change)
 
-    pm = {r: round(sel.loc[r, "median_pct"], 1) for r in ("global", "family", "nested")}
-    c = []
-    for r in ("global", "family", "nested"):
-        c += [pooled(r, bold=pm[r] == min(pm.values())), f"{100 * sel.loc[r, 'share_worse_than_none']:.0f}"]
-    c.append(pooled("oracle"))
-    rows += [r"\midrule", " & ".join([f"All models ({P['model'].nunique()})", *c[:2], r"\emph{per family}", *c[2:]]) + r" \\"]
+        def pooled(rule: str, bold: bool = False) -> str:
+            x = sel.loc[rule]
+            if task == "regression":
+                assert abs(x["median_pct"] - med(P[rule])) < 1e-9, (rule, x["median_pct"], med(P[rule]))
+            lo, hi = x["median_lo_pct"], x["median_hi_pct"]
+            return aligned(f1(x["median_pct"]), f"[{f1(lo)},\\,{f1(hi)}]", gray=lo <= 0 <= hi, bold=bold)
+
+        pm = {r: sign * round(sel.loc[r, "median_pct"], 1) for r in ("global", "family", "nested")}
+        c = []
+        for r in ("global", "family", "nested"):
+            c += [pooled(r, bold=pm[r] == max(pm.values())), f"{100 * sel.loc[r, 'share_worse_than_none']:.0f}"]
+        c.append(pooled("oracle"))
+        return " & ".join([f"All models ({n_models})", *c[:2], r"\emph{per family}", *c[2:]]) + r" \\"
+
+    PC = pd.read_csv(nat / "selection_pairs_classification.csv")
+    rows += [r"\midrule", pooled_row("regression", P["model"].nunique())]
 
     g0 = fr["recipe"]
-    glob = tt(pd.read_csv(nat / "global_recipe.csv").set_index("task_type").loc["regression", "recipe"])
+    gr = pd.read_csv(nat / "global_recipe.csv").set_index("task_type")["recipe"]
+    glob, glob_cls = tt(gr["regression"]), tt(gr["classification"])
+    head = lambda t: r"\multicolumn{17}{@{}l}{\emph{" + t + r"}} \\[0.1em]"  # noqa: E731
+    rows = [head(r"Regression: \acrshort{rmse} (\%) $\downarrow$; global recipe " + glob), *rows,
+            r"\midrule", head(r"Classification: \acrshort{ba} (pp) $\uparrow$; global recipe " + glob_cls),
+            pooled_row("classification", PC["model"].nunique())]
+    # per-task CV against the family recipe on the same pairs (from the former selection table's caption)
+    vf = pd.read_csv(nat / "rules_vs_family.csv").set_index(["task_type", "rule"])
+    vr, vc = vf.loc[("regression", "nested")], vf.loc[("classification", "nested")]
+    paired = (r"Per-task \acrshort{cv} against the family recipe on the same pairs: a median of "
+              f"{-vr.median_pct:.1f}\\% lower \\acrshort{{rmse}} ({-vr.median_hi_pct:.1f} to {-vr.median_lo_pct:.1f}) and "
+              f"{vc.median_pct:.1f}~pp higher \\acrshort{{ba}} ({vc.median_lo_pct:.1f} to {vc.median_hi_pct:.1f}), "
+              f"better on {100 * vr.share_better_than_family:.0f}\\% and {100 * vc.share_better_than_family:.0f}\\% of the pairs.")
+    cls = sel_all[sel_all["task_type"] == "classification"].set_index("rule")["median_pct"]
+    assert cls["nested"] > max(cls["global"], cls["family"]), cls  # the headline says so
     prose = {"Chemometric": "the chemometric models", "Kernel methods": r"the \acrshort{svm}",
              "Tree ensembles": "the tree ensembles", "Deep learning": "the deep networks",
              "Tabular foundation": r"the \acrshortpl{tfm}"}
@@ -132,7 +154,11 @@ def main() -> None:
         parts = [prose[f] + (f", where the global recipe ({glob}) does better" if deploy[f]["global"] <= deploy[f]["family"]
                              else ", where the family recipe does better") for f in exceptions]
         cv = "choosing per task by \\acrshort{cv} beats both the family and the global recipe in every family except " + join(parts)
-    headline = rf"In regression {cv}."
+    if not exceptions:
+        headline = (r"Choosing per task by \acrshort{cv} beats both the family and the global recipe in every regression family "
+                    r"and over all models in classification.")
+    else:
+        headline = rf"In regression {cv}; over all models it leads in classification too."
     # models whose own best recipe differs from the family recipe: named in the Results text
     print("models whose best recipe differs from the family recipe: " + ", ".join(others), flush=True)
     tex = [
@@ -142,14 +168,15 @@ def main() -> None:
         r"\caption{\textbf{" + headline + "}",
         r"Rules as in \cref{sec:outcomes}.",
         r"Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets.",
-        r"Median: change in \acrshort{rmse} against no preprocessing, in \% (negative = better), median over the family's (model, target) pairs with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle.",
-        r"Worse: share of pairs with higher \acrshort{rmse} than no preprocessing.}",
+        r"Median: change against no preprocessing, in \% of \acrshort{rmse} or pp of \acrshort{ba}, median over the (model, target) pairs of the family or of all models with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle, an upper bound chosen on the test folds.",
+        r"Worse: share of pairs worse than no preprocessing.",
+        paired + "}",
         r"\label{tab:family_recipes}",
         r"\setlength{\tabcolsep}{4pt}",
         # extra space between the rules; medians in decimal-aligned columns (scripts/table_align.py)
         rf"\begin{{tabular}}{{@{{}}l !{{\hspace{{8pt}}}} {ALIGN}r !{{\hspace{{8pt}}}} l {ALIGN}r !{{\hspace{{8pt}}}} {ALIGN}r !{{\hspace{{8pt}}}} {ALIGN}@{{}}}}",
         r"\toprule",
-        r" & \multicolumn{4}{c}{Global recipe (" + glob + r")} & \multicolumn{5}{c}{Family recipe} & \multicolumn{4}{c}{Per-task \acrshort{cv}} & \multicolumn{3}{c}{Oracle} \\",
+        r" & \multicolumn{4}{c}{Global recipe} & \multicolumn{5}{c}{Family recipe} & \multicolumn{4}{c}{Per-task \acrshort{cv}} & \multicolumn{3}{c}{Oracle} \\",
         r"\cmidrule(lr){2-5}\cmidrule(lr){6-10}\cmidrule(lr){11-14}\cmidrule(lr){15-17}",
         "Family (models) & " + span("Median") + r" & Worse (\%) & Recipe & " + span("Median") + r" & Worse (\%) & "
         + span("Median") + r" & Worse (\%) & " + span("Median") + r" \\",

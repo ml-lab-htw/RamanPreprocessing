@@ -2,50 +2,50 @@
 \centering
 \footnotesize
 \caption{\textbf{Most targets are predicted well; the relative effects of the main article are measured on accurate models.}
-$Q^2$: cross-validated $R^2$ over the out-of-fold predictions of the three outer folds; \texttt{none}: the best model without preprocessing; $Q^2 \geq 0.90$: targets of the dataset on which it reaches that value; $\Delta$\acrshort{rmse}, oracle: median change in \acrshort{rmse} over the dataset's (model, target) pairs from the model without preprocessing to the model with its best recipe on the test folds (the oracle of the main article), the largest gain preprocessing can give; $\Delta$\acrshort{ba}, oracle: the same in percentage points of \acrshort{ba}, over the target's models; chance: $1/K$ for $K$ classes.}
+$Q^2$: cross-validated $R^2$ over the out-of-fold predictions of the three outer folds; \texttt{none}: the best model without preprocessing; $\Delta$\acrshort{rmse}, oracle: median change in \acrshort{rmse} over the dataset's (model, target) pairs from the model without preprocessing to the model with its best recipe on the test folds (the oracle of the main article), the largest gain preprocessing can give; $\Delta$\acrshort{ba}, oracle: the same in percentage points of \acrshort{ba}, over the target's models; chance: $1/K$ for $K$ classes.}
 \label{tab:absolute}
 \setlength{\tabcolsep}{4pt}
 \begin{minipage}[t]{0.52\linewidth}\centering
-\begin{tabular}[t]{@{}lrrrr@{}}
+\begin{tabular}[t]{@{}lrrr@{}}
 \toprule
-\multicolumn{5}{@{}l}{\textit{Regression, medians per dataset}} \\
-Dataset & Targets & $Q^2 \geq 0.90$ & $Q^2$ & $\Delta$\acrshort{rmse} (\%) \\
- & & & \texttt{none} & oracle \\
+\multicolumn{4}{@{}l}{\textit{Regression, medians per dataset}} \\
+Dataset & Targets & $Q^2$ & $\Delta$\acrshort{rmse} (\%) \\
+ & & \texttt{none} & oracle \\
 \midrule
-Succinic Concentration & 2 & 2 & $1.00$ & $-35$ \\
-Sugar Mixtures (High SNR) & 4 & 4 & $1.00$ & $-35$ \\
-Citric Concentration & 1 & 1 & $0.99$ & $-58$ \\
-Itaconic Concentration & 2 & 2 & $0.99$ & $-47$ \\
-R. eutropha Copolymer Fermentations & 6 & 6 & $0.99$ & $-30$ \\
-Acetic Concentration & 2 & 2 & $0.98$ & $-71$ \\
-\textit{Streptococcus thermophilus} Fermentations Kaiser & 1 & 1 & $0.98$ & $-21$ \\
-Sugar Mixtures (Low SNR) & 4 & 4 & $0.97$ & $-27$ \\
-Bioprocess Monitoring & 8 & 8 & $0.97$ & $-24$ \\
-Levulinic Concentration & 2 & 2 & $0.96$ & $-52$ \\
-Gasoline Properties (Benchtop) & 12 & 7 & $0.94$ & $-17$ \\
-Bioprocess Analytes E. Coli Metabolites & 2 & 2 & $0.93$ & $-17$ \\
-Bioprocess Analytes Metrohm & 3 & 2 & $0.93$ & $-49$ \\
-Bioprocess Analytes Kaiser & 3 & 3 & $0.92$ & $-28$ \\
-Adenine (Colloidal Gold) & 1 & 1 & $0.92$ & $-44$ \\
-Microgel Synthesis in Flow & 1 & 1 & $0.92$ & $-24$ \\
-Formic Concentration & 3 & 2 & $0.92$ & $-41$ \\
-Bioprocess Analytes Anton 532 & 3 & 2 & $0.91$ & $-22$ \\
-Bioprocess Analytes Timegate & 3 & 3 & $0.91$ & $-54$ \\
-E. Coli Metabolites Dig4Bio & 3 & 2 & $0.91$ & $-21$ \\
-Bioprocess Analytes Mettler Toledo & 3 & 1 & $0.89$ & $-36$ \\
-Bioprocess Analytes Anton 785 & 3 & 1 & $0.89$ & $-35$ \\
-Bioprocess Analytes Tec5 & 3 & 1 & $0.86$ & $-38$ \\
-Yeast Fermentation & 4 & 2 & $0.85$ & $-9$ \\
-Gasoline Properties (Handheld) & 12 & 6 & $0.84$ & $-16$ \\
-Adenine (Colloidal Silver) & 1 & 0 & $0.84$ & $-25$ \\
-Bioprocess Analytes Tornado & 3 & 0 & $0.82$ & $-58$ \\
-Bio-Catalysis Monitoring of AXP & 4 & 1 & $0.80$ & $-27$ \\
-Adenine (Solid Silver) & 1 & 0 & $0.77$ & $-15$ \\
-E. Coli Fermentation & 2 & 1 & $0.71$ & $-25$ \\
-Adenine (Solid Gold) & 1 & 0 & $0.62$ & $-16$ \\
-AIT Blood Glucose (SERS) & 1 & 0 & $0.26$ & $-27$ \\
-Microgel Size & 1 & 0 & $0.21$ & $-8$ \\
-Microgel Synthesis Flow vs. Batch & 1 & 0 & $0.21$ & $-33$ \\
+Succinic Concentration & 2 & $1.00$ & $-35$ \\
+Sugar Mixtures (High SNR) & 4 & $1.00$ & $-35$ \\
+Citric Concentration & 1 & $0.99$ & $-58$ \\
+Itaconic Concentration & 2 & $0.99$ & $-47$ \\
+\textit{R.~eutropha} Copolymer Fermentations & 6 & $0.99$ & $-30$ \\
+Acetic Concentration & 2 & $0.98$ & $-71$ \\
+\textit{S.~thermophilus} Fermentations Kaiser & 1 & $0.98$ & $-21$ \\
+Sugar Mixtures (Low SNR) & 4 & $0.97$ & $-27$ \\
+Bioprocess Monitoring & 8 & $0.97$ & $-24$ \\
+Levulinic Concentration & 2 & $0.96$ & $-52$ \\
+Gasoline Properties (Benchtop) & 12 & $0.94$ & $-17$ \\
+Bioprocess Analytes \textit{E.~coli} Metabolites & 2 & $0.93$ & $-17$ \\
+Bioprocess Analytes Metrohm & 3 & $0.93$ & $-49$ \\
+Bioprocess Analytes Kaiser & 3 & $0.92$ & $-28$ \\
+Adenine (Colloidal Gold) & 1 & $0.92$ & $-44$ \\
+Microgel Synthesis in Flow & 1 & $0.92$ & $-24$ \\
+Formic Concentration & 3 & $0.92$ & $-41$ \\
+Bioprocess Analytes Anton 532 & 3 & $0.91$ & $-22$ \\
+Bioprocess Analytes Timegate & 3 & $0.91$ & $-54$ \\
+\textit{E.~coli} Metabolites Dig4Bio & 3 & $0.91$ & $-21$ \\
+Bioprocess Analytes Mettler Toledo & 3 & $0.89$ & $-36$ \\
+Bioprocess Analytes Anton 785 & 3 & $0.89$ & $-35$ \\
+Bioprocess Analytes Tec5 & 3 & $0.86$ & $-38$ \\
+Yeast Fermentation & 4 & $0.85$ & $-9$ \\
+Gasoline Properties (Handheld) & 12 & $0.84$ & $-16$ \\
+Adenine (Colloidal Silver) & 1 & $0.84$ & $-25$ \\
+Bioprocess Analytes Tornado & 3 & $0.82$ & $-58$ \\
+Bio-Catalysis Monitoring of AXP & 4 & $0.80$ & $-27$ \\
+Adenine (Solid Silver) & 1 & $0.77$ & $-15$ \\
+\textit{E.~coli} Fermentation & 2 & $0.71$ & $-25$ \\
+Adenine (Solid Gold) & 1 & $0.62$ & $-16$ \\
+AIT Blood Glucose (SERS) & 1 & $0.26$ & $-27$ \\
+Microgel Size & 1 & $0.21$ & $-8$ \\
+Microgel Synthesis Flow vs. Batch & 1 & $0.21$ & $-33$ \\
 \bottomrule
 \end{tabular}
 \end{minipage}\hfill

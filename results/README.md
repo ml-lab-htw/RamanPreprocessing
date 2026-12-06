@@ -8,10 +8,10 @@ The fits themselves store ROC AUC (binary) or log loss (multiclass), the metrics
 
 | Folder | Paper | Contents |
 |---|---|---|
-| `benchmark_funnel/` | Datasets; ESI, excluded targets | RamanBench v1's 162 targets through the inclusion funnel (`funnel.csv`, per-target `targets.csv`), the benchmark's targets (`benchmark.json`), the small-data targets (`tiny.json`) and the channel spacing of every dataset (`axis_spacing.csv`) |
+| `benchmark_funnel/` | Datasets | RamanBench v1's 162 targets through the inclusion funnel (`funnel.csv`, per-target `targets.csv`), the benchmark's targets (`benchmark.json`), the small-data targets (`tiny.json`) and the channel spacing of every dataset (`axis_spacing.csv`) |
 | `main_grid/` | Results | 15 models x 26 recipes x 118 targets, outer folds grouped by subject on the five subject-structured datasets; the test-target spread (`target_spread.csv`) and replicate groups (`target_groups.csv`) per target |
 | `main_grid/analysis/` | | coverage, ranks, rank tests, held-out splits and their bootstrap, spectral-quality slopes, the pooling contrasts (`pooling/`) |
-| `main_grid/native_effects/` | | changes in % RMSE and percentage points of balanced accuracy: recipe effects, selection rules, per-model gains, distance to the best configuration, variance decomposition, family recipes, selection by dataset size, absolute performance, per-fit times (`fit_times.csv.gz`); the paper's figures in `figures/` |
+| `main_grid/native_effects/` | | changes in % RMSE and percentage points of balanced accuracy: recipe effects, selection rules, per-model gains, distance to the best configuration, variance decomposition, family recipes, selection by dataset size, absolute performance, per-fit times (`fit_times.csv.gz`); the figures of this analysis, the paper's among them, in `figures/` |
 | `design_checks/tuned_models/` | Robustness checks, model hyperparameters | every model's cells with the tuned fits in place (`fold_scores.csv.gz`) and the benchmark's cells on the same targets, both analyses and their comparison (`comparison/`) |
 | `design_checks/airpls_reference_trees/` | Theory appendix, airPLS form | RF, XGB and GBM refitted with the reference airPLS weight update, and the comparison |
 | `parameter_sweep/` | Robustness checks, preprocessing parameters | swept variants on the 118 targets (`fold_scores*.csv.gz`), training-set sizes, `analysis/` (best value per group in `kfold_param_ablation_best_median.csv`), `split_matched/`, `airpls_check/` |

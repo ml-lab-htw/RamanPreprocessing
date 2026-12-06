@@ -614,7 +614,7 @@ SCALES = {  # scale name -> per-cell gain column (variant minus default variant,
 }
 # The paper's primary measure is the change in the native metric: the
 # best swept value is the one with the largest mean native gain over the default, targets weighted
-# equally (the target mean of tab:study1_recipe_ranks).
+# equally.
 SELECT_SCALE = "native"
 
 

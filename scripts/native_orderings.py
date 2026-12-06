@@ -4,7 +4,7 @@
 Since the paper's primary measure is the change against ``none`` (% RMSE via the log ratio, pp of
 balanced accuracy), the robustness orderings of the ESI are computed in it as well:
 
-  - subsets (median change over (model, target) pairs, the order of tab:study1_recipe_ranks):
+  - subsets (median change over (model, target) pairs, the row order of fig:effect_map):
     all cells; without configurations with constant predictions (the ``--exclude-collapsed``
     analysis' cells); without the SERS datasets; without the two largest datasets;
   - weighting (mean change): targets, datasets or domains weighted equally.

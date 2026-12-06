@@ -1,19 +1,21 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{\textbf{In regression choosing per task by \acrshort{cv} beats both the family and the global recipe in every family.}
+\caption{\textbf{Choosing per task by \acrshort{cv} beats both the family and the global recipe in every regression family and over all models in classification.}
 Rules as in \cref{sec:outcomes}.
 Family recipe: the recipe shown is chosen on all datasets; each dataset is scored with the choice on all other datasets.
-Median: change in \acrshort{rmse} against no preprocessing, in \% (negative = better), median over the family's (model, target) pairs with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle.
-Worse: share of pairs with higher \acrshort{rmse} than no preprocessing.}
+Median: change against no preprocessing, in \% of \acrshort{rmse} or pp of \acrshort{ba}, median over the (model, target) pairs of the family or of all models with its 95\% bootstrap interval; gray where the interval includes zero; bold: the largest gain among the three rules left of the oracle, an upper bound chosen on the test folds.
+Worse: share of pairs worse than no preprocessing.
+Per-task \acrshort{cv} against the family recipe on the same pairs: a median of 3.7\% lower \acrshort{rmse} (1.2 to 7.7) and 1.3~pp higher \acrshort{ba} (0.6 to 3.3), better on 63\% and 74\% of the pairs.}
 \label{tab:family_recipes}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}l !{\hspace{8pt}} r@{}l@{\,}lr !{\hspace{8pt}} l r@{}l@{\,}lr !{\hspace{8pt}} r@{}l@{\,}lr !{\hspace{8pt}} r@{}l@{\,}l@{}}
 \toprule
- & \multicolumn{4}{c}{Global recipe (\texttt{bc\_snv\_avgpool})} & \multicolumn{5}{c}{Family recipe} & \multicolumn{4}{c}{Per-task \acrshort{cv}} & \multicolumn{3}{c}{Oracle} \\
+ & \multicolumn{4}{c}{Global recipe} & \multicolumn{5}{c}{Family recipe} & \multicolumn{4}{c}{Per-task \acrshort{cv}} & \multicolumn{3}{c}{Oracle} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-10}\cmidrule(lr){11-14}\cmidrule(lr){15-17}
 Family (models) & \multicolumn{3}{c}{Median} & Worse (\%) & Recipe & \multicolumn{3}{c}{Median} & Worse (\%) & \multicolumn{3}{c}{Median} & Worse (\%) & \multicolumn{3}{c}{Median} \\
 \midrule
+\multicolumn{17}{@{}l}{\emph{Regression: \acrshort{rmse} (\%) $\downarrow$; global recipe \texttt{bc\_snv\_avgpool}}} \\[0.1em]
 Chemometric (4) & $-12$ & $.1$ & ${}_{[-20.7,\,-5.1]}$ & 33 & \texttt{snv} & $-9$ & $.5$ & ${}_{[-17.6,\,-2.6]}$ & 33 & $\mathbf{-18}$ & $\mathbf{.2}$ & ${}_{[-25.3,\,-13.0]}$ & 18 & $-25$ & $.0$ & ${}_{[-31.6,\,-20.3]}$ \\
 \acrshort{svm} (1) & $-4$ & $.9$ & ${}_{[-14.6,\,-0.3]}$ & 29 & \texttt{all} & $-23$ & $.3$ & ${}_{[-34.3,\,-13.0]}$ & 15 & $\mathbf{-34}$ & $\mathbf{.1}$ & ${}_{[-42.7,\,-22.9]}$ & 8 & $-35$ & $.3$ & ${}_{[-43.1,\,-24.5]}$ \\
 Tree ensembles (3) & $-22$ & $.0$ & ${}_{[-29.9,\,-16.3]}$ & 10 & \texttt{prep\_ensemble} & $-24$ & $.1$ & ${}_{[-31.7,\,-18.1]}$ & 6 & $\mathbf{-31}$ & $\mathbf{.7}$ & ${}_{[-38.4,\,-23.6]}$ & 4 & $-37$ & $.5$ & ${}_{[-45.3,\,-30.2]}$ \\
@@ -21,6 +23,9 @@ Deep networks (2) & $-10$ & $.8$ & ${}_{[-19.2,\,-4.2]}$ & 29 & \texttt{bc\_snv\
 \acrshortpl{tfm} (4) & \textcolor{gray}{$-3$} & \textcolor{gray}{$.2$} & \textcolor{gray}{${}_{[-9.0,\,+0.5]}$} & 43 & \texttt{msc} & $-5$ & $.8$ & ${}_{[-9.5,\,-3.2]}$ & 30 & $\mathbf{-6}$ & $\mathbf{.4}$ & ${}_{[-10.7,\,-3.4]}$ & 32 & $-18$ & $.5$ & ${}_{[-30.9,\,-13.5]}$ \\
 \midrule
 All models (14) & $-10$ & $.8$ & ${}_{[-15.8,\,-6.4]}$ & 30 & \emph{per family} & $-11$ & $.3$ & ${}_{[-16.1,\,-8.3]}$ & 26 & $\mathbf{-16}$ & $\mathbf{.9}$ & ${}_{[-22.8,\,-12.8]}$ & 19 & $-25$ & $.8$ & ${}_{[-32.7,\,-21.3]}$ \\
+\midrule
+\multicolumn{17}{@{}l}{\emph{Classification: \acrshort{ba} (pp) $\uparrow$; global recipe \texttt{sg\_rubberband\_snv}}} \\[0.1em]
+All models (15) & $+1$ & $.6$ & ${}_{[+0.4,\,+5.0]}$ & 28 & \emph{per family} & \textcolor{gray}{$+0$} & \textcolor{gray}{$.6$} & \textcolor{gray}{${}_{[0.0,\,+1.9]}$} & 39 & $\mathbf{+1}$ & $\mathbf{.8}$ & ${}_{[+1.1,\,+5.9]}$ & 14 & $+3$ & $.6$ & ${}_{[+2.2,\,+7.0]}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

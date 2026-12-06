@@ -157,7 +157,7 @@ def build(cells: pd.DataFrame, meta: dict, uneven: set[str]) -> str:
         name = GROUP_NAMES.get(g) if len(ds) > 1 else None
         name = name or _esc(m[0]["display_name"]).replace("R. eutropha", r"\textit{R.~eutropha}")
         name = name.replace("E. Coli", r"\textit{E.~coli}")
-        name = name.replace("Streptococcus thermophilus", r"\textit{Streptococcus thermophilus}")
+        name = name.replace("Streptococcus thermophilus Fermentations", r"\textit{Streptococcus thermophilus} Ferm.")  # fits the column (Overleaf 2026-12-05)
         marks = []
         if any(x["classes_filtered"] for x in m):
             marks.append("a")
