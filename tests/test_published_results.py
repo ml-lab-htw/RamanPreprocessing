@@ -79,6 +79,44 @@ def test_notebooks_are_executed_without_errors(notebook):
     assert not errors, errors[0].get("ename")
 
 
+# Sentences the notebooks print beside a table or figure, with the numbers the paper quotes there.
+NOTEBOOK_QUOTES = {
+    "01_main_grid": [
+        "best model: Q2 >= 0.90 on 20 of 34 regression datasets, BA >= 0.80 on 9 of 12 classification datasets",
+        "typical model: 3 regression and 6 classification datasets",
+        "regression: interaction exceeds the fold-to-fold noise (p < 0.05) on 106 of 106 targets",
+        "classification: interaction exceeds the fold-to-fold noise (p < 0.05) on 11 of 12 targets",
+        "PLS with the oracle stays 49.0% above the best configuration",
+        "**classification**: 3 recipes change the error significantly in the better direction",
+        "regression: per-task CV beats the family recipe on 63% of the pairs",
+        "classification: per-task CV beats the family recipe on 74% of the pairs",
+        "5 datasets at Q2 >= 0.99 (as printed); oracle gain there 30 to 58%",
+        "the held-out recipe beats `none` in the median for 13 of 14 models, significantly for 9",
+        "significantly for 4 (GBM, RF, Ridge, SVM)",
+    ],
+    "03_spectral_quality": [
+        "32 of 250 slopes exclude zero (about 12 expected by chance): 25 with larger gains on cleaner spectra, 7 on noisier ones",
+    ],
+}
+
+
+def _outputs(notebook: Path) -> str:
+    nb = nbformat.read(notebook, as_version=4)
+    parts = []
+    for c in nb.cells:
+        for o in c.get("outputs", []):
+            parts.append(o.get("text", ""))
+            parts.extend(o.get("data", {}).get(k, "") for k in ("text/plain", "text/markdown"))
+    return "\n".join(parts)
+
+
+@pytest.mark.parametrize("name", sorted(NOTEBOOK_QUOTES))
+def test_notebooks_print_the_papers_numbers(name):
+    text = _outputs(ROOT / "notebooks" / f"{name}.ipynb")
+    missing = [q for q in NOTEBOOK_QUOTES[name] if q not in text]
+    assert not missing, missing
+
+
 def test_readme_lists_every_notebook():
     readme = (ROOT / "README.md").read_text()
     for nb in NOTEBOOKS:

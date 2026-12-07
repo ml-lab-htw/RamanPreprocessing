@@ -118,17 +118,17 @@ This needs the `bench` extra (`pip install -e ".[bench]"`), which installs Raman
 
 ## Notebooks
 
-One notebook per part of the paper; folder and notebook names follow the paper's sections.
+One notebook per part of the paper, in the paper's order; each prints the numbers the text quotes beside the table or figure they come from.
 
-| Notebook | Part of the paper | Question |
+| Notebook | Part of the paper | Tables and figures |
 |---|---|---|
-| [`00_overview`](notebooks/00_overview.ipynb) | Methods | The benchmark funnel, datasets, models, recipes and compute |
-| [`01_main_grid`](notebooks/01_main_grid.ipynb) | Results | Which recipe helps which model, per task type? Rank tests, model against recipe choice, selection strategies, family recipes, pooling |
-| [`02_robustness_checks`](notebooks/02_robustness_checks.ipynb) | Robustness checks | Do tuned model hyperparameters or tuned preprocessing parameters change the conclusions? airPLS form |
-| [`03_spectral_quality`](notebooks/03_spectral_quality.ipynb) | Spectral quality | Does recipe benefit depend on spectral quality? Does averaging spectra help? |
-| [`04_region_checks`](notebooks/04_region_checks.ipynb) | Spectral regions | Do source-defined spectral regions help? |
-| [`05_small_data`](notebooks/05_small_data.ipynb) | Small data | Do the selection rules still work below 50 labeled spectra? |
-| [`06_recipe_selectors`](notebooks/06_recipe_selectors.ipynb) | ESI, recipe choice from dataset descriptors | Can dataset descriptors choose the recipe better than a fixed recipe? |
+| [`00_overview`](notebooks/00_overview.ipynb) | Methods; ESI datasets, recipes and compute | Tables 2, 3, S1, S2, S11 |
+| [`01_main_grid`](notebooks/01_main_grid.ipynb) | Results 4.1–4.3; ESI additional results of the benchmark | Figures 1–6, Table 4; Tables S3–S7, Figures S1, S2 |
+| [`02_robustness_checks`](notebooks/02_robustness_checks.ipynb) | Results 4.4.1; ESI robustness checks | Tables S9, S10 |
+| [`03_spectral_quality`](notebooks/03_spectral_quality.ipynb) | Results 4.4.2; ESI spectral quality | Figures S3, S4 |
+| [`04_region_checks`](notebooks/04_region_checks.ipynb) | Results 4.4.2; ESI spectral regions | |
+| [`05_small_data`](notebooks/05_small_data.ipynb) | Results 4.3; ESI small data | Table S8 |
+| [`06_recipe_selectors`](notebooks/06_recipe_selectors.ipynb) | ESI, recipe choice from dataset descriptors | |
 
 [`docs/studies.md`](docs/studies.md) describes the design of each part and the shared analysis conventions, and lists the script and output folder behind every result; [`results/README.md`](results/README.md) maps every results folder to the paper.
 
